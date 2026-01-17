@@ -1,0 +1,36 @@
+// Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
+// SPDX-License-Identifier: Apache-2.0
+#pragma once
+
+
+#include "../Definitions.hpp"
+
+#include "../utilities/InternalError.hpp"
+
+#include <algorithm>
+#include <cassert>
+#include <cstdint>
+#include <format>
+#include <memory>
+#include <ranges>
+#include <span>
+#include <string>
+#include <vector>
+
+
+namespace erbsland::re::impl {
+class PatternNode;
+using PatternNodePtr = std::shared_ptr<PatternNode>;
+}
+
+
+namespace erbsland::re::impl::node_data {
+
+/// Base class of all node data classes.
+/// @note Non-virtual, cosmetic base class for compile-time type detection.
+class NodeData {
+
+};
+
+
+}

@@ -1,0 +1,3 @@
+# Keep these test data files as-is (binary) so CRLF line endings are preserved.
+test/unittest/data/shakespeare.html -text
+test/unittest/data/shakespeare.txt -text
