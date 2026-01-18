@@ -10,17 +10,6 @@ option(ERBSLAND_RE_U8STRING "Use std::u8string for all strings" OFF)
 # Create the library.
 add_library(erbsland-re STATIC)
 
-# Performance-focused Release settings (safe defaults for benchmarks)
-if(NOT MSVC)
-    target_compile_options(erbsland-re PRIVATE $<$<CONFIG:Release>:-march=native>)
-endif()
-
-include(CheckIPOSupported)
-check_ipo_supported(RESULT ERBSLAND_RE_IPO_SUPPORTED OUTPUT ERBSLAND_RE_IPO_ERROR)
-if(ERBSLAND_RE_IPO_SUPPORTED)
-    set_property(TARGET erbsland-re PROPERTY INTERPROCEDURAL_OPTIMIZATION_RELEASE TRUE)
-endif()
-
 # Set important compile properties.
 set_target_properties(erbsland-re PROPERTIES LINKER_LANGUAGE CXX)
 target_compile_features(erbsland-re PUBLIC cxx_std_20)
