@@ -12,14 +12,14 @@ namespace erbsland::re::impl {
 
 
 #undef ERBSLAND_RE_CREATE_REGULAR_GROUP_MANAGER
-#define ERBSLAND_RE_CREATE_REGULAR_GROUP_MANAGER(minimumGroupCount) \
-    if (captureGroupCount <= 1) { \
-        return std::make_unique<CaptureGroupManagerBase<minimumGroupCount>>(); \
+#define ERBSLAND_RE_CREATE_REGULAR_GROUP_MANAGER(minimumGroupCount)                                                    \
+    if (captureGroupCount <= minimumGroupCount) {                                                                      \
+        return std::make_unique<CaptureGroupManagerBase<minimumGroupCount>>();                                         \
     }
 #undef ERBSLAND_RE_CREATE_ATOMIC_GROUP_MANAGER
-#define ERBSLAND_RE_CREATE_ATOMIC_GROUP_MANAGER(minimumGroupCount) \
-    if (captureGroupCount <= 1) { \
-        return std::make_unique<CaptureGroupManagerWithAtomic<minimumGroupCount>>(); \
+#define ERBSLAND_RE_CREATE_ATOMIC_GROUP_MANAGER(minimumGroupCount)                                                     \
+    if (captureGroupCount <= minimumGroupCount) {                                                                      \
+        return std::make_unique<CaptureGroupManagerWithAtomic<minimumGroupCount>>();                                   \
     }
 
 
