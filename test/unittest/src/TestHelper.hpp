@@ -204,7 +204,8 @@ public:
         runWithContext(
             SOURCE_LOCATION(),
             [&] {
-                REQUIRE_EQUAL(actual.size(), expected.size());
+                const auto expectedSize = expected.size();
+                REQUIRE_EQUAL(actual.size(), expectedSize);
                 auto itActual = actual.begin();
                 auto itExpected = expected.begin();
                 for (; itActual != actual.end(); ++itActual, ++itExpected) {

@@ -44,7 +44,8 @@ public:
         // operator[] with a different casing must update the same entry
         map[std::string{"HELLO"}] = 3;
         REQUIRE_EQUAL(map.size(), 1U);
-        REQUIRE_EQUAL(map.at(std::string{"hello"}), 3);
+        const auto updatedValue = map.at(std::string{"hello"});
+        REQUIRE_EQUAL(updatedValue, 3);
 
         // Different content must not match
         REQUIRE(map.find(std::string{"world"}) == map.end());
@@ -83,7 +84,8 @@ public:
         // Update through another casing
         map[std::u8string{u8"TEST"}] = 9;
         REQUIRE_EQUAL(map.size(), 1U);
-        REQUIRE_EQUAL(map.at(std::u8string{u8"test"}), 9);
+        const auto updatedValue = map.at(std::u8string{u8"test"});
+        REQUIRE_EQUAL(updatedValue, 9);
 
         // Unicode multi-byte example: "Äpfel"
         map.clear();

@@ -58,9 +58,12 @@ public:
         REQUIRE(v >= 10);
         REQUIRE(v >= 9);
 
-        REQUIRE_EQUAL((v <=> 9), std::strong_ordering::greater);
-        REQUIRE_EQUAL((v <=> 10), std::strong_ordering::equal);
-        REQUIRE_EQUAL((v <=> 11), std::strong_ordering::less);
+        const auto greaterOrdering = v <=> 9;
+        const auto equalOrdering = v <=> 10;
+        const auto lessOrdering = v <=> 11;
+        REQUIRE_EQUAL(greaterOrdering, std::strong_ordering::greater);
+        REQUIRE_EQUAL(equalOrdering, std::strong_ordering::equal);
+        REQUIRE_EQUAL(lessOrdering, std::strong_ordering::less);
     }
 
     void testConstexprCompareMemberOperators() {
@@ -90,7 +93,8 @@ public:
         static_assert(v > 9);
         static_assert(v >= 10);
 
-        REQUIRE_EQUAL((v <=> 10), std::strong_ordering::equal);
+        const auto ordering = v <=> 10;
+        REQUIRE_EQUAL(ordering, std::strong_ordering::equal);
         REQUIRE(v == 10);
         REQUIRE(v < 11);
         REQUIRE(v > 9);

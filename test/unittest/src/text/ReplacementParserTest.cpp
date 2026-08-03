@@ -31,7 +31,8 @@ public:
 
         String out;
         REQUIRE_NOTHROW(replacement.appendTo(out, nullptr));
-        REQUIRE_EQUAL(out, String{EL_STR("abc")});
+        const String expected{EL_STR("abc")};
+        REQUIRE_EQUAL(out, expected);
     }
 
     void testParse_EscapedBraces() {
@@ -41,7 +42,8 @@ public:
 
         String out;
         REQUIRE_NOTHROW(replacement.appendTo(out, nullptr));
-        REQUIRE_EQUAL(out, String{EL_STR("{}")});
+        const String expected{EL_STR("{}")};
+        REQUIRE_EQUAL(out, expected);
     }
 
     void testParse_GroupReferencesByIndexByNameAndEmpty() {
@@ -63,7 +65,8 @@ public:
 
         String out;
         replacement.appendTo(out, match);
-        REQUIRE_EQUAL(out, String{EL_STR("ab-cd-abcd-cd-ab-abcd-{-}")});
+        const String expected{EL_STR("ab-cd-abcd-cd-ab-abcd-{-}")};
+        REQUIRE_EQUAL(out, expected);
     }
 
     void testParse_MixedAndAdjacentExpressions() {
@@ -85,7 +88,8 @@ public:
 
         String out;
         replacement.appendTo(out, match);
-        REQUIRE_EQUAL(out, String{EL_STR("xyxyxy")});
+        const String expected{EL_STR("xyxyxy")};
+        REQUIRE_EQUAL(out, expected);
     }
 
     void testParse_Error_UnexpectedClosingBrace() {
@@ -97,8 +101,8 @@ public:
             REQUIRE(false);
         } catch (const Error &e) {
             REQUIRE_EQUAL(e.category(), ErrorCategory::Format);
-            REQUIRE_EQUAL(e.message(), std::string("Unexpected '}' in replacement expression"));
-            REQUIRE_EQUAL(e.index(), static_cast<std::size_t>(1));
+            REQUIRE_EQUAL(e.message(), "Unexpected '}' in replacement expression");
+            REQUIRE_EQUAL(e.index(), std::size_t{1});
         }
     }
 
@@ -111,8 +115,8 @@ public:
             REQUIRE(false);
         } catch (const Error &e) {
             REQUIRE_EQUAL(e.category(), ErrorCategory::Format);
-            REQUIRE_EQUAL(e.message(), std::string("Unterminated replacement expression"));
-            REQUIRE_EQUAL(e.index(), static_cast<std::size_t>(1));
+            REQUIRE_EQUAL(e.message(), "Unterminated replacement expression");
+            REQUIRE_EQUAL(e.index(), std::size_t{1});
         }
     }
 
@@ -125,8 +129,8 @@ public:
             REQUIRE(false);
         } catch (const Error &e) {
             REQUIRE_EQUAL(e.category(), ErrorCategory::Format);
-            REQUIRE_EQUAL(e.message(), std::string("Invalid character in replacement expression"));
-            REQUIRE_EQUAL(e.index(), static_cast<std::size_t>(1));
+            REQUIRE_EQUAL(e.message(), "Invalid character in replacement expression");
+            REQUIRE_EQUAL(e.index(), std::size_t{1});
         }
     }
 
@@ -139,9 +143,8 @@ public:
             REQUIRE(false);
         } catch (const Error &e) {
             REQUIRE_EQUAL(e.category(), ErrorCategory::Format);
-            REQUIRE_EQUAL(
-                e.message(), std::string("Invalid character in replacement expression. Expected a group index"));
-            REQUIRE_EQUAL(e.index(), static_cast<std::size_t>(2));
+            REQUIRE_EQUAL(e.message(), "Invalid character in replacement expression. Expected a group index");
+            REQUIRE_EQUAL(e.index(), std::size_t{2});
         }
     }
 
@@ -154,9 +157,8 @@ public:
             REQUIRE(false);
         } catch (const Error &e) {
             REQUIRE_EQUAL(e.category(), ErrorCategory::Format);
-            REQUIRE_EQUAL(
-                e.message(), std::string("Invalid character in replacement expression. Expected a group name"));
-            REQUIRE_EQUAL(e.index(), static_cast<std::size_t>(3));
+            REQUIRE_EQUAL(e.message(), "Invalid character in replacement expression. Expected a group name");
+            REQUIRE_EQUAL(e.index(), std::size_t{3});
         }
     }
 
@@ -171,8 +173,8 @@ public:
             REQUIRE(false);
         } catch (const Error &e) {
             REQUIRE_EQUAL(e.category(), ErrorCategory::Format);
-            REQUIRE_EQUAL(e.message(), std::string("Group name not found in this pattern"));
-            REQUIRE_EQUAL(e.index(), static_cast<std::size_t>(3));
+            REQUIRE_EQUAL(e.message(), "Group name not found in this pattern");
+            REQUIRE_EQUAL(e.index(), std::size_t{3});
         }
     }
 
@@ -190,8 +192,9 @@ public:
             REQUIRE(false);
         } catch (const Error &e) {
             REQUIRE_EQUAL(e.category(), ErrorCategory::Format);
-            REQUIRE_EQUAL(e.message(), std::string("The replacement text exceeds the maximum length of {} characters"));
-            REQUIRE_EQUAL(e.index(), static_cast<std::size_t>(maximumReplacementTextLength + 1));
+            REQUIRE_EQUAL(e.message(), "The replacement text exceeds the maximum length of {} characters");
+            const auto expectedIndex = maximumReplacementTextLength + 1;
+            REQUIRE_EQUAL(e.index(), expectedIndex);
         }
     }
 };

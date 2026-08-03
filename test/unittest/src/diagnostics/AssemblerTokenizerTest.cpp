@@ -62,9 +62,10 @@ public:
             REQUIRE(false);
         } catch (const Error &e) {
             REQUIRE_EQUAL(e.category(), expectedCategory);
-            REQUIRE_EQUAL(e.message(), std::string{expectedMessage});
+            REQUIRE_EQUAL(e.message(), expectedMessage);
             if (expectedColumn.has_value()) {
-                REQUIRE_EQUAL(e.column(), expectedColumn.value());
+                const auto expectedColumnValue = expectedColumn.value();
+                REQUIRE_EQUAL(e.column(), expectedColumnValue);
             }
         }
         REQUIRE(tokens.empty());
@@ -74,13 +75,14 @@ public:
         const std::string_view line, const ErrorCategory expectedCategory, const std::string_view expectedMessage) {
 
         AssemblerTokenizer tokenizer{line};
-        REQUIRE_EQUAL(tokenizer.tokens().size(), 1U);
+        const auto firstTokens = tokenizer.tokens();
+        REQUIRE_EQUAL(firstTokens.size(), 1U);
         REQUIRE_THROWS_AS(Error, tokenizer.tokens());
         try {
             (void)tokenizer.tokens();
         } catch (const Error &e) {
             REQUIRE_EQUAL(e.category(), expectedCategory);
-            REQUIRE_EQUAL(e.message(), std::string{expectedMessage});
+            REQUIRE_EQUAL(e.message(), expectedMessage);
         }
     }
 
@@ -124,7 +126,7 @@ public:
         WITH_CONTEXT(requireTokenizeSuccess("\"a\\n\\t\\\\\\\"b\""));
         REQUIRE_EQUAL(tokens.size(), 1U);
         REQUIRE(tokens[0].isText());
-        REQUIRE_EQUAL(tokens[0].getText(), std::string{"a\n\t\\\"b"});
+        REQUIRE_EQUAL(tokens[0].getText(), "a\n\t\\\"b");
         REQUIRE_EQUAL(tokens[0].column(), 1U);
     }
 
@@ -132,17 +134,20 @@ public:
         WITH_CONTEXT(requireTokenizeSuccess("'a'"));
         REQUIRE_EQUAL(tokens.size(), 1U);
         REQUIRE(tokens[0].isChar());
-        REQUIRE_EQUAL(tokens[0].getInteger(), static_cast<uint32_t>(U'a'));
+        constexpr auto expectedA = static_cast<uint32_t>(U'a');
+        REQUIRE_EQUAL(tokens[0].getInteger(), expectedA);
 
         WITH_CONTEXT(requireTokenizeSuccess("'😄'"));
         REQUIRE_EQUAL(tokens.size(), 1U);
         REQUIRE(tokens[0].isChar());
-        REQUIRE_EQUAL(tokens[0].getInteger(), static_cast<uint32_t>(U'😄'));
+        constexpr auto expectedEmoji = static_cast<uint32_t>(U'😄');
+        REQUIRE_EQUAL(tokens[0].getInteger(), expectedEmoji);
 
         WITH_CONTEXT(requireTokenizeSuccess("'\\n'"));
         REQUIRE_EQUAL(tokens.size(), 1U);
         REQUIRE(tokens[0].isChar());
-        REQUIRE_EQUAL(tokens[0].getInteger(), static_cast<uint32_t>(U'\n'));
+        constexpr auto expectedNewline = static_cast<uint32_t>(U'\n');
+        REQUIRE_EQUAL(tokens[0].getInteger(), expectedNewline);
     }
 
     void testTokensKeywordBooleanModifierOperationLabelIdentifierOffsetCommand() {
@@ -174,19 +179,19 @@ public:
         WITH_CONTEXT(requireTokenizeSuccess("abc: MATCH"));
         REQUIRE_EQUAL(tokens.size(), 2U);
         REQUIRE(tokens[0].isLabel());
-        REQUIRE_EQUAL(tokens[0].getText(), std::string{"abc"});
+        REQUIRE_EQUAL(tokens[0].getText(), "abc");
         REQUIRE(tokens[1].isOperation());
 
         WITH_CONTEXT(requireTokenizeSuccess("%Label_1 $1a2b &Id_1 .data"));
         REQUIRE_EQUAL(tokens.size(), 4U);
         REQUIRE(tokens[0].isLabel());
-        REQUIRE_EQUAL(tokens[0].getText(), std::string{"label_1"});
+        REQUIRE_EQUAL(tokens[0].getText(), "label_1");
         REQUIRE(tokens[1].isOffset());
         REQUIRE_EQUAL(tokens[1].getInteger(), 0x1a2bU);
         REQUIRE(tokens[2].isIdentifier());
-        REQUIRE_EQUAL(tokens[2].getText(), std::string{"Id_1"});
+        REQUIRE_EQUAL(tokens[2].getText(), "Id_1");
         REQUIRE(tokens[3].isCommand());
-        REQUIRE_EQUAL(tokens[3].getText(), std::string{"data"});
+        REQUIRE_EQUAL(tokens[3].getText(), "data");
     }
 
     void testErrorRepeatedTokensCallThrowsInternalError() {

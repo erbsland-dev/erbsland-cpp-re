@@ -52,9 +52,11 @@ public:
             Operation op{v};
             auto code = op.toCode();
             // pure round trip
-            REQUIRE_EQUAL(Operation::fromCode(code), op);
+            const auto decoded = Operation::fromCode(code);
+            REQUIRE_EQUAL(decoded, op);
             // lower 24 bits ignored
-            REQUIRE_EQUAL(Operation::fromCode(code | 0x00ffffffU), op);
+            const auto decodedWithArguments = Operation::fromCode(code | 0x00ffffffU);
+            REQUIRE_EQUAL(decodedWithArguments, op);
         }
     }
 

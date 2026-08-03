@@ -105,7 +105,8 @@ public:
         parseTree(pattern, flags);
 
         // Check prefix
-        REQUIRE_GREATER_EQUAL(tree.size(), prefix.size());
+        const auto prefixSize = prefix.size();
+        REQUIRE_GREATER_EQUAL(tree.size(), prefixSize);
         for (std::size_t i = 0; i < prefix.size(); ++i) {
             REQUIRE(compareWithStar(prefix[i], tree[i]));
         }
@@ -124,7 +125,8 @@ public:
 
         // Optional trail at the end of the tree
         if (!trail.empty()) {
-            REQUIRE_GREATER_EQUAL(tree.size(), prefix.size() + trail.size() + 1);
+            const auto minimumTreeSize = prefix.size() + trail.size() + 1;
+            REQUIRE_GREATER_EQUAL(tree.size(), minimumTreeSize);
             const std::size_t start = tree.size() - trail.size();
             for (std::size_t i = 0; i < trail.size(); ++i) {
                 REQUIRE(compareWithStar(trail[i], tree[start + i]));
@@ -165,7 +167,8 @@ public:
             (void)parser.parse();
             REQUIRE(false); // Expected an error
         } catch (const Error &e) {
-            CHECK_EQUAL(e.message(), std::string(expectedError));
+            const auto expectedMessage = std::string{expectedError};
+            CHECK_EQUAL(e.message(), expectedMessage);
             CHECK_EQUAL(e.index(), expectedIndex);
         }
     }

@@ -58,8 +58,10 @@ public:
             "None",
         }));
         REQUIRE_EQUAL(engineData->captureGroupNames.size(), 2U);
-        REQUIRE_EQUAL(engineData->captureGroupNames[0], String{EL_STR("first")});
-        REQUIRE_EQUAL(engineData->captureGroupNames[1], String{});
+        const String expectedFirst{EL_STR("first")};
+        const String expectedSecond;
+        REQUIRE_EQUAL(engineData->captureGroupNames[0], expectedFirst);
+        REQUIRE_EQUAL(engineData->captureGroupNames[1], expectedSecond);
     }
 
     void testInvalidCharactersAndLineLength() {

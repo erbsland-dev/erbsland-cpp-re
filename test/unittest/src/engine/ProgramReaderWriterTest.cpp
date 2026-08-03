@@ -61,22 +61,27 @@ public:
         REQUIRE_EQUAL(programCounter, 5U);
         REQUIRE_EQUAL(program.size(), 5U);
 
-        REQUIRE_EQUAL(program.data()[0], Operation{Operation::Match}.toCode());
-        REQUIRE_EQUAL(program.data()[1], Operation{Operation::NotMatch}.toCode());
-        REQUIRE_EQUAL(program.data()[2], Operation{Operation::Success}.toCode());
-        REQUIRE_EQUAL(program.data()[3], Operation{Operation::Failure}.toCode());
-        REQUIRE_EQUAL(program.data()[4], Operation{Operation::Any}.toCode());
+        const auto matchCode = Operation{Operation::Match}.toCode();
+        const auto notMatchCode = Operation{Operation::NotMatch}.toCode();
+        const auto successCode = Operation{Operation::Success}.toCode();
+        const auto failureCode = Operation{Operation::Failure}.toCode();
+        const auto anyCode = Operation{Operation::Any}.toCode();
+        REQUIRE_EQUAL(program.data()[0], matchCode);
+        REQUIRE_EQUAL(program.data()[1], notMatchCode);
+        REQUIRE_EQUAL(program.data()[2], successCode);
+        REQUIRE_EQUAL(program.data()[3], failureCode);
+        REQUIRE_EQUAL(program.data()[4], anyCode);
 
         programCounter = 0;
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::Match);
+        WITH_CONTEXT(requireOperation(Operation::Match));
         reader.skipOperation(programCounter);
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::NotMatch);
+        WITH_CONTEXT(requireOperation(Operation::NotMatch));
         reader.skipOperation(programCounter);
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::Success);
+        WITH_CONTEXT(requireOperation(Operation::Success));
         reader.skipOperation(programCounter);
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::Failure);
+        WITH_CONTEXT(requireOperation(Operation::Failure));
         reader.skipOperation(programCounter);
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::Any);
+        WITH_CONTEXT(requireOperation(Operation::Any));
         reader.skipOperation(programCounter);
         REQUIRE_EQUAL(programCounter, 5U);
     }
@@ -88,14 +93,17 @@ public:
         REQUIRE_EQUAL(programCounter, 2U);
         REQUIRE_EQUAL(program.size(), 2U);
         // First word encodes op + low 24-bit payload (here: a)
-        REQUIRE_EQUAL(program.data()[0], static_cast<Program::Code>((Operation{Operation::Split}.toCode() | a)));
+        const auto expectedSplitCode = static_cast<Program::Code>(Operation{Operation::Split}.toCode() | a);
+        REQUIRE_EQUAL(program.data()[0], expectedSplitCode);
         // Second word is the raw B target
-        REQUIRE_EQUAL(program.data()[1], static_cast<Program::Code>(b));
+        const auto expectedTarget = static_cast<Program::Code>(b);
+        REQUIRE_EQUAL(program.data()[1], expectedTarget);
 
         programCounter = 0;
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::Split);
+        WITH_CONTEXT(requireOperation(Operation::Split));
         auto [ra, rb] = reader.readSplit(programCounter);
-        REQUIRE_EQUAL(ra, static_cast<ProgramCounter>(a & 0xFFFFU));
+        const auto expectedA = static_cast<ProgramCounter>(a & 0xFFFFU);
+        REQUIRE_EQUAL(ra, expectedA);
         REQUIRE_EQUAL(rb, b);
         REQUIRE_EQUAL(programCounter, 2U);
     }
@@ -105,11 +113,13 @@ public:
         writer.writeJump(dest);
         REQUIRE_EQUAL(programCounter, 1U);
         REQUIRE_EQUAL(program.size(), 1U);
-        REQUIRE_EQUAL(program.data()[0], static_cast<Program::Code>(Operation{Operation::Jump}.toCode() | dest));
+        const auto expectedCode = static_cast<Program::Code>(Operation{Operation::Jump}.toCode() | dest);
+        REQUIRE_EQUAL(program.data()[0], expectedCode);
         programCounter = 0;
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::Jump);
+        WITH_CONTEXT(requireOperation(Operation::Jump));
         const auto rd = reader.readJump(programCounter);
-        REQUIRE_EQUAL(rd, static_cast<ProgramCounter>(dest & 0xFFFFU));
+        const auto expectedDestination = static_cast<ProgramCounter>(dest & 0xFFFFU);
+        REQUIRE_EQUAL(rd, expectedDestination);
         REQUIRE_EQUAL(programCounter, 1U);
     }
 
@@ -118,12 +128,11 @@ public:
         writer.writeAnchor(anchor);
         REQUIRE_EQUAL(programCounter, 1U);
         REQUIRE_EQUAL(program.size(), 1U);
-        REQUIRE_EQUAL(
-            program.data()[0],
-            static_cast<Program::Code>(
-                Operation{Operation::Anchor}.toCode() | (static_cast<Program::Code>(anchor) & 0xFFU)));
+        const auto expectedCode = static_cast<Program::Code>(
+            Operation{Operation::Anchor}.toCode() | (static_cast<Program::Code>(anchor) & 0xFFU));
+        REQUIRE_EQUAL(program.data()[0], expectedCode);
         programCounter = 0;
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::Anchor);
+        WITH_CONTEXT(requireOperation(Operation::Anchor));
         const auto ra = reader.readAnchor(programCounter);
         REQUIRE(ra == TextAnchor::LineEnd);
         REQUIRE_EQUAL(programCounter, 1U);
@@ -146,13 +155,15 @@ public:
         REQUIRE_EQUAL(program.data()[1], stopCode);
 
         programCounter = 0;
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::StartCapture);
+        WITH_CONTEXT(requireOperation(Operation::StartCapture));
         const auto rs = reader.readCapture(programCounter);
-        REQUIRE_EQUAL(rs, startIdx & 0xFFU);
+        const auto expectedStartIndex = startIdx & 0xFFU;
+        REQUIRE_EQUAL(rs, expectedStartIndex);
 
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::StopCapture);
+        WITH_CONTEXT(requireOperation(Operation::StopCapture));
         const auto re = reader.readCapture(programCounter);
-        REQUIRE_EQUAL(re, stopIdx & 0xFFU);
+        const auto expectedStopIndex = stopIdx & 0xFFU;
+        REQUIRE_EQUAL(re, expectedStopIndex);
 
         REQUIRE_EQUAL(programCounter, 2U);
     }
@@ -165,14 +176,18 @@ public:
         REQUIRE_EQUAL(programCounter, 2U);
         REQUIRE_EQUAL(program.size(), 2U);
 
-        REQUIRE_EQUAL(program.data()[0], Operation{Operation::StartAtomic}.toCode() | (atomicGroupId & 0xFFFFU));
-        REQUIRE_EQUAL(program.data()[1], Operation{Operation::StopAtomic}.toCode() | (atomicGroupId & 0xFFFFU));
+        const auto startCode = Operation{Operation::StartAtomic}.toCode() | (atomicGroupId & 0xFFFFU);
+        const auto stopCode = Operation{Operation::StopAtomic}.toCode() | (atomicGroupId & 0xFFFFU);
+        REQUIRE_EQUAL(program.data()[0], startCode);
+        REQUIRE_EQUAL(program.data()[1], stopCode);
 
         programCounter = 0;
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::StartAtomic);
-        REQUIRE_EQUAL(reader.readAtomic(programCounter), atomicGroupId);
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::StopAtomic);
-        REQUIRE_EQUAL(reader.readAtomic(programCounter), atomicGroupId);
+        WITH_CONTEXT(requireOperation(Operation::StartAtomic));
+        const auto startGroupId = reader.readAtomic(programCounter);
+        REQUIRE_EQUAL(startGroupId, atomicGroupId);
+        WITH_CONTEXT(requireOperation(Operation::StopAtomic));
+        const auto stopGroupId = reader.readAtomic(programCounter);
+        REQUIRE_EQUAL(stopGroupId, atomicGroupId);
         REQUIRE_EQUAL(programCounter, 2U);
     }
 
@@ -181,14 +196,14 @@ public:
         writer.writeChar(ch);
         REQUIRE_EQUAL(programCounter, 1U);
         REQUIRE_EQUAL(program.size(), 1U);
-        REQUIRE_EQUAL(
-            program.data()[0],
-            static_cast<Program::Code>(
-                Operation{Operation::Char}.toCode() | (static_cast<Program::Code>(ch.raw()) & 0x00FFFFFFU)));
+        const auto expectedCode = static_cast<Program::Code>(
+            Operation{Operation::Char}.toCode() | (static_cast<Program::Code>(ch.raw()) & 0x00FFFFFFU));
+        REQUIRE_EQUAL(program.data()[0], expectedCode);
         programCounter = 0;
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::Char);
+        WITH_CONTEXT(requireOperation(Operation::Char));
         const auto rc = reader.readChar(programCounter);
-        REQUIRE_EQUAL(rc.raw(), ch.raw());
+        const auto expectedCharacter = ch.raw();
+        REQUIRE_EQUAL(rc.raw(), expectedCharacter);
         REQUIRE_EQUAL(programCounter, 1U);
     }
 
@@ -200,17 +215,24 @@ public:
 
         REQUIRE_EQUAL(programCounter, 3U);
         REQUIRE_EQUAL(program.size(), 3U);
-        REQUIRE_EQUAL(program.data()[0], Operation{Operation::CiChar}.toCode() | (ch.raw() & 0x00FFFFFFU));
-        REQUIRE_EQUAL(program.data()[1], Operation{Operation::NotChar}.toCode() | (ch.raw() & 0x00FFFFFFU));
-        REQUIRE_EQUAL(program.data()[2], Operation{Operation::NotCiChar}.toCode() | (ch.raw() & 0x00FFFFFFU));
+        const auto ciCharCode = Operation{Operation::CiChar}.toCode() | (ch.raw() & 0x00FFFFFFU);
+        const auto notCharCode = Operation{Operation::NotChar}.toCode() | (ch.raw() & 0x00FFFFFFU);
+        const auto notCiCharCode = Operation{Operation::NotCiChar}.toCode() | (ch.raw() & 0x00FFFFFFU);
+        REQUIRE_EQUAL(program.data()[0], ciCharCode);
+        REQUIRE_EQUAL(program.data()[1], notCharCode);
+        REQUIRE_EQUAL(program.data()[2], notCiCharCode);
 
         programCounter = 0;
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::CiChar);
-        REQUIRE_EQUAL(reader.readChar(programCounter).raw(), ch.raw());
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::NotChar);
-        REQUIRE_EQUAL(reader.readChar(programCounter).raw(), ch.raw());
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::NotCiChar);
-        REQUIRE_EQUAL(reader.readChar(programCounter).raw(), ch.raw());
+        const auto expectedCharacter = ch.raw();
+        WITH_CONTEXT(requireOperation(Operation::CiChar));
+        const auto ciChar = reader.readChar(programCounter);
+        REQUIRE_EQUAL(ciChar.raw(), expectedCharacter);
+        WITH_CONTEXT(requireOperation(Operation::NotChar));
+        const auto notChar = reader.readChar(programCounter);
+        REQUIRE_EQUAL(notChar.raw(), expectedCharacter);
+        WITH_CONTEXT(requireOperation(Operation::NotCiChar));
+        const auto notCiChar = reader.readChar(programCounter);
+        REQUIRE_EQUAL(notCiChar.raw(), expectedCharacter);
         REQUIRE_EQUAL(programCounter, 3U);
     }
 
@@ -221,13 +243,15 @@ public:
 
         REQUIRE_EQUAL(programCounter, 2U);
         REQUIRE_EQUAL(program.size(), 2U);
-        REQUIRE_EQUAL(program.data()[0], Operation{Operation::Category}.toCode() | (category.mask() & 0x00FFFFFFU));
-        REQUIRE_EQUAL(program.data()[1], Operation{Operation::NotCategory}.toCode() | (category.mask() & 0x00FFFFFFU));
+        const auto categoryCode = Operation{Operation::Category}.toCode() | (category.mask() & 0x00FFFFFFU);
+        const auto notCategoryCode = Operation{Operation::NotCategory}.toCode() | (category.mask() & 0x00FFFFFFU);
+        REQUIRE_EQUAL(program.data()[0], categoryCode);
+        REQUIRE_EQUAL(program.data()[1], notCategoryCode);
 
         programCounter = 0;
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::Category);
+        WITH_CONTEXT(requireOperation(Operation::Category));
         REQUIRE(reader.readCategory(programCounter) == category);
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::NotCategory);
+        WITH_CONTEXT(requireOperation(Operation::NotCategory));
         REQUIRE(reader.readCategory(programCounter) == category);
         REQUIRE_EQUAL(programCounter, 2U);
     }
@@ -241,20 +265,29 @@ public:
 
         REQUIRE_EQUAL(programCounter, 4U);
         REQUIRE_EQUAL(program.size(), 4U);
-        REQUIRE_EQUAL(program.data()[0], Operation{Operation::Class}.toCode() | (classIndex & 0xFFFFU));
-        REQUIRE_EQUAL(program.data()[1], Operation{Operation::CiClass}.toCode() | (classIndex & 0xFFFFU));
-        REQUIRE_EQUAL(program.data()[2], Operation{Operation::NotClass}.toCode() | (classIndex & 0xFFFFU));
-        REQUIRE_EQUAL(program.data()[3], Operation{Operation::NotCiClass}.toCode() | (classIndex & 0xFFFFU));
+        const auto expectedClassIndex = classIndex & 0xFFFFU;
+        const auto classCode = Operation{Operation::Class}.toCode() | expectedClassIndex;
+        const auto ciClassCode = Operation{Operation::CiClass}.toCode() | expectedClassIndex;
+        const auto notClassCode = Operation{Operation::NotClass}.toCode() | expectedClassIndex;
+        const auto notCiClassCode = Operation{Operation::NotCiClass}.toCode() | expectedClassIndex;
+        REQUIRE_EQUAL(program.data()[0], classCode);
+        REQUIRE_EQUAL(program.data()[1], ciClassCode);
+        REQUIRE_EQUAL(program.data()[2], notClassCode);
+        REQUIRE_EQUAL(program.data()[3], notCiClassCode);
 
         programCounter = 0;
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::Class);
-        REQUIRE_EQUAL(reader.readClass(programCounter), classIndex & 0xFFFFU);
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::CiClass);
-        REQUIRE_EQUAL(reader.readClass(programCounter), classIndex & 0xFFFFU);
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::NotClass);
-        REQUIRE_EQUAL(reader.readClass(programCounter), classIndex & 0xFFFFU);
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::NotCiClass);
-        REQUIRE_EQUAL(reader.readClass(programCounter), classIndex & 0xFFFFU);
+        WITH_CONTEXT(requireOperation(Operation::Class));
+        const auto classResult = reader.readClass(programCounter);
+        REQUIRE_EQUAL(classResult, expectedClassIndex);
+        WITH_CONTEXT(requireOperation(Operation::CiClass));
+        const auto ciClassResult = reader.readClass(programCounter);
+        REQUIRE_EQUAL(ciClassResult, expectedClassIndex);
+        WITH_CONTEXT(requireOperation(Operation::NotClass));
+        const auto notClassResult = reader.readClass(programCounter);
+        REQUIRE_EQUAL(notClassResult, expectedClassIndex);
+        WITH_CONTEXT(requireOperation(Operation::NotCiClass));
+        const auto notCiClassResult = reader.readClass(programCounter);
+        REQUIRE_EQUAL(notCiClassResult, expectedClassIndex);
         REQUIRE_EQUAL(programCounter, 4U);
     }
 
@@ -272,10 +305,12 @@ public:
         REQUIRE_EQUAL(program.data()[0], expected);
 
         programCounter = 0;
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::Sequence);
+        WITH_CONTEXT(requireOperation(Operation::Sequence));
         const auto [roffset, rlength] = reader.readSequence(programCounter);
-        REQUIRE_EQUAL(roffset, static_cast<uint32_t>(offset & 0x0000FFFFU));
-        REQUIRE_EQUAL(rlength, static_cast<uint32_t>(length & 0x000000FFU));
+        const auto expectedOffset = static_cast<uint32_t>(offset & 0x0000FFFFU);
+        const auto expectedLength = static_cast<uint32_t>(length & 0x000000FFU);
+        REQUIRE_EQUAL(roffset, expectedOffset);
+        REQUIRE_EQUAL(rlength, expectedLength);
         REQUIRE_EQUAL(programCounter, 1U);
     }
 
@@ -311,44 +346,55 @@ public:
         REQUIRE_EQUAL(program.size(), 12U);
 
         programCounter = 0;
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::Jump);
-        REQUIRE_EQUAL(reader.readJump(programCounter), 0x0001U);
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::Jump);
-        REQUIRE_EQUAL(reader.readJump(programCounter), 0xabcdU);
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::Jump);
-        REQUIRE_EQUAL(reader.readJump(programCounter), 0x0003U);
+        WITH_CONTEXT(requireOperation(Operation::Jump));
+        const auto firstJump = reader.readJump(programCounter);
+        REQUIRE_EQUAL(firstJump, 0x0001U);
+        WITH_CONTEXT(requireOperation(Operation::Jump));
+        const auto secondJump = reader.readJump(programCounter);
+        REQUIRE_EQUAL(secondJump, 0xabcdU);
+        WITH_CONTEXT(requireOperation(Operation::Jump));
+        const auto thirdJump = reader.readJump(programCounter);
+        REQUIRE_EQUAL(thirdJump, 0x0003U);
 
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::Split);
+        WITH_CONTEXT(requireOperation(Operation::Split));
         auto [a, b] = reader.readSplit(programCounter);
         REQUIRE_EQUAL(a, 0x1234U);
         REQUIRE_EQUAL(b, 0x5678U);
 
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::Split);
+        WITH_CONTEXT(requireOperation(Operation::Split));
         std::tie(a, b) = reader.readSplit(programCounter);
         REQUIRE_EQUAL(a, 0x0006U);
         REQUIRE_EQUAL(b, 0x0007U);
 
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::Sequence);
+        WITH_CONTEXT(requireOperation(Operation::Sequence));
         const auto [seqOffset, seqLength] = reader.readSequence(programCounter);
         REQUIRE_EQUAL(seqOffset, 0x9999U);
         REQUIRE_EQUAL(seqLength, 0x22U);
 
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::CiSequence);
+        WITH_CONTEXT(requireOperation(Operation::CiSequence));
         const auto [ciSeqOffset, ciSeqLength] = reader.readSequence(programCounter);
         REQUIRE_EQUAL(ciSeqOffset, 0x8888U);
         REQUIRE_EQUAL(ciSeqLength, 0x33U);
 
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::Class);
-        REQUIRE_EQUAL(reader.readClass(programCounter), 0xaaaaU);
+        WITH_CONTEXT(requireOperation(Operation::Class));
+        const auto classIndex = reader.readClass(programCounter);
+        REQUIRE_EQUAL(classIndex, 0xaaaaU);
 
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::CiClass);
-        REQUIRE_EQUAL(reader.readClass(programCounter), 0xbbbbU);
+        WITH_CONTEXT(requireOperation(Operation::CiClass));
+        const auto ciClassIndex = reader.readClass(programCounter);
+        REQUIRE_EQUAL(ciClassIndex, 0xbbbbU);
 
-        REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::None);
+        WITH_CONTEXT(requireOperation(Operation::None));
 
         writer.setProgramCounter(0x0004U);              // -> Split (second word of first Split)
         REQUIRE_THROWS(writer.patchOffset(0x0001U, 0));
         writer.setProgramCounter(0x000BU);              // -> None
         REQUIRE_THROWS(writer.patchOffset(0x0001U, 0)); // None can't be patched.
+    }
+
+private:
+    void requireOperation(const Operation expectedOperation) {
+        const auto actualOperation = reader.peekOperation(programCounter);
+        REQUIRE_EQUAL(actualOperation, expectedOperation);
     }
 };

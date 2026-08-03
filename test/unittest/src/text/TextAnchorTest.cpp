@@ -88,7 +88,7 @@ public:
         for (const auto &c : cases) {
             TextAnchor anchor{c.value};
             const auto &name = anchor.toString();
-            REQUIRE_EQUAL(name, std::string(c.expected));
+            REQUIRE_EQUAL(name, c.expected);
         }
     }
 
@@ -98,18 +98,18 @@ public:
         REQUIRE_EQUAL(noneDefault.raw(), TextAnchor::None);
 
         const auto &nameDefault = noneDefault.toString();
-        REQUIRE_EQUAL(nameDefault, std::string(""));
+        REQUIRE_EQUAL(nameDefault, "");
 
         // Explicit None construction should behave the same
         TextAnchor noneExplicit{TextAnchor::None};
         const auto &nameExplicit = noneExplicit.toString();
-        REQUIRE_EQUAL(nameExplicit, std::string(""));
+        REQUIRE_EQUAL(nameExplicit, "");
 
         // An invalid enum value (not present in the map) must also return an empty string
         auto invalidValue = static_cast<TextAnchor::Value>(0xFF);
         TextAnchor invalid{invalidValue};
         const auto &nameInvalid = invalid.toString();
-        REQUIRE_EQUAL(nameInvalid, std::string(""));
+        REQUIRE_EQUAL(nameInvalid, "");
 
         // All unmapped values should share the same underlying empty string instance
         REQUIRE(&nameDefault == &nameExplicit);

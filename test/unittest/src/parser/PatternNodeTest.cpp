@@ -8,6 +8,7 @@
 #include <erbsland/unittest/UnitTest.hpp>
 
 #include <format>
+#include <string_view>
 
 using namespace el::re;
 using impl::Char;
@@ -29,7 +30,7 @@ public:
         REQUIRE_FALSE(node->isGroup());
         REQUIRE_FALSE(node->isCharacterSequence());
         REQUIRE_FALSE(node->isCharacterClass());
-        REQUIRE_EQUAL(node->toTestString(), "Sequence(size=0)");
+        WITH_CONTEXT(requireTestString("Sequence(size=0)"));
 
         REQUIRE(node->isEmpty());
         node->addChild(std::make_shared<PatternNode>(1, Sequence{}));
@@ -57,16 +58,16 @@ public:
         REQUIRE_FALSE(node->isGroup());
         REQUIRE_FALSE(node->isSequence());
         REQUIRE_FALSE(node->isCharacterClass());
-        REQUIRE_EQUAL(node->toTestString(), "CharacterSequence(\"\")");
+        WITH_CONTEXT(requireTestString("CharacterSequence(\"\")"));
         REQUIRE(node->isEmpty());
         REQUIRE_THROWS_AS(Error, node->addChild(std::make_shared<PatternNode>(1, Sequence{})));
 
         node->addCharacter(Char{U'a'});
-        REQUIRE_EQUAL(node->toTestString(), "CharacterSequence(\"a\")");
+        WITH_CONTEXT(requireTestString("CharacterSequence(\"a\")"));
         node->addCharacter(Char{U'😄'});
-        REQUIRE_EQUAL(node->toTestString(), "CharacterSequence(\"a😄\")");
+        WITH_CONTEXT(requireTestString("CharacterSequence(\"a😄\")"));
         node->addCharacter(Char{U'\n'});
-        REQUIRE_EQUAL(node->toTestString(), "CharacterSequence(\"a😄\\u000A\")");
+        WITH_CONTEXT(requireTestString("CharacterSequence(\"a😄\\u000A\")"));
     }
 
     void testCharacterClass() {
@@ -77,13 +78,13 @@ public:
         REQUIRE_FALSE(node->isGroup());
         REQUIRE_FALSE(node->isSequence());
         REQUIRE_FALSE(node->isCharacterSequence());
-        REQUIRE_EQUAL(node->toTestString(), "CharacterClass([A-Zg])");
+        WITH_CONTEXT(requireTestString("CharacterClass([A-Zg])"));
         auto charClass2 = CharClass{std::vector{
             CharRange{U'😀', U'😄'},
         }};
         charClass2.prepareForUse();
         node = std::make_shared<PatternNode>(0, CharacterClass{std::move(charClass2), true});
-        REQUIRE_EQUAL(node->toTestString(), "CharacterClass([^\\u{1F600}-\\u{1F604}])");
+        WITH_CONTEXT(requireTestString("CharacterClass([^\\u{1F600}-\\u{1F604}])"));
     }
 
     void testTraverseEnterExit() {
@@ -128,5 +129,11 @@ public:
 
         WITH_CONTEXT(requireLines(enter, expectedEnter))
         WITH_CONTEXT(requireLines(exit, expectedExit))
+    }
+
+private:
+    void requireTestString(const std::string_view expected) {
+        const auto actual = node->toTestString();
+        REQUIRE_EQUAL(actual, expected);
     }
 };

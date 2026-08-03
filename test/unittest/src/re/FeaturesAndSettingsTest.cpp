@@ -19,17 +19,24 @@ TAGS(Api Features)
 class FeaturesAndSettingsTest final : public el::UnitTest {
 public:
     void testFeatureToStringAndFormatter() {
-        REQUIRE_EQUAL(std::string{toString(Feature::EscapeBell)}, std::string{"EscapeBell"});
-        REQUIRE_EQUAL(std::format("{}", Feature::EscapeBell), std::string{"EscapeBell"});
+        const std::string featureText{toString(Feature::EscapeBell)};
+        const auto formattedFeature = std::format("{}", Feature::EscapeBell);
+        REQUIRE_EQUAL(featureText, "EscapeBell");
+        REQUIRE_EQUAL(formattedFeature, "EscapeBell");
     }
 
     void testFeaturesToStringAndFormatter() {
-        REQUIRE_EQUAL(Features{}.toString(), std::string{});
-        REQUIRE_EQUAL(std::format("{}", Features{}), std::string{});
+        const Features emptyFeatures;
+        const auto emptyText = emptyFeatures.toString();
+        const auto formattedEmpty = std::format("{}", emptyFeatures);
+        REQUIRE_EQUAL(emptyText, "");
+        REQUIRE_EQUAL(formattedEmpty, "");
 
         const auto features = Features{Feature::EscapeBell, Feature::PosixClasses, Feature::AnchorLowercaseZ};
-        REQUIRE_EQUAL(features.toString(), std::string{"EscapeBell, PosixClasses, AnchorLowercaseZ"});
-        REQUIRE_EQUAL(std::format("{}", features), std::string{"EscapeBell, PosixClasses, AnchorLowercaseZ"});
+        const auto text = features.toString();
+        const auto formatted = std::format("{}", features);
+        REQUIRE_EQUAL(text, "EscapeBell, PosixClasses, AnchorLowercaseZ");
+        REQUIRE_EQUAL(formatted, "EscapeBell, PosixClasses, AnchorLowercaseZ");
     }
 
     void testSettingsFeatureToggling() {
@@ -62,7 +69,7 @@ public:
             REQUIRE(false);
         } catch (const Error &e) {
             REQUIRE_EQUAL(e.category(), ErrorCategory::Parser);
-            REQUIRE_EQUAL(e.message(), std::string{"The pattern exceeds the maximum length of 3 characters"});
+            REQUIRE_EQUAL(e.message(), "The pattern exceeds the maximum length of 3 characters");
         }
     }
 
@@ -75,7 +82,7 @@ public:
             REQUIRE(false);
         } catch (const Error &e) {
             REQUIRE_EQUAL(e.category(), ErrorCategory::Parser);
-            REQUIRE_EQUAL(e.message(), std::string{"Maximum capture group count of 1 exceeded"});
+            REQUIRE_EQUAL(e.message(), "Maximum capture group count of 1 exceeded");
         }
     }
 };

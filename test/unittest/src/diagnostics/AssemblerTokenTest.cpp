@@ -26,12 +26,14 @@ public:
         const AssemblerToken textToken{AssemblerToken::Text, std::string{"hello"}, 1U};
         REQUIRE(textToken.isText());
         REQUIRE(textToken.isArgument());
-        REQUIRE_EQUAL(textToken.getText(), std::string{"hello"});
+        const std::string expectedText{"hello"};
+        REQUIRE_EQUAL(textToken.getText(), expectedText);
 
         const AssemblerToken charToken{AssemblerToken::Char, uint32_t{U'Z'}, 2U};
         REQUIRE(charToken.isChar());
         REQUIRE(charToken.isArgument());
-        REQUIRE_EQUAL(charToken.getInteger(), static_cast<uint32_t>(U'Z'));
+        constexpr auto expectedChar = static_cast<uint32_t>(U'Z');
+        REQUIRE_EQUAL(charToken.getInteger(), expectedChar);
 
         const AssemblerToken booleanToken{AssemblerToken::Boolean, true, 3U};
         REQUIRE(booleanToken.isBoolean());
@@ -51,12 +53,14 @@ public:
         const AssemblerToken labelToken{AssemblerToken::Label, std::string{"label"}, 6U};
         REQUIRE(labelToken.isLabel());
         REQUIRE(labelToken.isArgument());
-        REQUIRE_EQUAL(labelToken.getText(), std::string{"label"});
+        const std::string expectedLabel{"label"};
+        REQUIRE_EQUAL(labelToken.getText(), expectedLabel);
 
         const AssemblerToken identifierToken{AssemblerToken::Identifier, std::string{"Id_1"}, 7U};
         REQUIRE(identifierToken.isIdentifier());
         REQUIRE(identifierToken.isArgument());
-        REQUIRE_EQUAL(identifierToken.getText(), std::string{"Id_1"});
+        const std::string expectedIdentifier{"Id_1"};
+        REQUIRE_EQUAL(identifierToken.getText(), expectedIdentifier);
 
         const AssemblerToken offsetToken{AssemblerToken::Offset, 0x12abU, 8U};
         REQUIRE(offsetToken.isOffset());
@@ -82,11 +86,13 @@ public:
 
     void testToString() {
         const AssemblerToken token{AssemblerToken::Integer, 123U, 7U};
-        REQUIRE_EQUAL(token.toString(), "col=7 type=Integer value=123");
+        const auto text = token.toString();
+        REQUIRE_EQUAL(text, "col=7 type=Integer value=123");
     }
 
     void testFormat() {
         const AssemblerToken token{AssemblerToken::Integer, 123U, 7U};
-        REQUIRE_EQUAL(std::format("{}", token), "col=7 type=Integer value=123");
+        const auto text = std::format("{}", token);
+        REQUIRE_EQUAL(text, "col=7 type=Integer value=123");
     }
 };

@@ -25,10 +25,12 @@ public:
         REQUIRE_NOT_EQUAL(combined, h2);
 
         // Combining same hashes should be deterministic
-        REQUIRE_EQUAL(combined, combineHash(h1, h2));
+        const std::size_t combinedAgain = combineHash(h1, h2);
+        REQUIRE_EQUAL(combined, combinedAgain);
 
         // Order matters in hash combination
-        REQUIRE_NOT_EQUAL(combineHash(h1, h2), combineHash(h2, h1));
+        const std::size_t reversed = combineHash(h2, h1);
+        REQUIRE_NOT_EQUAL(combined, reversed);
     }
 
     void testAdvanceHash() {
@@ -36,15 +38,19 @@ public:
         const int value = 42;
         advanceHash(hash, value);
 
-        REQUIRE_NOT_EQUAL(hash, static_cast<std::size_t>(0));
-        REQUIRE_EQUAL(hash, combineHash(0, std::hash<int>{}(value)));
+        REQUIRE_NOT_EQUAL(hash, std::size_t{0});
+        const std::size_t valueHash = std::hash<int>{}(value);
+        const std::size_t expectedValueHash = combineHash(0, valueHash);
+        REQUIRE_EQUAL(hash, expectedValueHash);
 
-        const std::size_t prev_hash = hash;
+        const std::size_t previousHash = hash;
         const std::string text = "hello";
         advanceHash(hash, text);
 
-        REQUIRE_NOT_EQUAL(hash, prev_hash);
-        REQUIRE_EQUAL(hash, combineHash(prev_hash, std::hash<std::string>{}(text)));
+        REQUIRE_NOT_EQUAL(hash, previousHash);
+        const std::size_t textHash = std::hash<std::string>{}(text);
+        const std::size_t expectedTextHash = combineHash(previousHash, textHash);
+        REQUIRE_EQUAL(hash, expectedTextHash);
     }
 
     void testCreateHash() {
@@ -62,7 +68,10 @@ public:
         REQUIRE_EQUAL(h, expected);
 
         // Test with different number of arguments
-        REQUIRE_EQUAL(createHash(i), combineHash(0, std::hash<int>{}(i)));
+        const std::size_t singleHash = createHash(i);
+        const std::size_t integerHash = std::hash<int>{}(i);
+        const std::size_t expectedSingleHash = combineHash(0, integerHash);
+        REQUIRE_EQUAL(singleHash, expectedSingleHash);
 
         const std::size_t h2 = createHash(i, s);
         std::size_t expected2 = 0;
@@ -73,11 +82,21 @@ public:
 
     void testConsistency() {
         // Ensure that hashing same values produces same results
-        REQUIRE_EQUAL(createHash(1, 2, 3), createHash(1, 2, 3));
-        REQUIRE_EQUAL(createHash(std::string("a"), std::string("b")), createHash(std::string("a"), std::string("b")));
+        const std::size_t integerHash = createHash(1, 2, 3);
+        const std::size_t repeatedIntegerHash = createHash(1, 2, 3);
+        REQUIRE_EQUAL(integerHash, repeatedIntegerHash);
+
+        const std::string a{"a"};
+        const std::string b{"b"};
+        const std::size_t stringHash = createHash(a, b);
+        const std::size_t repeatedStringHash = createHash(a, b);
+        REQUIRE_EQUAL(stringHash, repeatedStringHash);
 
         // Ensure that different values produce different results (highly likely)
-        REQUIRE_NOT_EQUAL(createHash(1, 2, 3), createHash(3, 2, 1));
-        REQUIRE_NOT_EQUAL(createHash(1, 2, 3), createHash(1, 2));
+        const std::size_t reversedIntegerHash = createHash(3, 2, 1);
+        REQUIRE_NOT_EQUAL(integerHash, reversedIntegerHash);
+
+        const std::size_t shorterIntegerHash = createHash(1, 2);
+        REQUIRE_NOT_EQUAL(integerHash, shorterIntegerHash);
     }
 };

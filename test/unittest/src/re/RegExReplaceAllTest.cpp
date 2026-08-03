@@ -29,7 +29,9 @@ public:
         WITH_CONTEXT(requireReplaceAll(testCases));
 
         // Special-case: both empty must return empty without requiring engine work.
-        REQUIRE_EQUAL(regex->replaceAll(StringView{}, StringView{}), String{});
+        const auto result = regex->replaceAll(StringView{}, StringView{});
+        const String expected;
+        REQUIRE_EQUAL(result, expected);
     }
 
     void testReplaceAllExpression_CaptureGroupsByIndexAndEmptyExpression() {
@@ -72,7 +74,7 @@ public:
                 REQUIRE(false);
             } catch (const Error &e) {
                 REQUIRE_EQUAL(e.category(), ErrorCategory::Format);
-                REQUIRE_EQUAL(e.message(), std::string("Unexpected '}' in replacement expression"));
+                REQUIRE_EQUAL(e.message(), "Unexpected '}' in replacement expression");
             }
         }
         {
@@ -81,7 +83,7 @@ public:
                 REQUIRE(false);
             } catch (const Error &e) {
                 REQUIRE_EQUAL(e.category(), ErrorCategory::Format);
-                REQUIRE_EQUAL(e.message(), std::string("Unterminated replacement expression"));
+                REQUIRE_EQUAL(e.message(), "Unterminated replacement expression");
             }
         }
         {
@@ -90,8 +92,7 @@ public:
                 REQUIRE(false);
             } catch (const Error &e) {
                 REQUIRE_EQUAL(e.category(), ErrorCategory::Format);
-                REQUIRE_EQUAL(
-                    e.message(), std::string("Invalid character in replacement expression. Expected a group index"));
+                REQUIRE_EQUAL(e.message(), "Invalid character in replacement expression. Expected a group index");
             }
         }
         {
@@ -100,7 +101,7 @@ public:
                 REQUIRE(false);
             } catch (const Error &e) {
                 REQUIRE_EQUAL(e.category(), ErrorCategory::Format);
-                REQUIRE_EQUAL(e.message(), std::string("Group name not found in this pattern"));
+                REQUIRE_EQUAL(e.message(), "Group name not found in this pattern");
             }
         }
 
@@ -116,25 +117,27 @@ public:
             calls += 1;
             return String{EL_STR("[")} + String{match->contentView()} + String{EL_STR("]")};
         };
-        REQUIRE_EQUAL(regex->replaceAll(EL_STR("ab cd"), replaceFn), String{EL_STR("[ab] [cd]")});
-        REQUIRE_EQUAL(calls, static_cast<std::size_t>(2));
+        const auto replacedWords = regex->replaceAll(EL_STR("ab cd"), replaceFn);
+        const String expectedWords{EL_STR("[ab] [cd]")};
+        REQUIRE_EQUAL(replacedWords, expectedWords);
+        REQUIRE_EQUAL(calls, std::size_t{2});
 
         // No matches -> callback must not be called, input remains unchanged.
         calls = 0;
-        REQUIRE_EQUAL(regex->replaceAll(EL_STR("123"), replaceFn), String{EL_STR("123")});
-        REQUIRE_EQUAL(calls, static_cast<std::size_t>(0));
+        const auto unchanged = regex->replaceAll(EL_STR("123"), replaceFn);
+        const String expectedUnchanged{EL_STR("123")};
+        REQUIRE_EQUAL(unchanged, expectedUnchanged);
+        REQUIRE_EQUAL(calls, std::size_t{0});
 
         // Callback can return empty string.
         calls = 0;
-        REQUIRE_EQUAL(
-            regex->replaceAll(
-                EL_STR("ab cd"),
-                [&calls](const MatchViewPtr &) -> String {
-                    calls += 1;
-                    return String{};
-                }),
-            String{EL_STR(" ")});
-        REQUIRE_EQUAL(calls, static_cast<std::size_t>(2));
+        const auto removedWords = regex->replaceAll(EL_STR("ab cd"), [&calls](const MatchViewPtr &) -> String {
+            calls += 1;
+            return String{};
+        });
+        const String expectedRemovedWords{EL_STR(" ")};
+        REQUIRE_EQUAL(removedWords, expectedRemovedWords);
+        REQUIRE_EQUAL(calls, std::size_t{2});
     }
 
     void testReplaceAllFn_CallbackThrows() {
@@ -149,8 +152,9 @@ public:
                 });
                 REQUIRE(false);
             } catch (const std::runtime_error &e) {
-                REQUIRE_EQUAL(std::string{e.what()}, std::string{"replaceFn failed"});
-                REQUIRE_EQUAL(calls, static_cast<std::size_t>(1));
+                const std::string message{e.what()};
+                REQUIRE_EQUAL(message, "replaceFn failed");
+                REQUIRE_EQUAL(calls, std::size_t{1});
             }
         }
 
@@ -166,8 +170,9 @@ public:
                 });
                 REQUIRE(false);
             } catch (const std::runtime_error &e) {
-                REQUIRE_EQUAL(std::string{e.what()}, std::string{"replaceFn failed (second match)"});
-                REQUIRE_EQUAL(calls, static_cast<std::size_t>(2));
+                const std::string message{e.what()};
+                REQUIRE_EQUAL(message, "replaceFn failed (second match)");
+                REQUIRE_EQUAL(calls, std::size_t{2});
             }
         }
     }

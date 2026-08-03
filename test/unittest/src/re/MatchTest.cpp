@@ -45,8 +45,10 @@ public:
         REQUIRE(match->hasGroupName(EL_STR("letters")));
         REQUIRE(match->hasGroupName(EL_STR("LETTERS")));
         REQUIRE(match->hasGroupName(EL_STR("Digits")));
-        REQUIRE_EQUAL(match->content(EL_STR("LETTERS")), EL_STR("abc"));
-        REQUIRE_EQUAL(match->group(EL_STR("DIGITS")).index(), 2U);
+        const auto lettersContent = match->content(EL_STR("LETTERS"));
+        REQUIRE_EQUAL(lettersContent, EL_STR("abc"));
+        const auto digitsGroup = match->group(EL_STR("DIGITS"));
+        REQUIRE_EQUAL(digitsGroup.index(), 2U);
         REQUIRE_FALSE(match->hasGroupName(EL_STR("missing")));
         REQUIRE_FALSE(match->hasGroupName(StringView{}));
     }
@@ -61,45 +63,68 @@ public:
         const auto match = std::make_shared<MockStringMatch>(ConstRegExPtr{}, std::move(groups), text);
 
         // content()
-        REQUIRE_EQUAL(match->content(), EL_STR("abc123"));
-        REQUIRE_EQUAL(match->content(1), EL_STR("abc"));
-        REQUIRE_EQUAL(match->content(EL_STR("letters")), EL_STR("abc"));
-        REQUIRE_EQUAL(match->content(2), EL_STR("123"));
-        REQUIRE_EQUAL(match->content(EL_STR("digits")), EL_STR("123"));
+        const auto wholeContent = match->content();
+        REQUIRE_EQUAL(wholeContent, EL_STR("abc123"));
+        const auto indexedLettersContent = match->content(1);
+        REQUIRE_EQUAL(indexedLettersContent, EL_STR("abc"));
+        const auto namedLettersContent = match->content(EL_STR("letters"));
+        REQUIRE_EQUAL(namedLettersContent, EL_STR("abc"));
+        const auto indexedDigitsContent = match->content(2);
+        REQUIRE_EQUAL(indexedDigitsContent, EL_STR("123"));
+        const auto namedDigitsContent = match->content(EL_STR("digits"));
+        REQUIRE_EQUAL(namedDigitsContent, EL_STR("123"));
         REQUIRE(match->content(3).empty());
         REQUIRE(match->content(EL_STR("empty")).empty());
 
         // begin()/end() (group 0)
-        REQUIRE_EQUAL(match->begin(), 0U);
-        REQUIRE_EQUAL(match->end(), 6U);
+        const auto wholeMatchBegin = match->begin();
+        REQUIRE_EQUAL(wholeMatchBegin, 0U);
+        const auto wholeMatchEnd = match->end();
+        REQUIRE_EQUAL(wholeMatchEnd, 6U);
 
         // begin()/end() (by index)
-        REQUIRE_EQUAL(match->begin(2), 3U);
-        REQUIRE_EQUAL(match->end(2), 6U);
+        const auto indexedMatchBegin = match->begin(2);
+        REQUIRE_EQUAL(indexedMatchBegin, 3U);
+        const auto indexedMatchEnd = match->end(2);
+        REQUIRE_EQUAL(indexedMatchEnd, 6U);
 
         // begin()/end() (by name)
-        REQUIRE_EQUAL(match->begin(EL_STR("digits")), 3U);
-        REQUIRE_EQUAL(match->end(EL_STR("digits")), 6U);
+        const auto namedMatchBegin = match->begin(EL_STR("digits"));
+        REQUIRE_EQUAL(namedMatchBegin, 3U);
+        const auto namedMatchEnd = match->end(EL_STR("digits"));
+        REQUIRE_EQUAL(namedMatchEnd, 6U);
 
         // range() matches begin/end
-        REQUIRE_EQUAL(match->range().begin(), match->begin());
-        REQUIRE_EQUAL(match->range().end(), match->end());
-        REQUIRE_EQUAL(match->range(2).begin(), match->begin(2));
-        REQUIRE_EQUAL(match->range(2).end(), match->end(2));
-        REQUIRE_EQUAL(match->range(EL_STR("digits")).begin(), match->begin(EL_STR("digits")));
-        REQUIRE_EQUAL(match->range(EL_STR("digits")).end(), match->end(EL_STR("digits")));
+        const auto wholeRange = match->range();
+        const auto wholeBegin = match->begin();
+        REQUIRE_EQUAL(wholeRange.begin(), wholeBegin);
+        const auto wholeEnd = match->end();
+        REQUIRE_EQUAL(wholeRange.end(), wholeEnd);
+        const auto indexedRange = match->range(2);
+        const auto indexedBegin = match->begin(2);
+        REQUIRE_EQUAL(indexedRange.begin(), indexedBegin);
+        const auto indexedEnd = match->end(2);
+        REQUIRE_EQUAL(indexedRange.end(), indexedEnd);
+        const auto namedRange = match->range(EL_STR("digits"));
+        const auto namedBegin = match->begin(EL_STR("digits"));
+        REQUIRE_EQUAL(namedRange.begin(), namedBegin);
+        const auto namedEnd = match->end(EL_STR("digits"));
+        REQUIRE_EQUAL(namedRange.end(), namedEnd);
 
         // group()
-        REQUIRE_EQUAL(match->group().index(), 0U);
-        REQUIRE_EQUAL(match->group().range(), match->range());
-        REQUIRE(match->group().name().empty());
+        const auto wholeGroup = match->group();
+        REQUIRE_EQUAL(wholeGroup.index(), 0U);
+        REQUIRE_EQUAL(wholeGroup.range(), wholeRange);
+        REQUIRE(wholeGroup.name().empty());
 
-        REQUIRE_EQUAL(match->group(2).index(), 2U);
-        REQUIRE_EQUAL(match->group(2).name(), EL_STR("digits"));
-        REQUIRE_EQUAL(match->group(2).range(), match->range(2));
+        const auto indexedGroup = match->group(2);
+        REQUIRE_EQUAL(indexedGroup.index(), 2U);
+        REQUIRE_EQUAL(indexedGroup.name(), EL_STR("digits"));
+        REQUIRE_EQUAL(indexedGroup.range(), indexedRange);
 
-        REQUIRE_EQUAL(match->group(EL_STR("digits")).index(), 2U);
-        REQUIRE_EQUAL(match->group(EL_STR("digits")).range(), match->range(EL_STR("digits")));
+        const auto namedGroup = match->group(EL_STR("digits"));
+        REQUIRE_EQUAL(namedGroup.index(), 2U);
+        REQUIRE_EQUAL(namedGroup.range(), namedRange);
     }
 
     void testRangeAndGroupAccessByIndexAndName() {
@@ -109,22 +134,30 @@ public:
         groups.emplace_back(1, CaptureRange{3, 6}, EL_STR("digits"));
         const auto match = std::make_shared<MockStringMatch>(ConstRegExPtr{}, std::move(groups), text);
 
-        REQUIRE_EQUAL(match->range().begin(), 0U);
-        REQUIRE_EQUAL(match->range().end(), 6U);
-        REQUIRE_EQUAL(match->range(1).begin(), 3U);
-        REQUIRE_EQUAL(match->range(1).end(), 6U);
-        REQUIRE_EQUAL(match->range(EL_STR("digits")).begin(), 3U);
-        REQUIRE_EQUAL(match->range(EL_STR("digits")).end(), 6U);
+        const auto wholeRange = match->range();
+        REQUIRE_EQUAL(wholeRange.begin(), 0U);
+        REQUIRE_EQUAL(wholeRange.end(), 6U);
+        const auto indexedRange = match->range(1);
+        REQUIRE_EQUAL(indexedRange.begin(), 3U);
+        REQUIRE_EQUAL(indexedRange.end(), 6U);
+        const auto namedRange = match->range(EL_STR("digits"));
+        REQUIRE_EQUAL(namedRange.begin(), 3U);
+        REQUIRE_EQUAL(namedRange.end(), 6U);
 
-        REQUIRE_EQUAL(match->group().index(), 0U);
-        REQUIRE_EQUAL(match->group().range().begin(), 0U);
-        REQUIRE_EQUAL(match->group().range().end(), 6U);
+        const auto wholeGroup = match->group();
+        const auto wholeGroupRange = wholeGroup.range();
+        REQUIRE_EQUAL(wholeGroup.index(), 0U);
+        REQUIRE_EQUAL(wholeGroupRange.begin(), 0U);
+        REQUIRE_EQUAL(wholeGroupRange.end(), 6U);
 
-        REQUIRE_EQUAL(match->group(1).index(), 1U);
-        REQUIRE_EQUAL(match->group(1).name(), EL_STR("digits"));
-        REQUIRE_EQUAL(match->group(EL_STR("digits")).index(), 1U);
-        REQUIRE_EQUAL(match->group(EL_STR("digits")).range().begin(), 3U);
-        REQUIRE_EQUAL(match->group(EL_STR("digits")).range().end(), 6U);
+        const auto indexedGroup = match->group(1);
+        REQUIRE_EQUAL(indexedGroup.index(), 1U);
+        REQUIRE_EQUAL(indexedGroup.name(), EL_STR("digits"));
+        const auto namedGroup = match->group(EL_STR("digits"));
+        const auto namedGroupRange = namedGroup.range();
+        REQUIRE_EQUAL(namedGroup.index(), 1U);
+        REQUIRE_EQUAL(namedGroupRange.begin(), 3U);
+        REQUIRE_EQUAL(namedGroupRange.end(), 6U);
     }
 
     void testRangeAndGroupThrowOnInvalidIndexOrName() {

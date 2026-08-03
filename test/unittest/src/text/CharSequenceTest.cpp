@@ -34,20 +34,24 @@ public:
             seq.append(ch);
         }
 
-        REQUIRE_EQUAL(seq.size(), expected.size());
+        const auto expectedSize = expected.size();
+        REQUIRE_EQUAL(seq.size(), expectedSize);
 
         // verify contents by iterating begin/end
         auto it = seq.begin();
         for (const auto &ch : expected) {
             REQUIRE(it != seq.end());
-            REQUIRE_EQUAL(static_cast<char32_t>(*it), static_cast<char32_t>(ch));
+            const auto actualChar = static_cast<char32_t>(*it);
+            const auto expectedChar = static_cast<char32_t>(ch);
+            REQUIRE_EQUAL(actualChar, expectedChar);
             ++it;
         }
         REQUIRE(it == seq.end());
 
         // verify hash accessor and std::hash specialization
         REQUIRE_EQUAL(seq.hash(), expectedHash);
-        REQUIRE_EQUAL(std::hash<CharSequence>{}(seq), expectedHash);
+        const auto standardHash = std::hash<CharSequence>{}(seq);
+        REQUIRE_EQUAL(standardHash, expectedHash);
     }
 
     void testComparison() {
@@ -83,7 +87,8 @@ public:
         CharSequence copy = original; // shared state
         // Initially both sequences must point to the same buffer
         REQUIRE(original.sequence() == copy.sequence());
-        REQUIRE_EQUAL(original.hash(), copy.hash());
+        const auto copyHash = copy.hash();
+        REQUIRE_EQUAL(original.hash(), copyHash);
 
         // Mutate the copy: must detach and not affect the original
         copy.append(Char{U'3'}); // triggers conditionalDetach()
@@ -101,7 +106,7 @@ public:
         for (auto ch : original)
             oc.push_back(static_cast<char32_t>(ch));
         REQUIRE_EQUAL(oc.size(), std::size_t{2});
-        REQUIRE_EQUAL(oc[0], static_cast<char32_t>(Char{U'1'}));
-        REQUIRE_EQUAL(oc[1], static_cast<char32_t>(Char{U'2'}));
+        REQUIRE_EQUAL(oc[0], U'1');
+        REQUIRE_EQUAL(oc[1], U'2');
     }
 };

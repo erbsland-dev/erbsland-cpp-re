@@ -31,14 +31,16 @@ public:
         String text = EL_STR("ABC");
         Decoder decFromString{text};
         const auto &buf1 = decFromString.buffer();
-        REQUIRE_EQUAL(buf1.size(), text.size());
+        const auto textSize = text.size();
+        REQUIRE_EQUAL(buf1.size(), textSize);
         REQUIRE(buf1.data() == text.data());
 
         // StringView constructor
         StringView view{text};
         Decoder decFromView{view};
         const auto &buf2 = decFromView.buffer();
-        REQUIRE_EQUAL(buf2.size(), view.size());
+        const auto viewSize = view.size();
+        REQUIRE_EQUAL(buf2.size(), viewSize);
         REQUIRE(buf2.data() == view.data());
 
         // span constructor
@@ -46,7 +48,8 @@ public:
         std::span<const CharType> span{rawData, 3};
         U8Decoder<const CharType> decFromSpan{span};
         const auto &buf3 = decFromSpan.buffer();
-        REQUIRE_EQUAL(buf3.size(), span.size());
+        const auto spanSize = span.size();
+        REQUIRE_EQUAL(buf3.size(), spanSize);
         REQUIRE(buf3.data() == span.data());
     }
 
@@ -59,12 +62,17 @@ public:
         decoder.decodeAll([&](const impl::Char c) { decoded.push_back(c); });
 
         REQUIRE_EQUAL(decoded.size(), 4U);
-        REQUIRE_EQUAL(static_cast<char32_t>(decoded[0]), static_cast<char32_t>(U'A'));
-        REQUIRE_EQUAL(static_cast<char32_t>(decoded[1]), 0x00DFU);
-        REQUIRE_EQUAL(static_cast<char32_t>(decoded[2]), 0x20ACU);
-        REQUIRE_EQUAL(static_cast<char32_t>(decoded[3]), 0x1F600U);
+        const auto first = static_cast<char32_t>(decoded[0]);
+        const auto second = static_cast<char32_t>(decoded[1]);
+        const auto third = static_cast<char32_t>(decoded[2]);
+        const auto fourth = static_cast<char32_t>(decoded[3]);
+        REQUIRE_EQUAL(first, U'A');
+        REQUIRE_EQUAL(second, 0x00DFU);
+        REQUIRE_EQUAL(third, 0x20ACU);
+        REQUIRE_EQUAL(fourth, 0x1F600U);
 
-        REQUIRE_EQUAL(decoder.countAll(), 4U);
+        const auto characterCount = decoder.countAll();
+        REQUIRE_EQUAL(characterCount, 4U);
         REQUIRE(decoder.verify());
     }
 
@@ -76,15 +84,18 @@ public:
 
         std::size_t pos = 0;
         auto c1 = Decoder::decodeChar(asciiSpan, pos);
-        REQUIRE_EQUAL(static_cast<char32_t>(c1), static_cast<char32_t>(U'A'));
+        const auto first = static_cast<char32_t>(c1);
+        REQUIRE_EQUAL(first, U'A');
         REQUIRE_EQUAL(pos, 1U);
 
         auto c2 = Decoder::decodeChar(asciiSpan, pos);
-        REQUIRE_EQUAL(static_cast<char32_t>(c2), static_cast<char32_t>(U'B'));
+        const auto second = static_cast<char32_t>(c2);
+        REQUIRE_EQUAL(second, U'B');
         REQUIRE_EQUAL(pos, 2U);
 
         auto c3 = Decoder::decodeChar(asciiSpan, pos);
-        REQUIRE_EQUAL(static_cast<char32_t>(c3), static_cast<char32_t>(U'C'));
+        const auto third = static_cast<char32_t>(c3);
+        REQUIRE_EQUAL(third, U'C');
         REQUIRE_EQUAL(pos, 3U);
 
         // End of data: returns Char{0}, position unchanged.
@@ -109,11 +120,12 @@ public:
         const String ascii = EL_STR("Hello World");
         Decoder decoder{ascii};
         const auto safe = decoder.toSafeString();
-        REQUIRE_EQUAL(safe, std::string("Hello World"));
+        REQUIRE_EQUAL(safe, "Hello World");
 
         const String empty = String{};
         Decoder emptyDecoder{empty};
-        REQUIRE_EQUAL(emptyDecoder.toSafeString(), std::string{});
+        const auto emptySafe = emptyDecoder.toSafeString();
+        REQUIRE_EQUAL(emptySafe, "");
     }
 
     void testThrowEncodingError() {
@@ -135,23 +147,33 @@ public:
             const String a = EL_STR("a");
             const String A = EL_STR("A");
             Decoder dec{a};
-            REQUIRE_EQUAL(dec.compareCaseFolded(Decoder{A}.buffer()), std::strong_ordering::equal);
+            Decoder upperDecoder{A};
+            const auto ordering = dec.compareCaseFolded(upperDecoder.buffer());
+            REQUIRE_EQUAL(ordering, std::strong_ordering::equal);
         }
 
         // less / greater from the first differing character
         {
             const String a = EL_STR("a");
             const String b = EL_STR("b");
-            REQUIRE_EQUAL(Decoder{a}.compareCaseFolded(Decoder{b}.buffer()), std::strong_ordering::less);
-            REQUIRE_EQUAL(Decoder{b}.compareCaseFolded(Decoder{a}.buffer()), std::strong_ordering::greater);
+            Decoder aDecoder{a};
+            Decoder bDecoder{b};
+            const auto forwardOrdering = aDecoder.compareCaseFolded(bDecoder.buffer());
+            const auto reverseOrdering = bDecoder.compareCaseFolded(aDecoder.buffer());
+            REQUIRE_EQUAL(forwardOrdering, std::strong_ordering::less);
+            REQUIRE_EQUAL(reverseOrdering, std::strong_ordering::greater);
         }
 
         // less / greater from length-based comparison after equal prefix
         {
             const String prefix = EL_STR("a");
             const String longer = EL_STR("ab");
-            REQUIRE_EQUAL(Decoder{longer}.compareCaseFolded(Decoder{prefix}.buffer()), std::strong_ordering::less);
-            REQUIRE_EQUAL(Decoder{prefix}.compareCaseFolded(Decoder{longer}.buffer()), std::strong_ordering::greater);
+            Decoder prefixDecoder{prefix};
+            Decoder longerDecoder{longer};
+            const auto forwardOrdering = longerDecoder.compareCaseFolded(prefixDecoder.buffer());
+            const auto reverseOrdering = prefixDecoder.compareCaseFolded(longerDecoder.buffer());
+            REQUIRE_EQUAL(forwardOrdering, std::strong_ordering::less);
+            REQUIRE_EQUAL(reverseOrdering, std::strong_ordering::greater);
         }
     }
 
@@ -185,7 +207,8 @@ public:
             } catch (const Error &e) {
                 thrown = true;
                 // Unexpected end of data at index == buffer.size()
-                REQUIRE_EQUAL(e.index(), data.size());
+                const auto expectedIndex = data.size();
+                REQUIRE_EQUAL(e.index(), expectedIndex);
                 REQUIRE_EQUAL(pos, 0U);
             }
             REQUIRE(thrown);
@@ -257,7 +280,8 @@ public:
         Decoder decEmpty{empty};
 
         // countAll should be 0
-        REQUIRE_EQUAL(decEmpty.countAll(), 0U);
+        const auto characterCount = decEmpty.countAll();
+        REQUIRE_EQUAL(characterCount, 0U);
         // verify should be true (no invalid data)
         REQUIRE(decEmpty.verify());
         // decodeAll should invoke callback zero times

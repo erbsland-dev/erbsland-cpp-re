@@ -15,14 +15,20 @@ TAGS(Text Numbers)
 class NumberBaseTest final : public erbsland::UnitTest {
 public:
     void testToString() {
-        REQUIRE_EQUAL(toString(NumberBase::Decimal), std::string("decimal"));
-        REQUIRE_EQUAL(toString(NumberBase::Hexadecimal), std::string("hexadecimal"));
-        REQUIRE_EQUAL(toString(NumberBase::Octal), std::string("octal"));
+        const auto decimal = toString(NumberBase::Decimal);
+        const auto hexadecimal = toString(NumberBase::Hexadecimal);
+        const auto octal = toString(NumberBase::Octal);
+        REQUIRE_EQUAL(decimal, "decimal");
+        REQUIRE_EQUAL(hexadecimal, "hexadecimal");
+        REQUIRE_EQUAL(octal, "octal");
     }
 
     void testFormatter() {
-        REQUIRE_EQUAL(std::format("{}", NumberBase::Decimal), std::string("decimal"));
-        REQUIRE_EQUAL(std::format("{}", NumberBase::Hexadecimal), std::string("hexadecimal"));
-        REQUIRE_EQUAL(std::format("{}", NumberBase::Octal), std::string("octal"));
+        const auto decimal = std::format("{}", NumberBase::Decimal);
+        const auto hexadecimal = std::format("{}", NumberBase::Hexadecimal);
+        const auto octal = std::format("{}", NumberBase::Octal);
+        REQUIRE_EQUAL(decimal, "decimal");
+        REQUIRE_EQUAL(hexadecimal, "hexadecimal");
+        REQUIRE_EQUAL(octal, "octal");
     }
 };

@@ -12,21 +12,31 @@ TAGS(Diagnostics)
 class DataSectionTest final : public el::UnitTest {
 public:
     void testToString() {
-        REQUIRE_EQUAL(impl::toString(DataSection::Program), "program");
-        REQUIRE_EQUAL(impl::toString(DataSection::Sequence), "sequence");
-        REQUIRE_EQUAL(impl::toString(DataSection::Class), "class");
+        const auto programText = impl::toString(DataSection::Program);
+        const auto sequenceText = impl::toString(DataSection::Sequence);
+        const auto classText = impl::toString(DataSection::Class);
+        REQUIRE_EQUAL(programText, "program");
+        REQUIRE_EQUAL(sequenceText, "sequence");
+        REQUIRE_EQUAL(classText, "class");
     }
 
     void testFormat() {
-        REQUIRE_EQUAL(std::format("{}", DataSection::Program), "program");
-        REQUIRE_EQUAL(std::format("{}", DataSection::Sequence), "sequence");
-        REQUIRE_EQUAL(std::format("{}", DataSection::Class), "class");
+        const auto programText = std::format("{}", DataSection::Program);
+        const auto sequenceText = std::format("{}", DataSection::Sequence);
+        const auto classText = std::format("{}", DataSection::Class);
+        REQUIRE_EQUAL(programText, "program");
+        REQUIRE_EQUAL(sequenceText, "sequence");
+        REQUIRE_EQUAL(classText, "class");
     }
 
     void testToDataSection() {
-        REQUIRE_EQUAL(impl::toDataSection("program"), DataSection::Program);
-        REQUIRE_EQUAL(impl::toDataSection("sequence"), DataSection::Sequence);
-        REQUIRE_EQUAL(impl::toDataSection("class"), DataSection::Class);
-        REQUIRE_EQUAL(impl::toDataSection("unknown"), DataSection::Program); // Default
+        const auto program = impl::toDataSection("program");
+        const auto sequence = impl::toDataSection("sequence");
+        const auto classSection = impl::toDataSection("class");
+        const auto unknown = impl::toDataSection("unknown");
+        REQUIRE_EQUAL(program, DataSection::Program);
+        REQUIRE_EQUAL(sequence, DataSection::Sequence);
+        REQUIRE_EQUAL(classSection, DataSection::Class);
+        REQUIRE_EQUAL(unknown, DataSection::Program); // Default
     }
 };

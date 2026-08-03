@@ -92,15 +92,20 @@ public:
         REQUIRE_EQUAL(maxShort, std::size_t{3});
 
         // "abcd" first occurrence starts at index 0
-        REQUIRE_EQUAL(std::get<CharacterSequence>(n_abcd->data()).dataIndex, 0);
+        const auto abcdIndex = std::get<CharacterSequence>(n_abcd->data()).dataIndex;
+        REQUIRE_EQUAL(abcdIndex, 0);
         // "hi" ignored (short)
-        REQUIRE_EQUAL(std::get<CharacterSequence>(n_hi->data()).dataIndex, -1);
+        const auto hiIndex = std::get<CharacterSequence>(n_hi->data()).dataIndex;
+        REQUIRE_EQUAL(hiIndex, -1);
         // duplicate of "abcd" folded to index 0
-        REQUIRE_EQUAL(std::get<CharacterSequence>(n_abcd_dup->data()).dataIndex, 0);
+        const auto abcdDuplicateIndex = std::get<CharacterSequence>(n_abcd_dup->data()).dataIndex;
+        REQUIRE_EQUAL(abcdDuplicateIndex, 0);
         // "xyz12" starts at index 4
-        REQUIRE_EQUAL(std::get<CharacterSequence>(n_xyz12->data()).dataIndex, 4);
+        const auto xyz12Index = std::get<CharacterSequence>(n_xyz12->data()).dataIndex;
+        REQUIRE_EQUAL(xyz12Index, 4);
         // "wxyz" starts at index 9
-        REQUIRE_EQUAL(std::get<CharacterSequence>(n_wxyz->data()).dataIndex, 9);
+        const auto wxyzIndex = std::get<CharacterSequence>(n_wxyz->data()).dataIndex;
+        REQUIRE_EQUAL(wxyzIndex, 9);
     }
 
     void testCharacterClassCollection() {
@@ -145,10 +150,15 @@ public:
         REQUIRE(rangesData[2] == r4);
 
         // Validate indices on nodes
-        REQUIRE_EQUAL(std::get<CharacterClass>(n_r1->data()).dataIndex, 0);
-        REQUIRE_EQUAL(std::get<CharacterClass>(n_r2->data()).dataIndex, 1);
-        REQUIRE_EQUAL(std::get<CharacterClass>(n_r1_dup_neg->data()).dataIndex, 0);
-        REQUIRE_EQUAL(std::get<CharacterClass>(n_r4->data()).dataIndex, 2);
-        REQUIRE_EQUAL(std::get<CharacterClass>(n_r2_dup->data()).dataIndex, 1);
+        const auto r1Index = std::get<CharacterClass>(n_r1->data()).dataIndex;
+        const auto r2Index = std::get<CharacterClass>(n_r2->data()).dataIndex;
+        const auto r1DuplicateIndex = std::get<CharacterClass>(n_r1_dup_neg->data()).dataIndex;
+        const auto r4Index = std::get<CharacterClass>(n_r4->data()).dataIndex;
+        const auto r2DuplicateIndex = std::get<CharacterClass>(n_r2_dup->data()).dataIndex;
+        REQUIRE_EQUAL(r1Index, 0);
+        REQUIRE_EQUAL(r2Index, 1);
+        REQUIRE_EQUAL(r1DuplicateIndex, 0);
+        REQUIRE_EQUAL(r4Index, 2);
+        REQUIRE_EQUAL(r2DuplicateIndex, 1);
     }
 };

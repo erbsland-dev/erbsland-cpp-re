@@ -18,7 +18,8 @@ public:
         const auto replacement = Replacement{};
         String out{EL_STR("prefix")};
         REQUIRE_NOTHROW(replacement.appendTo(out, nullptr));
-        REQUIRE_EQUAL(out, String{EL_STR("prefix")});
+        const String expected{EL_STR("prefix")};
+        REQUIRE_EQUAL(out, expected);
     }
 
     void testAppendToAndSize_StaticTextOnly() {
@@ -26,11 +27,13 @@ public:
         replacement.addStaticText(String{EL_STR("abc")});
         replacement.addStaticText(String{EL_STR("def")});
 
-        REQUIRE_EQUAL(replacement.size(nullptr), static_cast<std::size_t>(6));
+        const auto size = replacement.size(nullptr);
+        REQUIRE_EQUAL(size, std::size_t{6});
 
         String out;
         replacement.appendTo(out, nullptr);
-        REQUIRE_EQUAL(out, String{EL_STR("abcdef")});
+        const String expected{EL_STR("abcdef")};
+        REQUIRE_EQUAL(out, expected);
     }
 
     void testAppendToAndSize_CaptureGroups() {
@@ -50,10 +53,13 @@ public:
         replacement.addStaticText(String{EL_STR("-")});
         replacement.addCaptureGroup(0);
 
-        REQUIRE_EQUAL(replacement.size(match), static_cast<std::size_t>(1 + 2 + 2 + 2 + 1 + 4));
+        const auto size = replacement.size(match);
+        constexpr std::size_t expectedSize = 1 + 2 + 2 + 2 + 1 + 4;
+        REQUIRE_EQUAL(size, expectedSize);
 
         String out;
         replacement.appendTo(out, match);
-        REQUIRE_EQUAL(out, String{EL_STR("<cd>-ab-abcd")});
+        const String expected{EL_STR("<cd>-ab-abcd")};
+        REQUIRE_EQUAL(out, expected);
     }
 };

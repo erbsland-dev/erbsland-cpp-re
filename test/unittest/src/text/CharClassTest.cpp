@@ -6,6 +6,8 @@
 #include <erbsland/re/impl/text/CharClass.hpp>
 #include <erbsland/unittest/UnitTest.hpp>
 
+#include <string_view>
+
 using namespace el::re;
 using impl::Char;
 using impl::CharClass;
@@ -23,7 +25,7 @@ public:
         REQUIRE_FALSE(charClass.matches(Char{U'a'}));
         REQUIRE_FALSE(charClass.matches(Char{0x10000}));
         REQUIRE_FALSE(charClass.matches(Char{0xffffffff}));
-        REQUIRE_EQUAL(charClass.toString(), std::string(""));
+        WITH_CONTEXT(requireText(charClass, ""));
     }
 
     void testAddSingleCharAndNormalization() {
@@ -33,32 +35,32 @@ public:
         charClass.prepareForUse();
         REQUIRE(charClass.matches(Char{U'b'}));
         REQUIRE_FALSE(charClass.matches(Char{U'a'}));
-        REQUIRE_EQUAL(charClass.toString(), std::string("b"));
+        WITH_CONTEXT(requireText(charClass, "b"));
 
         // adding adjacent chars merges into a single range
         charClass.add(Char{U'a'}); // now a-b
         charClass.prepareForUse();
         REQUIRE(charClass.matches(Char{U'a'}));
         REQUIRE(charClass.matches(Char{U'b'}));
-        REQUIRE_EQUAL(charClass.toString(), std::string("a-b"));
+        WITH_CONTEXT(requireText(charClass, "a-b"));
 
         // adding c merges again -> a-c
         charClass.add(Char{U'c'});
         charClass.prepareForUse();
         REQUIRE(charClass.matches(Char{U'c'}));
-        REQUIRE_EQUAL(charClass.toString(), std::string("a-c"));
+        WITH_CONTEXT(requireText(charClass, "a-c"));
 
         // adding duplicate character keeps normalization stable
         charClass.add(Char{U'c'});
         charClass.prepareForUse();
-        REQUIRE_EQUAL(charClass.toString(), std::string("a-c"));
+        WITH_CONTEXT(requireText(charClass, "a-c"));
 
         // add a non-adjacent high code point
         charClass.add(Char{0x1F600U});
         charClass.prepareForUse();
         REQUIRE(charClass.matches(Char{0x1F600U}));
         REQUIRE_FALSE(charClass.matches(Char{0x1F601U}));
-        REQUIRE_EQUAL(charClass.toString(), std::string("a-c\\u{1F600}"));
+        WITH_CONTEXT(requireText(charClass, "a-c\\u{1F600}"));
     }
 
     void testAddRangeOverlapAdjacencyAndBridging() {
@@ -69,19 +71,19 @@ public:
         charClass.prepareForUse();
         REQUIRE(charClass.matches(Char{U'a'}));
         REQUIRE(charClass.matches(Char{U'z'}));
-        REQUIRE_EQUAL(charClass.toString(), std::string("a-z"));
+        WITH_CONTEXT(requireText(charClass, "a-z"));
 
         // add a disjoint range: digits
         charClass = {};
         charClass.add(Char{U'a'}, Char{U'z'});
         charClass.add(Char{U'0'}, Char{U'9'});
         charClass.prepareForUse();
-        REQUIRE_EQUAL(charClass.toString(), std::string("0-9a-z"));
+        WITH_CONTEXT(requireText(charClass, "0-9a-z"));
 
         // bridge the gap between '9' and 'a' so everything merges
         charClass.add(Char{U':'}, Char{U'`'}); // ':' (0x3A) .. '`' (0x60)
         charClass.prepareForUse();
-        REQUIRE_EQUAL(charClass.toString(), std::string("0-z"));
+        WITH_CONTEXT(requireText(charClass, "0-z"));
         REQUIRE(charClass.matches(Char{U'@'}));
         REQUIRE(charClass.matches(Char{U'`'}));
         REQUIRE(charClass.matches(Char{U'a'}));
@@ -98,7 +100,7 @@ public:
         };
         CharClass fromVec{std::move(input)};
         fromVec.prepareForUse();
-        REQUIRE_EQUAL(fromVec.toString(), std::string("a-h")); // g and h are adjacent to f after merge
+        WITH_CONTEXT(requireText(fromVec, "a-h")); // g and h are adjacent to f after merge
 
         // Build the same via add in different order and ensure equality
         CharClass built;
@@ -118,7 +120,7 @@ public:
             {Char{U'a'}, Char{U'b'}}, {Char{U'a'}, Char{U'd'}}, {Char{U'f'}, Char{U'f'}}};
         CharClass ranges{std::move(input)};
         ranges.prepareForUse();
-        REQUIRE_EQUAL(ranges.toString(), std::string("a-df"));
+        WITH_CONTEXT(requireText(ranges, "a-df"));
         REQUIRE(ranges.matches(Char{U'c'}));
         REQUIRE_FALSE(ranges.matches(Char{U'e'}));
     }
@@ -166,7 +168,7 @@ public:
         original.add(Char{U'a'}, Char{U'c'});
         original.add(Char{0x1F600U});
         original.prepareForUse();
-        REQUIRE_EQUAL(original.toString(), std::string("a-c\\u{1F600}"));
+        WITH_CONTEXT(requireText(original, "a-c\\u{1F600}"));
 
         // copy ctor
         CharClass copy{original};
@@ -184,7 +186,7 @@ public:
         // move assignment (content should move; we check the target has expected state)
         CharClass movedTo;
         movedTo = std::move(original);
-        REQUIRE_EQUAL(movedTo.toString(), std::string("a-c\\u{1F600}"));
+        WITH_CONTEXT(requireText(movedTo, "a-c\\u{1F600}"));
         REQUIRE(movedTo.matches(Char{U'b'}));
         REQUIRE(movedTo.matches(Char{0x1F600U}));
     }
@@ -193,19 +195,19 @@ public:
         charClass = {};
         charClass.add(Char{U'a'}, Char{U'c'});
         charClass.prepareForUse();
-        REQUIRE_EQUAL(charClass.toString(), std::string("a-c"));
+        WITH_CONTEXT(requireText(charClass, "a-c"));
         charClass.add(Char{U'c'}, Char{U'e'}); // adjacency/overlap
         charClass.prepareForUse();
-        REQUIRE_EQUAL(charClass.toString(), std::string("a-e"));
+        WITH_CONTEXT(requireText(charClass, "a-e"));
         charClass.add(Char{U'b'}, Char{U'd'}); // contained
         charClass.prepareForUse();
-        REQUIRE_EQUAL(charClass.toString(), std::string("a-e"));
+        WITH_CONTEXT(requireText(charClass, "a-e"));
         charClass.add(Char{U'g'}); // disjoint
         charClass.prepareForUse();
-        REQUIRE_EQUAL(charClass.toString(), std::string("a-eg"));
+        WITH_CONTEXT(requireText(charClass, "a-eg"));
         charClass.add(Char{U'f'}); // bridge e..g to merge into a-g
         charClass.prepareForUse();
-        REQUIRE_EQUAL(charClass.toString(), std::string("a-g"));
+        WITH_CONTEXT(requireText(charClass, "a-g"));
         // ensure membership across the merged span
         REQUIRE(charClass.matches(Char{U'a'}));
         REQUIRE(charClass.matches(Char{U'g'}));
@@ -217,7 +219,7 @@ public:
         charClass.add(Char{U'a'}, Char{U'c'});
         charClass.add(Char{0x1F600U});
         charClass.prepareForUse();
-        REQUIRE_EQUAL(charClass.toString(), std::string("a-c\\u{1F600}"));
+        WITH_CONTEXT(requireText(charClass, "a-c\\u{1F600}"));
     }
 
     void testConditionalDetachOnSharedData() {
@@ -258,5 +260,11 @@ public:
 
         REQUIRE_FALSE(letters == digits);
         REQUIRE(letters != digits);
+    }
+
+private:
+    void requireText(const CharClass &value, const std::string_view expected) {
+        const auto actual = value.toString();
+        REQUIRE_EQUAL(actual, expected);
     }
 };

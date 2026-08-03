@@ -190,7 +190,8 @@ public:
         REQUIRE_EQUAL(hasMatch, EngineHasMatch::Yes);
         REQUIRE_GREATER_EQUAL(captureGroups.size(), 1);
         if (matchRange.has_value()) {
-            REQUIRE_EQUAL(captureGroups[0].range(), matchRange.value());
+            const auto expectedRange = matchRange.value();
+            REQUIRE_EQUAL(captureGroups[0].range(), expectedRange);
         }
     }
 

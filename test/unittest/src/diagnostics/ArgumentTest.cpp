@@ -16,38 +16,61 @@ TAGS(Diagnostics)
 class ArgumentTest final : public el::UnitTest {
 public:
     void testToStringArgumentKindKnownValues() {
-        REQUIRE_EQUAL(toString(ArgumentKind::Unknown), std::string_view{"Unknown"});
-        REQUIRE_EQUAL(toString(ArgumentKind::ProgramCounter), std::string_view{"Program Counter"});
-        REQUIRE_EQUAL(toString(ArgumentKind::Char), std::string_view{"Char"});
-        REQUIRE_EQUAL(toString(ArgumentKind::CaptureGroup), std::string_view{"Capture Group"});
-        REQUIRE_EQUAL(toString(ArgumentKind::Anchor), std::string_view{"Anchor"});
-        REQUIRE_EQUAL(toString(ArgumentKind::Category), std::string_view{"Category"});
-        REQUIRE_EQUAL(toString(ArgumentKind::SequenceIndex), std::string_view{"Sequence Index"});
-        REQUIRE_EQUAL(toString(ArgumentKind::SequenceLength), std::string_view{"Sequence Length"});
-        REQUIRE_EQUAL(toString(ArgumentKind::CharClassIndex), std::string_view{"Char Class Index"});
-        REQUIRE_EQUAL(toString(ArgumentKind::CounterIndex), std::string_view{"Counter Index"});
-        REQUIRE_EQUAL(toString(ArgumentKind::CounterValue), std::string_view{"Counter Value"});
+        const auto unknownText = toString(ArgumentKind::Unknown);
+        const auto programCounterText = toString(ArgumentKind::ProgramCounter);
+        const auto charText = toString(ArgumentKind::Char);
+        const auto captureGroupText = toString(ArgumentKind::CaptureGroup);
+        const auto anchorText = toString(ArgumentKind::Anchor);
+        const auto categoryText = toString(ArgumentKind::Category);
+        const auto sequenceIndexText = toString(ArgumentKind::SequenceIndex);
+        const auto sequenceLengthText = toString(ArgumentKind::SequenceLength);
+        const auto charClassIndexText = toString(ArgumentKind::CharClassIndex);
+        const auto counterIndexText = toString(ArgumentKind::CounterIndex);
+        const auto counterValueText = toString(ArgumentKind::CounterValue);
+
+        REQUIRE_EQUAL(unknownText, "Unknown");
+        REQUIRE_EQUAL(programCounterText, "Program Counter");
+        REQUIRE_EQUAL(charText, "Char");
+        REQUIRE_EQUAL(captureGroupText, "Capture Group");
+        REQUIRE_EQUAL(anchorText, "Anchor");
+        REQUIRE_EQUAL(categoryText, "Category");
+        REQUIRE_EQUAL(sequenceIndexText, "Sequence Index");
+        REQUIRE_EQUAL(sequenceLengthText, "Sequence Length");
+        REQUIRE_EQUAL(charClassIndexText, "Char Class Index");
+        REQUIRE_EQUAL(counterIndexText, "Counter Index");
+        REQUIRE_EQUAL(counterValueText, "Counter Value");
     }
 
     void testToStringArgumentKindUnknownValue() {
-        REQUIRE_EQUAL(toString(static_cast<ArgumentKind>(0xffU)), std::string_view{});
+        constexpr auto unknown = static_cast<ArgumentKind>(0xffU);
+        const auto text = toString(unknown);
+        REQUIRE_EQUAL(text, "");
     }
 
     void testToStringArgumentTypeKnownValues() {
-        REQUIRE_EQUAL(toString(ArgumentType::Text), std::string_view{"Text"});
-        REQUIRE_EQUAL(toString(ArgumentType::Integer), std::string_view{"Integer"});
-        REQUIRE_EQUAL(toString(ArgumentType::Boolean), std::string_view{"Boolean"});
+        const auto textType = toString(ArgumentType::Text);
+        const auto integerType = toString(ArgumentType::Integer);
+        const auto booleanType = toString(ArgumentType::Boolean);
+        REQUIRE_EQUAL(textType, "Text");
+        REQUIRE_EQUAL(integerType, "Integer");
+        REQUIRE_EQUAL(booleanType, "Boolean");
     }
 
     void testToStringArgumentTypeUnknownValue() {
-        REQUIRE_EQUAL(toString(static_cast<ArgumentType>(0xffU)), std::string_view{});
+        constexpr auto unknown = static_cast<ArgumentType>(0xffU);
+        const auto text = toString(unknown);
+        REQUIRE_EQUAL(text, "");
     }
 
     void testFormat() {
-        REQUIRE_EQUAL(std::format("{}", ArgumentType::Text), "Text");
-        REQUIRE_EQUAL(std::format("{}", ArgumentType::Integer), "Integer");
-        REQUIRE_EQUAL(std::format("{}", ArgumentType::Boolean), "Boolean");
+        const auto textType = std::format("{}", ArgumentType::Text);
+        const auto integerType = std::format("{}", ArgumentType::Integer);
+        const auto booleanType = std::format("{}", ArgumentType::Boolean);
+        REQUIRE_EQUAL(textType, "Text");
+        REQUIRE_EQUAL(integerType, "Integer");
+        REQUIRE_EQUAL(booleanType, "Boolean");
 
-        REQUIRE_EQUAL(std::format("{}", ArgumentKind::ProgramCounter), "Program Counter");
+        const auto programCounterKind = std::format("{}", ArgumentKind::ProgramCounter);
+        REQUIRE_EQUAL(programCounterKind, "Program Counter");
     }
 };

@@ -7,6 +7,8 @@
 #include <erbsland/re/impl/text/CharRange.hpp>
 #include <erbsland/unittest/UnitTest.hpp>
 
+#include <string_view>
+
 using namespace el::re;
 using impl::Char;
 using impl::CharRange;
@@ -19,22 +21,19 @@ public:
 
     void testDefault() {
         charRange = {};
-        REQUIRE_EQUAL(charRange.first(), Char{0U});
-        REQUIRE_EQUAL(charRange.last(), Char{0U});
+        WITH_CONTEXT(requireRange(Char{0U}, Char{0U}));
         REQUIRE(charRange.matches(Char{0U}));
         REQUIRE_FALSE(charRange.matches(Char{1U}));
-        REQUIRE_EQUAL(charRange.toString(), std::string("\\u0000"));
+        WITH_CONTEXT(requireText("\\u0000"));
     }
 
     void testConstructorOrderingAndAccessors() {
         // ordered
         charRange = CharRange{U'a', U'z'};
-        REQUIRE_EQUAL(charRange.first(), Char{U'a'});
-        REQUIRE_EQUAL(charRange.last(), Char{U'z'});
+        WITH_CONTEXT(requireRange(Char{U'a'}, Char{U'z'}));
         // reversed gets reordered automatically
         charRange = CharRange{U'z', U'a'};
-        REQUIRE_EQUAL(charRange.first(), Char{U'a'});
-        REQUIRE_EQUAL(charRange.last(), Char{U'z'});
+        WITH_CONTEXT(requireRange(Char{U'a'}, Char{U'z'}));
     }
 
     void testCopyAndAssignment() {
@@ -83,54 +82,65 @@ public:
     void testToStringSingleCharactersAndEscapes() {
         // safe ASCII single character
         charRange = CharRange{Char{U'a'}, Char{U'a'}};
-        REQUIRE_EQUAL(charRange.toString(), std::string("a"));
+        WITH_CONTEXT(requireText("a"));
 
         // space must be escaped as \u0020
         charRange = CharRange{Char{U' '}, Char{U' '}};
-        REQUIRE_EQUAL(charRange.toString(), std::string("\\u0020"));
+        WITH_CONTEXT(requireText("\\u0020"));
 
         // backslash escaping is verified below as range endpoint (same code path)
 
         // hyphen and caret must be escaped as hex
         charRange = CharRange{Char{U'-'}, Char{U'-'}};
-        REQUIRE_EQUAL(charRange.toString(), std::string("\\u002D"));
+        WITH_CONTEXT(requireText("\\u002D"));
         charRange = CharRange{Char{U'^'}, Char{U'^'}};
-        REQUIRE_EQUAL(charRange.toString(), std::string("\\u005E"));
+        WITH_CONTEXT(requireText("\\u005E"));
 
         // DEL and non-ASCII must be escaped
         charRange = CharRange{Char{0x7FU}, Char{0x7FU}};
-        REQUIRE_EQUAL(charRange.toString(), std::string("\\u007F"));
+        WITH_CONTEXT(requireText("\\u007F"));
         charRange = CharRange{Char{0x00E4U}, Char{0x00E4U}}; // ä
-        REQUIRE_EQUAL(charRange.toString(), std::string("\\u00E4"));
+        WITH_CONTEXT(requireText("\\u00E4"));
 
         // non-BMP must be escaped with \U and 8 hex digits
         charRange = CharRange{Char{0x1F600U}, Char{0x1F600U}}; // 😀
-        REQUIRE_EQUAL(charRange.toString(), std::string("\\u{1F600}"));
+        WITH_CONTEXT(requireText("\\u{1F600}"));
 
         // invalid Unicode code point should still be escaped using \Uxxxxxxxx
         charRange = CharRange{Char{0xFFFFFFFFU}, Char{0xFFFFFFFFU}};
-        REQUIRE_EQUAL(charRange.toString(), std::string("\\u{FFFFFFFF}"));
+        WITH_CONTEXT(requireText("\\u{FFFFFFFF}"));
     }
 
     void testToStringRangesFormatting() {
         // simple ASCII range
         charRange = CharRange{Char{U'a'}, Char{U'z'}};
-        REQUIRE_EQUAL(charRange.toString(), std::string("a-z"));
+        WITH_CONTEXT(requireText("a-z"));
 
         // endpoints that need escaping keep hyphen separator
         charRange = CharRange{Char{U'\t'}, Char{U'\n'}}; // 0x09 - 0x0A
-        REQUIRE_EQUAL(charRange.toString(), std::string("\\u0009-\\u000A"));
+        WITH_CONTEXT(requireText("\\u0009-\\u000A"));
 
         // mix of escaped and unescaped endpoints
         charRange = CharRange{Char{U'^'}, Char{U'a'}}; // reversed; '^' gets escaped
-        REQUIRE_EQUAL(charRange.toString(), std::string("\\u005E-a"));
+        WITH_CONTEXT(requireText("\\u005E-a"));
 
         // include backslash as an endpoint
         charRange = CharRange{Char{U'0'}, Char{0x5CU}};
-        REQUIRE_EQUAL(charRange.toString(), std::string("0-\\\\"));
+        WITH_CONTEXT(requireText("0-\\\\"));
 
         // high Unicode range
         charRange = CharRange{Char{0x1F600U}, Char{0x1F601U}}; // 😀-😁
-        REQUIRE_EQUAL(charRange.toString(), std::string("\\u{1F600}-\\u{1F601}"));
+        WITH_CONTEXT(requireText("\\u{1F600}-\\u{1F601}"));
+    }
+
+private:
+    void requireRange(const Char expectedFirst, const Char expectedLast) {
+        REQUIRE_EQUAL(charRange.first(), expectedFirst);
+        REQUIRE_EQUAL(charRange.last(), expectedLast);
+    }
+
+    void requireText(const std::string_view expected) {
+        const auto actual = charRange.toString();
+        REQUIRE_EQUAL(actual, expected);
     }
 };

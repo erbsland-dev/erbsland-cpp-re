@@ -77,6 +77,11 @@ class RegExRealWorldTest final : public UNITTEST_SUBCLASS(RegExBase) {
         return matchCount;
     }
 
+    void requireMatchCount(const String &text, const std::size_t expected) {
+        const auto actual = countMatchesIn(text);
+        REQUIRE_EQUAL(actual, expected);
+    }
+
     auto extractGroupsToLines(
         const String &text, const String &pattern, const Flags flags, const std::vector<std::size_t> &groupIndices)
         -> Lines {
@@ -108,30 +113,30 @@ class RegExRealWorldTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
     void testAllWords() {
         requireCompile(EL_STR(R"(\b\w+\b)"));
-        REQUIRE_EQUAL(countMatchesIn(shakespeare()), 229192);
+        WITH_CONTEXT(requireMatchCount(shakespeare(), 229192));
     }
 
     void testCapitalizedWords() {
         requireCompile(EL_STR(R"(\b[A-Z][a-z]*\b)"));
-        REQUIRE_EQUAL(countMatchesIn(shakespeare()), 38760);
+        WITH_CONTEXT(requireMatchCount(shakespeare(), 38760));
     }
 
     void testEmailAddresses() {
         requireCompile(EL_STR(R"(([a-zA-Z0-9\._%\+\-]+)@([a-zA-Z0-9\.\-]+\.[a-zA-Z]{2,}))"));
         // Sanity test: Make sure the pattern works.
-        REQUIRE_EQUAL(countMatchesIn(EL_STR("012 unit-test@example.com 345 unit-test@example.com 678")), 2);
+        WITH_CONTEXT(requireMatchCount(EL_STR("012 unit-test@example.com 345 unit-test@example.com 678"), 2));
         // There are no email addresses in the test text, so no matches must be found.
-        REQUIRE_EQUAL(countMatchesIn(shakespeare()), 0);
+        WITH_CONTEXT(requireMatchCount(shakespeare(), 0));
     }
 
     void testURLs() {
         requireCompile(EL_STR(R"(https?://([a-zA-Z0-9\.]+))"));
-        REQUIRE_EQUAL(countMatchesIn(shakespeare()), 2);
+        WITH_CONTEXT(requireMatchCount(shakespeare(), 2));
     }
 
     void testHtmlTags() {
         requireCompile(EL_STR(R"(<[a-z1-6]+[^>]*>)"));
-        REQUIRE_EQUAL(countMatchesIn(shakespeareHtml()), 27588);
+        WITH_CONTEXT(requireMatchCount(shakespeareHtml(), 27588));
     }
 
     void testExtractTocLinksCaptureGroups() {
@@ -163,34 +168,34 @@ public:
 
     void testDotPlus() {
         requireCompile(EL_STR(R"(.+)"), Flag::CRLF);
-        REQUIRE_EQUAL(countMatchesIn(shakespeare()), 34916);
+        WITH_CONTEXT(requireMatchCount(shakespeare(), 34916));
 
         requireCompile(EL_STR(R"((?s).+)"));
-        REQUIRE_EQUAL(countMatchesIn(shakespeare()), 1);
+        WITH_CONTEXT(requireMatchCount(shakespeare(), 1));
     }
 
     void testSimpleWord() {
         requireCompile(EL_STR(R"(simple)"));
-        REQUIRE_EQUAL(countMatchesIn(shakespeare()), 32);
+        WITH_CONTEXT(requireMatchCount(shakespeare(), 32));
     }
 
     void testSimpleWordAtStart() {
         requireCompile(EL_STR(R"((?m)^This)"));
-        REQUIRE_EQUAL(countMatchesIn(shakespeare()), 150);
+        WITH_CONTEXT(requireMatchCount(shakespeare(), 150));
     }
 
     void testSimpleWordInMiddle() {
         requireCompile(EL_STR(R"(contains)"));
-        REQUIRE_EQUAL(countMatchesIn(shakespeare()), 2);
+        WITH_CONTEXT(requireMatchCount(shakespeare(), 2));
     }
 
     void testSimpleWordWithBoundary() {
         requireCompile(EL_STR(R"(\bsimple\b)"));
-        REQUIRE_EQUAL(countMatchesIn(shakespeare()), 28);
+        WITH_CONTEXT(requireMatchCount(shakespeare(), 28));
     }
 
     void testComplexMarkdownLinks() {
         requireCompile(EL_STR(R"(\[([^\]]+)\]\(([^\)]+)\))"));
-        REQUIRE_EQUAL(countMatchesIn(shakespeare()), 0);
+        WITH_CONTEXT(requireMatchCount(shakespeare(), 0));
     }
 };

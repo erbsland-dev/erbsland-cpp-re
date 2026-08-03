@@ -16,7 +16,7 @@ class ParserNodeIdTest final : public UNITTEST_SUBCLASS(ParserBase) {
 private:
     void requireValidIdTree(const PatternNodePtr &root) {
         REQUIRE(root != nullptr);
-        REQUIRE_EQUAL(root->id(), static_cast<PatternNodeId>(0));
+        REQUIRE_EQUAL(root->id(), PatternNodeId{0});
         REQUIRE(root->parent() == nullptr);
 
         std::unordered_map<PatternNodeId, const PatternNode *> nodes;
@@ -37,7 +37,8 @@ private:
                 // and that the parent pointer references the correct structural parent.
                 const auto parentId = parent->id();
                 REQUIRE(nodes.contains(parentId));
-                REQUIRE_EQUAL(parent.get(), nodes.at(parentId));
+                const auto expectedParent = nodes.at(parentId);
+                REQUIRE_EQUAL(parent.get(), expectedParent);
 
                 // Ensure parent really references this node.
                 bool foundInParent = false;
@@ -56,59 +57,59 @@ private:
         });
 
         // IDs are intended to be unique and allocated consecutively (root=0, then 1..N).
-        REQUIRE_EQUAL(ids.size(), nodes.size());
-        REQUIRE_EQUAL(ids.size(), static_cast<std::size_t>(maxId + static_cast<PatternNodeId>(1)));
+        const auto nodeCount = nodes.size();
+        REQUIRE_EQUAL(ids.size(), nodeCount);
+        const auto expectedIdCount = static_cast<std::size_t>(maxId + PatternNodeId{1});
+        REQUIRE_EQUAL(ids.size(), expectedIdCount);
+    }
+
+    void requireParent(const PatternNodePtr &child, const PatternNodePtr &expectedParent) {
+        const auto actualParent = child->parent();
+        REQUIRE(actualParent != nullptr);
+        const auto expectedParentId = expectedParent->id();
+        REQUIRE_EQUAL(actualParent->id(), expectedParentId);
+        const auto *expectedParentPointer = expectedParent.get();
+        REQUIRE_EQUAL(actualParent.get(), expectedParentPointer);
     }
 
 public:
     void testNodeBehaviourDirect() {
         const auto root = std::make_shared<PatternNode>(0, Group{});
-        REQUIRE_EQUAL(root->id(), static_cast<PatternNodeId>(0));
+        REQUIRE_EQUAL(root->id(), PatternNodeId{0});
         REQUIRE(root->parent() == nullptr);
 
         const auto seq1 = std::make_shared<PatternNode>(1, Sequence{});
         root->addChild(seq1);
-        REQUIRE(seq1->parent() != nullptr);
-        REQUIRE_EQUAL(seq1->parent()->id(), root->id());
-        REQUIRE_EQUAL(seq1->parent().get(), root.get());
+        WITH_CONTEXT(requireParent(seq1, root));
 
         const auto a = std::make_shared<PatternNode>(2, CharacterSequence{impl::Char{U'a'}});
         seq1->addChild(a);
-        REQUIRE(a->parent() != nullptr);
-        REQUIRE_EQUAL(a->parent()->id(), seq1->id());
-        REQUIRE_EQUAL(a->parent().get(), seq1.get());
+        WITH_CONTEXT(requireParent(a, seq1));
 
         // Replace last child should update parentId as well.
         const auto b = std::make_shared<PatternNode>(3, CharacterSequence{impl::Char{U'b'}});
         seq1->replaceLastChild(b);
-        REQUIRE(b->parent() != nullptr);
-        REQUIRE_EQUAL(b->parent()->id(), seq1->id());
-        REQUIRE_EQUAL(b->parent().get(), seq1.get());
+        WITH_CONTEXT(requireParent(b, seq1));
 
         // Old node keeps its previous parent pointer (we don't clear it on detach).
-        REQUIRE(a->parent() != nullptr);
-        REQUIRE_EQUAL(a->parent()->id(), seq1->id());
+        WITH_CONTEXT(requireParent(a, seq1));
 
         // Add two children.
         const auto seq2 = std::make_shared<PatternNode>(4, Sequence{});
         root->addChild(seq2);
-        REQUIRE(seq2->parent() != nullptr);
-        REQUIRE_EQUAL(seq2->parent()->id(), root->id());
+        WITH_CONTEXT(requireParent(seq2, root));
 
         const auto x = std::make_shared<PatternNode>(5, CharacterSequence{impl::Char{U'x'}});
         const auto y = std::make_shared<PatternNode>(6, CharacterSequence{impl::Char{U'y'}});
         seq2->addChild(x);
         seq2->addChild(y);
-        REQUIRE(x->parent() != nullptr);
-        REQUIRE_EQUAL(x->parent()->id(), seq2->id());
-        REQUIRE(y->parent() != nullptr);
-        REQUIRE_EQUAL(y->parent()->id(), seq2->id());
+        WITH_CONTEXT(requireParent(x, seq2));
+        WITH_CONTEXT(requireParent(y, seq2));
 
         // Replace last child must update the parent.
         const auto z = std::make_shared<PatternNode>(7, CharacterSequence{impl::Char{U'z'}});
         seq2->replaceLastChild(z);
-        REQUIRE(z->parent() != nullptr);
-        REQUIRE_EQUAL(z->parent()->id(), seq2->id());
+        WITH_CONTEXT(requireParent(z, seq2));
     }
 
     void testParserIdTreeSimple() {
