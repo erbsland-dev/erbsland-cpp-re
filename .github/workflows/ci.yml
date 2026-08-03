@@ -5,12 +5,16 @@ on:
     branches: [ main, dev ]
   pull_request:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
+    name: Build and test (${{ matrix.os }}, u8string=${{ matrix.u8string }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: ${{ matrix.os == 'windows-latest' && 30 || 20 }}
     strategy:
@@ -20,14 +24,18 @@ jobs:
         u8string: [ON, OFF]
     env:
       BUILD_DIR: cmake-build-${{ matrix.u8string }}
+      U8STRING: ${{ matrix.u8string }}
 
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          persist-credentials: false
           submodules: recursive
 
       - name: Cache CMake build
-        uses: actions/cache@v3
+        # actions/cache@v6.1.0
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: ${{ env.BUILD_DIR }}
           key: ${{ runner.os }}-cmake-${{ matrix.u8string }}-${{ hashFiles('**/CMakeLists.txt') }}
@@ -49,18 +57,18 @@ jobs:
       - name: Configure
         shell: bash
         run: |
-          if [ "${{ runner.os }}" == "Windows" ]; then
+          if [ "$RUNNER_OS" = "Windows" ]; then
             # Use MSVC on Windows
-            cmake -S . -B ${{ env.BUILD_DIR }} -DCMAKE_BUILD_TYPE=Debug -DERBSLAND_RE_ENABLE_TESTS=ON -DERBSLAND_RE_U8STRING=${{ matrix.u8string }}
+            cmake -S . -B "$BUILD_DIR" -DCMAKE_BUILD_TYPE=Debug -DERBSLAND_RE_ENABLE_TESTS=ON -DERBSLAND_RE_U8STRING="$U8STRING" -DCMAKE_UNITY_BUILD=ON
           else
-            cmake -S . -B ${{ env.BUILD_DIR }} -G Ninja -DCMAKE_BUILD_TYPE=Debug -DERBSLAND_RE_ENABLE_TESTS=ON -DERBSLAND_RE_U8STRING=${{ matrix.u8string }}
+            cmake -S . -B "$BUILD_DIR" -G Ninja -DCMAKE_BUILD_TYPE=Debug -DERBSLAND_RE_ENABLE_TESTS=ON -DERBSLAND_RE_U8STRING="$U8STRING" -DCMAKE_UNITY_BUILD=ON
           fi
 
       - name: Build
-        run: cmake --build ${{ env.BUILD_DIR }} --config Debug --parallel
+        shell: bash
+        run: cmake --build "$BUILD_DIR" --config Debug --parallel
 
       - name: Run tests
         shell: bash
-        run: |
-            cd ${{ env.BUILD_DIR }}
-            ctest --output-on-failure -C Debug
+        working-directory: ${{ env.BUILD_DIR }}
+        run: ctest --output-on-failure -C Debug

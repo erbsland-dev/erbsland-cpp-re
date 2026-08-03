@@ -7,38 +7,21 @@ project(erbsland-re CXX)
 option(ERBSLAND_RE_ENABLE_TESTS "Enable a Unit Test Build" OFF)
 option(ERBSLAND_RE_U8STRING "Use std::u8string for all strings" OFF)
 
+# Load functions for setting compiler flags.
+include(cmake/debug-warnings.cmake)
+include(cmake/compiler-options.cmake)
+
 # Create the library.
 add_library(erbsland-re STATIC)
 
-# Set important compile properties.
-set_target_properties(erbsland-re PROPERTIES LINKER_LANGUAGE CXX)
-target_compile_features(erbsland-re PUBLIC cxx_std_20)
-
-if(MSVC)
-    target_compile_options(erbsland-re PUBLIC /utf-8)
-endif()
-
-if(MSVC AND ERBSLAND_RE_ENABLE_TESTS)
-    # Enable parallel compilation of translation units with MSVC, but only for this project when tests are enabled.
-    target_compile_options(erbsland-re PRIVATE /MP)
-endif()
-
-if(CMAKE_BUILD_TYPE STREQUAL "Debug")
-    if(MSVC)
-        target_compile_options(erbsland-re PRIVATE "/W4" "/WX")
-    else()
-        target_compile_options(erbsland-re PRIVATE "-Wall" "-Wextra" "-Werror" "-Wconversion" "-Wno-trigraphs")
-        if (CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-            target_compile_options(erbsland-re PRIVATE "-fno-omit-frame-pointer" "-mno-omit-leaf-frame-pointer")
-        endif ()
-    endif()
-endif()
-
+# Set important compile properties, required flags and debug warnings.
+erbsland_re_set_required_compiler_options(erbsland-re)
+erbsland_re_enable_debug_warnings(erbsland-re)
 
 # Select the correct string type.
-if (ERBSLAND_RE_U8STRING)
+if(ERBSLAND_RE_U8STRING)
     target_compile_definitions(erbsland-re PUBLIC ERBSLAND_RE_USE_U8STRING=1)
-endif ()
+endif()
 
 # Add all sources to it.
 add_subdirectory(src/erbsland/re)
@@ -50,7 +33,6 @@ target_include_directories(erbsland-re
     $<INSTALL_INTERFACE:include>
 )
 
-include(install.cmake)
-include(tests.cmake)
-
+include(cmake/install.cmake)
+include(cmake/tests.cmake)
 

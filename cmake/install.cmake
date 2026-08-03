@@ -1,4 +1,4 @@
-# Copyright (c) 2024-2025 Tobias Erbsland - https://erbsland.dev
+# Copyright (c) 2024-2026 Tobias Erbsland - https://erbsland.dev
 # SPDX-License-Identifier: Apache-2.0
 
 cmake_minimum_required(VERSION 3.23)
@@ -28,7 +28,7 @@ write_basic_package_version_file(
         COMPATIBILITY SameMajorVersion
 )
 configure_package_config_file(
-        "${CMAKE_CURRENT_SOURCE_DIR}/erbsland-reConfig.cmake.in"
+        "${CMAKE_CURRENT_LIST_DIR}/erbsland-reConfig.cmake.in"
         "${CMAKE_CURRENT_BINARY_DIR}/erbsland-reConfig.cmake"
         INSTALL_DESTINATION lib/cmake/erbsland-re
 )
@@ -37,4 +37,3 @@ install(FILES
         "${CMAKE_CURRENT_BINARY_DIR}/erbsland-reConfigVersion.cmake"
         DESTINATION lib/cmake/erbsland-re
 )
-

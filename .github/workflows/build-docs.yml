@@ -14,12 +14,18 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      # actions/setup-python@v7.0.0
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.14"
 
-      - name: Install Python dependencies from requirements.txt
-        run: pip install -r doc/requirements.txt
+      - name: Install Python dependencies from requirements-doc.txt
+        run: pip install -r doc/requirements-doc.txt
 
       - name: Install Doxygen
         run: sudo apt-get install doxygen -y
@@ -36,7 +42,8 @@ jobs:
           fi
 
       - name: Deploy
-        uses: peaceiris/actions-gh-pages@v4
+        # peaceiris/actions-gh-pages@v4.1.0
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
         with:
           publish_branch: gh-pages

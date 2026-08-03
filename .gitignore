@@ -19,13 +19,14 @@
 .idea
 .junie
 .venv
+.clang-format-last-run
 .output.*
 venv
 __pycache__
+*.pyc
 
 # Hosting and building
 /cmake-*
 .env
 _build
 _doxygen_input
-
