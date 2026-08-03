@@ -1,17 +1,14 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
-
 
 using namespace el::re;
 
-
-TESTED_TARGETS(RegEx) TAGS(Api Captures)
+TESTED_TARGETS(RegEx)
+TAGS(Api Captures)
 class RegExCaptureGroupTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
-
     TESTED_TARGETS(match)
     void testMatch() {
         WITH_CONTEXT(requireCompile(EL_STR("(a)(b(c))")));

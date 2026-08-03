@@ -1,11 +1,10 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "EngineBase.hpp"
 
-
-TESTED_TARGETS(Engine) TAGS(Matching)
+TESTED_TARGETS(Engine)
+TAGS(Matching)
 class EngineClassTest final : public UNITTEST_SUBCLASS(EngineBase) {
 public:
     void testOneCharClass() {
@@ -118,7 +117,7 @@ public:
         WITH_CONTEXT(requireMatch(EL_STR("1aA←😃x"), 11));
 
         WITH_CONTEXT(requireNoMatch(EL_STR("")));
-        WITH_CONTEXT(requireNoMatch(EL_STR("8fX→😃"))); // missing last class
+        WITH_CONTEXT(requireNoMatch(EL_STR("8fX→😃")));  // missing last class
         WITH_CONTEXT(requireNoMatch(EL_STR("0fX→😃a"))); // class6 doesn't include '0'
         WITH_CONTEXT(requireNoMatch(EL_STR("8FX→😃a"))); // class5 is lowercase only
         WITH_CONTEXT(requireNoMatch(EL_STR("8f0→😃a"))); // class4 is A-Z only
@@ -167,15 +166,13 @@ public:
             "c:         .class",
             "               .data 'a'",
             "           .section &program",
-            "           CLASS %c",         // must *not* match 'A'
-            "           CI CLASS %c",      // must match 'A'
-            "           NOT CLASS %c",     // must match 'A'
-            "           NOT CI CLASS %c",  // must *not* match 'A'
+            "           CLASS %c",        // must *not* match 'A'
+            "           CI CLASS %c",     // must match 'A'
+            "           NOT CLASS %c",    // must match 'A'
+            "           NOT CI CLASS %c", // must *not* match 'A'
             "end:       MATCH",
         }));
         WITH_CONTEXT(requireMatch(EL_STR("aAAz"), 4));
         WITH_CONTEXT(requireNoMatch(EL_STR("aAAA")));
     }
 };
-
-

@@ -1,7 +1,6 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "../StringHelper.hpp"
 #include "../TestHelper.hpp"
 
@@ -16,9 +15,8 @@ using namespace el::re;
 using namespace string_helper;
 using impl::CaseFoldedMap;
 
-
-TESTED_TARGETS(CaseFoldedMap) TAGS(Utilities CaseFolding)
-class CaseFoldedMapTest final : public UNITTEST_SUBCLASS(TestHelper) {
+TESTED_TARGETS(CaseFoldedMap)
+TAGS(Utilities CaseFolding) class CaseFoldedMapTest final : public UNITTEST_SUBCLASS(TestHelper) {
 public:
     void testStdStringKeys() {
         // Basic ASCII case-folding behavior

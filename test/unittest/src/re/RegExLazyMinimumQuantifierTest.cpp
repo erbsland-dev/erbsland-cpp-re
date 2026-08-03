@@ -1,43 +1,26 @@
 // Copyright (c) 2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
-
 
 using namespace el::re;
 
-
-TESTED_TARGETS(RegEx) TAGS(Api Quantifiers Lazy)
-class RegExLazyMinimumQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
+TESTED_TARGETS(RegEx)
+TAGS(Api Quantifiers Lazy) class RegExLazyMinimumQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
-    void compileSingleCharLazyMinZeroOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("a{0,}?")));
-    }
+    void compileSingleCharLazyMinZeroOrMore() { WITH_CONTEXT(requireCompile(EL_STR("a{0,}?"))); }
 
-    void compileSingleCharLazyMinOneOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("a{1,}?")));
-    }
+    void compileSingleCharLazyMinOneOrMore() { WITH_CONTEXT(requireCompile(EL_STR("a{1,}?"))); }
 
-    void compileSingleCharLazyMinTwoOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("a{2,}?")));
-    }
+    void compileSingleCharLazyMinTwoOrMore() { WITH_CONTEXT(requireCompile(EL_STR("a{2,}?"))); }
 
-    void compileSingleCharLazyMinTwentyFiveOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("a{25,}?")));
-    }
+    void compileSingleCharLazyMinTwentyFiveOrMore() { WITH_CONTEXT(requireCompile(EL_STR("a{25,}?"))); }
 
-    void compilePrefixSingleCharLazyMinTwoOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("xa{2,}?")));
-    }
+    void compilePrefixSingleCharLazyMinTwoOrMore() { WITH_CONTEXT(requireCompile(EL_STR("xa{2,}?"))); }
 
-    void compilePrefixSingleCharLazyMinTwoOrMorePostfix() {
-        WITH_CONTEXT(requireCompile(EL_STR("xa{2,}?a")));
-    }
+    void compilePrefixSingleCharLazyMinTwoOrMorePostfix() { WITH_CONTEXT(requireCompile(EL_STR("xa{2,}?a"))); }
 
-    void compilePrefixGroupLazyMinTwoOrMorePostfix() {
-        WITH_CONTEXT(requireCompile(EL_STR("x(?:ab){2,}?y")));
-    }
+    void compilePrefixGroupLazyMinTwoOrMorePostfix() { WITH_CONTEXT(requireCompile(EL_STR("x(?:ab){2,}?y"))); }
 
     void compileNestedGroupsLazyMinTwoOrMore() {
         WITH_CONTEXT(requireCompile(EL_STR("x(?:a{2,}?b{2,}?(?:xy){2,}?){2,}?y")));

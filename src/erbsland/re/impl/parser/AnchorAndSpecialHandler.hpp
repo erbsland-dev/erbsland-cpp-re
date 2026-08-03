@@ -2,20 +2,16 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "ParserState.hpp"
 #include "QuantifierHandler.hpp"
 
-
 namespace erbsland::re::impl::parser {
-
 
 /// Handle anchors.
 inline void handleAnchor(ParserState &state, const TextAnchor textAnchor) {
     state.readNext();
     state.addNodeData(node_data::Anchor{textAnchor});
 }
-
 
 /// Handle dot
 inline void handleDot(ParserState &state) {
@@ -29,7 +25,6 @@ inline void handleDot(ParserState &state) {
     // Test if repetition follows the dot.
     state.currentSequence()->addChild(handleQuantifier(state, newNode));
 }
-
 
 /// Handle begin of line.
 inline void handleBeginOfLine(ParserState &state) {
@@ -57,7 +52,4 @@ inline void handleVerboseComment(ParserState &state) {
     }
 }
 
-
 }
-
-

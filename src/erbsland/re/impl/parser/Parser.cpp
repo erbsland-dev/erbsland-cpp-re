@@ -2,16 +2,13 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "Parser.hpp"
 
-
 #include "AnchorAndSpecialHandler.hpp"
 #include "CharacterClassHandler.hpp"
 #include "EscapeSequenceHandler.hpp"
 #include "GroupHandler.hpp"
 #include "RegularCharHandler.hpp"
 
-
 namespace erbsland::re::impl {
-
 
 namespace {
 void handleHashCharacter(ParserState &state) {
@@ -21,7 +18,6 @@ void handleHashCharacter(ParserState &state) {
         parser::handleRegularChar(state);
     }
 }
-
 
 void handleSpacing(ParserState &state) {
     if (state.currentFlags().isSet(GroupFlag::Verbose)) {
@@ -38,21 +34,16 @@ void handleSpacing(ParserState &state) {
 }
 }
 
-
-Parser::Parser(
-    const StringView pattern,
-    const GroupFlags flags,
-    Settings settings)
-:
+Parser::Parser(const StringView pattern, const GroupFlags flags, Settings settings) :
     _state{pattern, flags, std::move(settings)} {
 }
-
 
 auto Parser::parse() -> PatternNodePtr {
     preFlightChecks();
     // Start parsing.
     _state.readNext(); // initialize the current character with the first one.
     while (!_state.isAtEnd()) {
+        // clang-format off
         switch (_state.currentChar().raw()) {
         case U'(': parser::handleGroupOpen(_state); break;
         case U'|': parser::handleAlternative(_state); break;
@@ -68,6 +59,7 @@ auto Parser::parse() -> PatternNodePtr {
             throwUnexpectedCharacterError(_state);
         default: parser::handleRegularChar(_state); break;
         }
+        // clang-format on
     }
     if (_state.currentGroup() != _state.rootNode()) {
         _state.throwParsingError("Unclosed group at the end of the pattern");
@@ -82,7 +74,6 @@ auto Parser::parse() -> PatternNodePtr {
     return _state.rootNode();
 }
 
-
 void Parser::preFlightChecks() const {
     // atomic isn't allowed in flags.
     if (_state.currentFlags().isSet(GroupFlag::Atomic)) {
@@ -91,7 +82,6 @@ void Parser::preFlightChecks() const {
     checkPatternSize();
 }
 
-
 void Parser::checkPatternSize() const {
     const auto maximumLength = _state.settings().maximumPatternLength();
     if (_state.pattern().size() <= maximumLength) {
@@ -99,15 +89,10 @@ void Parser::checkPatternSize() const {
     }
     // If size * 4 > maximumLength, we definitely exceed the limit.
     // If between these two extremes, we need to count the characters.
-    if (_state.pattern().size() / 4U > maximumLength ||
-        U8Decoder{_state.pattern()}.countAll() > maximumLength) {
+    if (_state.pattern().size() / 4U > maximumLength || U8Decoder{_state.pattern()}.countAll() > maximumLength) {
 
-        _state.throwParsingError(std::format(
-            "The pattern exceeds the maximum length of {} characters",
-            maximumLength));
+        _state.throwParsingError(std::format("The pattern exceeds the maximum length of {} characters", maximumLength));
     }
 }
 
-
 }
-

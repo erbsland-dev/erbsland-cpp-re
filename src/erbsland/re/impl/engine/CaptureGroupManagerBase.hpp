@@ -2,13 +2,12 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "CaptureGroupManager.hpp"
 #include "CaptureGroupSet.hpp"
 
-#include "../../CaptureRange.hpp"
-
 #include "../utilities/InternalError.hpp"
+
+#include "../../CaptureRange.hpp"
 
 #include <algorithm>
 #include <array>
@@ -16,22 +15,18 @@
 #include <tuple>
 #include <vector>
 
-
 namespace erbsland::re::impl {
-
 
 /// The template subclass of the capture group manager.
 /// @tparam tGroupCount The maximum number of capture groups this manager can handle.
 /// @tparam GroupSet The type of capture group set to use.
-template<std::size_t tGroupCount, typename GroupSet = CaptureGroupSet<tGroupCount>>
+template <std::size_t tGroupCount, typename GroupSet = CaptureGroupSet<tGroupCount>>
 class CaptureGroupManagerBase : public CaptureGroupManager {
 public:
     CaptureGroupManagerBase() = default;
 
 public: // initialize
-    void initialize() override {
-        reserveInitialCapacity();
-    }
+    void initialize() override { reserveInitialCapacity(); }
 
     void resetForNextFind() override {
         _captureGroupSets.clear();
@@ -46,13 +41,14 @@ public:
     }
 
     [[nodiscard]] auto createCaptureGroupList(
-        const CaptureGroupSetReference reference,
-        const CaptureGroupNames &names) const -> CaptureGroupList override {
+        const CaptureGroupSetReference reference, const CaptureGroupNames &names) const -> CaptureGroupList override {
 
         const std::size_t actualGroupCount = names.size() + 1;
-        ERBSLAND_RE_REQUIRE_SAFETY(actualGroupCount <= tGroupCount, "createCaptureGroupList: actualGroupCount exceeds manager capacity");
+        ERBSLAND_RE_REQUIRE_SAFETY(
+            actualGroupCount <= tGroupCount, "createCaptureGroupList: actualGroupCount exceeds manager capacity");
 
-        ERBSLAND_RE_REQUIRE_SAFETY(reference < _captureGroupSets.size(), "createCaptureGroupList: reference out of bounds");
+        ERBSLAND_RE_REQUIRE_SAFETY(
+            reference < _captureGroupSets.size(), "createCaptureGroupList: reference out of bounds");
         const auto &set = _captureGroupSets[reference];
         ERBSLAND_RE_REQUIRE_SAFETY(set.referenceCount() > 0U, "createCaptureGroupList: referenceCount is zero");
         CaptureGroupList captureGroups;
@@ -90,9 +86,8 @@ public:
     }
 
     auto startCapture(
-        const CaptureGroupSetReference reference,
-        CaptureGroupIndex captureGroup,
-        const InputPosition inputPosition) -> CaptureGroupSetReference override {
+        const CaptureGroupSetReference reference, CaptureGroupIndex captureGroup, const InputPosition inputPosition)
+        -> CaptureGroupSetReference override {
 
         auto [newReference, set] = setForModification(reference);
         set.setBegin(captureGroup, inputPosition);
@@ -100,37 +95,34 @@ public:
     }
 
     auto stopCapture(
-        const CaptureGroupSetReference reference,
-        CaptureGroupIndex captureGroup,
-        const InputPosition inputPosition) -> CaptureGroupSetReference override {
+        const CaptureGroupSetReference reference, CaptureGroupIndex captureGroup, const InputPosition inputPosition)
+        -> CaptureGroupSetReference override {
 
         auto [newReference, set] = setForModification(reference);
         set.setEnd(captureGroup, inputPosition);
         return newReference;
     }
 
-    auto markThreadWithAtomicGroupId(
-        CaptureGroupSetReference /*reference*/,
-        AtomicGroupId /*atomicGroupId*/) -> CaptureGroupSetReference override {
+    auto markThreadWithAtomicGroupId(CaptureGroupSetReference /*reference*/, AtomicGroupId /*atomicGroupId*/)
+        -> CaptureGroupSetReference override {
 
         throwInternalError("markThreadWithAtomicGroupId() called on group manager with no atomic groups");
     }
 
-    auto getAllReferencesForAtomicGroup(
-        CaptureGroupSetReference /*reference*/,
-        AtomicGroupId /*atomicGroupId*/) -> CaptureGroupSetReferenceList override {
+    auto getAllReferencesForAtomicGroup(CaptureGroupSetReference /*reference*/, AtomicGroupId /*atomicGroupId*/)
+        -> CaptureGroupSetReferenceList override {
 
         throwInternalError("CaptureGroupSetReferenceList() called on group manager with no atomic groups");
     }
 
-    [[nodiscard]] auto groupSet(const CaptureGroupSetReference reference) const noexcept -> const GroupSet& {
+    [[nodiscard]] auto groupSet(const CaptureGroupSetReference reference) const noexcept -> const GroupSet & {
         ERBSLAND_RE_REQUIRE_SAFETY(reference < _captureGroupSets.size(), "groupSet: reference out of bounds");
         return _captureGroupSets[reference];
     }
 
 protected:
     [[nodiscard]] auto setForModification(CaptureGroupSetReference reference)
-        -> std::tuple<CaptureGroupSetReference, GroupSet&> {
+        -> std::tuple<CaptureGroupSetReference, GroupSet &> {
 
         ERBSLAND_RE_REQUIRE_SAFETY(reference < _captureGroupSets.size(), "setForModification: reference out of bounds");
         auto &set = _captureGroupSets[reference];
@@ -199,6 +191,4 @@ protected:
     std::size_t _firstFreeSlot{0};
 };
 
-
 }
-

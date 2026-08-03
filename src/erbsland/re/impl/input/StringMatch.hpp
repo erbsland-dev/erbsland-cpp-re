@@ -2,25 +2,17 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "../../Match.hpp"
 
-
 namespace erbsland::re::impl {
-
 
 class StringMatch final : public Match {
 public:
     StringMatch(
-        ConstRegExPtr regEx,
-        CaptureGroupList captureGroupList,
-        InputPosition captureBegin,
-        String capturedText)
-    :
+        ConstRegExPtr regEx, CaptureGroupList captureGroupList, InputPosition captureBegin, String capturedText) :
         Match{std::move(regEx), std::move(captureGroupList)},
         _captureBegin{captureBegin},
-        _capturedText{std::move(capturedText)} {
-    }
+        _capturedText{std::move(capturedText)} {}
 
 protected:
     [[nodiscard]] auto getContentForGroup(const CaptureGroup &group) const noexcept -> StringView override;
@@ -30,7 +22,4 @@ private:
     String _capturedText;
 };
 
-
-
 }
-

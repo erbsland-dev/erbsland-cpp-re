@@ -1,19 +1,17 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "../StringHelper.hpp"
 
 #include <erbsland/re/impl/text/CharClass.hpp>
 #include <erbsland/unittest/UnitTest.hpp>
 
-
 using namespace el::re;
-using impl::CharClass;
 using impl::Char;
+using impl::CharClass;
 
-
-TESTED_TARGETS(CharClass) TAGS(Text CharClasses)
+TESTED_TARGETS(CharClass)
+TAGS(Text CharClasses)
 class CharClassTest final : public el::UnitTest {
 public:
     CharClass charClass;
@@ -117,10 +115,7 @@ public:
         // Both ranges start at the same character, but with different ends.
         // After normalization they must merge to the longer one.
         std::vector<impl::CharRange> input{
-            {Char{U'a'}, Char{U'b'}},
-            {Char{U'a'}, Char{U'd'}},
-            {Char{U'f'}, Char{U'f'}}
-        };
+            {Char{U'a'}, Char{U'b'}}, {Char{U'a'}, Char{U'd'}}, {Char{U'f'}, Char{U'f'}}};
         CharClass ranges{std::move(input)};
         ranges.prepareForUse();
         REQUIRE_EQUAL(ranges.toString(), std::string("a-df"));

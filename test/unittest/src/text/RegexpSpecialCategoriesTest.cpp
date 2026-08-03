@@ -1,7 +1,6 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "../TestHelper.hpp"
 
 #include <erbsland/re/impl/text/Category.hpp>
@@ -11,9 +10,8 @@ using namespace el::re;
 using impl::Category;
 using impl::Char;
 
-
-TESTED_TARGETS(Category) TAGS(Text Categories)
-class RegexpSpecialCategoriesTest final : public UNITTEST_SUBCLASS(TestHelper) {
+TESTED_TARGETS(Category)
+TAGS(Text Categories) class RegexpSpecialCategoriesTest final : public UNITTEST_SUBCLASS(TestHelper) {
 public:
     void testDigitAsciiVsUnicodeExamples() {
         using V = Category::Value;
@@ -95,17 +93,18 @@ public:
         // CR, VT, FF are ASCII vertical controls: not SpaceAscii/SpaceUnicode, but part of DotAll and vertical sets
         for (char32_t cp : {U'\r', U'\v', U'\f'}) {
             const Char c{cp};
-            runWithContext(SOURCE_LOCATION(), [&]() {
-                REQUIRE_FALSE(Category{V::SpaceAscii}.contains(c));
-                REQUIRE_FALSE(Category{V::SpaceUnicode}.contains(c));
-                REQUIRE(Category{V::SpaceAsciiDotAll}.contains(c));
-                REQUIRE(Category{V::SpaceUnicodeDotAll}.contains(c));
-                REQUIRE_FALSE(Category{V::HorizontalSpaceUnicode}.contains(c));
-                REQUIRE(Category{V::VerticalSpaceAscii}.contains(c));
-                REQUIRE(Category{V::VerticalSpaceUnicode}.contains(c));
-            }, [&]() {
-                return std::format("cp=U+{:04X}", static_cast<unsigned int>(cp));
-            });
+            runWithContext(
+                SOURCE_LOCATION(),
+                [&]() {
+                    REQUIRE_FALSE(Category{V::SpaceAscii}.contains(c));
+                    REQUIRE_FALSE(Category{V::SpaceUnicode}.contains(c));
+                    REQUIRE(Category{V::SpaceAsciiDotAll}.contains(c));
+                    REQUIRE(Category{V::SpaceUnicodeDotAll}.contains(c));
+                    REQUIRE_FALSE(Category{V::HorizontalSpaceUnicode}.contains(c));
+                    REQUIRE(Category{V::VerticalSpaceAscii}.contains(c));
+                    REQUIRE(Category{V::VerticalSpaceUnicode}.contains(c));
+                },
+                [&]() { return std::format("cp=U+{:04X}", static_cast<unsigned int>(cp)); });
         }
 
         // LF: not SpaceAscii (unless DotAll), not SpaceUnicode; but part of DotAll variants

@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "EngineData.hpp"
 #include "EngineMatch.hpp"
 #include "EngineResult.hpp"
@@ -11,19 +10,16 @@
 #include "Operation.hpp"
 #include "ProgramReader.hpp"
 
+#include "../text/TextAnchor.hpp"
+
 #include "../../Input.hpp"
 #include "../../Settings.hpp"
 
-#include "../text/TextAnchor.hpp"
-
-
 namespace erbsland::re::impl {
-
 
 class Engine;
 using EnginePtr = std::shared_ptr<Engine>;
 using ConstEnginePtr = std::shared_ptr<const Engine>;
-
 
 /// The engine for executing regular expressions.
 /// Made for Thompson's construction algorithm.
@@ -35,12 +31,8 @@ public:
     /// Create a new engine with the given data.
     /// @param data The engine data.
     /// @param settings The settings.
-    explicit Engine(ConstEngineDataPtr data, Settings settings, PrivateTag)
-    :
-        _data{std::move(data)},
-        _settings{std::move(settings)},
-        _programDecoder{_data->program} {
-    }
+    explicit Engine(ConstEngineDataPtr data, Settings settings, PrivateTag) :
+        _data{std::move(data)}, _settings{std::move(settings)}, _programDecoder{_data->program} {}
 
     /// Create a new engine with the given data.
     /// @param data The engine data.
@@ -56,31 +48,21 @@ public:
 
 public: // configure
     /// Set an initial flag for the engine state.
-    void setInitialFlag(const EngineFlag flag) noexcept {
-        _initialFlags.set(flag);
-    }
+    void setInitialFlag(const EngineFlag flag) noexcept { _initialFlags.set(flag); }
 
 public: // accessors
     /// Access the engine data.
-    [[nodiscard]] auto data() const noexcept -> ConstEngineDataPtr {
-        return _data;
-    }
+    [[nodiscard]] auto data() const noexcept -> ConstEngineDataPtr { return _data; }
     /// Access the sequence data.
-    [[nodiscard]] auto sequenceData() const noexcept -> const SequenceData& {
-        return _data->sequenceData;
-    }
+    [[nodiscard]] auto sequenceData() const noexcept -> const SequenceData & { return _data->sequenceData; }
     /// Access the character classes data.
-    [[nodiscard]] auto charClassData() const noexcept -> const CharClassData& {
-        return _data->charClassData;
-    }
+    [[nodiscard]] auto charClassData() const noexcept -> const CharClassData & { return _data->charClassData; }
     /// Access the capture group names.
-    [[nodiscard]] auto captureGroupNames() const noexcept -> const CaptureGroupNames& {
+    [[nodiscard]] auto captureGroupNames() const noexcept -> const CaptureGroupNames & {
         return _data->captureGroupNames;
     }
     /// Access the program data.
-    [[nodiscard]] auto program() const noexcept -> const Program& {
-        return _data->program;
-    }
+    [[nodiscard]] auto program() const noexcept -> const Program & { return _data->program; }
 
 public: // run the engine.
     /// Create a new state.
@@ -93,10 +75,7 @@ public: // run the engine.
         if (_data->hasAtomicGroups) {
             flags.set(EngineFlag::AtomicGroups);
         }
-        auto state = std::make_unique<EngineState>(
-            std::move(input),
-            captureGroupNames().size() + 1,
-            flags);
+        auto state = std::make_unique<EngineState>(std::move(input), captureGroupNames().size() + 1, flags);
         state->initialize();
         if (_settings.timeout() != std::chrono::milliseconds::zero()) {
             state->watchdog.setTimeout(_settings.timeout());
@@ -113,12 +92,12 @@ public: // run the engine.
     /// This method sets the `FullMatch` flag that requires any `MATCH` to be at the end of the input.
     /// @param state The state prepared for this operation.
     /// @return if a match was found, false otherwise.
-    [[nodiscard]] auto fullMatch(EngineState& state) const -> EngineHasMatch;
+    [[nodiscard]] auto fullMatch(EngineState &state) const -> EngineHasMatch;
 
     /// Find the first match in the input.
     /// @param state The state prepared for this operation.
     /// @return if a match was found, false otherwise.
-    [[nodiscard]] auto findFirst(EngineState& state) const -> EngineHasMatch;
+    [[nodiscard]] auto findFirst(EngineState &state) const -> EngineHasMatch;
 
 private:
     /// Run the engine with all
@@ -143,10 +122,7 @@ private:
 
     /// Handle flow operations.
     void handleFlowOperation(
-        EngineState &state,
-        EngineThread &thread,
-        std::size_t threadIndex,
-        EngineHasMatch &hasMatch) const;
+        EngineState &state, EngineThread &thread, std::size_t threadIndex, EngineHasMatch &hasMatch) const;
 
     /// Handle the `SPLIT` operation.
     void handleSplitOperation(EngineState &state, EngineThread &thread) const;
@@ -156,17 +132,11 @@ private:
 
     /// Handle the `MATCH` operation.
     void handleMatchOperation(
-        EngineState &state,
-        EngineThread &thread,
-        std::size_t threadIndex,
-        EngineHasMatch &hasMatch) const;
+        EngineState &state, EngineThread &thread, std::size_t threadIndex, EngineHasMatch &hasMatch) const;
 
     /// Handle the `SUCCESS` operation.
     void handleSuccessOperation(
-        EngineState &state,
-        EngineThread &thread,
-        std::size_t threadIndex,
-        EngineHasMatch &hasMatch) const;
+        EngineState &state, EngineThread &thread, std::size_t threadIndex, EngineHasMatch &hasMatch) const;
 
     /// Handle the `ANCHOR` operation.
     void handleAnchorOperation(EngineState &state, EngineThread &thread) const;
@@ -196,22 +166,14 @@ private:
     /// @param state The engine state.
     /// @param anchor The anchor to test.
     /// @return True if the anchor matches, false otherwise.
-    [[nodiscard]] auto testAnchor(
-        EngineState &state,
-        TextAnchor anchor) const -> bool;
+    [[nodiscard]] auto testAnchor(EngineState &state, TextAnchor anchor) const -> bool;
 
     /// Handle the `CHAR` operation.
-    auto handleChar(
-        EngineState &state,
-        EngineThread &thread,
-        bool caseInsensitive,
-        bool isNegated) const -> EngineResult;
+    auto handleChar(EngineState &state, EngineThread &thread, bool caseInsensitive, bool isNegated) const
+        -> EngineResult;
 
     /// Handle the `SEQUENCE` operation.
-    auto handleSequence(
-        EngineState &state,
-        EngineThread &thread,
-        bool caseInsensitive) const -> EngineResult;
+    auto handleSequence(EngineState &state, EngineThread &thread, bool caseInsensitive) const -> EngineResult;
 
     /// Handle the `CATEGORY` operation.
     auto handleCategory(EngineState &state, EngineThread &thread, bool isNegated) const -> EngineResult;
@@ -233,14 +195,10 @@ private:
     [[noreturn]] static void throwError(std::string_view message);
 
 public:
-    ConstEngineDataPtr _data; ///< The data for the engine.
-    EngineFlags _initialFlags; ///< The initial flags for the engine state.
-    Settings _settings; ///< The settings used when compiling the engine.
+    ConstEngineDataPtr _data;      ///< The data for the engine.
+    EngineFlags _initialFlags;     ///< The initial flags for the engine state.
+    Settings _settings;            ///< The settings used when compiling the engine.
     ProgramReader _programDecoder; ///< The program decoder.
 };
 
-
-
 }
-
-

@@ -1,21 +1,17 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
-#include "../TestHelper.hpp"
-
-
 #include "../engine/MockStringMatchView.hpp"
+#include "../TestHelper.hpp"
 
 #include <erbsland/re/impl/text/Replacement.hpp>
 #include <erbsland/unittest/UnitTest.hpp>
 
-
 using namespace el::re;
 using impl::Replacement;
 
-
-TESTED_TARGETS(Replacement) TAGS(Text Replacement)
+TESTED_TARGETS(Replacement)
+TAGS(Text Replacement)
 class ReplacementTest final : public UNITTEST_SUBCLASS(TestHelper) {
 public:
     void testAppendTo_EmptyReplacementDoesNothing() {

@@ -1,18 +1,16 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include <erbsland/re/impl/text/TextAnchor.hpp>
 #include <erbsland/unittest/UnitTest.hpp>
 
 #include <string>
 
-
 using namespace el::re;
 using impl::TextAnchor;
 
-
-TESTED_TARGETS(TextAnchor) TAGS(Text Anchors)
+TESTED_TARGETS(TextAnchor)
+TAGS(Text Anchors)
 class TextAnchorTest final : public el::UnitTest {
 public:
     void testDefaultConstructionAndRaw() {
@@ -49,8 +47,8 @@ public:
     }
 
     void testEqualityAndInequalityOperators() {
-        TextAnchor def1{};                // None
-        TextAnchor def2{};                // None
+        TextAnchor def1{}; // None
+        TextAnchor def2{}; // None
         TextAnchor start{TextAnchor::Start};
         TextAnchor otherStart{TextAnchor::Start};
         TextAnchor end{TextAnchor::End};

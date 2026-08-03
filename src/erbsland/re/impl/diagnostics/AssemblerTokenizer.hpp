@@ -2,21 +2,17 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "AssemblerToken.hpp"
 #include "DataSection.hpp"
 #include "OperationData.hpp"
 
 #include "../Limits.hpp"
-
 #include "../text/U8Decoder.hpp"
 
 #include <set>
 #include <string_view>
 
-
 namespace erbsland::re::impl {
-
 
 /// A simple tokenizer to safely read assembly code.
 class AssemblerTokenizer {
@@ -25,14 +21,14 @@ public:
     constexpr static std::size_t maxIdentifierLength = 16U;
 
 public:
-    explicit constexpr AssemblerTokenizer(const std::string_view& line) noexcept : _decoder{line} {}
+    explicit constexpr AssemblerTokenizer(const std::string_view &line) noexcept : _decoder{line} {}
 
     // disable assign and copy
     ~AssemblerTokenizer() = default;
     AssemblerTokenizer(const AssemblerTokenizer &) = delete;
     AssemblerTokenizer(AssemblerTokenizer &&) = delete;
-    auto operator=(const AssemblerTokenizer &) -> AssemblerTokenizer& = delete;
-    auto operator=(AssemblerTokenizer &&) -> AssemblerTokenizer& = delete;
+    auto operator=(const AssemblerTokenizer &) -> AssemblerTokenizer & = delete;
+    auto operator=(AssemblerTokenizer &&) -> AssemblerTokenizer & = delete;
 
 public:
     /// Return all tokens for the given line.
@@ -72,8 +68,8 @@ private: // char-level
     }
 
     [[nodiscard]] auto isValidTokenEnd() const noexcept -> bool {
-        return _character.isEndOfData() || _character.isSpacing() || _character == U';' ||
-            _character == U',' || _character == U'-';
+        return _character.isEndOfData() || _character.isSpacing() || _character == U';' || _character == U',' ||
+            _character == U'-';
     }
 
     void requireValidTokenEnd() {
@@ -83,14 +79,14 @@ private: // char-level
     }
 
     [[noreturn]] void throwError(
-        const std::string_view message,
-        const std::size_t offset = ErrorSupplements::cNoValue) const {
+        const std::string_view message, const std::size_t offset = ErrorSupplements::cNoValue) const {
 
-        throw Error{ErrorCategory::Assembler, message, {.column=(_column + offset)}};
+        throw Error{ErrorCategory::Assembler, message, {.column = (_column + offset)}};
     }
 
 private: // token-level
-    [[nodiscard]] auto createToken(const AssemblerToken::Type type, AssemblerToken::Value value) const -> AssemblerToken {
+    [[nodiscard]] auto createToken(const AssemblerToken::Type type, AssemblerToken::Value value) const
+        -> AssemblerToken {
         return AssemblerToken{type, std::move(value), _tokenStartColumn};
     }
 
@@ -176,6 +172,7 @@ private: // token-level
                 if (_character.isEndOfData()) {
                     throwError("Unterminated text literal");
                 }
+                // clang-format off
                 switch (_character.raw()) {
                 case U'n': text.push_back('\n'); break;
                 case U'r': text.push_back('\r'); break;
@@ -186,6 +183,8 @@ private: // token-level
                 default:
                     throwError("Invalid escape sequence", offset);
                 }
+                // clang-format on
+
                 readNext(); // consume the escape character.
                 offset += 1;
                 continue;
@@ -194,7 +193,7 @@ private: // token-level
             readNext();
             offset += 1;
         }
-        readNext(); // consume the ending `"`.
+        readNext();    // consume the ending `"`.
         requireValidTokenEnd();
         skipSpacing(); // skip any spacing to the next token.
         return createToken(AssemblerToken::Text, std::move(text));
@@ -219,12 +218,24 @@ private: // token-level
                     throwError("Unterminated character literal");
                 }
                 switch (_character.raw()) {
-                case U'n': character = Char{U'\n'}; break;
-                case U'r': character = Char{U'\r'}; break;
-                case U't': character = Char{U'\t'}; break;
-                case U'\\': character = Char{U'\\'}; break;
-                case U'\'': character = Char{U'\''}; break;
-                case U'"': character = Char{U'"'}; break;
+                case U'n':
+                    character = Char{U'\n'};
+                    break;
+                case U'r':
+                    character = Char{U'\r'};
+                    break;
+                case U't':
+                    character = Char{U'\t'};
+                    break;
+                case U'\\':
+                    character = Char{U'\\'};
+                    break;
+                case U'\'':
+                    character = Char{U'\''};
+                    break;
+                case U'"':
+                    character = Char{U'"'};
+                    break;
                 default:
                     throwError("Invalid escape sequence");
                 }
@@ -255,7 +266,7 @@ private: // token-level
                 readNextSkipSpacing();
             }
             if (_character == U':') { // This is a label.
-                readNext(); // consume that.
+                readNext();           // consume that.
                 skipSpacing();
                 return createToken(AssemblerToken::Label, std::move(keyword));
             }
@@ -263,19 +274,37 @@ private: // token-level
         }
         requireValidTokenEnd();
         skipSpacing(); // skip any spacing to the next token.
-        if (keyword == "true") { return createToken(AssemblerToken::Boolean, true); }
-        if (keyword == "false") { return createToken(AssemblerToken::Boolean, false); }
-        if (keyword == "not") { return createToken(AssemblerToken::Modifier, OperationModifier::Negated); }
-        if (keyword == "assert") { return createToken(AssemblerToken::Modifier, OperationModifier::Assert); }
-        if (keyword == "ci") { return createToken(AssemblerToken::Modifier, OperationModifier::CaseInsensitive); }
-        if (keyword == "skip") { return createToken(AssemblerToken::Modifier, OperationModifier::Skip); }
-        if (keyword == "add") { return createToken(AssemblerToken::Modifier, OperationModifier::Add); }
-        if (keyword == "start") { return createToken(AssemblerToken::Modifier, OperationModifier::Start); }
-        if (keyword == "stop") { return createToken(AssemblerToken::Modifier, OperationModifier::Stop); }
+        if (keyword == "true") {
+            return createToken(AssemblerToken::Boolean, true);
+        }
+        if (keyword == "false") {
+            return createToken(AssemblerToken::Boolean, false);
+        }
+        if (keyword == "not") {
+            return createToken(AssemblerToken::Modifier, OperationModifier::Negated);
+        }
+        if (keyword == "assert") {
+            return createToken(AssemblerToken::Modifier, OperationModifier::Assert);
+        }
+        if (keyword == "ci") {
+            return createToken(AssemblerToken::Modifier, OperationModifier::CaseInsensitive);
+        }
+        if (keyword == "skip") {
+            return createToken(AssemblerToken::Modifier, OperationModifier::Skip);
+        }
+        if (keyword == "add") {
+            return createToken(AssemblerToken::Modifier, OperationModifier::Add);
+        }
+        if (keyword == "start") {
+            return createToken(AssemblerToken::Modifier, OperationModifier::Start);
+        }
+        if (keyword == "stop") {
+            return createToken(AssemblerToken::Modifier, OperationModifier::Stop);
+        }
         try {
             const auto operation = baseOperationForString(keyword);
             return createToken(AssemblerToken::Operation, operation);
-        } catch (const std::out_of_range&) {
+        } catch (const std::out_of_range &) {
             throwError(std::format("Unknown keyword '{}'", keyword));
         }
     }
@@ -368,6 +397,5 @@ private:
     Char _character{};
     AssemblerTokens _tokens;
 };
-
 
 }

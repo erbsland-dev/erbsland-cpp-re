@@ -2,17 +2,13 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "ReplacementParser.hpp"
 
-
 #include "../Limits.hpp"
 
-
 namespace erbsland::re::impl {
-
 
 ReplacementParser::ReplacementParser(const StringView text, const CaptureGroupNames &groupNames) :
     _text{text}, _nameMap{createCaptureGroupNameToIndexMap(groupNames)} {
 }
-
 
 auto ReplacementParser::parse() -> Replacement {
     if (_text.empty()) {
@@ -56,7 +52,6 @@ auto ReplacementParser::parse() -> Replacement {
     return _replacement;
 }
 
-
 void ReplacementParser::readNext() {
     if (_index > limits::maximumReplacementTextLength) {
         throwError("The replacement text exceeds the maximum length of {} characters");
@@ -64,7 +59,6 @@ void ReplacementParser::readNext() {
     _currentChar = StringDecoder::decodeChar(_text, _position);
     _index += 1;
 }
-
 
 void ReplacementParser::parseExpression() {
     if (_currentChar.isDigit(NumberBase::Decimal)) {
@@ -79,7 +73,6 @@ void ReplacementParser::parseExpression() {
     }
 }
 
-
 void ReplacementParser::parseGroupIndex() {
     std::string groupIndexText;
     while (_currentChar.isDigit(NumberBase::Decimal)) {
@@ -91,10 +84,8 @@ void ReplacementParser::parseGroupIndex() {
         throwError("Invalid character in replacement expression. Expected a group index");
     }
     readNext(); // consume the `}`
-    _replacement.addCaptureGroup(
-        static_cast<CaptureGroupIndex>(std::stoul(groupIndexText)));
+    _replacement.addCaptureGroup(static_cast<CaptureGroupIndex>(std::stoul(groupIndexText)));
 }
-
 
 void ReplacementParser::parseGroupName() {
     String groupName;
@@ -114,23 +105,14 @@ void ReplacementParser::parseGroupName() {
     _replacement.addCaptureGroup(groupIndex);
 }
 
-
 void ReplacementParser::requireMoreContent() {
     if (_currentChar.isEndOfData()) {
         throwError("Unterminated replacement expression");
     }
 }
 
-
 void ReplacementParser::throwError(const std::string_view message) const {
-    throw Error{
-        ErrorCategory::Format,
-        message,
-        ErrorSupplements{.index = _index}
-    };
+    throw Error{ErrorCategory::Format, message, ErrorSupplements{.index = _index}};
 }
 
-
 }
-
-

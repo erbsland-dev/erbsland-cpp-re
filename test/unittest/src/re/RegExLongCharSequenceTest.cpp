@@ -1,24 +1,19 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
-
 
 using namespace el::re;
 
-
-TESTED_TARGETS(RegEx) TAGS(Api CharSequences)
-class RegExLongCharSequenceTest final : public UNITTEST_SUBCLASS(RegExBase) {
+TESTED_TARGETS(RegEx)
+TAGS(Api CharSequences) class RegExLongCharSequenceTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
     void compileLongSequence() {
         // long ASCII sequence -> SEQUENCE operation
         WITH_CONTEXT(requireCompile(EL_STR("abcdefgh")));
     }
 
-    void compileLongSequenceCaseInsensitive() {
-        WITH_CONTEXT(requireCompile(EL_STR("(?i)abcdefgh")));
-    }
+    void compileLongSequenceCaseInsensitive() { WITH_CONTEXT(requireCompile(EL_STR("(?i)abcdefgh"))); }
 
     TESTED_TARGETS(match)
     void testMatch() {
@@ -248,21 +243,13 @@ public:
             {EL_STR(""), EL_STR("<x>"), EL_STR("")},
             {EL_STR("abcdefgh"), EL_STR(""), EL_STR("")},
             {EL_STR("abcdefgh"), EL_STR("<x>"), EL_STR("<x>")},
-            {
-                EL_STR("😀abcdefghXYabcdefghabababababcdefgh😀abcdefgh xyz"),
-                EL_STR(""),
-                EL_STR("😀XYabababab😀 xyz")
-            },
-            {
-                EL_STR("😀abcdefghXYabcdefghabababababcdefgh😀abcdefgh xyz"),
+            {EL_STR("😀abcdefghXYabcdefghabababababcdefgh😀abcdefgh xyz"), EL_STR(""), EL_STR("😀XYabababab😀 xyz")},
+            {EL_STR("😀abcdefghXYabcdefghabababababcdefgh😀abcdefgh xyz"),
                 EL_STR("<x>"),
-                EL_STR("😀<x>XY<x>abababab<x>😀<x> xyz")
-            },
-            {
-                EL_STR("😀abcdefghXYabcdefghabababababcdefgh😀abcdefgh xyz"),
+                EL_STR("😀<x>XY<x>abababab<x>😀<x> xyz")},
+            {EL_STR("😀abcdefghXYabcdefghabababababcdefgh😀abcdefgh xyz"),
                 EL_STR("<😆→>"),
-                EL_STR("😀<😆→>XY<😆→>abababab<😆→>😀<😆→> xyz")
-            },
+                EL_STR("😀<😆→>XY<😆→>abababab<😆→>😀<😆→> xyz")},
         };
         WITH_CONTEXT(requireReplaceAll(testCases));
     }

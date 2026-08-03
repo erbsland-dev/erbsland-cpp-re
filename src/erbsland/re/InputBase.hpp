@@ -2,28 +2,23 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "InputPosition.hpp"
 
 #include "impl/text/Char.hpp"
 
 #include <memory>
 
-
 namespace erbsland::re {
-
 
 class InputBase;
 /// A shared pointer to an input instance.
 using InputBasePtr = std::shared_ptr<InputBase>;
 
-
 /// A read character and its start position.
 struct CharAndPosition {
-    char32_t character; ///< The read character.
+    char32_t character;     ///< The read character.
     InputPosition position; ///< The start position of the read character.
 };
-
 
 /// The abstract base class for inputs for regular expression matching.
 class InputBase : public std::enable_shared_from_this<InputBase> {
@@ -31,9 +26,9 @@ public:
     InputBase() = default;
     virtual ~InputBase() = default;
     InputBase(const InputBase &) = delete;
-    auto operator=(const InputBase &) -> InputBase& = delete;
+    auto operator=(const InputBase &) -> InputBase & = delete;
     InputBase(InputBase &&) = delete;
-    auto operator=(InputBase &&) -> InputBase& = delete;
+    auto operator=(InputBase &&) -> InputBase & = delete;
 
 public:
     /// Read the next character from the input and advance the position.
@@ -61,6 +56,5 @@ public: // helper methods.
         return {impl::Char{character}, position};
     }
 };
-
 
 }

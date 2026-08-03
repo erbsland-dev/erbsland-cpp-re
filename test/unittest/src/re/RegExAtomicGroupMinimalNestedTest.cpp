@@ -1,17 +1,14 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
-
 
 using namespace el::re;
 
-
 /// Test if basic nesting of atomic groups is working.
 /// No pruning should be performed.
-TESTED_TARGETS(RegEx) TAGS(Api AtomicGroup)
-class RegExAtomicGroupMinimalNestedTest final : public UNITTEST_SUBCLASS(RegExBase) {
+TESTED_TARGETS(RegEx)
+TAGS(Api AtomicGroup) class RegExAtomicGroupMinimalNestedTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
     void compilePattern() {
         WITH_CONTEXT(requireCompile(EL_STR("_(?>a(?>b(?>c(?>d(?>e(?>f(?>g(?>h(?>i(?>j)1)2)3)4)5)6)7)8)9)_")));
@@ -21,9 +18,9 @@ public:
     void testMatch() {
         compilePattern();
         const auto matchCases = NoneCapGroupTestCases{
-                {EL_STR("_abcdefghij123456789_")},
-                {EL_STR("_abcdefghij123456789_xyz"), 0, EL_STR("_abcdefghij123456789_")},
-            };
+            {EL_STR("_abcdefghij123456789_")},
+            {EL_STR("_abcdefghij123456789_xyz"), 0, EL_STR("_abcdefghij123456789_")},
+        };
         WITH_CONTEXT(requireMatchWithNoneCapGroups(matchCases));
 
         const auto noMatchCases = std::vector<StringView>{
@@ -75,11 +72,9 @@ public:
         compilePattern();
         const auto matchCases = NoneCapGroupTestCases{
             {EL_STR("_abcdefghij123456789_"), 0, EL_STR("_abcdefghij123456789_")},
-            {
-                EL_STR("______________________abcdefghij123456789______abcdefghij123456789_"),
+            {EL_STR("______________________abcdefghij123456789______abcdefghij123456789_"),
                 21,
-                EL_STR("_abcdefghij123456789_")
-            },
+                EL_STR("_abcdefghij123456789_")},
         };
         WITH_CONTEXT(requireFindFirstNoCaptures(matchCases));
 

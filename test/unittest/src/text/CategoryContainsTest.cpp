@@ -1,13 +1,12 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "../TestHelper.hpp"
 
 #include <erbsland/re/impl/text/Category.hpp>
 #include <erbsland/re/impl/text/Char.hpp>
-#include <erbsland/unittest/UnitTest.hpp>
 #include <erbsland/unittest/FileHelper.hpp>
+#include <erbsland/unittest/UnitTest.hpp>
 
 #include <array>
 #include <sstream>
@@ -15,12 +14,10 @@
 #include <string_view>
 #include <unordered_map>
 
-
 using namespace el::re;
 namespace fh = erbsland::unittest::fh;
-using impl::Char;
 using impl::Category;
-
+using impl::Char;
 
 namespace {
 
@@ -88,7 +85,6 @@ namespace {
     throw std::runtime_error("Unknown Category token in mask expression: " + std::string(token));
 }
 
-
 [[nodiscard]] auto parseMaskExpression(const std::string &expr) -> Category::Mask {
     Category::Mask mask = 0;
     std::istringstream iss(expr);
@@ -102,7 +98,6 @@ namespace {
     }
     return mask;
 }
-
 
 /// Convenience wrapper around `Category::contains()` that also computes
 /// the expectation from a pre-computed mask.
@@ -120,8 +115,8 @@ namespace {
 
 } // namespace
 
-
-TESTED_TARGETS(Category) TAGS(Text Categories)
+TESTED_TARGETS(Category)
+TAGS(Text Categories)
 class CategoryContainsTest final : public UNITTEST_SUBCLASS(TestHelper) {
 public:
     /// Test `Category::contains()` against a large, data-driven sample
@@ -176,7 +171,6 @@ public:
             Category::WordAscii,
             Category::SpaceAscii,
         };
-
 
         const auto lines = fh::readDataLines("data/CategoryContainsTestData.txt");
         std::size_t lineNumber = 0;
@@ -283,14 +277,14 @@ public:
 
         // Sample a variety of valid code points, including controls and high code points
         static constexpr std::array<char32_t, 8> valid{
-            U'\0',        // NUL
-            U'\n',        // LF
-            U' ',          // space
-            U'A',          // letter
-            0x07FF,        // BMP edge
-            0x2028,        // Zl
-            0x2029,        // Zp
-            0x1F600        // 😀 emoji
+            U'\0',  // NUL
+            U'\n',  // LF
+            U' ',   // space
+            U'A',   // letter
+            0x07FF, // BMP edge
+            0x2028, // Zl
+            0x2029, // Zp
+            0x1F600 // 😀 emoji
         };
         for (auto cp : valid) {
             REQUIRE(Category{V::AnyDotAll}.contains(Char{cp}));

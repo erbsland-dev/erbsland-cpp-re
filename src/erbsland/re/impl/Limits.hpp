@@ -2,13 +2,10 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include <cstdint>
 #include <limits>
 
-
 namespace erbsland::re::impl::limits {
-
 
 /// The maximum length of a group name.
 static constexpr std::size_t maximumGroupNameLength = 100U;
@@ -62,6 +59,4 @@ static constexpr std::size_t maximumActiveThreads = 10'000U;
 /// This quantity is constrained by the size of the atomic group mask.
 static constexpr std::size_t maximumAtomicGroupCount = 64U;
 
-
 }
-

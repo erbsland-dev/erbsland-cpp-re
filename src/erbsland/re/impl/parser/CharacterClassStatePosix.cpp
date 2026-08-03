@@ -1,15 +1,11 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
-
 #include "CharacterClassState.hpp"
-
 
 #include <format>
 #include <unordered_map>
 
-
 namespace erbsland::re::impl::parser {
-
 
 void CharClassHandlerState::handlePosixCharacterClass() {
     std::size_t classCount = 1;
@@ -69,7 +65,6 @@ void CharClassHandlerState::handlePosixCharacterClass() {
     }
 }
 
-
 void CharClassHandlerState::processPosixRangesFor(const std::string_view name) {
     // The definitions of the character sets are commonly expected sets for engines like PCRE.
     // They do not follow any formal rule and are only provided for compatibility.
@@ -84,19 +79,20 @@ void CharClassHandlerState::processPosixRangesFor(const std::string_view name) {
         {"blank", {.ranges = {CharRange(U'\t')}, .categories = {Category::Zs}}},
         {"cntrl", {.categories = {Category::Cc}}},
         {"digit", {.categories = {Category::Nd}}},
-        {"graph", {
-            .categories = {Category::L, Category::M, Category::N, Category::P, Category::S}}},
+        {"graph", {.categories = {Category::L, Category::M, Category::N, Category::P, Category::S}}},
         {"lower", {.categories = {Category::Ll}}},
-        {"print", {
-            .categories = {Category::L, Category::M, Category::N, Category::P, Category::S, Category::Z}}},
-        {"punct", {
-            .ranges = {CharRange(U'$'), CharRange(U'+'), CharRange(U'<', U'>'),
-                CharRange(U'^'), CharRange(U'`'), CharRange(U'|'), CharRange(U'~')},
-            .categories = {Category::P}}},
-        {"space", {
-            .ranges = {CharRange(U'\u0009', U'\u000d')},
-            .categories = {Category::Z}
-        }},
+        {"print", {.categories = {Category::L, Category::M, Category::N, Category::P, Category::S, Category::Z}}},
+        {"punct",
+            {.ranges =
+                    {CharRange(U'$'),
+                        CharRange(U'+'),
+                        CharRange(U'<', U'>'),
+                        CharRange(U'^'),
+                        CharRange(U'`'),
+                        CharRange(U'|'),
+                        CharRange(U'~')},
+                .categories = {Category::P}}},
+        {"space", {.ranges = {CharRange(U'\u0009', U'\u000d')}, .categories = {Category::Z}}},
         {"upper", {.categories = {Category::Lu}}},
         {"word", {.categories = {Category::L, Category::Nl, Category::Nd, Category::Pc}}},
         {"xdigit", {.ranges = {CharRange(U'0', U'9'), CharRange(U'a', U'f'), CharRange(U'A', U'F')}}},
@@ -111,7 +107,8 @@ void CharClassHandlerState::processPosixRangesFor(const std::string_view name) {
         {"graph", {.ranges = {CharRange(U'\u0021', U'\u007e')}}},
         {"lower", {.ranges = {CharRange(U'a', U'z')}}},
         {"print", {.ranges = {CharRange(U'\u0020', U'\u007e')}}},
-        {"punct", {.ranges = {CharRange(U'!', U'/'), CharRange(U':', U'@'), CharRange('[', U'`'), CharRange('{', U'~')}}},
+        {"punct",
+            {.ranges = {CharRange(U'!', U'/'), CharRange(U':', U'@'), CharRange('[', U'`'), CharRange('{', U'~')}}},
         {"space", {.ranges = {CharRange(U'\u0009', U'\u000d'), CharRange(U'\u0020')}}},
         {"upper", {.ranges = {CharRange(U'A', U'Z')}}},
         {"word", {.ranges = {CharRange(U'_'), CharRange(U'a', U'z'), CharRange(U'A', U'Z'), CharRange(U'0', U'9')}}},
@@ -126,11 +123,8 @@ void CharClassHandlerState::processPosixRangesFor(const std::string_view name) {
             addCategory(category);
         }
     } else {
-        throwParsingError(std::format(
-            "Unknown POSIX character class name '{}'",
-            name));
+        throwParsingError(std::format("Unknown POSIX character class name '{}'", name));
     }
 }
-
 
 }

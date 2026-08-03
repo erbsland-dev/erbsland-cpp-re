@@ -1,11 +1,10 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "EngineBase.hpp"
 
-
-TESTED_TARGETS(Engine) TAGS(Matching)
+TESTED_TARGETS(Engine)
+TAGS(Matching)
 class EngineAnyTest final : public UNITTEST_SUBCLASS(EngineBase) {
 public:
     void testOneAny() {
@@ -36,5 +35,3 @@ public:
         WITH_CONTEXT(requireNoMatch(EL_STR("a😄")));
     }
 };
-
-

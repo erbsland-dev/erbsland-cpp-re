@@ -2,14 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "../utilities/EnumFlags.hpp"
 
 #include <cstdint>
 
-
 namespace erbsland::re::impl {
-
 
 enum class DisassemblerFlag : uint8_t {
     None = 0,
@@ -22,11 +19,9 @@ enum class DisassemblerFlag : uint8_t {
     TestOutput = 1U << 0U,
 };
 
-
 class DisassemblerFlags : public EnumFlags<DisassemblerFlags, DisassemblerFlag> {
 public:
     ERBSLAND_RE_ENUM_FLAGS_CTOR(DisassemblerFlags);
 };
-
 
 }

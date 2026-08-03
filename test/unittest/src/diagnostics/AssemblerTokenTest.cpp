@@ -1,18 +1,16 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include <erbsland/re/impl/diagnostics/AssemblerToken.hpp>
 #include <erbsland/unittest/UnitTest.hpp>
-
 
 using namespace el::re;
 using impl::AssemblerToken;
 using impl::Operation;
 using impl::OperationModifier;
 
-
-TESTED_TARGETS(AssemblerToken) TAGS(Diagnostics)
+TESTED_TARGETS(AssemblerToken)
+TAGS(Diagnostics)
 class AssemblerTokenTest final : public el::UnitTest {
 public:
     void testAccessorsAndPredicates() {

@@ -2,18 +2,14 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "../engine/Engine.hpp"
 #include "../parser/PatternNode.hpp"
 
 #include <utility>
 
-
 namespace erbsland::re::impl {
 
-
 class ProgramWriter;
-
 
 // NOTES:
 // What if we traverse leaf to root?
@@ -27,14 +23,13 @@ class ProgramWriter;
 //   a group only jumps to the end of the group - which can be calculated (size of all code segments + jumps between).
 //   => This would require just relative jump offsets - no complicated front/back jumps.
 
-
 /// Generates optimized code from a pattern node tree.
 class CodeGenerator {
     /// Info about a group.
     struct GroupInfo {
-        GroupFlags flags; ///< The flags.
+        GroupFlags flags;     ///< The flags.
         PatternNodeId nodeId; ///< The node ID.
-        int level; ///< The level in the node tree.
+        int level;            ///< The level in the node tree.
     };
 
     /// The type for a relative jump
@@ -50,8 +45,8 @@ public:
     // defaults: allow move, disallow copy.
     CodeGenerator(const CodeGenerator &) = delete;
     CodeGenerator(CodeGenerator &&) = default;
-    auto operator=(const CodeGenerator &) -> CodeGenerator& = delete;
-    auto operator=(CodeGenerator &&) -> CodeGenerator& = default;
+    auto operator=(const CodeGenerator &) -> CodeGenerator & = delete;
+    auto operator=(CodeGenerator &&) -> CodeGenerator & = default;
     ~CodeGenerator() = default;
 
 public:
@@ -81,24 +76,21 @@ private:
     void resolveJumps();
 
     /// Create a new segment for the given node.
-    [[nodiscard]] auto createSegment(const PatternNode &node) -> Program&;
+    [[nodiscard]] auto createSegment(const PatternNode &node) -> Program &;
 
     /// Access the currently active group.
-    [[nodiscard]] auto currentGroup() const noexcept -> const GroupInfo& { return _groupStack.back(); }
+    [[nodiscard]] auto currentGroup() const noexcept -> const GroupInfo & { return _groupStack.back(); }
 
     /// Create a relative jump location.
     [[nodiscard]] auto createDeltaJump(RelativeJump delta) -> ProgramCounter;
 
 private:
-    PatternNodePtr _rootNode; ///< The root node from the parser.
-    EngineDataPtr _engineData; ///< The engine data with all collected sequences and character classes.
+    PatternNodePtr _rootNode;           ///< The root node from the parser.
+    EngineDataPtr _engineData;          ///< The engine data with all collected sequences and character classes.
     std::vector<GroupInfo> _groupStack; ///< A stack of group info.
     std::unordered_map<PatternNodeId, Program> _segments; ///< Prepared program segments.
     /// In the first pass, any written program counter is just a relative jump location from this map.
     std::unordered_map<ProgramCounter, RelativeJump> _jumpLocations;
 };
 
-
 }
-
-

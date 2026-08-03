@@ -2,15 +2,12 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include <cstdint>
 #include <limits>
 #include <set>
 #include <vector>
 
-
 namespace erbsland::re::impl {
-
 
 /// A reference to a given group set.
 using CaptureGroupSetReference = uint16_t;
@@ -42,6 +39,4 @@ constexpr auto cNoAtomicGroupMask = 0U;
 /// Special value to mark no atomic group ID.
 constexpr auto cNoAtomicGroupId = std::numeric_limits<AtomicGroupId>::max();
 
-
 }
-

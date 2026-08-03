@@ -2,18 +2,14 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include <erbsland/re/Match.hpp>
-
 
 using namespace erbsland::re;
 
-
 class MockStringMatch : public Match {
 public:
-    MockStringMatch(ConstRegExPtr regEx, CaptureGroupList captureGroupList, const StringView inputStringView)
-        : Match{std::move(regEx), std::move(captureGroupList)}, _inputStringView{inputStringView} {
-    }
+    MockStringMatch(ConstRegExPtr regEx, CaptureGroupList captureGroupList, const StringView inputStringView) :
+        Match{std::move(regEx), std::move(captureGroupList)}, _inputStringView{inputStringView} {}
 
 protected:
     [[nodiscard]] auto getContentForGroup(const CaptureGroup &group) const noexcept -> StringView override {
@@ -28,4 +24,3 @@ protected:
 public:
     StringView _inputStringView;
 };
-

@@ -2,9 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "PatternNode.hpp"
 
-
 namespace erbsland::re::impl {
-
 
 void PatternNode::addChild(const PatternNodePtr &node) {
     node->setParent(shared_from_this());
@@ -17,7 +15,6 @@ void PatternNode::addChild(const PatternNodePtr &node) {
     }
 }
 
-
 void PatternNode::replaceLastChild(const PatternNodePtr &node) {
     if (isSequence()) {
         node->setParent(shared_from_this());
@@ -27,14 +24,12 @@ void PatternNode::replaceLastChild(const PatternNodePtr &node) {
     }
 }
 
-
 void PatternNode::addCharacter(const Char character) {
     ERBSLAND_RE_REQUIRE_DEBUG(isCharacterSequence(), "Cannot append a character to a non-character sequence");
     std::get<node_data::CharacterSequence>(_data).chars.append(character);
 }
 
-
-void PatternNode::traverse(const std::function<void(PatternNode&, int)> &visitor) {
+void PatternNode::traverse(const std::function<void(PatternNode &, int)> &visitor) {
     // Non-recursive pre-order traversal (children left-to-right).
     // Using raw-pointers is safe because the ownership/lifetime is managed by shared_ptr in the tree.
     struct StackItem {
@@ -55,8 +50,7 @@ void PatternNode::traverse(const std::function<void(PatternNode&, int)> &visitor
     }
 }
 
-
-void PatternNode::traverse(const std::function<void(const PatternNode&, int)> &visitor) const {
+void PatternNode::traverse(const std::function<void(const PatternNode &, int)> &visitor) const {
     // Non-recursive pre-order traversal (children left-to-right).
     // Using raw-pointers is safe because the ownership/lifetime is managed by shared_ptr in the tree.
     struct StackItem {
@@ -76,10 +70,8 @@ void PatternNode::traverse(const std::function<void(const PatternNode&, int)> &v
     }
 }
 
-
 void PatternNode::traverse(
-    const std::function<void(PatternNode&, int)> &onEnter,
-    const std::function<void(PatternNode&, int)> &onExit) {
+    const std::function<void(PatternNode &, int)> &onEnter, const std::function<void(PatternNode &, int)> &onExit) {
 
     struct StackItem {
         PatternNode *node;
@@ -108,10 +100,9 @@ void PatternNode::traverse(
     }
 }
 
-
 void PatternNode::traverse(
-    const std::function<void(const PatternNode&, int)> &onEnter,
-    const std::function<void(const PatternNode&, int)> &onExit) const {
+    const std::function<void(const PatternNode &, int)> &onEnter,
+    const std::function<void(const PatternNode &, int)> &onExit) const {
 
     struct StackItem {
         const PatternNode *node;
@@ -140,11 +131,9 @@ void PatternNode::traverse(
     }
 }
 
-
 auto PatternNode::toTestString() const noexcept -> std::string {
     return std::visit([](const auto &data) -> std::string { return data.toTestString(); }, _data);
 }
-
 
 auto PatternNode::toTestTree() const noexcept -> Lines {
     Lines tree;
@@ -154,7 +143,4 @@ auto PatternNode::toTestTree() const noexcept -> Lines {
     return tree;
 }
 
-
 }
-
-

@@ -1,35 +1,22 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
-
 
 using namespace el::re;
 
-
-TESTED_TARGETS(RegEx) TAGS(Api Quantifiers Greedy)
-class RegExGreedyQuestionQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
+TESTED_TARGETS(RegEx)
+TAGS(Api Quantifiers Greedy) class RegExGreedyQuestionQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
-    void compileSingleCharOptional() {
-        WITH_CONTEXT(requireCompile(EL_STR("a?")));
-    }
+    void compileSingleCharOptional() { WITH_CONTEXT(requireCompile(EL_STR("a?"))); }
 
-    void compilePrefixSingleCharOptional() {
-        WITH_CONTEXT(requireCompile(EL_STR("xa?")));
-    }
+    void compilePrefixSingleCharOptional() { WITH_CONTEXT(requireCompile(EL_STR("xa?"))); }
 
-    void compilePrefixSingleCharOptionalPostfix() {
-        WITH_CONTEXT(requireCompile(EL_STR("xa?y")));
-    }
+    void compilePrefixSingleCharOptionalPostfix() { WITH_CONTEXT(requireCompile(EL_STR("xa?y"))); }
 
-    void compilePrefixGroupOptionalPostfix() {
-        WITH_CONTEXT(requireCompile(EL_STR("x(?:ab)?y")));
-    }
+    void compilePrefixGroupOptionalPostfix() { WITH_CONTEXT(requireCompile(EL_STR("x(?:ab)?y"))); }
 
-    void compileNestedGroupsOptional() {
-        WITH_CONTEXT(requireCompile(EL_STR("x(?:a?b?(?:xyz(?:123)?)?)?y")));
-    }
+    void compileNestedGroupsOptional() { WITH_CONTEXT(requireCompile(EL_STR("x(?:a?b?(?:xyz(?:123)?)?)?y"))); }
 
     TESTED_TARGETS(match)
     void testMatch() {

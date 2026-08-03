@@ -2,17 +2,14 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "Char.hpp"
 
-
 #include "UnicodeData.hpp"
 
 #include <cstdint>
 #include <format>
 
-
 namespace erbsland::re::impl {
 
-
-template<typename Buffer, typename CharType>
+template <typename Buffer, typename CharType>
 void appendCharToBuffer(Buffer &buffer, const std::uint32_t unicode) noexcept {
     auto append = [&buffer](const std::uint32_t value) noexcept -> void {
         buffer.push_back(static_cast<CharType>(static_cast<std::uint8_t>(value)));
@@ -23,20 +20,20 @@ void appendCharToBuffer(Buffer &buffer, const std::uint32_t unicode) noexcept {
     }
     if (unicode <= 0x000007FFU) {
         append(((unicode >> 6) & 0b00011111U) | 0b11000000U);
-        append((unicode        & 0b00111111U) | 0b10000000U);
+        append((unicode & 0b00111111U) | 0b10000000U);
         return;
     }
     if (unicode <= 0x0000FFFFU) {
         append(((unicode >> 12) & 0b00001111U) | 0b11100000U);
-        append(((unicode >> 6)  & 0b00111111U) | 0b10000000U);
-        append((unicode         & 0b00111111U) | 0b10000000U);
+        append(((unicode >> 6) & 0b00111111U) | 0b10000000U);
+        append((unicode & 0b00111111U) | 0b10000000U);
         return;
     }
     if (unicode <= 0x0010FFFFU) {
         append(((unicode >> 18) & 0b00000111U) | 0b11110000U);
         append(((unicode >> 12) & 0b00111111U) | 0b10000000U);
-        append(((unicode >> 6)  & 0b00111111U) | 0b10000000U);
-        append((unicode         & 0b00111111U) | 0b10000000U);
+        append(((unicode >> 6) & 0b00111111U) | 0b10000000U);
+        append((unicode & 0b00111111U) | 0b10000000U);
         return;
     }
     // Placeholder for Unicode characters that are out of the valid range.
@@ -45,16 +42,13 @@ void appendCharToBuffer(Buffer &buffer, const std::uint32_t unicode) noexcept {
     append(0xbdU);
 }
 
-
 void Char::appendTo(std::u8string &str) const noexcept {
     appendCharToBuffer<std::u8string, char8_t>(str, _unicode);
 }
 
-
 void Char::appendTo(std::string &str) const noexcept {
     appendCharToBuffer<std::string, char>(str, _unicode);
 }
-
 
 void Char::appendAsHexEscape(std::string &str) const noexcept {
     if (_unicode <= 0xFFFFU) {
@@ -63,7 +57,6 @@ void Char::appendAsHexEscape(std::string &str) const noexcept {
         str += std::format("\\u{{{:X}}}", static_cast<std::uint32_t>(_unicode));
     }
 }
-
 
 void Char::appendToSafeString(std::string &str) const noexcept {
     if (_unicode == U'"' || _unicode == U'\\') {
@@ -75,7 +68,6 @@ void Char::appendToSafeString(std::string &str) const noexcept {
         appendTo(str);
     }
 }
-
 
 void Char::appendCharToRangeString(std::string &str) const noexcept {
     if (_unicode == U'\\') {
@@ -103,7 +95,6 @@ void Char::appendCharToRangeString(std::string &str) const noexcept {
     appendTo(str);
 }
 
-
 auto Char::utf8Size() const noexcept -> std::size_t {
     if (_unicode <= 0x0000007FU) {
         return 1;
@@ -120,7 +111,6 @@ auto Char::utf8Size() const noexcept -> std::size_t {
     return 3; // If the Unicode character isn't value, a 3-byte sequence is returned.
 }
 
-
 auto Char::toLowerCase() const noexcept -> Char {
     if (_unicode >= U'A' && _unicode <= U'Z') {
         return Char{static_cast<char32_t>(_unicode + (U'a' - U'A'))};
@@ -128,14 +118,14 @@ auto Char::toLowerCase() const noexcept -> Char {
     return Char{_unicode};
 }
 
-
 auto Char::toCaseFolded() const noexcept -> Char {
     if (!isValidUnicode()) {
-        return *this; // do not touch Unicode characters out of the valid range.
+        return *this;                           // do not touch Unicode characters out of the valid range.
     }
     if (_unicode >= U'A' && _unicode <= U'Z') { // Fast-track for commonly used [A-Z] range.
         return Char{static_cast<char32_t>(_unicode + (U'a' - U'A'))};
-    } if (_unicode <= 0x7fU) { // Fast track for the rest of the ASCII range.
+    }
+    if (_unicode <= 0x7fU) { // Fast track for the rest of the ASCII range.
         return *this;
     }
     // Still very fast: A ~12-branches binary search.
@@ -147,7 +137,6 @@ auto Char::toCaseFolded() const noexcept -> Char {
     return *this; // Coverage: This return should never happen.
 }
 
-
 auto Char::toSafeString() const noexcept -> std::string {
     std::string result;
     result += '\'';
@@ -156,7 +145,6 @@ auto Char::toSafeString() const noexcept -> std::string {
     return result;
 }
 
-
 auto Char::compare(const Char &other, bool caseInsensitive) const noexcept -> std::strong_ordering {
     if (!caseInsensitive) {
         return _unicode <=> other._unicode;
@@ -164,6 +152,4 @@ auto Char::compare(const Char &other, bool caseInsensitive) const noexcept -> st
     return toCaseFolded() <=> other.toCaseFolded();
 }
 
-
 }
-

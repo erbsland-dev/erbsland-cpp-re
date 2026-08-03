@@ -1,7 +1,7 @@
-# Copyright (c) 2025 Tobias Erbsland - https://erbsland.dev
+# Copyright (c) 2026 Tobias Erbsland - https://erbsland.dev
 # SPDX-License-Identifier: Apache-2.0
 
-cmake_minimum_required(VERSION 3.23)
+cmake_minimum_required(VERSION 3.25)
 
 target_sources(unittest PRIVATE
         DiagnosticsApiTest.cpp
@@ -14,10 +14,10 @@ target_sources(unittest PRIVATE
         RegExAtomicGroupNestedTest.cpp
         RegExAtomicGroupQuantifierTest.cpp
         RegExBase.hpp
-        RegExCRLFTest.cpp
         RegExCaptureGroupTest.cpp
         RegExCharClassBase.hpp
         RegExCharClassTest.cpp
+        RegExCRLFTest.cpp
         RegExEmptyTest.cpp
         RegExFindAllCursorTest.cpp
         RegExGreedyExactQuantifierTest.cpp
@@ -26,21 +26,21 @@ target_sources(unittest PRIVATE
         RegExGreedyQuestionQuantifierTest.cpp
         RegExGreedyRangeQuantifierTest.cpp
         RegExGreedyStarQuantifierTest.cpp
-        RegExPossessiveExactQuantifierTest.cpp
-        RegExPossessiveMinimumQuantifierTest.cpp
-        RegExPossessivePlusQuantifierTest.cpp
-        RegExPossessiveQuestionQuantifierTest.cpp
-        RegExPossessiveRangeQuantifierTest.cpp
-        RegExPossessiveStarQuantifierTest.cpp
         RegExLazyMinimumQuantifierTest.cpp
         RegExLazyPlusQuantifierTest.cpp
         RegExLazyQuestionQuantifierTest.cpp
         RegExLazyRangeQuantifierTest.cpp
         RegExLazyStarQuantifierTest.cpp
         RegExLongCharSequenceTest.cpp
+        RegExPossessiveExactQuantifierTest.cpp
+        RegExPossessiveMinimumQuantifierTest.cpp
+        RegExPossessivePlusQuantifierTest.cpp
+        RegExPossessiveQuestionQuantifierTest.cpp
+        RegExPossessiveRangeQuantifierTest.cpp
+        RegExPossessiveStarQuantifierTest.cpp
         RegExRealWorldTest.cpp
         RegExReplaceAllTest.cpp
-        RegExWordBoundaryTest.cpp
         RegExShortCharSequenceTest.cpp
         RegExUtf16Utf32Test.cpp
+        RegExWordBoundaryTest.cpp
 )

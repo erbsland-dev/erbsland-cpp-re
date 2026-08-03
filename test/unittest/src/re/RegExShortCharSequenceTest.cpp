@@ -1,24 +1,19 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
-
 
 using namespace el::re;
 
-
-TESTED_TARGETS(RegEx) TAGS(Api CharSequences)
-class RegExShortCharSequenceTest final : public UNITTEST_SUBCLASS(RegExBase) {
+TESTED_TARGETS(RegEx)
+TAGS(Api CharSequences) class RegExShortCharSequenceTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
     void compileShortSequence() {
         // short ASCII sequence -> CHAR operations
         WITH_CONTEXT(requireCompile(EL_STR("abc")));
     }
 
-    void compileShortSequenceCaseInsensitive() {
-        WITH_CONTEXT(requireCompile(EL_STR("(?i)abc")));
-    }
+    void compileShortSequenceCaseInsensitive() { WITH_CONTEXT(requireCompile(EL_STR("(?i)abc"))); }
 
     TESTED_TARGETS(match)
     void testMatch() {
@@ -140,17 +135,17 @@ public:
         WITH_CONTEXT(compileShortSequenceCaseInsensitive());
 
         const auto testCases = std::vector<NoCaptureTestCase>{
-                {EL_STR("abc"), 0, EL_STR("abc")},
-                {EL_STR("ABC"), 0, EL_STR("ABC")},
-                {EL_STR("aBc"), 0, EL_STR("aBc")},
-                {EL_STR("abcdef"), 0, EL_STR("abc")},
-                {EL_STR("Abcdef"), 0, EL_STR("Abc")},
-                {EL_STR("aabc"), 1, EL_STR("abc")},
-                {EL_STR("AABC"), 1, EL_STR("ABC")},
-                {EL_STR("ababc"), 2, EL_STR("abc")},
-                {EL_STR("abababcbcabc"), 4, EL_STR("abc")},
-                {EL_STR("😀abc"), 4, EL_STR("abc")},
-            };
+            {EL_STR("abc"), 0, EL_STR("abc")},
+            {EL_STR("ABC"), 0, EL_STR("ABC")},
+            {EL_STR("aBc"), 0, EL_STR("aBc")},
+            {EL_STR("abcdef"), 0, EL_STR("abc")},
+            {EL_STR("Abcdef"), 0, EL_STR("Abc")},
+            {EL_STR("aabc"), 1, EL_STR("abc")},
+            {EL_STR("AABC"), 1, EL_STR("ABC")},
+            {EL_STR("ababc"), 2, EL_STR("abc")},
+            {EL_STR("abababcbcabc"), 4, EL_STR("abc")},
+            {EL_STR("😀abc"), 4, EL_STR("abc")},
+        };
         WITH_CONTEXT(requireFindFirstNoCaptures(testCases));
 
         const auto noMatchCases = std::vector<StringView>{
@@ -248,21 +243,9 @@ public:
             {EL_STR(""), EL_STR("<x>"), EL_STR("")},
             {EL_STR("abc"), EL_STR(""), EL_STR("")},
             {EL_STR("abc"), EL_STR("<x>"), EL_STR("<x>")},
-            {
-                EL_STR("😀abcdefabcababababc😀abc xyz"),
-                EL_STR(""),
-                EL_STR("😀defababab😀 xyz")
-            },
-            {
-                EL_STR("😀abcdefabcababababc😀abc xyz"),
-                EL_STR("<x>"),
-                EL_STR("😀<x>def<x>ababab<x>😀<x> xyz")
-            },
-            {
-                EL_STR("😀abcdefabcababababc😀abc xyz"),
-                EL_STR("<😆→>"),
-                EL_STR("😀<😆→>def<😆→>ababab<😆→>😀<😆→> xyz")
-            },
+            {EL_STR("😀abcdefabcababababc😀abc xyz"), EL_STR(""), EL_STR("😀defababab😀 xyz")},
+            {EL_STR("😀abcdefabcababababc😀abc xyz"), EL_STR("<x>"), EL_STR("😀<x>def<x>ababab<x>😀<x> xyz")},
+            {EL_STR("😀abcdefabcababababc😀abc xyz"), EL_STR("<😆→>"), EL_STR("😀<😆→>def<😆→>ababab<😆→>😀<😆→> xyz")},
         };
         WITH_CONTEXT(requireReplaceAll(testCases));
     }

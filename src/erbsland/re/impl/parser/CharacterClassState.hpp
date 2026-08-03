@@ -2,29 +2,24 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "EscapeSequenceHandler.hpp"
 
 #include <tuple>
 
-
 namespace erbsland::re::impl::parser {
-
 
 /// A state for the character class handler.
 /// Acts as a wrapper around the parser state and adds helper methods for an efficient implementation.
 class CharClassHandlerState {
 public:
     /// Create a new state.
-    explicit CharClassHandlerState(ParserState &state) : _state{state} {
-    }
+    explicit CharClassHandlerState(ParserState &state) : _state{state} {}
 
 public: // the public interface.
     /// Parse a `[...]` class.
     void parse();
     /// Take the result.
-    [[nodiscard]] auto takeResult() &&noexcept
-        -> std::tuple<std::vector<CharRange>, std::vector<Category>, bool> {
+    [[nodiscard]] auto takeResult() && noexcept -> std::tuple<std::vector<CharRange>, std::vector<Category>, bool> {
         return {std::move(_ranges), std::move(_categories), _isNegated};
     };
 
@@ -105,15 +100,12 @@ public: // handler methods
     void processNewLiteral(Char character);
 
 private:
-    ParserState &_state; ///< A reference to the current parser state.
-    std::vector<CharRange> _ranges; ///< The collected ranges.
+    ParserState &_state;               ///< A reference to the current parser state.
+    std::vector<CharRange> _ranges;    ///< The collected ranges.
     std::vector<Category> _categories; ///< The collected categories.
-    bool _isNegated = false; ///< If the whole expression is negated.
-    Char _startLiteral; ///< The current start literal.
-    bool _isRange = false; ///< If there is a range open (`xxx-...`).
+    bool _isNegated = false;           ///< If the whole expression is negated.
+    Char _startLiteral;                ///< The current start literal.
+    bool _isRange = false;             ///< If there is a range open (`xxx-...`).
 };
 
-
 }
-
-

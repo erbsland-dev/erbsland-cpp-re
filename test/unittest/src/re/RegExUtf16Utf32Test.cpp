@@ -1,17 +1,15 @@
 // Copyright (c) 2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "../TestHelper.hpp"
 
 #include <erbsland/re/RegEx.hpp>
 #include <erbsland/unittest/UnitTest.hpp>
 
-
 using namespace el::re;
 
-
-TESTED_TARGETS(RegEx) TAGS(Api Unicode)
+TESTED_TARGETS(RegEx)
+TAGS(Api Unicode)
 class RegExUtf16Utf32Test final : public UNITTEST_SUBCLASS(TestHelper) {
 public:
     void testFullMatchUtf16AndGroups() {

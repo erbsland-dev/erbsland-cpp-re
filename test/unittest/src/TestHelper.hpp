@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "StringHelper.hpp"
 
 #include <erbsland/unittest/all.hpp>
@@ -12,7 +11,6 @@
 #include <ranges>
 #include <string>
 #include <string_view>
-
 
 class TestHelper : public el::UnitTest {
 public:
@@ -26,10 +24,8 @@ public:
     /// a1 < a2, a2 < a3, b1 < b2, b2 < b3
     ///
     /// The test always puts `a` on the left, and `b` on the right side of the operator.
-    template<typename A, typename B>
-    void requireAllOperators(
-        const A &a1, const A &a2, const A &a3,
-        const B &b1, const B &b2, const B &b3) {
+    template <typename A, typename B>
+    void requireAllOperators(const A &a1, const A &a2, const A &a3, const B &b1, const B &b2, const B &b3) {
 
         // Test ==
         REQUIRE(a1 == b1);
@@ -111,7 +107,7 @@ public:
 
     /// Test if the comparison operators correctly work between a sequence of ordered values.
     /// This will test every possible combination between the given values.
-    template<typename T, std::size_t tSize>
+    template <typename T, std::size_t tSize>
     void requireStrictOrder(const std::array<T, tSize> &valuesInOrder) {
         for (std::size_t i = 0; i < tSize; ++i) {
             for (std::size_t j = 0; j < tSize; ++j) {
@@ -132,7 +128,7 @@ public:
         }
     }
 
-    template<typename tText>
+    template <typename tText>
     static auto paddedString(const tText &text, std::size_t width) -> std::string {
         const auto characterCount = el::unittest::ConsoleLine::utf8Length(text);
         if (characterCount >= width) {
@@ -145,9 +141,8 @@ public:
         return result;
     }
 
-    [[nodiscard]] static auto reverseCompareWithQM(
-    const std::string_view &pattern,
-    const std::string_view &str) -> bool {
+    [[nodiscard]] static auto reverseCompareWithQM(const std::string_view &pattern, const std::string_view &str)
+        -> bool {
 
         auto strIt = str.rbegin();
         auto patternIt = pattern.rbegin();
@@ -163,8 +158,7 @@ public:
     }
 
     [[nodiscard]] static auto compareWithQM(
-        const std::string_view &pattern,
-        const std::string_view &str, const bool fullMatch) -> bool {
+        const std::string_view &pattern, const std::string_view &str, const bool fullMatch) -> bool {
 
         auto strIt = str.begin();
         auto patternIt = pattern.begin();
@@ -203,75 +197,78 @@ public:
         return reverseCompareWithQM(suffix, str);
     }
 
-    template<typename tActual, typename tExpected>
-    requires std::ranges::range<tActual> && std::ranges::range<tExpected>
-    void requireLines(
-        const tActual &actual,
-        const tExpected &expected) {
+    template <typename tActual, typename tExpected>
+        requires std::ranges::range<tActual> && std::ranges::range<tExpected>
+    void requireLines(const tActual &actual, const tExpected &expected) {
 
-        runWithContext(SOURCE_LOCATION(), [&] {
-            REQUIRE_EQUAL(actual.size(), expected.size());
-            auto itActual = actual.begin();
-            auto itExpected = expected.begin();
-            for (; itActual != actual.end(); ++itActual, ++itExpected) {
-                REQUIRE(compareWithStar(*itExpected, *itActual));
-            }
-        }, [&]() -> std::string {
-            // display a side-by-side comparison.
-            std::string message;
-            const auto actualWidth = std::max_element(
-                actual.begin(), actual.end(),
-                [](const auto &a, const auto &b) { return a.size() < b.size(); })->size();
-            const auto expectedWidth = std::max_element(
-                expected.begin(), expected.end(),
-                [](const auto &a, const auto &b) { return a.size() < b.size(); })->size();
-            message += std::string{"| "};
-            message += paddedString(std::format("Actual ({})", actual.size()), actualWidth);
-            message += " |     | ";
-            message += paddedString(std::format("Expected ({})", expected.size()), expectedWidth);
-            message += " |\n";
-            message += std::string{"|-"};
-            message += std::string(actualWidth, '-');
-            message += "-|-----|-";
-            message += std::string(expectedWidth, '-');
-            message += "-|\n";
-            auto itActual = actual.begin();
-            auto itExpected = expected.begin();
-            while (itActual != actual.end() || itExpected != expected.end()) {
+        runWithContext(
+            SOURCE_LOCATION(),
+            [&] {
+                REQUIRE_EQUAL(actual.size(), expected.size());
+                auto itActual = actual.begin();
+                auto itExpected = expected.begin();
+                for (; itActual != actual.end(); ++itActual, ++itExpected) {
+                    REQUIRE(compareWithStar(*itExpected, *itActual));
+                }
+            },
+            [&]() -> std::string {
+                // display a side-by-side comparison.
+                std::string message;
+                const auto actualWidth =
+                    std::max_element(actual.begin(), actual.end(), [](const auto &a, const auto &b) {
+                        return a.size() < b.size();
+                    })->size();
+                const auto expectedWidth =
+                    std::max_element(expected.begin(), expected.end(), [](const auto &a, const auto &b) {
+                        return a.size() < b.size();
+                    })->size();
                 message += std::string{"| "};
-                if (itActual != actual.end()) {
-                    message += paddedString(*itActual, actualWidth);
-                } else {
-                    message += paddedString(std::string{}, actualWidth);
-                }
-
-                const auto areEqual =
-                    itActual != actual.end() && itExpected != expected.end() && *itActual == *itExpected;
-                if (areEqual) {
-                    message += " | === | ";
-                } else {
-                    message += " |  X  | ";
-                }
-                if (itExpected != expected.end()) {
-                    message += paddedString(*itExpected, expectedWidth);
-                } else {
-                    message += paddedString(std::string{}, expectedWidth);
-                }
+                message += paddedString(std::format("Actual ({})", actual.size()), actualWidth);
+                message += " |     | ";
+                message += paddedString(std::format("Expected ({})", expected.size()), expectedWidth);
                 message += " |\n";
+                message += std::string{"|-"};
+                message += std::string(actualWidth, '-');
+                message += "-|-----|-";
+                message += std::string(expectedWidth, '-');
+                message += "-|\n";
+                auto itActual = actual.begin();
+                auto itExpected = expected.begin();
+                while (itActual != actual.end() || itExpected != expected.end()) {
+                    message += std::string{"| "};
+                    if (itActual != actual.end()) {
+                        message += paddedString(*itActual, actualWidth);
+                    } else {
+                        message += paddedString(std::string{}, actualWidth);
+                    }
 
-                if (itActual != actual.end()) {
-                    ++itActual;
+                    const auto areEqual =
+                        itActual != actual.end() && itExpected != expected.end() && *itActual == *itExpected;
+                    if (areEqual) {
+                        message += " | === | ";
+                    } else {
+                        message += " |  X  | ";
+                    }
+                    if (itExpected != expected.end()) {
+                        message += paddedString(*itExpected, expectedWidth);
+                    } else {
+                        message += paddedString(std::string{}, expectedWidth);
+                    }
+                    message += " |\n";
+
+                    if (itActual != actual.end()) {
+                        ++itActual;
+                    }
+                    if (itExpected != expected.end()) {
+                        ++itExpected;
+                    }
                 }
-                if (itExpected != expected.end()) {
-                    ++itExpected;
-                }
-            }
-            message += std::string{"|-"};
-            message += std::string(actualWidth, '-');
-            message += "-|-----|-";
-            message += std::string(expectedWidth, '-');
-            message += "-|\n";
-            return message;
-        });
+                message += std::string{"|-"};
+                message += std::string(actualWidth, '-');
+                message += "-|-----|-";
+                message += std::string(expectedWidth, '-');
+                message += "-|\n";
+                return message;
+            });
     }
 };

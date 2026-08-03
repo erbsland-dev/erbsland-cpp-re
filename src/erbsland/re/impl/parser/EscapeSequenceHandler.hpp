@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "AnchorAndSpecialHandler.hpp"
 #include "EscapeSequences.hpp"
 #include "ParserState.hpp"
@@ -10,9 +9,7 @@
 
 #include "../text/NumberBase.hpp"
 
-
 namespace erbsland::re::impl::parser {
-
 
 /// Handle special characters like `\n`.
 inline void handleSpecialCharacter(ParserState &state, const Char character) {
@@ -37,10 +34,7 @@ inline void handleOneCharRange(ParserState &state, const Category category, cons
 
 /// Handle character ranges based on two character categories.
 inline void handleOneCharRange(
-    ParserState &state,
-    const Category category1,
-    const Category category2,
-    const bool isNegated) {
+    ParserState &state, const Category category1, const Category category2, const bool isNegated) {
 
     state.readNext();
     auto newNode = state.createNode(node_data::CharacterCategory{std::vector{{category1, category2}}, isNegated});
@@ -54,24 +48,20 @@ inline void handleUnicodeCharClass(ParserState &state, bool /*isNegatedIgnored*/
     state.addNode(handleQuantifier(state, newNode));
 }
 
-
 /// Handle octal character
 inline void handleOctalChar(ParserState &state) {
     addRegularChar(state, readOctalChar(state));
 }
-
 
 /// Handle hexadecimal character
 inline void handleHexadecimalChar(ParserState &state) {
     addRegularChar(state, readHexadecimalChar(state));
 }
 
-
 /// Handle unicode character.
 inline void handleUnicodeChar(ParserState &state) {
     addRegularChar(state, readUnicodeChar(state));
 }
-
 
 inline void handleDigit(ParserState &state, const bool isNegated) {
     if (state.currentFlags().isSet(GroupFlag::Ascii)) {
@@ -81,7 +71,6 @@ inline void handleDigit(ParserState &state, const bool isNegated) {
     }
 }
 
-
 inline void handleWord(ParserState &state, const bool isNegated) {
     if (state.currentFlags().isSet(GroupFlag::Ascii)) {
         handleOneCharRange(state, Category::WordAscii, isNegated);
@@ -89,7 +78,6 @@ inline void handleWord(ParserState &state, const bool isNegated) {
         handleOneCharRange(state, Category::WordUnicode, isNegated);
     }
 }
-
 
 inline void handleSpace(ParserState &state, const bool isNegated) {
     if (state.currentFlags().isSet(GroupFlag::Ascii)) {
@@ -107,7 +95,6 @@ inline void handleSpace(ParserState &state, const bool isNegated) {
     }
 }
 
-
 inline void handleHorizontalWhiteSpace(ParserState &state, const bool isNegated) {
     if (!state.hasFeature(Feature::EscapeHorizontalSpace)) {
         state.throwParsingError("Horizontal whitespace is not supported");
@@ -118,7 +105,6 @@ inline void handleHorizontalWhiteSpace(ParserState &state, const bool isNegated)
         handleOneCharRange(state, Category::HorizontalSpaceUnicode, isNegated);
     }
 }
-
 
 inline void handleVerticalWhiteSpace(ParserState &state, const bool isNegated) {
     if (!state.hasFeature(Feature::EscapeVerticalSpace)) {
@@ -131,7 +117,6 @@ inline void handleVerticalWhiteSpace(ParserState &state, const bool isNegated) {
     }
 }
 
-
 inline void handleNotNewline(ParserState &state) {
     state.readNext();
     auto charClass = CharClass{std::vector{CharRange{U'\n'}}};
@@ -139,7 +124,6 @@ inline void handleNotNewline(ParserState &state) {
     auto newNode = state.createNode(node_data::CharacterClass{charClass, true});
     state.addNode(handleQuantifier(state, newNode));
 }
-
 
 inline void handleWordBoundary(ParserState &state, const bool isNegated) {
     if (isNegated) {
@@ -157,11 +141,9 @@ inline void handleWordBoundary(ParserState &state, const bool isNegated) {
     }
 }
 
-
 inline void handlePcreControlCharacter(ParserState &state) {
     addRegularChar(state, readPcreControlCharacter(state));
 }
-
 
 inline void handleLiteralBlock(ParserState &state) {
     if (!state.hasFeature(Feature::QuotedLiterals)) {
@@ -185,7 +167,6 @@ inline void handleLiteralBlock(ParserState &state) {
     state.throwParsingError("Unterminated literal '\\Q...\\E' block");
 }
 
-
 /// Handle all escape sequences after an initial backslash.
 /// For regular escaped characters, delegate to `handleRegularChar()`.
 ///
@@ -197,6 +178,7 @@ inline void handleEscapeSequence(ParserState &state) {
     if (state.isAtEnd()) {
         state.throwParsingError("Unexpected end of the pattern after backslash");
     }
+    // clang-format off
     switch (state.currentChar().raw()) {
     // Handle escaped character that will be used as they are.
     case U'.': case U'\\': case U'^': case U'$': case U'|': case U'{': case U'}': case U'(': case U')':
@@ -254,8 +236,7 @@ inline void handleEscapeSequence(ParserState &state) {
     default:
         state.throwParsingError("Unknown escape sequence");
     }
+    // clang-format on
 }
-
-
 
 }

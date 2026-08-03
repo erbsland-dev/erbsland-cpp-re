@@ -1,35 +1,22 @@
 // Copyright (c) 2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
-
 
 using namespace el::re;
 
-
-TESTED_TARGETS(RegEx) TAGS(Api Quantifiers Greedy)
-class RegExGreedyExactQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
+TESTED_TARGETS(RegEx)
+TAGS(Api Quantifiers Greedy) class RegExGreedyExactQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
-    void compileSingleCharExact() {
-        WITH_CONTEXT(requireCompile(EL_STR("a{3}")));
-    }
+    void compileSingleCharExact() { WITH_CONTEXT(requireCompile(EL_STR("a{3}"))); }
 
-    void compilePrefixSingleCharExact() {
-        WITH_CONTEXT(requireCompile(EL_STR("xa{2}")));
-    }
+    void compilePrefixSingleCharExact() { WITH_CONTEXT(requireCompile(EL_STR("xa{2}"))); }
 
-    void compilePrefixSingleCharExactPostfix() {
-        WITH_CONTEXT(requireCompile(EL_STR("xa{2}y")));
-    }
+    void compilePrefixSingleCharExactPostfix() { WITH_CONTEXT(requireCompile(EL_STR("xa{2}y"))); }
 
-    void compilePrefixGroupExactPostfix() {
-        WITH_CONTEXT(requireCompile(EL_STR("x(?:xxx){2}y")));
-    }
+    void compilePrefixGroupExactPostfix() { WITH_CONTEXT(requireCompile(EL_STR("x(?:xxx){2}y"))); }
 
-    void compileNestedGroupsExact() {
-        WITH_CONTEXT(requireCompile(EL_STR("x(?:a{2}b{2}(?:xyz){2}){2}y")));
-    }
+    void compileNestedGroupsExact() { WITH_CONTEXT(requireCompile(EL_STR("x(?:a{2}b{2}(?:xyz){2}){2}y"))); }
 
     TESTED_TARGETS(match)
     void testMatch() {

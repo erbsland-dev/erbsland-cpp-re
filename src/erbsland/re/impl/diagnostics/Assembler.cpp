@@ -2,18 +2,14 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "Assembler.hpp"
 
-
 #include "AssemblerTokenizer.hpp"
 
 #include "../engine/EngineData.hpp"
 
-
 namespace erbsland::re::impl {
-
 
 Assembler::Assembler() : _data{std::make_shared<EngineData>()}, _writer{_data->program, _programCounter} {
 }
-
 
 auto Assembler::compile(const LinesView &lines) -> EngineDataPtr {
     _lineNumber = 1;
@@ -26,7 +22,6 @@ auto Assembler::compile(const LinesView &lines) -> EngineDataPtr {
     return _data;
 }
 
-
 void Assembler::patchLabelOffsets() {
     for (const auto &patch : _patches) {
         if (!_labels.contains(patch.label)) {
@@ -36,23 +31,25 @@ void Assembler::patchLabelOffsets() {
         const auto labelTarget = _labels.at(patch.label);
         if (labelTarget.section != patch.section) {
             _lineNumber = patch.sourceLine;
-            throwAssemblerError(std::format(
-                "Label '{}' points to a '{}' section. The operation requires a '{}' location",
-                patch.label,
-                labelTarget.section,
-                patch.section));
+            throwAssemblerError(
+                std::format(
+                    "Label '{}' points to a '{}' section. The operation requires a '{}' location",
+                    patch.label,
+                    labelTarget.section,
+                    patch.section));
         }
         _writer.setProgramCounter(patch.operationPosition);
         _writer.patchOffset(static_cast<ProgramCounter>(labelTarget.offset), patch.argumentIndex);
     }
 }
 
-
 void Assembler::processLine(const std::string_view line) {
     _currentLabel.clear();
     _modifiers.clear();
     tokenizeLine(line);
-    if (!hasCurrentToken()) { return; }
+    if (!hasCurrentToken()) {
+        return;
+    }
     if (currentToken().isLabel()) {
         _currentLabel = currentToken().getText();
         _labelOffsets.programCounter = _programCounter;
@@ -62,7 +59,9 @@ void Assembler::processLine(const std::string_view line) {
         _labelOffsets.charClassIndex = static_cast<CharClassIndex>(_data->charClassData.size());
         nextToken();
     }
-    if (!hasCurrentToken()) { return; }
+    if (!hasCurrentToken()) {
+        return;
+    }
     while (currentToken().isModifier()) {
         const auto modifier = currentToken().getModifier();
         if (_currentSection != DataSection::Program) {
@@ -71,9 +70,7 @@ void Assembler::processLine(const std::string_view line) {
                 currentToken().column());
         }
         if (_modifiers.contains(modifier)) {
-            throwAssemblerError(
-                std::format("Modifier '{}' is already defined", modifier),
-                currentToken().column());
+            throwAssemblerError(std::format("Modifier '{}' is already defined", modifier), currentToken().column());
         }
         _modifiers.insert(modifier);
         nextToken();
@@ -87,9 +84,7 @@ void Assembler::processLine(const std::string_view line) {
         if (_currentSection == DataSection::Program) {
             processOperationLine();
         } else {
-            throwAssemblerError(
-                "Program operation outside program section",
-                currentToken().column());
+            throwAssemblerError("Program operation outside program section", currentToken().column());
         }
     } else {
         throwAssemblerError("Unexpected token", currentToken().column());
@@ -99,35 +94,29 @@ void Assembler::processLine(const std::string_view line) {
     }
 }
 
-
 void Assembler::tokenizeLine(const std::string_view line) {
     try {
         _tokens = AssemblerTokenizer{line}.tokens();
         _tokenIndex = 0;
     } catch (const Error &error) {
-        throw Error{ // add the line number to the error message.
+        throw Error{
+            // add the line number to the error message.
             error.category(),
             error.message(),
-            {.line = _lineNumber, .column = error.column()}
-        };
+            {.line = _lineNumber, .column = error.column()}};
     }
 }
-
 
 auto Assembler::hasCurrentToken() const noexcept -> bool {
     return _tokenIndex < _tokens.size();
 }
 
-
 auto Assembler::currentToken() const noexcept -> const AssemblerToken & {
     return _tokens[_tokenIndex];
 }
-
 
 void Assembler::nextToken() noexcept {
     _tokenIndex += 1;
 }
 
-
 }
-

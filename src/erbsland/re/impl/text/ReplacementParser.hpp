@@ -2,17 +2,14 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "Replacement.hpp"
 
 #include "../Definitions.hpp"
-#include "../../CaptureGroup.hpp"
-
 #include "../engine/CaptureGroupNames.hpp"
 
+#include "../../CaptureGroup.hpp"
 
 namespace erbsland::re::impl {
-
 
 /// A parser for replacement text.
 ///
@@ -47,19 +44,16 @@ private:
     [[noreturn]] void throwError(std::string_view message) const;
 
 private:
-    Replacement _replacement; ///< The replacement that is being built.
-    StringView _text; ///< The text that is parsed.
+    Replacement _replacement;                              ///< The replacement that is being built.
+    StringView _text;                                      ///< The text that is parsed.
 
-    std::size_t _index = 0; ///< The current code-point index in the text.
-    std::size_t _position = 0; ///< The byte position in the text.
-    Char _currentChar; ///< The current character.
+    std::size_t _index = 0;                                ///< The current code-point index in the text.
+    std::size_t _position = 0;                             ///< The byte position in the text.
+    Char _currentChar;                                     ///< The current character.
 
     CaseFoldedMap<StringView, CaptureGroupIndex> _nameMap; ///< A map of group names to indices.
 
-    String _staticText; ///< Collected static text.
+    String _staticText;                                    ///< Collected static text.
 };
 
-
 }
-
-

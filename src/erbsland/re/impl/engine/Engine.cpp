@@ -2,32 +2,26 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "Engine.hpp"
 
-
 #include "EngineDebug.hpp"
 #include "EngineState.hpp"
 
 #include <ranges>
 
-
 namespace erbsland::re::impl {
-
 
 auto Engine::match(EngineState &state) const -> EngineHasMatch {
     return run(state);
 }
-
 
 auto Engine::fullMatch(EngineState &state) const -> EngineHasMatch {
     state.setFlag(EngineFlag::FullMatch);
     return run(state);
 }
 
-
 auto Engine::findFirst(EngineState &state) const -> EngineHasMatch {
     state.setFlag(EngineFlag::FindFirst);
     return run(state);
 }
-
 
 auto Engine::run(EngineState &state) const -> EngineHasMatch {
     ERBSLAND_RE_ENGINE_DEBUG_REC_STATE(EDMType::Run, "Engine::run()", state);
@@ -47,7 +41,6 @@ auto Engine::run(EngineState &state) const -> EngineHasMatch {
 
     return mainLoop(state);
 }
-
 
 auto Engine::mainLoop(EngineState &state) const -> EngineHasMatch {
     // Loop until we:
@@ -73,6 +66,7 @@ auto Engine::mainLoop(EngineState &state) const -> EngineHasMatch {
             // All threads must be on a character operation.
             auto operation = _programDecoder.peekOperation(thread.programCounter);
             EngineResult operationResult;
+            // clang-format off
             switch (operation.raw()) {
             case Operation::Char: operationResult = handleChar(state, thread, false, false); break;
             case Operation::CiChar: operationResult = handleChar(state, thread, true, false); break;
@@ -90,6 +84,8 @@ auto Engine::mainLoop(EngineState &state) const -> EngineHasMatch {
             default:
                 throwError("Unexpected operation. Expected a character operation.");
             }
+            // clang-format on
+
             if (operationResult == EngineResult::Continue) {
                 if (prepareNext(state, thread, threadIndex) == EngineHasMatch::Yes) {
                     // if we have a MATCH or SUCCESS, stop all threads with lower priority.
@@ -115,11 +111,8 @@ auto Engine::mainLoop(EngineState &state) const -> EngineHasMatch {
     return state.hasMatch() ? EngineHasMatch::Yes : EngineHasMatch::No;
 }
 
-
-auto Engine::prepareNext(
-    EngineState &state,
-    const EngineThread &thread,
-    const std::size_t threadIndex) const -> EngineHasMatch {
+auto Engine::prepareNext(EngineState &state, const EngineThread &thread, const std::size_t threadIndex) const
+    -> EngineHasMatch {
 
     state.work.initWorkList(thread);
     const auto programSize = _data->program.size();
@@ -150,6 +143,4 @@ auto Engine::prepareNext(
     return hasMatch;
 }
 
-
 }
-

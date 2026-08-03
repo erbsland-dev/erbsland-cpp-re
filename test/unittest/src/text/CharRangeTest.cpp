@@ -1,20 +1,18 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "../StringHelper.hpp"
 #include "../TestHelper.hpp"
 
 #include <erbsland/re/impl/text/CharRange.hpp>
 #include <erbsland/unittest/UnitTest.hpp>
 
-
 using namespace el::re;
-using impl::CharRange;
 using impl::Char;
+using impl::CharRange;
 
-
-TESTED_TARGETS(CharRange) TAGS(Text)
+TESTED_TARGETS(CharRange)
+TAGS(Text)
 class CharRangeTest final : public UNITTEST_SUBCLASS(TestHelper) {
 public:
     CharRange charRange;
@@ -43,7 +41,7 @@ public:
         CharRange a{U'a', U'z'};
         CharRange b{a}; // copy ctor
         REQUIRE(a == b);
-        CharRange c; // assignment
+        CharRange c;    // assignment
         c = a;
         REQUIRE(a == c);
     }
@@ -70,16 +68,16 @@ public:
     void testMatchesBoundariesAndOutside() {
         charRange = CharRange{Char{U'a'}, Char{U'z'}};
         REQUIRE_FALSE(charRange.matches(Char{U'A'})); // below
-        REQUIRE(charRange.matches(Char{U'a'})); // first
-        REQUIRE(charRange.matches(Char{U'm'})); // inside
-        REQUIRE(charRange.matches(Char{U'z'})); // last
-        REQUIRE_FALSE(charRange.matches(Char{U'{' })); // above ('z'+1)
+        REQUIRE(charRange.matches(Char{U'a'}));       // first
+        REQUIRE(charRange.matches(Char{U'm'}));       // inside
+        REQUIRE(charRange.matches(Char{U'z'}));       // last
+        REQUIRE_FALSE(charRange.matches(Char{U'{'})); // above ('z'+1)
 
         // reversed construction still matches correctly
         charRange = CharRange{Char{U'z'}, Char{U'a'}};
         REQUIRE(charRange.matches(Char{U'a'}));
         REQUIRE(charRange.matches(Char{U'z'}));
-        REQUIRE_FALSE(charRange.matches(Char{U'{' }));
+        REQUIRE_FALSE(charRange.matches(Char{U'{'}));
     }
 
     void testToStringSingleCharactersAndEscapes() {

@@ -1,35 +1,50 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "ParserBase.hpp"
 
-
-TESTED_TARGETS(Parser) TAGS(Parsing)
+TESTED_TARGETS(Parser)
+TAGS(Parsing)
 class ParserPosixCharacterClassTest final : public UNITTEST_SUBCLASS(ParserBase) {
 public:
     void testAllNamesUnicode() {
         // All supported names in Unicode mode (default). We do not validate exact set definitions.
         // We only assert that a character class/category node is created and parsing succeeds.
         const std::vector<String> patterns = {
-            EL_STR("[[:alnum:]]"), EL_STR("[[:alpha:]]"), EL_STR("[[:ascii:]]"), EL_STR("[[:blank:]]"),
-            EL_STR("[[:cntrl:]]"), EL_STR("[[:digit:]]"), EL_STR("[[:graph:]]"), EL_STR("[[:lower:]]"),
-            EL_STR("[[:print:]]"), EL_STR("[[:punct:]]"), EL_STR("[[:space:]]"), EL_STR("[[:upper:]]"),
-            EL_STR("[[:word:]]"), EL_STR("[[:xdigit:]]"),
+            EL_STR("[[:alnum:]]"),
+            EL_STR("[[:alpha:]]"),
+            EL_STR("[[:ascii:]]"),
+            EL_STR("[[:blank:]]"),
+            EL_STR("[[:cntrl:]]"),
+            EL_STR("[[:digit:]]"),
+            EL_STR("[[:graph:]]"),
+            EL_STR("[[:lower:]]"),
+            EL_STR("[[:print:]]"),
+            EL_STR("[[:punct:]]"),
+            EL_STR("[[:space:]]"),
+            EL_STR("[[:upper:]]"),
+            EL_STR("[[:word:]]"),
+            EL_STR("[[:xdigit:]]"),
         };
 
         for (const auto &pat : patterns) {
-            runWithContext(SOURCE_LOCATION(), [&]() -> void {
-                parseAndTest(pat, {
-                    "Group(size=?)",
-                    "  Sequence(*",
-                }, {
-                    "    CharacterClass(*",
-                    "    CharacterCategory(*",
+            runWithContext(
+                SOURCE_LOCATION(),
+                [&]() -> void {
+                    parseAndTest(
+                        pat,
+                        {
+                            "Group(size=?)",
+                            "  Sequence(*",
+                        },
+                        {
+                            "    CharacterClass(*",
+                            "    CharacterCategory(*",
+                        });
+                },
+                [&]() -> std::string {
+                    return std::format("Failed at pattern \"{}\"", U8Decoder{pat}.toSafeString());
                 });
-            }, [&]() -> std::string {
-                return std::format("Failed at pattern \"{}\"", U8Decoder{pat}.toSafeString());
-            });
         }
     }
 
@@ -37,23 +52,41 @@ public:
         // Same patterns, but in ASCII mode. Ensure they still parse to a range/category node.
         const GroupFlags ascii{GroupFlag::Ascii};
         const std::vector<String> patterns = {
-            EL_STR("[[:alnum:]]"), EL_STR("[[:alpha:]]"), EL_STR("[[:ascii:]]"), EL_STR("[[:blank:]]"),
-            EL_STR("[[:cntrl:]]"), EL_STR("[[:digit:]]"), EL_STR("[[:graph:]]"), EL_STR("[[:lower:]]"),
-            EL_STR("[[:print:]]"), EL_STR("[[:punct:]]"), EL_STR("[[:space:]]"), EL_STR("[[:upper:]]"),
-            EL_STR("[[:word:]]"), EL_STR("[[:xdigit:]]"),
+            EL_STR("[[:alnum:]]"),
+            EL_STR("[[:alpha:]]"),
+            EL_STR("[[:ascii:]]"),
+            EL_STR("[[:blank:]]"),
+            EL_STR("[[:cntrl:]]"),
+            EL_STR("[[:digit:]]"),
+            EL_STR("[[:graph:]]"),
+            EL_STR("[[:lower:]]"),
+            EL_STR("[[:print:]]"),
+            EL_STR("[[:punct:]]"),
+            EL_STR("[[:space:]]"),
+            EL_STR("[[:upper:]]"),
+            EL_STR("[[:word:]]"),
+            EL_STR("[[:xdigit:]]"),
         };
         for (const auto &pat : patterns) {
-            runWithContext(SOURCE_LOCATION(), [&]() -> void {
-                parseAndTest(pat, {
-                    "Group(size=1,flags=a)",
-                    "  Sequence(*",
-                }, {
-                    "    CharacterClass(*",
-                    "    CharacterCategory(*",
-                }, {}, ascii);
-            }, [&]() -> std::string {
-                return std::format("Failed at pattern \"{}\"", U8Decoder{pat}.toSafeString());
-            });
+            runWithContext(
+                SOURCE_LOCATION(),
+                [&]() -> void {
+                    parseAndTest(
+                        pat,
+                        {
+                            "Group(size=1,flags=a)",
+                            "  Sequence(*",
+                        },
+                        {
+                            "    CharacterClass(*",
+                            "    CharacterCategory(*",
+                        },
+                        {},
+                        ascii);
+                },
+                [&]() -> std::string {
+                    return std::format("Failed at pattern \"{}\"", U8Decoder{pat}.toSafeString());
+                });
         }
     }
 
@@ -68,8 +101,7 @@ public:
             {
                 "    CharacterClass(*",
                 "    CharacterCategory(*",
-            }
-        );
+            });
 
         // More unions
         parseAndTest(
@@ -81,8 +113,7 @@ public:
             {
                 "    CharacterClass(*",
                 "    CharacterCategory(*",
-            }
-        );
+            });
     }
 
     void testEmbeddedSequenceEndDetection() {
@@ -99,8 +130,7 @@ public:
             },
             {
                 "    CharacterSequence(\"x\")",
-            }
-        );
+            });
 
         // And a prefix literal followed by POSIX class
         parseAndTest(
@@ -113,8 +143,7 @@ public:
             {
                 "    CharacterClass(*",
                 "    CharacterCategory(*",
-            }
-        );
+            });
     }
 
     void testBranches_CategoryOnly_RangeOnly_Combined_Negated() {
@@ -128,8 +157,7 @@ public:
             {
                 "    CharacterCategory(*",
                 "    CharacterClass(*",
-            }
-        );
+            });
         // Range-only (ASCII): [:alpha:] under ASCII -> ranges
         parseAndTest(
             EL_STR("[[:alpha:]]"),
@@ -141,8 +169,7 @@ public:
                 "    CharacterClass(*",
             },
             {},
-            GroupFlags{GroupFlag::Ascii}
-        );
+            GroupFlags{GroupFlag::Ascii});
         // Combined (Unicode blank adds ranges + Zs category)
         parseAndTest(
             EL_STR("[[:blank:]]"),
@@ -153,8 +180,7 @@ public:
             {
                 "    CharacterClass(*",
                 "    CharacterCategory(*",
-            }
-        );
+            });
         // Explicit checks for current representation
         parseAndTest(
             EL_STR("[[:graph:]]"),
@@ -162,16 +188,14 @@ public:
                 "Group(size=1)",
                 "  Sequence(size=1)",
                 "    CharacterCategory((Letter|Mark|Number|Punctuation|Symbol))",
-            }
-        );
+            });
         parseAndTest(
             EL_STR("[[:print:]]"),
             {
                 "Group(size=1)",
                 "  Sequence(size=1)",
                 "    CharacterCategory((Letter|Mark|Number|Punctuation|Symbol|Separator))",
-            }
-        );
+            });
     }
 
     void testErrors() {

@@ -1,11 +1,10 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "EngineBase.hpp"
 
-
-TESTED_TARGETS(Engine) TAGS(Matching)
+TESTED_TARGETS(Engine)
+TAGS(Matching)
 class EngineFindFirstTest final : public UNITTEST_SUBCLASS(EngineBase) {
 public:
     void testFindChars() {
@@ -191,7 +190,4 @@ public:
         longTextNotMatch += EL_STR("c");
         WITH_CONTEXT(requireNoFindFirst(longTextNotMatch));
     }
-
 };
-
-

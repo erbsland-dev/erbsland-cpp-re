@@ -1,20 +1,17 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "../engine/MockStringMatch.hpp"
-
 #include "../StringHelper.hpp"
 
 #include <erbsland/unittest/UnitTest.hpp>
 
 #include <stdexcept>
 
-
 using namespace el::re;
 
-
-TESTED_TARGETS(Match) TAGS(Api Captures)
+TESTED_TARGETS(Match)
+TAGS(Api Captures)
 class MatchTest final : public el::UnitTest {
 public:
     void testGroupCountAndHasGroupIndex() {

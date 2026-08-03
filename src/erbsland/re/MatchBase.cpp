@@ -2,17 +2,13 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "MatchBase.hpp"
 
-
 #include <utility>
 
-
 namespace erbsland::re {
-
 
 auto MatchBase::begin() const -> InputPosition {
     return begin(0);
 }
-
 
 auto MatchBase::begin(const std::size_t groupIndex) const -> InputPosition {
     if (!hasGroupIndex(groupIndex)) {
@@ -21,16 +17,13 @@ auto MatchBase::begin(const std::size_t groupIndex) const -> InputPosition {
     return _groups[groupIndex].begin();
 }
 
-
 auto MatchBase::begin(const StringView groupName) const -> InputPosition {
     return begin(getGroupIndex(groupName));
 }
 
-
 auto MatchBase::end() const -> InputPosition {
     return end(0);
 }
-
 
 auto MatchBase::end(const std::size_t groupIndex) const -> InputPosition {
     if (!hasGroupIndex(groupIndex)) {
@@ -39,16 +32,13 @@ auto MatchBase::end(const std::size_t groupIndex) const -> InputPosition {
     return _groups[groupIndex].end();
 }
 
-
 auto MatchBase::end(const StringView groupName) const -> InputPosition {
     return end(getGroupIndex(groupName));
 }
 
-
 auto MatchBase::range() const -> CaptureRange {
     return range(0);
 }
-
 
 auto MatchBase::range(const std::size_t groupIndex) const -> CaptureRange {
     if (!hasGroupIndex(groupIndex)) {
@@ -57,16 +47,13 @@ auto MatchBase::range(const std::size_t groupIndex) const -> CaptureRange {
     return _groups[groupIndex].range();
 }
 
-
 auto MatchBase::range(const StringView groupName) const -> CaptureRange {
     return range(getGroupIndex(groupName));
 }
 
-
 auto MatchBase::group() const -> const CaptureGroup & {
     return group(0);
 }
-
 
 auto MatchBase::group(const std::size_t groupIndex) const -> const CaptureGroup & {
     if (!hasGroupIndex(groupIndex)) {
@@ -75,28 +62,23 @@ auto MatchBase::group(const std::size_t groupIndex) const -> const CaptureGroup 
     return _groups[groupIndex];
 }
 
-
 auto MatchBase::group(const StringView groupName) const -> const CaptureGroup & {
     return group(getGroupIndex(groupName));
 }
-
 
 auto MatchBase::groupCount() const noexcept -> std::size_t {
     return _groups.size();
 }
 
-
 auto MatchBase::hasGroupIndex(const std::size_t groupIndex) const noexcept -> bool {
     return groupIndex < _groups.size();
 }
-
 
 auto MatchBase::hasGroupName(const StringView groupName) const noexcept -> bool {
     buildGroupNameToGroupIndexMap();
     const auto &foundIt = _nameToGroupIndexMap->find(groupName);
     return foundIt != _nameToGroupIndexMap->end();
 }
-
 
 auto MatchBase::getGroupIndex(const StringView groupName) const -> std::size_t {
     buildGroupNameToGroupIndexMap();
@@ -106,7 +88,6 @@ auto MatchBase::getGroupIndex(const StringView groupName) const -> std::size_t {
     }
     return foundIt->second;
 }
-
 
 void MatchBase::buildGroupNameToGroupIndexMap() const noexcept {
     std::call_once(_groupNameToGroupIndexMapInitFlag, [this]() -> void {
@@ -122,12 +103,8 @@ void MatchBase::buildGroupNameToGroupIndexMap() const noexcept {
     });
 }
 
-
-MatchBase::MatchBase(ConstRegExPtr regEx, std::vector<CaptureGroup> groups) noexcept
-    : _regEx{std::move(regEx)}, _groups{std::move(groups)} {
+MatchBase::MatchBase(ConstRegExPtr regEx, std::vector<CaptureGroup> groups) noexcept :
+    _regEx{std::move(regEx)}, _groups{std::move(groups)} {
 }
 
-
 }
-
-

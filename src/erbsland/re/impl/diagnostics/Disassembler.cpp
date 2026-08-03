@@ -2,20 +2,16 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "Disassembler.hpp"
 
-
 #include "GenericProgramReader.hpp"
 #include "OperationData.hpp"
 
 #include <format>
 
-
 namespace erbsland::re::impl {
-
 
 void Disassembler::setLabel(const LabelTarget target, std::string label) {
     _labels[target] = std::move(label);
 }
-
 
 auto Disassembler::disassemble() -> Lines {
     if (_data == nullptr) {
@@ -28,13 +24,11 @@ auto Disassembler::disassemble() -> Lines {
     return _lines;
 }
 
-
 auto Disassembler::disassembleSequence() -> Lines {
     _lines.clear();
     writeSequence();
     return _lines;
 }
-
 
 auto Disassembler::disassembleClasses() -> Lines {
     _lines.clear();
@@ -42,13 +36,11 @@ auto Disassembler::disassembleClasses() -> Lines {
     return _lines;
 }
 
-
 auto Disassembler::disassembleProgram() -> Lines {
     _lines.clear();
     writeProgram();
     return _lines;
 }
-
 
 void Disassembler::writeSequence() {
     if (_data == nullptr || _data->sequenceData.empty()) {
@@ -81,7 +73,8 @@ void Disassembler::writeSequence() {
         groupedSequence.clear();
     };
     for (const auto &character : _data->sequenceData) {
-        if ((referencedSequenceIndexes.contains(sequenceIndex) || !character.isSafeUnicode()) && !groupedSequence.empty()) {
+        if ((referencedSequenceIndexes.contains(sequenceIndex) || !character.isSafeUnicode()) &&
+            !groupedSequence.empty()) {
             writeGroup();
         }
         if (!character.isSafeUnicode()) {
@@ -103,7 +96,6 @@ void Disassembler::writeSequence() {
     }
 }
 
-
 void Disassembler::writeClasses() {
     if (_data == nullptr || _data->charClassData.empty()) {
         return;
@@ -116,26 +108,15 @@ void Disassembler::writeClasses() {
         if (comment.size() > 40) {
             comment = comment.substr(0, 37) + "...";
         }
-        writeLineLayout(
-            createTarget(LabelTarget{DataSection::Class, index}),
-            {},
-            ".class",
-            comment);
+        writeLineLayout(createTarget(LabelTarget{DataSection::Class, index}), {}, ".class", comment);
         for (const auto &range : classData.ranges()) {
             auto dataStr = std::format(
-                ".data ${:06X}-${:06X}",
-                 static_cast<uint32_t>(range.first()),
-                 static_cast<uint32_t>(range.last()));
-            writeLineLayout(
-                createTarget(LabelTarget{DataSection::Class, index}),
-                {},
-                dataStr,
-                {});
+                ".data ${:06X}-${:06X}", static_cast<uint32_t>(range.first()), static_cast<uint32_t>(range.last()));
+            writeLineLayout(createTarget(LabelTarget{DataSection::Class, index}), {}, dataStr, {});
         }
         ++index;
     }
 }
-
 
 void Disassembler::writeProgram() {
     if (_data == nullptr) {
@@ -183,7 +164,6 @@ void Disassembler::writeProgram() {
     }
 }
 
-
 void Disassembler::writeTitle(std::string_view title) {
     if (_flags.isSet(DisassemblerFlag::TestOutput)) {
         return;
@@ -192,35 +172,19 @@ void Disassembler::writeTitle(std::string_view title) {
     _lines.emplace_back(std::format("; {}", std::string(76, '=')));
 }
 
-
 void Disassembler::writeLineLayout(
-    std::string_view location,
-    std::string_view code,
-    std::string_view operation,
-    std::string_view comment) {
+    std::string_view location, std::string_view code, std::string_view operation, std::string_view comment) {
 
     if (_flags.isSet(DisassemblerFlag::TestOutput)) {
         _lines.emplace_back(std::format("{} {}", location, operation));
         return;
     }
     if (comment.empty()) {
-        _lines.emplace_back(std::format(
-            "{:<17} {:<21} {:<}",
-            location,
-            code,
-            operation
-        ));
+        _lines.emplace_back(std::format("{:<17} {:<21} {:<}", location, code, operation));
         return;
     }
-    _lines.emplace_back(std::format(
-        "{:<17} {:<21} {:<19} {:<}",
-        location,
-        code,
-        operation,
-        comment
-    ));
+    _lines.emplace_back(std::format("{:<17} {:<21} {:<19} {:<}", location, code, operation, comment));
 }
-
 
 auto Disassembler::createTarget(LabelTarget target) const -> std::string {
     if (_flags.isCleared(DisassemblerFlag::TestOutput) && _labels.contains(target)) {
@@ -229,7 +193,6 @@ auto Disassembler::createTarget(LabelTarget target) const -> std::string {
     return std::format("${:04X}:", target.offset);
 }
 
-
 auto Disassembler::createLabel(LabelTarget target) const -> std::string {
     if (_flags.isCleared(DisassemblerFlag::TestOutput) && _labels.contains(target)) {
         return '%' + _labels.at(target);
@@ -237,30 +200,27 @@ auto Disassembler::createLabel(LabelTarget target) const -> std::string {
     return std::format("${:04X}", target.offset);
 }
 
-
-auto Disassembler::formatArgument(
-    Operation operation,
-    ArgumentKind argumentKind,
-    ArgumentValue value) const -> std::string {
+auto Disassembler::formatArgument(Operation operation, ArgumentKind argumentKind, ArgumentValue value) const
+    -> std::string {
     std::string result;
     switch (argumentKind) {
     case ArgumentKind::ProgramCounter:
         switch (operation.raw()) {
-            case Operation::Sequence:
-            case Operation::CiSequence:
-                result = createLabel(LabelTarget{DataSection::Sequence, std::get<uint32_t>(value)});
-                break;
-            case Operation::Class:
-            case Operation::CiClass:
-            case Operation::NotClass:
-            case Operation::NotCiClass:
-                result = createLabel(LabelTarget{DataSection::Class, std::get<uint32_t>(value)});
-                break;
-            case Operation::Jump:
-            case Operation::Split:
-            default:
-                result = createLabel(LabelTarget{DataSection::Program, std::get<uint32_t>(value)});
-                break;
+        case Operation::Sequence:
+        case Operation::CiSequence:
+            result = createLabel(LabelTarget{DataSection::Sequence, std::get<uint32_t>(value)});
+            break;
+        case Operation::Class:
+        case Operation::CiClass:
+        case Operation::NotClass:
+        case Operation::NotCiClass:
+            result = createLabel(LabelTarget{DataSection::Class, std::get<uint32_t>(value)});
+            break;
+        case Operation::Jump:
+        case Operation::Split:
+        default:
+            result = createLabel(LabelTarget{DataSection::Program, std::get<uint32_t>(value)});
+            break;
         }
         break;
     case ArgumentKind::Char: {
@@ -310,6 +270,4 @@ auto Disassembler::formatArgument(
     return result;
 }
 
-
 }
-

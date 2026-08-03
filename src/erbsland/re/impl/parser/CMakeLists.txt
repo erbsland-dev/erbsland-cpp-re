@@ -1,15 +1,15 @@
-# Copyright (c) 2025 Tobias Erbsland - https://erbsland.dev
+# Copyright (c) 2026 Tobias Erbsland - https://erbsland.dev
 # SPDX-License-Identifier: Apache-2.0
 
-cmake_minimum_required(VERSION 3.23)
+cmake_minimum_required(VERSION 3.25)
 
 target_sources(erbsland-re PRIVATE
         AnchorAndSpecialHandler.hpp
         CharacterClassHandler.hpp
         CharacterClassState.cpp
+        CharacterClassState.hpp
         CharacterClassStateEscape.cpp
         CharacterClassStatePosix.cpp
-        CharacterClassState.hpp
         EscapeSequenceHandler.hpp
         EscapeSequences.hpp
         GroupHandler.hpp
@@ -18,6 +18,6 @@ target_sources(erbsland-re PRIVATE
         ParserState.hpp
         PatternNode.cpp
         PatternNode.hpp
-        RegularCharHandler.hpp
         QuantifierHandler.hpp
+        RegularCharHandler.hpp
 )

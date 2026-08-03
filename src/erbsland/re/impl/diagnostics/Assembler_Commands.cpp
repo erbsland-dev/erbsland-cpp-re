@@ -2,18 +2,14 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "Assembler.hpp"
 
-
 #include "../Limits.hpp"
-
 #include "../text/U8Decoder.hpp"
 #include "../utilities/StringHelper.hpp"
 
 #include <format>
 #include <set>
 
-
 namespace erbsland::re::impl {
-
 
 void Assembler::processCommandLine() {
     const auto &command = currentToken().getText();
@@ -33,19 +29,16 @@ void Assembler::processCommandLine() {
     }
 }
 
-
 void Assembler::processSectionCommand() {
     // Switches the current section.
     // .section &program
     if (!hasCurrentToken() || !currentToken().isIdentifier()) {
         throwAssemblerError("Expected section identifier after the command");
     }
-    static const auto validSections = std::set<std::string_view>{
-        "program", "sequence", "class"
-    };
+    static const auto validSections = std::set<std::string_view>{"program", "sequence", "class"};
     if (!validSections.contains(currentToken().getText())) {
-        throwAssemblerError(std::format(
-            "Invalid section identifier '{}'", currentToken().getText()), currentToken().column());
+        throwAssemblerError(
+            std::format("Invalid section identifier '{}'", currentToken().getText()), currentToken().column());
     }
     closeCurrentClass(); // close any previously started character class.
     const auto dataSection = toDataSection(currentToken().getText());
@@ -56,7 +49,6 @@ void Assembler::processSectionCommand() {
     }
 }
 
-
 void Assembler::processDataCommand() {
     // Writes data into a sequence section.
     // .data "text" or .data 'a' or .data 123 or .data $12ab
@@ -66,8 +58,8 @@ void Assembler::processDataCommand() {
     if (!hasCurrentToken()) {
         throwAssemblerError("Expected the data after the '.data' command");
     }
-    if (!(currentToken().isText() || currentToken().isChar() ||
-        currentToken().isInteger() || currentToken().isOffset())) {
+    if (!(currentToken().isText() || currentToken().isChar() || currentToken().isInteger() ||
+            currentToken().isOffset())) {
 
         throwAssemblerError("Expected a text, char, integer or offset expression after the '.data' command");
     }
@@ -101,7 +93,8 @@ void Assembler::processDataCommand() {
                     throwAssemblerError("Expected a second character after '-' in a range expression");
                 }
                 if (!(currentToken().isChar() || currentToken().isInteger() || currentToken().isOffset())) {
-                    throwAssemblerError("Expected a character, integer or offset expression after '-' in a range expression");
+                    throwAssemblerError(
+                        "Expected a character, integer or offset expression after '-' in a range expression");
                 }
                 const auto endCharacter = currentToken().getInteger();
                 _charRanges.emplace_back(static_cast<char32_t>(startCharacter), static_cast<char32_t>(endCharacter));
@@ -116,7 +109,6 @@ void Assembler::processDataCommand() {
     }
 }
 
-
 void Assembler::processGroupsCommand() {
     // Sets the number of capture groups.
     // .groups 10
@@ -125,8 +117,8 @@ void Assembler::processGroupsCommand() {
     }
     const auto groupCount = currentToken().getInteger();
     if (groupCount > limits::maximumCaptureGroupCount) {
-        throwAssemblerError(std::format(
-            "The maximum number of capture groups is {}", limits::maximumCaptureGroupCount));
+        throwAssemblerError(
+            std::format("The maximum number of capture groups is {}", limits::maximumCaptureGroupCount));
     }
     nextToken();
     if (hasCurrentToken()) {
@@ -142,7 +134,6 @@ void Assembler::processGroupsCommand() {
     _captureGroupSizeSet = true;
 }
 
-
 void Assembler::processGroupCommand() {
     // Sets the name of a group.
     // Group index is one-based!
@@ -155,10 +146,9 @@ void Assembler::processGroupCommand() {
     }
     const auto groupIndex = currentToken().getInteger();
     if (groupIndex <= 0 || groupIndex > _captureGroupNames.size()) {
-        throwAssemblerError(std::format(
-            "Group index {} is out of range. Must be in the range 1 to {}",
-            groupIndex,
-            _captureGroupNames.size()));
+        throwAssemblerError(
+            std::format(
+                "Group index {} is out of range. Must be in the range 1 to {}", groupIndex, _captureGroupNames.size()));
     }
     nextToken();
     if (!hasCurrentToken() || !currentToken().isText()) {
@@ -175,7 +165,6 @@ void Assembler::processGroupCommand() {
     }
 }
 
-
 void Assembler::processClassCommand() {
     if (_currentSection != DataSection::Class) {
         throwAssemblerError("The '.class' command can only be used in a class section");
@@ -189,7 +178,6 @@ void Assembler::processClassCommand() {
     }
     _isClassOpen = true;
 }
-
 
 void Assembler::closeCurrentClass() {
     if (!_isClassOpen) {
@@ -206,14 +194,14 @@ void Assembler::closeCurrentClass() {
     _charRanges.clear();
 }
 
-
 void Assembler::addLabel() {
     if (_labels.contains(_currentLabel)) {
         const auto &labelTarget = _labels.at(_currentLabel);
-        throwAssemblerError(std::format(
-            "Label '{}' is already defined in line {}. Duplicate", // .. in line ...
-            _currentLabel,
-            labelTarget.sourceLine));
+        throwAssemblerError(
+            std::format(
+                "Label '{}' is already defined in line {}. Duplicate", // .. in line ...
+                _currentLabel,
+                labelTarget.sourceLine));
     }
     switch (_currentSection) {
     case DataSection::Program:
@@ -233,6 +221,5 @@ void Assembler::addLabel() {
         break;
     }
 }
-
 
 }

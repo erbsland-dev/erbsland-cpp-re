@@ -1,22 +1,23 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "ParserBase.hpp"
 
-
-TESTED_TARGETS(Parser) TAGS(Parsing)
+TESTED_TARGETS(Parser)
+TAGS(Parsing)
 class ParserAnchorsTest final : public UNITTEST_SUBCLASS(ParserBase) {
 public:
     void testCaretAndDollar_SingleLine() {
         // In single-line mode, ^ => Start and $ => End
-        parseAndTest(EL_STR("^a$"), {
-            "Group(size=1)",
-            "  Sequence(size=3)",
-            "    Anchor(Start)",
-            "    CharacterSequence(\"a\")",
-            "    Anchor(End)",
-        });
+        parseAndTest(
+            EL_STR("^a$"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=3)",
+                "    Anchor(Start)",
+                "    CharacterSequence(\"a\")",
+                "    Anchor(End)",
+            });
     }
 
     void testCaretAndDollar_Multiline() {
@@ -36,24 +37,28 @@ public:
 
     void testEscapeAnchors_A_Z_z() {
         // \A => Start, \Z and legacy \z => End
-        parseAndTest(EL_STR("\\A\\Z\\z"), {
-            "Group(size=1)",
-            "  Sequence(size=3)",
-            "    Anchor(Start)",
-            "    Anchor(End)",
-            "    Anchor(End)",
-        });
+        parseAndTest(
+            EL_STR("\\A\\Z\\z"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=3)",
+                "    Anchor(Start)",
+                "    Anchor(End)",
+                "    Anchor(End)",
+            });
     }
 
     void testWordBoundaries_UnicodeDefault() {
         // Default is Unicode mode
-        parseAndTest(EL_STR("\\bX\\B"), {
-            "Group(size=1)",
-            "  Sequence(size=3)",
-            "    Anchor(UnicodeWordBoundary)",
-            "    CharacterSequence(\"X\")",
-            "    Anchor(NonUnicodeWordBoundary)",
-        });
+        parseAndTest(
+            EL_STR("\\bX\\B"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=3)",
+                "    Anchor(UnicodeWordBoundary)",
+                "    CharacterSequence(\"X\")",
+                "    Anchor(NonUnicodeWordBoundary)",
+            });
     }
 
     void testWordBoundaries_AsciiFlag() {

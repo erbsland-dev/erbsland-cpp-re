@@ -2,36 +2,29 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "Char.hpp"
 
-#include "../../Error.hpp"
-
 #include "../utilities/HashHelper.hpp"
+
+#include "../../Error.hpp"
 
 #include <cstdint>
 #include <format>
 #include <span>
 #include <string>
 
-
 namespace erbsland::re::impl {
 
-
 /// A safe and reliable UTF-8 decoder.
-template<typename T>
-requires (std::is_integral_v<T> && sizeof(T) == 1)
+template <typename T>
+    requires(std::is_integral_v<T> && sizeof(T) == 1)
 class U8Decoder final {
 public:
-    constexpr explicit U8Decoder(const std::span<T> buffer)
-        : _buffer{buffer} {
-    }
-    constexpr explicit U8Decoder(const std::basic_string<std::remove_const_t<T>> &text)
-        : _buffer{std::span<T>(text.data(), text.size())} {
-    }
-    constexpr explicit U8Decoder(const std::basic_string_view<std::remove_const_t<T>> text)
-        : _buffer{std::span<T>(text.data(), text.size())} {
-    }
+    constexpr explicit U8Decoder(const std::span<T> buffer) : _buffer{buffer} {}
+    constexpr explicit U8Decoder(const std::basic_string<std::remove_const_t<T>> &text) :
+        _buffer{std::span<T>(text.data(), text.size())} {}
+    constexpr explicit U8Decoder(const std::basic_string_view<std::remove_const_t<T>> text) :
+        _buffer{std::span<T>(text.data(), text.size())} {}
 
     // prevent assign and copy
     U8Decoder(const U8Decoder &) = delete;
@@ -41,14 +34,13 @@ public:
 
 public: // Accessor
     /// Access the buffer.
-    [[nodiscard]] auto buffer() const noexcept -> const std::span<T>& {
-        return _buffer;
-    }
+    [[nodiscard]] auto buffer() const noexcept -> const std::span<T> & { return _buffer; }
 
 public:
     /// Decode all characters using a custom function.
     /// @throws Error If the buffer contains an encoding error.
-    template<typename Function> requires std::invocable<Function, Char>
+    template <typename Function>
+        requires std::invocable<Function, Char>
     void decodeAll(Function &&decodeFn) const {
         std::size_t position = 0;
         while (position < _buffer.size()) {
@@ -74,9 +66,9 @@ public:
     /// Verify the encoding in the buffer.
     [[nodiscard]] auto verify() const noexcept -> bool {
         try {
-            decodeAll([](const Char&) -> void {});
+            decodeAll([](const Char &) -> void {});
             return true;
-        } catch (const Error&) {
+        } catch (const Error &) {
             return false;
         }
     }
@@ -136,10 +128,9 @@ public:
     /// @param index The index of the error.
     /// @throws Error Always thrown.
     static void throwEncodingError(
-        const std::string_view message,
-        const std::size_t index = ErrorSupplements::cNoValue) {
+        const std::string_view message, const std::size_t index = ErrorSupplements::cNoValue) {
 
-        throw Error(ErrorCategory::Encoding, message, {.index=index});
+        throw Error(ErrorCategory::Encoding, message, {.index = index});
     }
 
     /// Decode a single UTF-8 character in the buffer and advance the position.
@@ -195,9 +186,7 @@ public:
         position = index;
         return result;
     }
-    [[nodiscard]] auto decodeChar(std::size_t &position) const -> Char {
-        return decodeChar(_buffer, position);
-    }
+    [[nodiscard]] auto decodeChar(std::size_t &position) const -> Char { return decodeChar(_buffer, position); }
 
     /// Skip a UTF-8 character in the buffer and advance the position.
     ///
@@ -247,26 +236,20 @@ private:
     std::span<T> _buffer;
 };
 
-
-U8Decoder(const std::string&) -> U8Decoder<const char>;
+U8Decoder(const std::string &) -> U8Decoder<const char>;
 U8Decoder(std::string_view) -> U8Decoder<const char>;
-U8Decoder(const std::u8string&) -> U8Decoder<const char8_t>;
+U8Decoder(const std::u8string &) -> U8Decoder<const char8_t>;
 U8Decoder(std::u8string_view) -> U8Decoder<const char8_t>;
 
-
-[[nodiscard]] inline auto toSafeString(
-    const std::string_view &text,
-    const std::size_t maxLength = 200U) noexcept -> std::string {
+[[nodiscard]] inline auto toSafeString(const std::string_view &text, const std::size_t maxLength = 200U) noexcept
+    -> std::string {
 
     return U8Decoder{text}.toSafeString(maxLength);
 }
-[[nodiscard]] inline auto toSafeString(
-    const std::u8string_view &text,
-    const std::size_t maxLength = 200U) noexcept -> std::string {
+[[nodiscard]] inline auto toSafeString(const std::u8string_view &text, const std::size_t maxLength = 200U) noexcept
+    -> std::string {
 
     return U8Decoder{text}.toSafeString(maxLength);
 }
 
-
 }
-

@@ -2,12 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "RegEx.hpp"
 
-
 #include "impl/text/Replacement.hpp"
 
-
 namespace erbsland::re {
-
 
 auto RegEx::replaceAll(const StringView view, const StringView replacementExpression) const -> String {
     if (view.empty() && replacementExpression.empty()) {
@@ -29,7 +26,6 @@ auto RegEx::replaceAll(const StringView view, const StringView replacementExpres
     return result;
 }
 
-
 auto RegEx::replaceAll(const StringView view, const ReplaceFn &replaceFn) const -> String {
     String result;
     InputPosition lastEnd = 0;
@@ -45,6 +41,5 @@ auto RegEx::replaceAll(const StringView view, const ReplaceFn &replaceFn) const 
     }
     return result;
 }
-
 
 }

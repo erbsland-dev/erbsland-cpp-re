@@ -1,7 +1,7 @@
-# Copyright (c) 2025 Tobias Erbsland - https://erbsland.dev
+# Copyright (c) 2026 Tobias Erbsland - https://erbsland.dev
 # SPDX-License-Identifier: Apache-2.0
 
-cmake_minimum_required(VERSION 3.23)
+cmake_minimum_required(VERSION 3.25)
 
 target_sources(unittest PRIVATE
         EngineAnchorLineStartEndTest.cpp
@@ -12,19 +12,19 @@ target_sources(unittest PRIVATE
         EngineBasicTest.cpp
         EngineCaptureTest.cpp
         EngineCategoryTest.cpp
-        EngineCounterMaximumMinimumTest.cpp
-        EngineFindFirstTest.cpp
-        EngineSkipIfMaximumTest.cpp
         EngineCharTest.cpp
         EngineClassTest.cpp
-        EngineMatchVsFullMatchTest.cpp
+        EngineCounterMaximumMinimumTest.cpp
+        EngineFindFirstTest.cpp
         EngineJumpTest.cpp
+        EngineMatchVsFullMatchTest.cpp
         EngineSequenceTest.cpp
+        EngineSkipIfMaximumTest.cpp
         EngineSplitTest.cpp
         MockStringInput.hpp
         MockStringMatch.hpp
         MockStringMatchView.hpp
-        ProgramTest.cpp
-        ProgramReaderWriterTest.cpp
         OperationTest.cpp
+        ProgramReaderWriterTest.cpp
+        ProgramTest.cpp
 )

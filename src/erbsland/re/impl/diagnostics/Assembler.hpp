@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "Argument.hpp"
 #include "AssemblerToken.hpp"
 #include "LabelTarget.hpp"
@@ -20,9 +19,7 @@
 #include <unordered_map>
 #include <vector>
 
-
 namespace erbsland::re::impl {
-
 
 /// The implementation of the assembler.
 ///
@@ -32,11 +29,11 @@ class Assembler {
 
     /// A patch that needs to be applied to the program after parsing.
     struct LabelOffsetPath {
-        std::size_t sourceLine; ///< The source line number.
-        std::string label; ///< The expected label name.
-        DataSection section; ///< The expected label section.
+        std::size_t sourceLine;           ///< The source line number.
+        std::string label;                ///< The expected label name.
+        DataSection section;              ///< The expected label section.
         ProgramCounter operationPosition; ///< The position of the operation to patch.
-        ArgumentIndex argumentIndex; ///< The argument index for patching.
+        ArgumentIndex argumentIndex;      ///< The argument index for patching.
     };
 
     /// All relevant positions for a label.
@@ -64,7 +61,7 @@ private:
     void processLine(std::string_view line);
     void tokenizeLine(std::string_view line);
     [[nodiscard]] auto hasCurrentToken() const noexcept -> bool;
-    [[nodiscard]] auto currentToken() const noexcept -> const AssemblerToken&;
+    [[nodiscard]] auto currentToken() const noexcept -> const AssemblerToken &;
     void nextToken() noexcept;
     void processOperationLine();
 
@@ -97,11 +94,10 @@ private:
     void processCategory(const AssemblerTokens &arguments, bool isNegated);
     void processAssertCategory(const AssemblerTokens &arguments, bool isNegated);
     void processClass(const AssemblerTokens &arguments, bool isCaseInsensitive, bool isNegated);
-    
+
     void validateArgumentTypes(Operation operation, const AssemblerTokens &arguments) const;
     [[nodiscard]] static auto doesArgumentMatch(
-        const AssemblerToken &argument,
-        const ArgumentDefinition &definition) noexcept -> bool;
+        const AssemblerToken &argument, const ArgumentDefinition &definition) noexcept -> bool;
 
     [[nodiscard]] auto expectIdentifier(const AssemblerToken &argument) const -> std::string;
     [[nodiscard]] auto expectCounterIndex(const AssemblerToken &argument) const -> ArgumentIndex;
@@ -109,33 +105,34 @@ private:
     [[nodiscard]] auto expectChar(const AssemblerToken &argument) const -> Char;
     [[nodiscard]] auto expectCaptureGroup(const AssemblerToken &argument) const -> std::size_t;
     [[nodiscard]] auto expectAtomicGroupId(const AssemblerToken &argument) const -> AtomicGroupId;
-    [[nodiscard]] auto expectProgramCounter(const AssemblerToken &argument, ArgumentIndex argumentIndex = 0) -> ProgramCounter;
+    [[nodiscard]] auto expectProgramCounter(const AssemblerToken &argument, ArgumentIndex argumentIndex = 0)
+        -> ProgramCounter;
     [[nodiscard]] auto expectCharClassIndex(const AssemblerToken &argument) -> CharClassIndex;
     [[nodiscard]] auto expectSequenceIndex(const AssemblerToken &argument) -> SequenceIndex;
     [[nodiscard]] auto expectSequenceLength(const AssemblerToken &argument) -> SequenceLength;
-    [[noreturn]] void throwAssemblerError(std::string_view message, std::optional<std::size_t> column = std::nullopt) const;
+    [[noreturn]] void throwAssemblerError(
+        std::string_view message, std::optional<std::size_t> column = std::nullopt) const;
 
 private:
-    EngineDataPtr _data; ///< The engine data that is being created by the assembler.
+    EngineDataPtr _data;               ///< The engine data that is being created by the assembler.
     ProgramCounter _programCounter{0}; ///< The program counter for the program section.
-    ProgramWriter _writer; ///< The program writer.
+    ProgramWriter _writer;             ///< The program writer.
 
-    std::size_t _lineNumber{0}; ///< The current line number in the source code.
-    AssemblerTokens _tokens; ///< The tokens for the current line.
-    std::size_t _tokenIndex{0}; ///< The index of the current read token.
+    std::size_t _lineNumber{0};        ///< The current line number in the source code.
+    AssemblerTokens _tokens;           ///< The tokens for the current line.
+    std::size_t _tokenIndex{0};        ///< The index of the current read token.
 
-    std::string _currentLabel; ///< The label on this line.
-    LabelOffsets _labelOffsets; ///< The label offsets for the current label.
+    std::string _currentLabel;         ///< The label on this line.
+    LabelOffsets _labelOffsets;        ///< The label offsets for the current label.
     std::unordered_map<std::string, LabelTargetWithSource> _labels; ///< Labels that need to be resolved after parsing.
-    std::vector<LabelOffsetPath> _patches; ///< Label offsets that need to be patched after parsing.
+    std::vector<LabelOffsetPath> _patches;             ///< Label offsets that need to be patched after parsing.
 
     DataSection _currentSection{DataSection::Program}; ///< The current data section that is being processed.
-    std::set<OperationModifier> _modifiers; ///< Modifiers in the current line.
-    std::vector<String> _captureGroupNames; ///< Defined the number of capture groups and its names.
-    bool _captureGroupSizeSet{false}; ///< Indicates if the capture group size has been set.
-    bool _isClassOpen{false}; ///< If we got a `.class` command.
-    std::vector<CharRange> _charRanges; ///< The collected char ranges.
+    std::set<OperationModifier> _modifiers;            ///< Modifiers in the current line.
+    std::vector<String> _captureGroupNames;            ///< Defined the number of capture groups and its names.
+    bool _captureGroupSizeSet{false};                  ///< Indicates if the capture group size has been set.
+    bool _isClassOpen{false};                          ///< If we got a `.class` command.
+    std::vector<CharRange> _charRanges;                ///< The collected char ranges.
 };
-
 
 }

@@ -6,8 +6,8 @@
 #include <unordered_map>
 #include <unordered_set>
 
-
-TESTED_TARGETS(Parser) TAGS(Parsing)
+TESTED_TARGETS(Parser)
+TAGS(Parsing)
 
 using PatternNodeId = impl::PatternNodeId;
 using namespace impl::node_data;
@@ -19,7 +19,7 @@ private:
         REQUIRE_EQUAL(root->id(), static_cast<PatternNodeId>(0));
         REQUIRE(root->parent() == nullptr);
 
-        std::unordered_map<PatternNodeId, const PatternNode*> nodes;
+        std::unordered_map<PatternNodeId, const PatternNode *> nodes;
         std::unordered_set<PatternNodeId> ids;
         PatternNodeId maxId{0};
 
@@ -128,12 +128,13 @@ public:
             EL_STR("((a)|(b(c)?))+"),
         };
         for (const auto &pattern : patterns) {
-            runWithContext(SOURCE_LOCATION(), [&] {
-                parseTree(pattern);
-                requireValidIdTree(node);
-            }, [&]() -> std::string {
-                return std::format("pattern: \"{}\"", StringDecoder{pattern}.toSafeString());
-            });
+            runWithContext(
+                SOURCE_LOCATION(),
+                [&] {
+                    parseTree(pattern);
+                    requireValidIdTree(node);
+                },
+                [&]() -> std::string { return std::format("pattern: \"{}\"", StringDecoder{pattern}.toSafeString()); });
         }
     }
 };

@@ -2,12 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "CodeGenerator.hpp"
 
-
 #include "../engine/ProgramWriter.hpp"
 
-
 namespace erbsland::re::impl {
-
 
 void CodeGenerator::generateCodeForData(const PatternNode &node, const node_data::Group &data) {
     auto &segment = createSegment(node);
@@ -117,7 +114,6 @@ void CodeGenerator::generateCodeForData(const PatternNode &node, const node_data
     }
 }
 
-
 void CodeGenerator::generateCodeForData(const PatternNode &node, const node_data::Sequence &data) {
     auto &segment = createSegment(node);
     ProgramCounter programCounter = 0;
@@ -129,14 +125,12 @@ void CodeGenerator::generateCodeForData(const PatternNode &node, const node_data
     }
 }
 
-
 void CodeGenerator::generateCodeForData(const PatternNode &node, const node_data::Anchor &data) {
     auto &segment = createSegment(node);
     ProgramCounter programCounter = 0;
     ProgramWriter writer(segment, programCounter);
     writer.writeAnchor(data.textAnchor);
 }
-
 
 void CodeGenerator::generateCodeForData(const PatternNode &node, const node_data::CharacterCategory &data) {
     auto &segment = createSegment(node);
@@ -188,8 +182,9 @@ void CodeGenerator::generateCodeForData(const PatternNode &node, const node_data
             // Important: jump deltas are relative to the program counter where the operation is stored.
             // E.g. for a `SPLIT` (2 code units) a delta of `+2` points to the next operation.
             const auto splitCount = static_cast<RelativeJump>(categoryCount) - 1;
-            const auto splitLength = splitCount * 2; // each SPLIT = 2 ops.
-            const auto endAbsolute = splitLength + (static_cast<RelativeJump>(categoryCount) - 1) * 2 + 1; // no jump for last category.
+            const auto splitLength = splitCount * 2;                                  // each SPLIT = 2 ops.
+            const auto endAbsolute =
+                splitLength + (static_cast<RelativeJump>(categoryCount) - 1) * 2 + 1; // no jump for last category.
 
             const auto categoryStartAbsolute = [&](RelativeJump index) -> RelativeJump {
                 return splitLength + index * 2; // CATEGORY + JUMP for all but the last.
@@ -220,14 +215,14 @@ void CodeGenerator::generateCodeForData(const PatternNode &node, const node_data
     }
 }
 
-
 void CodeGenerator::generateCodeForData(const PatternNode &node, const node_data::CharacterSequence &data) {
     auto &segment = createSegment(node);
     const auto groupFlags = currentGroup().flags;
     ProgramCounter programCounter = 0;
     ProgramWriter writer(segment, programCounter);
     if (data.dataIndex >= 0) {
-        ERBSLAND_RE_REQUIRE_SAFETY(static_cast<std::size_t>(data.dataIndex) < _engineData->sequenceData.size(),
+        ERBSLAND_RE_REQUIRE_SAFETY(
+            static_cast<std::size_t>(data.dataIndex) < _engineData->sequenceData.size(),
             "Invalid character sequence index");
 
         const auto isIgnoreCase = groupFlags.isSet(GroupFlag::IgnoreCase);
@@ -257,7 +252,6 @@ void CodeGenerator::generateCodeForData(const PatternNode &node, const node_data
     }
 }
 
-
 void CodeGenerator::generateCodeForData(const PatternNode &node, const node_data::CharacterClass &data) {
     auto &segment = createSegment(node);
     const auto groupFlags = currentGroup().flags;
@@ -281,7 +275,8 @@ void CodeGenerator::generateCodeForData(const PatternNode &node, const node_data
         return;
     }
     ERBSLAND_RE_REQUIRE_SAFETY(data.dataIndex >= 0, "Invalid character class index");
-    ERBSLAND_RE_REQUIRE_SAFETY(data.dataIndex < static_cast<int>(_engineData->charClassData.size()), "Invalid character class index");
+    ERBSLAND_RE_REQUIRE_SAFETY(
+        data.dataIndex < static_cast<int>(_engineData->charClassData.size()), "Invalid character class index");
     if (data.isNegated) {
         if (groupFlags.isSet(GroupFlag::IgnoreCase)) {
             writer.writeNotCiClass(static_cast<CharClassIndex>(data.dataIndex));
@@ -296,6 +291,5 @@ void CodeGenerator::generateCodeForData(const PatternNode &node, const node_data
         }
     }
 }
-
 
 }

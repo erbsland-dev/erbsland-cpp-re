@@ -1,181 +1,216 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "ParserBase.hpp"
 
 using impl::limits::maximumQuantifierCount;
 
-
-TESTED_TARGETS(Parser) TAGS(Parsing)
+TESTED_TARGETS(Parser)
+TAGS(Parsing)
 class ParserGroupQuantifierTest final : public UNITTEST_SUBCLASS(ParserBase) {
 public:
     void testSimpleQuantifiers_OnCapturingGroup() {
         // (a)? 0 or 1
-        WITH_CONTEXT(parseAndTest(EL_STR("(a)?"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Quantifier(min=0,max=1,mode=greedy)",
-            "      Group(size=1,index=1)",
-            "        Sequence(size=1)",
-            "          CharacterSequence(\"a\")",
-        }));
+        WITH_CONTEXT(parseAndTest(
+            EL_STR("(a)?"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Quantifier(min=0,max=1,mode=greedy)",
+                "      Group(size=1,index=1)",
+                "        Sequence(size=1)",
+                "          CharacterSequence(\"a\")",
+            }));
 
         // (a)?+ possessive, (a)?? lazy
-        WITH_CONTEXT(parseAndTest(EL_STR("(a)?+"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Quantifier(min=0,max=1,mode=possessive,atomicGroupId=0)",
-            "      Group(size=1,index=1)",
-            "        Sequence(size=1)",
-            "          CharacterSequence(\"a\")",
-        }));
-        WITH_CONTEXT(parseAndTest(EL_STR("(a)??"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Quantifier(min=0,max=1,mode=lazy)",
-            "      Group(size=1,index=1)",
-            "        Sequence(size=1)",
-            "          CharacterSequence(\"a\")",
-        }));
+        WITH_CONTEXT(parseAndTest(
+            EL_STR("(a)?+"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Quantifier(min=0,max=1,mode=possessive,atomicGroupId=0)",
+                "      Group(size=1,index=1)",
+                "        Sequence(size=1)",
+                "          CharacterSequence(\"a\")",
+            }));
+        WITH_CONTEXT(parseAndTest(
+            EL_STR("(a)??"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Quantifier(min=0,max=1,mode=lazy)",
+                "      Group(size=1,index=1)",
+                "        Sequence(size=1)",
+                "          CharacterSequence(\"a\")",
+            }));
 
         // * 0 or more
-        WITH_CONTEXT(parseAndTest(EL_STR("(a)*"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Quantifier(min=0,max=*,mode=greedy)",
-            "      Group(size=1,index=1)",
-            "        Sequence(size=1)",
-            "          CharacterSequence(\"a\")",
-        }));
-        WITH_CONTEXT(parseAndTest(EL_STR("(a)*+"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Quantifier(min=0,max=*,mode=possessive,atomicGroupId=0)",
-            "      Group(size=1,index=1)",
-            "        Sequence(size=1)",
-            "          CharacterSequence(\"a\")",
-        }));
-        WITH_CONTEXT(parseAndTest(EL_STR("(a)*?"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Quantifier(min=0,max=*,mode=lazy)",
-            "      Group(size=1,index=1)",
-            "        Sequence(size=1)",
-            "          CharacterSequence(\"a\")",
-        }));
+        WITH_CONTEXT(parseAndTest(
+            EL_STR("(a)*"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Quantifier(min=0,max=*,mode=greedy)",
+                "      Group(size=1,index=1)",
+                "        Sequence(size=1)",
+                "          CharacterSequence(\"a\")",
+            }));
+        WITH_CONTEXT(parseAndTest(
+            EL_STR("(a)*+"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Quantifier(min=0,max=*,mode=possessive,atomicGroupId=0)",
+                "      Group(size=1,index=1)",
+                "        Sequence(size=1)",
+                "          CharacterSequence(\"a\")",
+            }));
+        WITH_CONTEXT(parseAndTest(
+            EL_STR("(a)*?"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Quantifier(min=0,max=*,mode=lazy)",
+                "      Group(size=1,index=1)",
+                "        Sequence(size=1)",
+                "          CharacterSequence(\"a\")",
+            }));
 
         // + 1 or more
-        WITH_CONTEXT(parseAndTest(EL_STR("(a)+"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Quantifier(min=1,max=*,mode=greedy)",
-            "      Group(size=1,index=1)",
-            "        Sequence(size=1)",
-            "          CharacterSequence(\"a\")",
-        }));
-        WITH_CONTEXT(parseAndTest(EL_STR("(a)++"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Quantifier(min=1,max=*,mode=possessive,atomicGroupId=0)",
-            "      Group(size=1,index=1)",
-            "        Sequence(size=1)",
-            "          CharacterSequence(\"a\")",
-        }));
-        WITH_CONTEXT(parseAndTest(EL_STR("(a)+?"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Quantifier(min=1,max=*,mode=lazy)",
-            "      Group(size=1,index=1)",
-            "        Sequence(size=1)",
-            "          CharacterSequence(\"a\")",
-        }));
+        WITH_CONTEXT(parseAndTest(
+            EL_STR("(a)+"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Quantifier(min=1,max=*,mode=greedy)",
+                "      Group(size=1,index=1)",
+                "        Sequence(size=1)",
+                "          CharacterSequence(\"a\")",
+            }));
+        WITH_CONTEXT(parseAndTest(
+            EL_STR("(a)++"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Quantifier(min=1,max=*,mode=possessive,atomicGroupId=0)",
+                "      Group(size=1,index=1)",
+                "        Sequence(size=1)",
+                "          CharacterSequence(\"a\")",
+            }));
+        WITH_CONTEXT(parseAndTest(
+            EL_STR("(a)+?"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Quantifier(min=1,max=*,mode=lazy)",
+                "      Group(size=1,index=1)",
+                "        Sequence(size=1)",
+                "          CharacterSequence(\"a\")",
+            }));
     }
 
     void testCountedQuantifiers_OnGroupVariants() {
         // Capturing group
-        WITH_CONTEXT(parseAndTest(EL_STR("(a){3}"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Quantifier(min=3,max=3,mode=greedy)",
-            "      Group(size=1,index=1)",
-            "        Sequence(size=1)",
-            "          CharacterSequence(\"a\")",
-        }));
+        WITH_CONTEXT(parseAndTest(
+            EL_STR("(a){3}"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Quantifier(min=3,max=3,mode=greedy)",
+                "      Group(size=1,index=1)",
+                "        Sequence(size=1)",
+                "          CharacterSequence(\"a\")",
+            }));
 
-        WITH_CONTEXT(parseAndTest(EL_STR("(a){2,5}+"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Quantifier(min=2,max=5,mode=possessive,atomicGroupId=0)",
-            "      Group(size=1,index=1)",
-            "        Sequence(size=1)",
-            "          CharacterSequence(\"a\")",
-        }));
+        WITH_CONTEXT(parseAndTest(
+            EL_STR("(a){2,5}+"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Quantifier(min=2,max=5,mode=possessive,atomicGroupId=0)",
+                "      Group(size=1,index=1)",
+                "        Sequence(size=1)",
+                "          CharacterSequence(\"a\")",
+            }));
 
-        WITH_CONTEXT(parseAndTest(EL_STR("(a){2,5}?"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Quantifier(min=2,max=5,mode=lazy)",
-            "      Group(size=1,index=1)",
-            "        Sequence(size=1)",
-            "          CharacterSequence(\"a\")",
-        }));
+        WITH_CONTEXT(parseAndTest(
+            EL_STR("(a){2,5}?"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Quantifier(min=2,max=5,mode=lazy)",
+                "      Group(size=1,index=1)",
+                "        Sequence(size=1)",
+                "          CharacterSequence(\"a\")",
+            }));
 
-        WITH_CONTEXT(parseAndTest(EL_STR("(a){4,}"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Quantifier(min=4,max=*,mode=greedy)",
-            "      Group(size=1,index=1)",
-            "        Sequence(size=1)",
-            "          CharacterSequence(\"a\")",
-        }));
+        WITH_CONTEXT(parseAndTest(
+            EL_STR("(a){4,}"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Quantifier(min=4,max=*,mode=greedy)",
+                "      Group(size=1,index=1)",
+                "        Sequence(size=1)",
+                "          CharacterSequence(\"a\")",
+            }));
 
-        WITH_CONTEXT(parseAndTest(EL_STR("(a){,3}"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Quantifier(min=0,max=3,mode=greedy)",
-            "      Group(size=1,index=1)",
-            "        Sequence(size=1)",
-            "          CharacterSequence(\"a\")",
-        }));
+        WITH_CONTEXT(parseAndTest(
+            EL_STR("(a){,3}"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Quantifier(min=0,max=3,mode=greedy)",
+                "      Group(size=1,index=1)",
+                "        Sequence(size=1)",
+                "          CharacterSequence(\"a\")",
+            }));
 
         // Non-capturing group
-        WITH_CONTEXT(parseAndTest(EL_STR("(?:a){2,4}+"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Quantifier(min=2,max=4,mode=possessive,atomicGroupId=0)",
-            "      Group(size=1)",
-            "        Sequence(size=1)",
-            "          CharacterSequence(\"a\")",
-        }));
+        WITH_CONTEXT(parseAndTest(
+            EL_STR("(?:a){2,4}+"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Quantifier(min=2,max=4,mode=possessive,atomicGroupId=0)",
+                "      Group(size=1)",
+                "        Sequence(size=1)",
+                "          CharacterSequence(\"a\")",
+            }));
 
         // Atomic group
-        WITH_CONTEXT(parseAndTest(EL_STR("(?>a){3}?"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Quantifier(min=3,max=3,mode=lazy)",
-            "      Group(size=1,atomicGroupId=0,atomic)",
-            "        Sequence(size=1)",
-            "          CharacterSequence(\"a\")",
-        }));
+        WITH_CONTEXT(parseAndTest(
+            EL_STR("(?>a){3}?"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Quantifier(min=3,max=3,mode=lazy)",
+                "      Group(size=1,atomicGroupId=0,atomic)",
+                "        Sequence(size=1)",
+                "          CharacterSequence(\"a\")",
+            }));
     }
 
     void testExactOneOptimization_OnGroup() {
         // {1} and {1,1} must not create a quantifier node on groups as well
-        WITH_CONTEXT(parseAndTest(EL_STR("(a){1}"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Group(size=1,index=1)",
-            "      Sequence(size=1)",
-            "        CharacterSequence(\"a\")",
-        }));
-        WITH_CONTEXT(parseAndTest(EL_STR("(a){1,1}"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Group(size=1,index=1)",
-            "      Sequence(size=1)",
-            "        CharacterSequence(\"a\")",
-        }));
+        WITH_CONTEXT(parseAndTest(
+            EL_STR("(a){1}"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Group(size=1,index=1)",
+                "      Sequence(size=1)",
+                "        CharacterSequence(\"a\")",
+            }));
+        WITH_CONTEXT(parseAndTest(
+            EL_STR("(a){1,1}"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Group(size=1,index=1)",
+                "      Sequence(size=1)",
+                "        CharacterSequence(\"a\")",
+            }));
     }
 
     void testErrorCases_OnGroupQuantifier() {
@@ -221,14 +256,18 @@ public:
         settings.setMaximumQuantifierCount(3);
 
         // boundary success
-        WITH_CONTEXT(parseAndTest(EL_STR("(a){3,}"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Quantifier(min=3,max=*,mode=greedy)",
-            "      Group(size=1,index=1)",
-            "        Sequence(size=1)",
-            "          CharacterSequence(\"a\")",
-        }, {}, settings));
+        WITH_CONTEXT(parseAndTest(
+            EL_STR("(a){3,}"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Quantifier(min=3,max=*,mode=greedy)",
+                "      Group(size=1,index=1)",
+                "        Sequence(size=1)",
+                "          CharacterSequence(\"a\")",
+            },
+            {},
+            settings));
 
         // min exceeds
         parser = Parser{EL_STR("(a){4,}"), {}, settings};

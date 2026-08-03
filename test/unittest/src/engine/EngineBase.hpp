@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "MockStringInput.hpp"
 
 #include "../StringHelper.hpp"
@@ -14,21 +13,19 @@
 #include <erbsland/re/impl/utilities/StringHelper.hpp>
 #include <erbsland/unittest/UnitTest.hpp>
 
-
 using namespace el::re;
+using impl::Assembler;
 using impl::CharClassData;
-using impl::Engine;
-using impl::EnginePtr;
 using impl::ConstEngineDataPtr;
+using impl::Disassembler;
+using impl::Engine;
+using impl::EngineHasMatch;
+using impl::EnginePtr;
 using impl::EngineState;
 using impl::EngineStatePtr;
-using impl::EngineHasMatch;
-using impl::SequenceData;
-using impl::ProgramPtr;
-using impl::Assembler;
 using impl::LinesView;
-using impl::Disassembler;
-
+using impl::ProgramPtr;
+using impl::SequenceData;
 
 class EngineBase : public TestHelper {
 public:
@@ -46,9 +43,7 @@ public:
         for (std::size_t i = 0; i < captureGroups.size(); ++i) {
             const auto &group = captureGroups[i];
             auto line = std::format("{:02}: {:04}-{:04} '", i, group.begin(), group.end());
-            if (group.begin() <= text.size() &&
-                group.end() <= text.size() &&
-                group.begin() <= group.end()) {
+            if (group.begin() <= text.size() && group.end() <= text.size() && group.begin() <= group.end()) {
 
                 line += impl::toSafeString(StringView{text}.substr(group.begin(), group.end() - group.begin()));
             } else {
@@ -214,6 +209,3 @@ public:
         WITH_CONTEXT(requireLines(actualGroups, expectedGroups));
     }
 };
-
-
-

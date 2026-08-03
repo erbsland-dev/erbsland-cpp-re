@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "Category.hpp"
 #include "Char.hpp"
 
@@ -10,9 +9,7 @@
 
 #include <vector>
 
-
 namespace erbsland::re::impl {
-
 
 /// A character range
 class CharRange {
@@ -22,9 +19,7 @@ public:
     /// @param first The first character of the range.
     /// @param last The last character of the range.
     constexpr CharRange(const Char first, const Char last) noexcept :
-        _first{last < first ? last : first},
-        _last{last < first ? first : last} {
-    }
+        _first{last < first ? last : first}, _last{last < first ? first : last} {}
     constexpr CharRange(const char32_t first, const char32_t last) noexcept : CharRange{Char{first}, Char{last}} {}
     constexpr explicit CharRange(const char32_t character) noexcept : CharRange{Char{character}, Char{character}} {}
 
@@ -32,7 +27,7 @@ public:
     CharRange() = default;
     ~CharRange() = default;
     CharRange(const CharRange &) = default;
-    auto operator=(const CharRange &) noexcept -> CharRange& = default;
+    auto operator=(const CharRange &) noexcept -> CharRange & = default;
 
 public: // comparison operators
     constexpr auto operator==(const CharRange &other) const noexcept -> bool {
@@ -44,15 +39,11 @@ public: // comparison operators
     constexpr auto operator<(const CharRange &other) const noexcept -> bool {
         return _first == other._first ? _last < other._last : _first < other._first;
     }
-    constexpr auto operator<=(const CharRange &other) const noexcept -> bool {
-        return *this == other || *this < other;
-    }
+    constexpr auto operator<=(const CharRange &other) const noexcept -> bool { return *this == other || *this < other; }
     constexpr auto operator>(const CharRange &other) const noexcept -> bool {
         return _first == other._first ? _last > other._last : _first > other._first;
     }
-    constexpr auto operator>=(const CharRange &other) const noexcept -> bool {
-        return *this == other || *this > other;
-    }
+    constexpr auto operator>=(const CharRange &other) const noexcept -> bool { return *this == other || *this > other; }
     constexpr auto operator<=>(const CharRange &other) const noexcept -> std::strong_ordering {
         return _first <=> other._first != 0 ? _first <=> other._first : _last <=> other._last;
     }
@@ -75,12 +66,10 @@ public:
 
 private:
     Char _first{0U}; ///< The first character of the range. Always the lower character.
-    Char _last{0U}; ///< The last character of the range. Always the upper character.
+    Char _last{0U};  ///< The last character of the range. Always the upper character.
 };
 
-
 }
-
 
 namespace std {
 template <>
@@ -90,4 +79,3 @@ struct hash<erbsland::re::impl::CharRange> {
     }
 };
 }
-

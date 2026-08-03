@@ -2,28 +2,22 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
-#include "../Limits.hpp"
-
 #include "../engine/Engine.hpp"
+#include "../Limits.hpp"
 #include "../parser/PatternNode.hpp"
 #include "../text/CharRange.hpp"
 #include "../text/CharSequence.hpp"
 
 #include <unordered_map>
 
-
 namespace erbsland::re::impl {
-
 
 /// The data collector for the compiler.
 class DataCollector {
 public:
     /// Create a new data collector.
-    explicit DataCollector(PatternNodePtr rootNode, EngineDataPtr engineData)
-    :
-        _rootNode{std::move(rootNode)},
-        _data{std::move(engineData)} {
+    explicit DataCollector(PatternNodePtr rootNode, EngineDataPtr engineData) :
+        _rootNode{std::move(rootNode)}, _data{std::move(engineData)} {
 
         ERBSLAND_RE_REQUIRE_SAFETY(_rootNode != nullptr, "Root node must not be null");
         ERBSLAND_RE_REQUIRE_SAFETY(_data != nullptr, "Engine data must not be null");
@@ -31,17 +25,15 @@ public:
 
     // defaults and disable copy and move.
     ~DataCollector() = default;
-    auto operator=(const DataCollector&) -> DataCollector& = delete;
-    auto operator=(DataCollector&&) -> DataCollector& = delete;
-    DataCollector(const DataCollector&) = delete;
-    DataCollector(DataCollector&&) = default;
+    auto operator=(const DataCollector &) -> DataCollector & = delete;
+    auto operator=(DataCollector &&) -> DataCollector & = delete;
+    DataCollector(const DataCollector &) = delete;
+    DataCollector(DataCollector &&) = default;
 
 public: // api
     /// Collect all data from the pattern nodes and update the indexs in the tree.
     void collect() {
-        _rootNode->traverse([this](PatternNode &node, int) -> void {
-            collectDataFromNode(node);
-        });
+        _rootNode->traverse([this](PatternNode &node, int) -> void { collectDataFromNode(node); });
     }
 
 private:
@@ -57,7 +49,8 @@ private:
                 auto &sequenceData = _data->sequenceData;
                 if (it == _sequenceIndexMap.end()) {
                     if ((sequenceData.size() + sequence.size()) > limits::maximumCharacterSequenceLength) {
-                        throw Error{ErrorCategory::Limit, "The compiled pattern exceeds the maximum character sequence length"};
+                        throw Error{
+                            ErrorCategory::Limit, "The compiled pattern exceeds the maximum character sequence length"};
                     }
                     index = sequenceData.size();
                     sequenceData.insert(sequenceData.end(), sequence.begin(), sequence.end());
@@ -78,7 +71,8 @@ private:
                 auto &charClassData = _data->charClassData;
                 if (it == _rangesIndexMap.end()) {
                     if (charClassData.size() >= limits::maximumCharacterClassCount) {
-                        throw Error{ErrorCategory::Limit, "The compiled pattern exceeds the maximum character class count"};
+                        throw Error{
+                            ErrorCategory::Limit, "The compiled pattern exceeds the maximum character class count"};
                     }
                     index = static_cast<int32_t>(charClassData.size());
                     charClassData.emplace_back(characterClass);
@@ -120,7 +114,4 @@ private:
     EngineDataPtr _data; ///< Then engine data.
 };
 
-
 }
-
-

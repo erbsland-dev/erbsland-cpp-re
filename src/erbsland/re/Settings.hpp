@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "Features.hpp"
 
 #include "impl/Limits.hpp"
@@ -11,9 +10,7 @@
 #include <chrono>
 #include <cstddef>
 
-
 namespace erbsland::re {
-
 
 /// Settings for compiling regular expression patterns.
 class Settings {
@@ -21,10 +18,10 @@ public:
     // defaults
     Settings() = default;
     ~Settings() = default;
-    auto operator=(const Settings&) -> Settings& = default;
-    auto operator=(Settings&&) -> Settings& = default;
-    Settings(const Settings&) = default;
-    Settings(Settings&&) = default;
+    auto operator=(const Settings &) -> Settings & = default;
+    auto operator=(Settings &&) -> Settings & = default;
+    Settings(const Settings &) = default;
+    Settings(Settings &&) = default;
 
 public: // limits
     /// The maximum pattern length in characters.
@@ -115,34 +112,24 @@ public: // limits
 public: // timeout
     /// Access the current timeout.
     /// @return The current timeout. Zero means no timeout.
-    [[nodiscard]] auto timeout() const noexcept -> std::chrono::milliseconds {
-        return _timeout;
-    }
+    [[nodiscard]] auto timeout() const noexcept -> std::chrono::milliseconds { return _timeout; }
 
     /// Set a timeout for all calls.
     /// @param timeout The timeout to set, or zero to disable timeout.
-    void setTimeout(const std::chrono::milliseconds timeout) noexcept {
-        _timeout = timeout;
-    }
+    void setTimeout(const std::chrono::milliseconds timeout) noexcept { _timeout = timeout; }
 
 public: // features
     /// Test if a feature is enabled.
     /// @param feature The feature to test.
-    [[nodiscard]] auto hasFeature(const Feature feature) const noexcept -> bool {
-        return _features.isSet(feature);
-    }
+    [[nodiscard]] auto hasFeature(const Feature feature) const noexcept -> bool { return _features.isSet(feature); }
 
     /// Disable a feature.
     /// @param feature The feature to disable.
-    void disableFeature(const Feature feature) noexcept {
-        _features.clear(feature);
-    }
+    void disableFeature(const Feature feature) noexcept { _features.clear(feature); }
 
     /// Enable a feature
     /// @param feature The feature to enable.
-    void enableFeature(const Feature feature) noexcept {
-        _features.set(feature);
-    }
+    void enableFeature(const Feature feature) noexcept { _features.set(feature); }
 
 public: // diagnostics
     /// Create a string representation for this settings object.
@@ -171,9 +158,7 @@ private:
     Features _features = Features{Feature::Default};
 };
 
-
 }
-
 
 template <>
 struct std::formatter<erbsland::re::Settings> : std::formatter<std::string> {

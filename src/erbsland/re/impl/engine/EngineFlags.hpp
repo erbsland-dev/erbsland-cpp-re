@@ -2,14 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "../utilities/EnumFlags.hpp"
 
 #include <cstdint>
 
-
 namespace erbsland::re::impl {
-
 
 enum class EngineFlag : uint8_t {
     /// `MATCH` and `SUCCESS` require to be at the end of the input.
@@ -23,12 +20,9 @@ enum class EngineFlag : uint8_t {
     AtomicGroups = 1U << 3U,
 };
 
-
 class EngineFlags : public EnumFlags<EngineFlags, EngineFlag> {
 public:
     ERBSLAND_RE_ENUM_FLAGS_CTOR(EngineFlags);
 };
 
-
 }
-

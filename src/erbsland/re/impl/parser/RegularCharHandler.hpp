@@ -2,12 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "QuantifierHandler.hpp"
 
-
 namespace erbsland::re::impl::parser {
-
 
 /// Add a regular character.
 /// This helper method is also called from `handleEscapeSequence()`.
@@ -21,9 +18,10 @@ inline void addRegularChar(ParserState &state, Char character) {
     } else {
         if (const auto charSeq = state.lastNode(); charSeq != nullptr && charSeq->isCharacterSequence()) {
             if (charSeq->size() >= limits::maximumCharacterSequenceLength) {
-                state.throwParsingError(std::format(
-                    "This static character sequence is too long. The maximum allowed length is {} characters",
-                    limits::maximumCharacterSequenceLength));
+                state.throwParsingError(
+                    std::format(
+                        "This static character sequence is too long. The maximum allowed length is {} characters",
+                        limits::maximumCharacterSequenceLength));
             }
             // Join the character with the existing character sequence.
             charSeq->addCharacter(character);
@@ -41,6 +39,4 @@ inline void handleRegularChar(ParserState &state) {
     addRegularChar(state, character);
 }
 
-
 }
-

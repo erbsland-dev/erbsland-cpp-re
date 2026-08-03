@@ -1,17 +1,16 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
-
 #include "EngineBase.hpp"
 
-
-TESTED_TARGETS(Engine) TAGS(Matching)
+TESTED_TARGETS(Engine)
+TAGS(Matching)
 class EngineBasicTest final : public UNITTEST_SUBCLASS(EngineBase) {
 public:
     void testConstruction() {
         // manually construct and run the engine to see if it works
-        assembleProgram({ // always matching, zero-width program
+        assembleProgram({
+            // always matching, zero-width program
             "NONE", // Add a None instruction to make sure the program must advance the PC.
             "SUCCESS",
         });
@@ -50,4 +49,3 @@ public:
         WITH_CONTEXT(requireNoMatch(EL_STR("xyz")));
     }
 };
-

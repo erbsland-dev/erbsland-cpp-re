@@ -2,17 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "RegEx.hpp"
 
-
 #include "impl/compiler/Compiler.hpp"
-
 
 namespace erbsland::re {
 
-
-auto RegEx::compile(
-    const StringView pattern,
-    const Flags flags,
-    Settings settings) -> RegExPtr {
+auto RegEx::compile(const StringView pattern, const Flags flags, Settings settings) -> RegExPtr {
 
     impl::Compiler compiler{pattern, impl::GroupFlags::fromPatternFlags(flags), std::move(settings)};
     auto engine = compiler.buildEngine();
@@ -22,18 +16,11 @@ auto RegEx::compile(
     return std::make_shared<RegEx>(engine, PrivateTag{});
 }
 
-
 auto RegEx::engine() const noexcept -> const impl::ConstEnginePtr & {
     return _engine;
 }
 
-
 RegEx::RegEx(impl::ConstEnginePtr engine, PrivateTag) noexcept : _engine{std::move(engine)} {
 }
 
-
 }
-
-
-
-

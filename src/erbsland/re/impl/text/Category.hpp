@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "Char.hpp"
 
 #include "../Definitions.hpp"
@@ -11,9 +10,7 @@
 #include <unordered_map>
 #include <vector>
 
-
 namespace erbsland::re::impl {
-
 
 namespace ch {
 /// The mask type for the category.
@@ -23,7 +20,8 @@ constexpr static std::size_t cUnicodeSubCategoryBitCount = 7U;
 constexpr static std::size_t cUnicodeCategoryBitCount = 7U;
 constexpr static std::size_t cReSubcategoryBitCount = 1U;
 constexpr static std::size_t cReCategoryBitCount = 8U;
-constexpr static std::size_t cTotalBits = cUnicodeSubCategoryBitCount + cUnicodeCategoryBitCount + cReSubcategoryBitCount + cReCategoryBitCount;
+constexpr static std::size_t cTotalBits =
+    cUnicodeSubCategoryBitCount + cUnicodeCategoryBitCount + cReSubcategoryBitCount + cReCategoryBitCount;
 static_assert(cTotalBits <= 24U, "The total number of bits for category masks exceeds the maximum allowed (24 bits).");
 
 constexpr static std::size_t cUnicodeSubCategoryBaseBit = 0;
@@ -50,7 +48,6 @@ constexpr static auto reUnicodeValue(const std::size_t categoryIndex) noexcept -
 
 }
 
-
 /// A named character category.
 /// All Unicode categories and extensions.
 class Category {
@@ -58,6 +55,7 @@ public:
     using Mask = ch::Mask;
     constexpr static auto cNotComputed = static_cast<Mask>(0U);
 
+    // clang-format off
     /// The actual enum, but also the tested bitmask.
     /// Bitmask structure:
     /// Bit 0-(cCategoryBaseBit-1): Subcategory
@@ -124,10 +122,13 @@ public:
         Any = ch::reUnicodeValue(6U),
         AnyDotAll = ch::reUnicodeValue(7U),
     };
+    // clang-format on
+
     friend constexpr auto operator|(const Value a, const Value b) noexcept -> Value {
         return static_cast<Value>(static_cast<Mask>(a) | static_cast<Mask>(b));
     }
     static constexpr std::size_t maximumNameLength = 20U;
+
 public:
     /// Create a new category from the given enum value.
     constexpr Category(const Value value) : _value{value} {} // NOLINT(*-explicit-constructor)
@@ -136,7 +137,7 @@ public:
     Category() = default;
     ~Category() = default;
     Category(const Category &) = default;
-    auto operator=(const Category &) -> Category& = default;
+    auto operator=(const Category &) -> Category & = default;
 
 public: // operators
     ERBSLAND_RE_CONSTEXPR_COMPARE_MEMBER(const Category &other, _value, other._value);
@@ -160,10 +161,10 @@ public: // conversion
     [[nodiscard]] static auto fromUnprocessedString(const std::string_view &str) -> Category;
 
     /// Return a long string for the given character category.
-    [[nodiscard]] auto toLongString() const -> const std::string&;
+    [[nodiscard]] auto toLongString() const -> const std::string &;
 
     /// Return a short string for the given character category.
-    [[nodiscard]] auto toShortString() const -> const std::string&;
+    [[nodiscard]] auto toShortString() const -> const std::string &;
 
     /// Return the raw value.
     [[nodiscard]] constexpr auto raw() const noexcept -> Value { return _value; }
@@ -186,12 +187,11 @@ private:
         std::string unicodeLong;
     };
     using ValueToNameMap = std::unordered_map<Value, Names>;
-    [[nodiscard]] static auto nameToValueMap() noexcept -> const NameToValueMap&;
-    [[nodiscard]] static auto valueToNameMap() noexcept -> const ValueToNameMap&;
+    [[nodiscard]] static auto nameToValueMap() noexcept -> const NameToValueMap &;
+    [[nodiscard]] static auto valueToNameMap() noexcept -> const ValueToNameMap &;
 
 private:
     Value _value = None;
 };
-
 
 }

@@ -2,14 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "CodeGenerator.hpp"
 
-
 namespace erbsland::re::impl {
 
-
-CodeGenerator::CodeGenerator(PatternNodePtr patternNode, EngineDataPtr engineData)
-    : _rootNode{std::move(patternNode)}, _engineData{std::move(engineData)} {
+CodeGenerator::CodeGenerator(PatternNodePtr patternNode, EngineDataPtr engineData) :
+    _rootNode{std::move(patternNode)}, _engineData{std::move(engineData)} {
 }
-
 
 void CodeGenerator::generateCode() {
     _rootNode->traverse(
@@ -22,9 +19,8 @@ void CodeGenerator::generateCode() {
         },
         [this](const PatternNode &node, int level) -> void {
             // leaf-to-root: generate code.
-            std::visit([this, &node]<typename T>(const T &data) -> void {
-                generateCodeForData(node, data);
-            }, node.data());
+            std::visit(
+                [this, &node]<typename T>(const T &data) -> void { generateCodeForData(node, data); }, node.data());
 
             // unwind the group stack.
             if (node.isGroup()) {
@@ -32,8 +28,7 @@ void CodeGenerator::generateCode() {
                 ERBSLAND_RE_REQUIRE_SAFETY(_groupStack.back().level == level, "Unexpected group stack level");
                 _groupStack.pop_back();
             }
-        }
-    );
+        });
     ERBSLAND_RE_REQUIRE_SAFETY(_segments.size() == 1, "Expected exactly one segment");
     _engineData->program = _segments.at(_rootNode->id());
     if (_engineData->program.size() > limits::maximumProgramLength) {
@@ -42,13 +37,11 @@ void CodeGenerator::generateCode() {
     resolveJumps();
 }
 
-
-auto CodeGenerator::createSegment(const PatternNode &node) -> Program& {
+auto CodeGenerator::createSegment(const PatternNode &node) -> Program & {
     auto [it, inserted] = _segments.try_emplace(node.id());
     ERBSLAND_RE_REQUIRE_SAFETY(inserted, "Segment already exists");
     return it->second;
 }
-
 
 auto CodeGenerator::createDeltaJump(int32_t delta) -> ProgramCounter {
     auto result = static_cast<ProgramCounter>(_jumpLocations.size());
@@ -56,8 +49,4 @@ auto CodeGenerator::createDeltaJump(int32_t delta) -> ProgramCounter {
     return result;
 }
 
-
 }
-
-
-

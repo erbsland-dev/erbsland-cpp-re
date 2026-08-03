@@ -1,18 +1,16 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
 
 #include <erbsland/re/impl/utilities/StringHelper.hpp>
 #include <erbsland/unittest/FileHelper.hpp>
 
-
 using namespace el::re;
 using namespace el::unittest::fh;
 
-
-TESTED_TARGETS(RegEx) TAGS(Api)
+TESTED_TARGETS(RegEx)
+TAGS(Api)
 class RegExWordBoundaryTest final : public UNITTEST_SUBCLASS(RegExBase) {
     static auto countFindAllView(const RegEx &re, const String &text) -> std::size_t {
         std::size_t count = 0;

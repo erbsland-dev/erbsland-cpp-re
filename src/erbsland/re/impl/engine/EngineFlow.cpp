@@ -1,8 +1,6 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 #include "Engine.hpp"
-
-
 #include "EngineDebug.hpp"
 #include "EngineState.hpp"
 
@@ -10,9 +8,7 @@
 #include <limits>
 #include <type_traits>
 
-
 namespace erbsland::re::impl {
-
 
 void Engine::requireProgramCounterInBounds(const std::size_t programCounter) const {
     if (programCounter >= _data->program.size()) {
@@ -20,22 +16,18 @@ void Engine::requireProgramCounterInBounds(const std::size_t programCounter) con
     }
 }
 
-
 void Engine::requireCounterIndexInBounds(const CounterIndex counterIndex) {
     if (counterIndex >= limits::maximumCounterCount) {
         throwError("Counter index out of bounds"); // should never happen.
     }
 }
 
-
 void Engine::handleFlowOperation(
-    EngineState &state,
-    EngineThread &thread,
-    const std::size_t threadIndex,
-    EngineHasMatch &hasMatch) const {
+    EngineState &state, EngineThread &thread, const std::size_t threadIndex, EngineHasMatch &hasMatch) const {
 
-   	const auto operation = _programDecoder.peekOperation(thread.programCounter);
-   	switch (operation.raw()) {
+    const auto operation = _programDecoder.peekOperation(thread.programCounter);
+    // clang-format off
+    switch (operation.raw()) {
    	case Operation::None: _programDecoder.skipOperation(thread.programCounter); break;
    	case Operation::Split: handleSplitOperation(state, thread); break;
    	case Operation::Jump: handleJumpOperation(thread); break;
@@ -58,8 +50,8 @@ void Engine::handleFlowOperation(
     default:
         throwError("Unexpected flow operation");
     }
+    // clang-format on
 }
-
 
 void Engine::handleAssertCategoryOperation(EngineState &state, EngineThread &thread, const bool isNegated) const {
     ERBSLAND_RE_ENGINE_DEBUG_OP_VAR();
@@ -74,7 +66,6 @@ void Engine::handleAssertCategoryOperation(EngineState &state, EngineThread &thr
     }
 }
 
-
 void Engine::handleSplitOperation(EngineState &state, EngineThread &thread) const {
     ERBSLAND_RE_ENGINE_DEBUG_OP_VAR();
     const auto [programCounterA, programCounterB] = _programDecoder.readSplit(thread.programCounter);
@@ -88,7 +79,6 @@ void Engine::handleSplitOperation(EngineState &state, EngineThread &thread) cons
     state.work.addWork(newWork);
 }
 
-
 void Engine::handleJumpOperation(EngineThread &thread) const {
     ERBSLAND_RE_ENGINE_DEBUG_OP_VAR();
     const auto newProgramCounter = _programDecoder.readJump(thread.programCounter);
@@ -97,12 +87,8 @@ void Engine::handleJumpOperation(EngineThread &thread) const {
     requireProgramCounterInBounds(thread.programCounter);
 }
 
-
 void Engine::handleMatchOperation(
-    EngineState &state,
-    EngineThread &thread,
-    const std::size_t threadIndex,
-    EngineHasMatch &hasMatch) const {
+    EngineState &state, EngineThread &thread, const std::size_t threadIndex, EngineHasMatch &hasMatch) const {
 
     ERBSLAND_RE_ENGINE_DEBUG_OP_VAR();
     ERBSLAND_RE_ENGINE_DEBUG_MOP0(!(state.isFlagSet(EngineFlag::FullMatch) && !state.isAtEnd()));
@@ -116,19 +102,14 @@ void Engine::handleMatchOperation(
     state.work.popWork();
 }
 
-
 void Engine::handleSuccessOperation(
-    EngineState &state,
-    EngineThread &thread,
-    const std::size_t threadIndex,
-    EngineHasMatch &hasMatch) const {
+    EngineState &state, EngineThread &thread, const std::size_t threadIndex, EngineHasMatch &hasMatch) const {
 
     handleMatchOperation(state, thread, threadIndex, hasMatch);
     if (hasMatch == EngineHasMatch::Yes) {
         state.requestEnd();
     }
 }
-
 
 void Engine::handleAnchorOperation(EngineState &state, EngineThread &thread) const {
     ERBSLAND_RE_ENGINE_DEBUG_OP_VAR();
@@ -140,7 +121,6 @@ void Engine::handleAnchorOperation(EngineState &state, EngineThread &thread) con
     }
 }
 
-
 void Engine::handleCaptureOperation(EngineState &state, EngineThread &thread, const bool isStart) const {
     // The capture group index in the VM is 0-based for actual capture groups.
     // The CaptureGroupManager uses 0 for the full match, and 1+ for capture groups.
@@ -149,12 +129,13 @@ void Engine::handleCaptureOperation(EngineState &state, EngineThread &thread, co
     const auto captureGroup = _programDecoder.readCapture(thread.programCounter);
     ERBSLAND_RE_ENGINE_DEBUG_OP1((captureGroup + 1));
     if (isStart) {
-        thread.captureGroupSet = state.captureGroupManager().startCapture(thread.captureGroupSet, captureGroup + 1, state.next.position);
+        thread.captureGroupSet =
+            state.captureGroupManager().startCapture(thread.captureGroupSet, captureGroup + 1, state.next.position);
     } else {
-        thread.captureGroupSet = state.captureGroupManager().stopCapture(thread.captureGroupSet, captureGroup + 1, state.next.position);
+        thread.captureGroupSet =
+            state.captureGroupManager().stopCapture(thread.captureGroupSet, captureGroup + 1, state.next.position);
     }
 }
-
 
 void Engine::handleCounterOperation(EngineThread &thread) const {
     ERBSLAND_RE_ENGINE_DEBUG_OP_VAR();
@@ -163,7 +144,6 @@ void Engine::handleCounterOperation(EngineThread &thread) const {
     ERBSLAND_RE_ENGINE_DEBUG_OP2(counterIndex, newValue);
     thread.counter[counterIndex] = newValue;
 }
-
 
 void Engine::handleAddCounterOperation(EngineThread &thread) const {
     ERBSLAND_RE_ENGINE_DEBUG_OP_VAR();
@@ -182,19 +162,17 @@ void Engine::handleAddCounterOperation(EngineThread &thread) const {
     }
 }
 
-
 void Engine::handleMaximumOperation(EngineState &state, EngineThread &thread) const {
-   	ERBSLAND_RE_ENGINE_DEBUG_OP_VAR();
-   	const auto [counterIndex, maximumValue] = _programDecoder.readCounter(thread.programCounter);
-   	requireCounterIndexInBounds(counterIndex);
-   	ERBSLAND_RE_ENGINE_DEBUG_MOP2(counterIndex, maximumValue, (thread.counter[counterIndex] < maximumValue));
-   	if (thread.counter[counterIndex] >= maximumValue) {
-   		state.work.endWorkWithoutMatch(thread);
-   		return;
-   	}
-   	thread.counter[counterIndex] += 1;
-   }
-
+    ERBSLAND_RE_ENGINE_DEBUG_OP_VAR();
+    const auto [counterIndex, maximumValue] = _programDecoder.readCounter(thread.programCounter);
+    requireCounterIndexInBounds(counterIndex);
+    ERBSLAND_RE_ENGINE_DEBUG_MOP2(counterIndex, maximumValue, (thread.counter[counterIndex] < maximumValue));
+    if (thread.counter[counterIndex] >= maximumValue) {
+        state.work.endWorkWithoutMatch(thread);
+        return;
+    }
+    thread.counter[counterIndex] += 1;
+}
 
 void Engine::handleSkipIfMaximumOperation(EngineState &, EngineThread &thread) const {
     ERBSLAND_RE_ENGINE_DEBUG_OP_VAR();
@@ -210,19 +188,17 @@ void Engine::handleSkipIfMaximumOperation(EngineState &, EngineThread &thread) c
     requireProgramCounterInBounds(thread.programCounter);
 }
 
-
 void Engine::handleMinimumOperation(EngineState &state, EngineThread &thread) const {
-   	ERBSLAND_RE_ENGINE_DEBUG_OP_VAR();
-   	const auto [counterIndex, minimumValue] = _programDecoder.readCounter(thread.programCounter);
-   	requireCounterIndexInBounds(counterIndex);
-   	ERBSLAND_RE_ENGINE_DEBUG_MOP2(counterIndex, minimumValue, (thread.counter[counterIndex] >= minimumValue));
-   	if (thread.counter[counterIndex] < minimumValue) {
-   		state.work.endWorkWithoutMatch(thread);
-   		return;
-   	}
-   	thread.counter[counterIndex] = 0;
-   }
-
+    ERBSLAND_RE_ENGINE_DEBUG_OP_VAR();
+    const auto [counterIndex, minimumValue] = _programDecoder.readCounter(thread.programCounter);
+    requireCounterIndexInBounds(counterIndex);
+    ERBSLAND_RE_ENGINE_DEBUG_MOP2(counterIndex, minimumValue, (thread.counter[counterIndex] >= minimumValue));
+    if (thread.counter[counterIndex] < minimumValue) {
+        state.work.endWorkWithoutMatch(thread);
+        return;
+    }
+    thread.counter[counterIndex] = 0;
+}
 
 auto Engine::testAnchor(EngineState &state, const TextAnchor anchor) const -> bool {
     // Anchors are a bit tricky to understand, as they are zero-width flow operations.
@@ -254,21 +230,21 @@ auto Engine::testAnchor(EngineState &state, const TextAnchor anchor) const -> bo
     }
 }
 
-
 void Engine::handleStartAtomic(EngineState &state, EngineThread &thread) const {
     ERBSLAND_RE_ENGINE_DEBUG_OP_VAR();
     const auto atomicGroupId = _programDecoder.readAtomic(thread.programCounter);
     ERBSLAND_RE_ENGINE_DEBUG_OP1(atomicGroupId);
-    thread.captureGroupSet = state.captureGroupManager().markThreadWithAtomicGroupId(thread.captureGroupSet, atomicGroupId);
+    thread.captureGroupSet =
+        state.captureGroupManager().markThreadWithAtomicGroupId(thread.captureGroupSet, atomicGroupId);
 }
-
 
 void Engine::handleStopAtomic(EngineState &state, EngineThread &thread, const size_t threadIndex) const {
     ERBSLAND_RE_ENGINE_DEBUG_OP_VAR();
     const auto atomicGroupId = _programDecoder.readAtomic(thread.programCounter);
     ERBSLAND_RE_ENGINE_DEBUG_OP1(atomicGroupId);
 
-    const auto affectedReferences = state.captureGroupManager().getAllReferencesForAtomicGroup(thread.captureGroupSet, atomicGroupId);
+    const auto affectedReferences =
+        state.captureGroupManager().getAllReferencesForAtomicGroup(thread.captureGroupSet, atomicGroupId);
     // Remove all affected threads with lower priority.
     // - Threads with higher priority are always processed first:
     //   - Threads in the "current-list" are ordered by priority, therefore, only threads after `threadIndex`
@@ -282,10 +258,8 @@ void Engine::handleStopAtomic(EngineState &state, EngineThread &thread, const si
     state.pruneCurrentList(affectedReferences, threadIndex);
 }
 
-
 void Engine::throwError(const std::string_view message) {
     throw Error{ErrorCategory::Engine, message};
 }
-
 
 }

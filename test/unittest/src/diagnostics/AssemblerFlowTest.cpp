@@ -1,22 +1,20 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "AssemblerBase.hpp"
 
-
-TESTED_TARGETS(Assembler) TAGS(Diagnostics)
+TESTED_TARGETS(Assembler)
+TAGS(Diagnostics)
 class AssemblerFlowTest final : public UNITTEST_SUBCLASS(AssemblerBase) {
 public:
     void testFlowOperationsAndJumpPatching() {
         // Split with forward and backward labels; Jump forward; Success/Failure
-        WITH_CONTEXT(requireCompile({
-            "entry: NONE",
-            "SPLIT %entry, %end",   // backward known, forward patch
-            "FAILURE",
-            "JUMP %end",            // forward patch
-            "end: SUCCESS"
-        }));
+        WITH_CONTEXT(requireCompile(
+            {"entry: NONE",
+                "SPLIT %entry, %end", // backward known, forward patch
+                "FAILURE",
+                "JUMP %end",          // forward patch
+                "end: SUCCESS"}));
         WITH_CONTEXT(requireNone());
         WITH_CONTEXT(requireSplit(0x0000, 0x0005));
         WITH_CONTEXT(requireFailure());
@@ -46,18 +44,11 @@ public:
     }
 
     void testJumpPatchingErrorForMissingLabel() {
-        WITH_CONTEXT(requireCompilerError({
-            "JUMP %abc",
-            "NONE"
-        }), "not found");
+        WITH_CONTEXT(requireCompilerError({"JUMP %abc", "NONE"}), "not found");
     }
 
     void testJumpToWrongSection() {
-        WITH_CONTEXT(requireCompilerError({
-            ".class",
-            "c1: CHAR 'a'",
-            ".program",
-            "JUMP %c1"
-        }), "points to a 'class' section");
+        WITH_CONTEXT(
+            requireCompilerError({".class", "c1: CHAR 'a'", ".program", "JUMP %c1"}), "points to a 'class' section");
     }
 };

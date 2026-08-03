@@ -2,22 +2,19 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "../StringHelper.hpp"
 #include "../TestHelper.hpp"
 
-#include <erbsland/re/RegEx.hpp>
 #include <erbsland/re/diagnostics/Disassembler.hpp>
 #include <erbsland/re/impl/diagnostics/Lines.hpp>
+#include <erbsland/re/RegEx.hpp>
 #include <erbsland/unittest/UnitTest.hpp>
 
 #include <string>
 #include <string_view>
 
-
 using namespace el::re;
 using impl::Lines;
-
 
 class RegExBase : public TestHelper {
 public:
@@ -54,11 +51,7 @@ public:
                 content = matchView->contentView(i);
             }
             auto line = std::format(
-                "{:02}: {:04}-{:04} '{}'",
-                i,
-                lastMatch->begin(i),
-                lastMatch->end(i),
-                impl::toSafeString(content));
+                "{:02}: {:04}-{:04} '{}'", i, lastMatch->begin(i), lastMatch->end(i), impl::toSafeString(content));
             result.emplace_back(std::move(line));
         }
         return result;
@@ -163,19 +156,14 @@ public:
     /// @param begin The position in the text where the match starts.
     /// @param expectedMatch The expected match result. If empty, the entire text is expected to match.
     void requireMatchWithNoneCapGroups(
-        const StringView text,
-        InputPosition begin = 0,
-        const std::optional<StringView> &expectedMatch = std::nullopt) {
+        const StringView text, InputPosition begin = 0, const std::optional<StringView> &expectedMatch = std::nullopt) {
 
         auto expectedStr = text;
         if (expectedMatch.has_value()) {
             expectedStr = expectedMatch.value();
         }
-        auto expectedGroupLine = std::format(
-            "00: {:04}-{:04} '{}'",
-            begin,
-            begin + expectedStr.size(),
-            impl::toSafeString(expectedStr));
+        auto expectedGroupLine =
+            std::format("00: {:04}-{:04} '{}'", begin, begin + expectedStr.size(), impl::toSafeString(expectedStr));
         WITH_CONTEXT(requireMatchView(text));
         WITH_CONTEXT(requireGroups({expectedGroupLine}));
         WITH_CONTEXT(requireMatch(String{text}));
@@ -225,11 +213,7 @@ public:
     }
 
     void requireFullMatchWithNoCaptures(const StringView text) {
-        auto expectedGroupLine = std::format(
-            "00: {:04}-{:04} '{}'",
-            0,
-            text.size(),
-            impl::toSafeString(text));
+        auto expectedGroupLine = std::format("00: {:04}-{:04} '{}'", 0, text.size(), impl::toSafeString(text));
         WITH_CONTEXT(requireFullMatchView(text));
         WITH_CONTEXT(requireGroups({expectedGroupLine}));
         WITH_CONTEXT(requireFullMatch(String{text}));
@@ -270,19 +254,14 @@ public:
     }
 
     void requireFindFirstNoCaptures(
-        const StringView text,
-        InputPosition begin = 0,
-        const std::optional<StringView> &expectedMatch = std::nullopt) {
+        const StringView text, InputPosition begin = 0, const std::optional<StringView> &expectedMatch = std::nullopt) {
 
         auto expectedStr = text;
         if (expectedMatch.has_value()) {
             expectedStr = expectedMatch.value();
         }
-        auto expectedGroupLine = std::format(
-            "00: {:04}-{:04} '{}'",
-            begin,
-            begin + expectedStr.size(),
-            impl::toSafeString(expectedStr));
+        auto expectedGroupLine =
+            std::format("00: {:04}-{:04} '{}'", begin, begin + expectedStr.size(), impl::toSafeString(expectedStr));
         WITH_CONTEXT(requireFindFirstView(text));
         WITH_CONTEXT(requireGroups({expectedGroupLine}));
         WITH_CONTEXT(requireFindFirst(String{text}));
@@ -431,5 +410,4 @@ public:
         const auto actualGroups = createGroupLines();
         WITH_CONTEXT(requireLines(actualGroups, expectedGroups));
     }
-
 };

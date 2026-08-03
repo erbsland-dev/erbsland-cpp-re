@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "Flags.hpp"
 #include "Input.hpp"
 #include "Input16.hpp"
@@ -22,9 +21,7 @@
 
 #include <memory>
 
-
 namespace erbsland::re {
-
 
 class RegEx;
 /// A shared pointer to a compiled regular expression.
@@ -32,10 +29,9 @@ using RegExPtr = std::shared_ptr<RegEx>;
 /// A shared pointer to an immutable compiled regular expression.
 using ConstRegExPtr = std::shared_ptr<const RegEx>;
 namespace diagnostics {
-    class Assembler;
-    class Disassembler;
+class Assembler;
+class Disassembler;
 }
-
 
 /// A regular expression.
 class RegEx final : public std::enable_shared_from_this<RegEx> {
@@ -60,17 +56,14 @@ public:
     /// @return A shared pointer to the compiled regular expression.
     /// @throws Error If the pattern is invalid.
     ///
-    [[nodiscard]] static auto compile(
-        StringView pattern,
-        Flags flags = {},
-        Settings settings = {}) -> RegExPtr;
+    [[nodiscard]] static auto compile(StringView pattern, Flags flags = {}, Settings settings = {}) -> RegExPtr;
 
     // defaults
     ~RegEx() = default;
     RegEx(const RegEx &) = default;
     RegEx(RegEx &&) = default;
-    auto operator=(const RegEx &) -> RegEx& = default;
-    auto operator=(RegEx &&) -> RegEx& = default;
+    auto operator=(const RegEx &) -> RegEx & = default;
+    auto operator=(RegEx &&) -> RegEx & = default;
 
 public:
     /// Try to match this regular expression at the start of the given string view.
@@ -160,7 +153,6 @@ public:
 
     /// Try to match this regular expression for the full given UTF-32 input.
     [[nodiscard]] auto fullMatch(const Input32Ptr &input) const -> Match32Ptr;
-
 
     /// Find the first match of this regular expression in the given string view.
     ///
@@ -320,7 +312,7 @@ public:
 
 private: // internal API
     struct PrivateTag {};
-    [[nodiscard]] auto engine() const noexcept -> const impl::ConstEnginePtr&;
+    [[nodiscard]] auto engine() const noexcept -> const impl::ConstEnginePtr &;
 
 public:
     /// @internal
@@ -331,6 +323,4 @@ private:
     impl::ConstEnginePtr _engine; ///< The compiled regular expression engine.
 };
 
-
 }
-

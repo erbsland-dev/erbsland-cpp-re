@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "CaptureGroupManager.hpp"
 #include "EngineCharacterState.hpp"
 #include "EngineDebug.hpp"
@@ -11,37 +10,30 @@
 #include "EngineWork.hpp"
 #include "Watchdog.hpp"
 
-#include "../../Input.hpp"
-
 #include "../text/Category.hpp"
 #include "../text/UnicodeData.hpp"
+
+#include "../../Input.hpp"
 
 #include <chrono>
 #include <cstdint>
 #include <iostream>
 #include <utility>
 
-
 namespace erbsland::re::impl {
-
 
 class EngineState;
 using EngineStatePtr = std::unique_ptr<EngineState>;
-
 
 /// The state of the engine.
 class EngineState final {
 public:
     /// Create a new state for the given input.
     explicit EngineState(
-        InputBasePtr input,
-        const std::size_t captureGroupCount,
-        const EngineFlags flags = EngineFlags{})
-    :
+        InputBasePtr input, const std::size_t captureGroupCount, const EngineFlags flags = EngineFlags{}) :
         _flags{flags},
         _input{std::move(input)},
-        _captureGroupManager{CaptureGroupManager::create(captureGroupCount, flags.isSet(EngineFlag::AtomicGroups))} {
-    }
+        _captureGroupManager{CaptureGroupManager::create(captureGroupCount, flags.isSet(EngineFlag::AtomicGroups))} {}
 
     /// Default constructor for unit tests.
     /// @note Do not use this in production code, it is only for testing purposes.
@@ -50,8 +42,8 @@ public:
     // defaults
     EngineState(const EngineState &) = delete;
     EngineState(EngineState &&) = delete;
-    auto operator=(const EngineState &) -> EngineState& = delete;
-    auto operator=(EngineState &&) -> EngineState& = delete;
+    auto operator=(const EngineState &) -> EngineState & = delete;
+    auto operator=(EngineState &&) -> EngineState & = delete;
     ~EngineState() = default;
 
 public: // Initialize
@@ -103,13 +95,9 @@ public: // Initialize
 
 public: // engine flags
     /// Set a flag.
-    void setFlag(const EngineFlag flag) noexcept {
-        _flags.set(flag);
-    }
+    void setFlag(const EngineFlag flag) noexcept { _flags.set(flag); }
 
-    [[nodiscard]] constexpr auto isFlagSet(const EngineFlag flag) const noexcept -> bool {
-        return _flags.isSet(flag);
-    }
+    [[nodiscard]] constexpr auto isFlagSet(const EngineFlag flag) const noexcept -> bool { return _flags.isSet(flag); }
 
 public: // input handling
     /// Test if we currently are at the start of the input.
@@ -129,9 +117,7 @@ public: // input handling
     ///     C | N
     /// y   z V _   _
     /// ```
-    [[nodiscard]] auto isAtEnd() const noexcept -> bool {
-        return next.character.isEndOfData();
-    }
+    [[nodiscard]] auto isAtEnd() const noexcept -> bool { return next.character.isEndOfData(); }
 
     /// Test the character category of the current character.
     [[nodiscard]] auto isCurrentInCategory(const Category category) noexcept -> bool {
@@ -162,9 +148,7 @@ public: // threads
     }
 
     /// Test if there are threads to continue with the next character.
-    [[nodiscard]] auto hasNext() const noexcept -> bool {
-        return !next.threads.empty();
-    }
+    [[nodiscard]] auto hasNext() const noexcept -> bool { return !next.threads.empty(); }
 
     /// Advance to the next state.
     /// - This will move all threads from the next-list into the current-list.
@@ -186,12 +170,18 @@ public: // threads
             foldCRLF();
         }
 #ifdef ERBSLAND_RE_ENGINE_DEBUG_ENABLED
-        ERBSLAND_RE_ENGINE_DEBUG(EDMType::Advance, std::format(
-            "Advance Cursor: {:04X}/{:04X} (c:{}/n:{}) =>  {:04X}/{:04X} (c:{}/n:{})",
-            debugOldCurrentPosition, debugOldNextPosition,
-            debugOldCharacter.toSafeString(), current.character.toSafeString(),
-            current.position, next.position,
-            current.character.toSafeString(), next.character.toSafeString()));
+        ERBSLAND_RE_ENGINE_DEBUG(
+            EDMType::Advance,
+            std::format(
+                "Advance Cursor: {:04X}/{:04X} (c:{}/n:{}) =>  {:04X}/{:04X} (c:{}/n:{})",
+                debugOldCurrentPosition,
+                debugOldNextPosition,
+                debugOldCharacter.toSafeString(),
+                current.character.toSafeString(),
+                current.position,
+                next.position,
+                current.character.toSafeString(),
+                next.character.toSafeString()));
 #endif
     }
 
@@ -239,9 +229,7 @@ public: // threads
 
     /// End a thread.
     /// @param thread The thread to end.
-    void endThreadWithoutMatch(const EngineThread &thread) {
-        _captureGroupManager->release(thread.captureGroupSet);
-    }
+    void endThreadWithoutMatch(const EngineThread &thread) { _captureGroupManager->release(thread.captureGroupSet); }
 
     /// Update the state when a thread was successful.
     /// @param thread The successful thread.
@@ -251,7 +239,7 @@ public: // threads
             _bestMatchThreadIndex = threadIndex;
             // we write the new end position into the group, only if we have a new best match
             thread.captureGroupSet = _captureGroupManager->stopCapture(thread.captureGroupSet, 0, next.position);
-            _captureGroupManager->release(_bestMatch); // release the previously best match (if it was set).
+            _captureGroupManager->release(_bestMatch);  // release the previously best match (if it was set).
             _bestMatch = thread.captureGroupSet;
             _captureGroupManager->allocate(_bestMatch); // allocate the new best match.
         }
@@ -259,22 +247,16 @@ public: // threads
     }
 
     /// Test if end of processing is requested.
-    [[nodiscard]] auto hasEndRequest() const noexcept -> bool {
-        return _endRequested;
-    }
+    [[nodiscard]] auto hasEndRequest() const noexcept -> bool { return _endRequested; }
 
     /// Request an end of processing after the current character.
-    void requestEnd() {
-        _endRequested = true;
-    }
+    void requestEnd() { _endRequested = true; }
 
     /// Prune the list of current threads.
     /// Called on STOP ATOMIC to prune the threads.
     /// @param referencesToPrune A list of capture group references to prune.
     /// @param threadIndex The current thread index, so start pruning *after* this index.
-    void pruneCurrentList(
-        const CaptureGroupSetReferenceList &referencesToPrune,
-        const std::size_t threadIndex) {
+    void pruneCurrentList(const CaptureGroupSetReferenceList &referencesToPrune, const std::size_t threadIndex) {
 
         const auto firstPrunedThreadIndex = threadIndex + 1;
 
@@ -295,28 +277,22 @@ public: // threads
                 begin,
                 end,
                 [&](const auto &thread) -> bool {
-                    const auto doPrune = std::ranges::any_of(referencesToPrune, [&](const auto &ref) {
-                        return thread.captureGroupSet == ref;
-                    });
+                    const auto doPrune = std::ranges::any_of(
+                        referencesToPrune, [&](const auto &ref) { return thread.captureGroupSet == ref; });
                     if (doPrune) {
                         endThreadWithoutMatch(thread);
                     }
                     return doPrune;
                 }),
-            end
-        );
+            end);
     }
 
 public: // capture groups and result.
     /// Test if we had a successful match
-    [[nodiscard]] auto hasMatch() const noexcept -> bool {
-        return _bestMatch != cNoCaptureGroup;
-    }
+    [[nodiscard]] auto hasMatch() const noexcept -> bool { return _bestMatch != cNoCaptureGroup; }
 
     /// Access the capture manager.
-    [[nodiscard]] auto captureGroupManager() noexcept -> CaptureGroupManager& {
-        return *_captureGroupManager;
-    }
+    [[nodiscard]] auto captureGroupManager() noexcept -> CaptureGroupManager & { return *_captureGroupManager; }
     /// Create capture groups from the current state after a successful match.
     /// @param names The capture group names.
     [[nodiscard]] auto createCaptureGroups(const std::vector<String> &names) const -> CaptureGroupList {
@@ -342,24 +318,22 @@ public: // capture groups and result.
 
 private:
     // main
-    EngineFlags _flags; ///< Flags for the engine.
+    EngineFlags _flags;  ///< Flags for the engine.
     InputBasePtr _input; ///< The input the engine is operating on.
 
     // tools
     CaptureGroupManagerPtr _captureGroupManager; ///< The capture group manager.
 
     // match
-    std::size_t _bestMatchThreadIndex{0}; ///< The thread index of the best match.
+    std::size_t _bestMatchThreadIndex{0};   ///< The thread index of the best match.
     CaptureGroupSetReference _bestMatch{0}; ///< The best match so far.
-    bool _endRequested = false; ///< Flag if no further paths shall be explored.
+    bool _endRequested = false;             ///< Flag if no further paths shall be explored.
 
-public: // parts of this state.
+public:                                     // parts of this state.
     Watchdog watchdog{};
     EngineWork work{_captureGroupManager};
     EngineCharacterState current; ///< The currently processed threads and character.
-    EngineCharacterState next; ///< The next threads and character.
+    EngineCharacterState next;    ///< The next threads and character.
 };
 
-
 }
-

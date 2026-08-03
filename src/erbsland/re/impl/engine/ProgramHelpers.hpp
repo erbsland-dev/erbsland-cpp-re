@@ -2,9 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 namespace erbsland::re::impl {
-
 
 class ProgramHelpers {
 protected:
@@ -12,7 +10,7 @@ protected:
 
 protected:
     [[nodiscard]] static constexpr auto extractLowerWord(const Program::Code code) -> uint16_t {
-        return  static_cast<uint16_t>(code & 0x0000FFFFU);
+        return static_cast<uint16_t>(code & 0x0000FFFFU);
     }
     [[nodiscard]] static constexpr auto codeLowerWord(const uint16_t value) -> Program::Code {
         return static_cast<Program::Code>(value & 0x0000FFFFU);
@@ -23,7 +21,7 @@ protected:
     [[nodiscard]] static constexpr auto codeProgramCounter(const ProgramCounter value) -> Program::Code {
         return codeLowerWord(static_cast<uint16_t>(value));
     }
-    template<std::size_t N>
+    template <std::size_t N>
     [[nodiscard]] static constexpr auto extractByte(const Program::Code code) -> uint8_t {
         constexpr auto shift = (N * 8);
         constexpr auto mask = (static_cast<Program::Code>(0xFFU) << shift);
@@ -42,7 +40,5 @@ protected:
         return static_cast<Program::Code>(value & 0x00FFFFFFU);
     }
 };
-
-
 
 }

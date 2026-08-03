@@ -2,14 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "../../Input32.hpp"
 
 #include <string>
 
-
 namespace erbsland::re::impl {
-
 
 /// An input that reads from a UTF-32 string.
 class U32StringInput final : public Input32 {
@@ -31,6 +28,5 @@ private:
     const std::u32string &_str;
     InputPosition _position = 0;
 };
-
 
 }

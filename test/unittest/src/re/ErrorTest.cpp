@@ -1,18 +1,16 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include <erbsland/re/Error.hpp>
 #include <erbsland/unittest/UnitTest.hpp>
 
 #include <string>
 #include <string_view>
 
-
 using namespace el::re;
 
-
-TESTED_TARGETS(Error) TAGS(Api Errors)
+TESTED_TARGETS(Error)
+TAGS(Api Errors)
 class ErrorTest final : public el::UnitTest {
 public:
     void testTemplateConstructorCommonMessageTypes() {

@@ -2,14 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 namespace erbsland::re::impl {
-
 
 enum class EngineResult : bool {
     Continue = false, ///< Continue.
-    Stop = true, ///< Stop the thread or process.
+    Stop = true,      ///< Stop the thread or process.
 };
-
 
 }

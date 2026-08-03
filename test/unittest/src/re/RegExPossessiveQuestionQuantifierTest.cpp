@@ -1,27 +1,19 @@
 // Copyright (c) 2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
-
 
 using namespace el::re;
 
-
-TESTED_TARGETS(RegEx) TAGS(Api Quantifiers Possessive)
+TESTED_TARGETS(RegEx)
+TAGS(Api Quantifiers Possessive)
 class RegExPossessiveQuestionQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
-    void compileSingleCharOptional() {
-        WITH_CONTEXT(requireCompile(EL_STR("a?+")));
-    }
+    void compileSingleCharOptional() { WITH_CONTEXT(requireCompile(EL_STR("a?+"))); }
 
-    void compileSingleCharOptionalWithRequiredPostfix() {
-        WITH_CONTEXT(requireCompile(EL_STR("a?+a")));
-    }
+    void compileSingleCharOptionalWithRequiredPostfix() { WITH_CONTEXT(requireCompile(EL_STR("a?+a"))); }
 
-    void compileOptionalAmbiguousGroupWithPrefixAndPostfix() {
-        WITH_CONTEXT(requireCompile(EL_STR("x(?:aa|a)?+ay")));
-    }
+    void compileOptionalAmbiguousGroupWithPrefixAndPostfix() { WITH_CONTEXT(requireCompile(EL_STR("x(?:aa|a)?+ay"))); }
 
     void testMatchBehaviorDifferenceToGreedy() {
         WITH_CONTEXT(compileSingleCharOptionalWithRequiredPostfix());

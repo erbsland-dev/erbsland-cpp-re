@@ -2,17 +2,14 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "../Definitions.hpp"
-#include "../../CaptureGroup.hpp"
-
 #include "../utilities/CaseFoldedMap.hpp"
+
+#include "../../CaptureGroup.hpp"
 
 #include <vector>
 
-
 namespace erbsland::re::impl {
-
 
 /// The list with capture group names.
 using CaptureGroupNames = std::vector<String>;
@@ -37,6 +34,4 @@ using CaptureGroupNames = std::vector<String>;
     return map;
 }
 
-
 }
-

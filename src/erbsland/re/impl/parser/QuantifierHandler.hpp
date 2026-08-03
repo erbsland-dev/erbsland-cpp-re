@@ -2,12 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "ParserState.hpp"
 
-
 namespace erbsland::re::impl::parser {
-
 
 /// Handle optional repetition after any expression.
 /// Tests for `+`, `+?`, `*`, `*?`, `?`, `??`, `{n,m}`
@@ -57,7 +54,9 @@ namespace erbsland::re::impl::parser {
                             state.readNext();
                             maximum = static_cast<uint16_t>(std::stoi(maxString));
                             if (maximum < minimum) {
-                                state.throwParsingError("The maximum repetition count must be greater than or equal to the minimum repetition count");
+                                state.throwParsingError(
+                                    "The maximum repetition count must be greater than or equal to the minimum "
+                                    "repetition count");
                             }
                             // success
                         } else {
@@ -117,14 +116,16 @@ namespace erbsland::re::impl::parser {
             return repeatedNode; // a{1,1} equals a
         }
         if (minimum > state.settings().maximumQuantifierCount()) {
-            state.throwParsingError(std::format(
-                "Minimum exceeds the maximum allowed quantifier count of {} repetitions",
-                state.settings().maximumQuantifierCount()));
+            state.throwParsingError(
+                std::format(
+                    "Minimum exceeds the maximum allowed quantifier count of {} repetitions",
+                    state.settings().maximumQuantifierCount()));
         }
         if (maximum != Quantifier::infinitelyMany() && maximum > state.settings().maximumQuantifierCount()) {
-            state.throwParsingError(std::format(
-                "Maximum exceeds the maximum allowed quantifier count of {} repetitions",
-                state.settings().maximumQuantifierCount()));
+            state.throwParsingError(
+                std::format(
+                    "Maximum exceeds the maximum allowed quantifier count of {} repetitions",
+                    state.settings().maximumQuantifierCount()));
         }
 
         // Calculate the counter-index based on the current quantifier nesting level (ancestor quantifiers).
@@ -140,13 +141,7 @@ namespace erbsland::re::impl::parser {
         ERBSLAND_RE_REQUIRE_SAFETY(counterIndex < limits::maximumCounterCount, "Counter index exceeds maximum");
 
         // nest the repeated node in a new quantifier node.
-        auto quantifier = Quantifier{
-            repeatedNode,
-            counterIndex,
-            minimum,
-            maximum,
-            mode
-        };
+        auto quantifier = Quantifier{repeatedNode, counterIndex, minimum, maximum, mode};
         if (mode == Quantifier::Mode::Possessive) {
             quantifier.atomicGroupId = state.nextAtomicGroupId();
         }
@@ -157,28 +152,25 @@ namespace erbsland::re::impl::parser {
         // an index based on its final nesting level.
         {
             Quantifier::CounterIndex nestingLevel = counterIndex;
-            newNode->traverse([
-                &nestingLevel
-            ](PatternNode &node, int) {
-                if (node.isQuantifier()) {
-                    auto &q = std::get<Quantifier>(node.data());
-                    q.counterIndex = nestingLevel;
-                    ERBSLAND_RE_REQUIRE_SAFETY(q.counterIndex < limits::maximumCounterCount, "Counter index exceeds maximum");
-                    nestingLevel += 1;
-                }
-            }, [
-                &nestingLevel
-            ](PatternNode &node, int) {
-                if (node.isQuantifier()) {
-                    nestingLevel -= 1;
-                }
-            });
+            newNode->traverse(
+                [&nestingLevel](PatternNode &node, int) {
+                    if (node.isQuantifier()) {
+                        auto &q = std::get<Quantifier>(node.data());
+                        q.counterIndex = nestingLevel;
+                        ERBSLAND_RE_REQUIRE_SAFETY(
+                            q.counterIndex < limits::maximumCounterCount, "Counter index exceeds maximum");
+                        nestingLevel += 1;
+                    }
+                },
+                [&nestingLevel](PatternNode &node, int) {
+                    if (node.isQuantifier()) {
+                        nestingLevel -= 1;
+                    }
+                });
         }
         return newNode;
     }
     return repeatedNode;
 }
-
-
 
 }

@@ -1,12 +1,10 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "EngineBase.hpp"
 
-
-TESTED_TARGETS(Engine) TAGS(Matching)
-class EngineCounterMaximumMinimumTest final : public UNITTEST_SUBCLASS(EngineBase) {
+TESTED_TARGETS(Engine)
+TAGS(Matching) class EngineCounterMaximumMinimumTest final : public UNITTEST_SUBCLASS(EngineBase) {
 public:
     void testCounter_SetsStartValue_ForMaximum() {
         // If COUNTER does not set the counter correctly, MAXIMUM would end the thread (>= max).

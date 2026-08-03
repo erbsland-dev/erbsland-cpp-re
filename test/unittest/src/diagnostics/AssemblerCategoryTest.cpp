@@ -1,12 +1,10 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "AssemblerBase.hpp"
 
-
-TESTED_TARGETS(Assembler) TAGS(Diagnostics)
-class AssemblerCategoryTest final : public UNITTEST_SUBCLASS(AssemblerBase) {
+TESTED_TARGETS(Assembler)
+TAGS(Diagnostics) class AssemblerCategoryTest final : public UNITTEST_SUBCLASS(AssemblerBase) {
 public:
     void testCategoryOperation() {
         WITH_CONTEXT(requireCompile({

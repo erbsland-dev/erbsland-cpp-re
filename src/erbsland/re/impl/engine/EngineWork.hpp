@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "CaptureGroupManager.hpp"
 #include "EngineThread.hpp"
 
@@ -10,20 +9,17 @@
 #include <ranges>
 #include <utility>
 
-
 namespace erbsland::re::impl {
-
 
 /// Helper for resolving next threads (priority-ordered work list).
 class EngineWork final {
 public:
     /// Create a new instance.
-    explicit EngineWork(const CaptureGroupManagerPtr &_captureGroupManager) : _captureGroupManager{_captureGroupManager} {}
+    explicit EngineWork(const CaptureGroupManagerPtr &_captureGroupManager) :
+        _captureGroupManager{_captureGroupManager} {}
 
     /// Prepare this helper for repeated use.
-    void initialize() {
-        _workList.reserve(32);
-    }
+    void initialize() { _workList.reserve(32); }
 
     /// Reset this helper for the next *find first*.
     void resetForNextFind() {
@@ -33,9 +29,7 @@ public:
 
 public: // work list to non-recursively resolve next threads
     /// Test if there are work tasks to handle.
-    [[nodiscard]] auto hasWork() const noexcept -> bool {
-        return _workHead < _workList.size();
-    }
+    [[nodiscard]] auto hasWork() const noexcept -> bool { return _workHead < _workList.size(); }
 
     /// Init the work list with the start thread.
     void initWorkList(EngineThread start) {
@@ -45,9 +39,7 @@ public: // work list to non-recursively resolve next threads
     }
 
     /// Get the current work thread.
-    [[nodiscard]] auto currentWork() noexcept -> EngineThread& {
-        return _workList[_workHead];
-    }
+    [[nodiscard]] auto currentWork() noexcept -> EngineThread & { return _workList[_workHead]; }
 
     /// End the current work thread without a match.
     void endWorkWithoutMatch(const EngineThread &work) {
@@ -75,9 +67,7 @@ public: // work list to non-recursively resolve next threads
             _workList.emplace_back(std::move(thread));
         } else {
             _workList.insert(
-                _workList.begin() + static_cast<EngineThreadList::difference_type>(insertIndex),
-                std::move(thread)
-            );
+                _workList.begin() + static_cast<EngineThreadList::difference_type>(insertIndex), std::move(thread));
         }
     }
 
@@ -94,31 +84,31 @@ public: // work list to non-recursively resolve next threads
         }
 
         // Prepare the range for pruning tests.
-        const auto begin =
-            _workList.begin() + static_cast<EngineThreadList::difference_type>(firstPrunedWorkIndex);
+        const auto begin = _workList.begin() + static_cast<EngineThreadList::difference_type>(firstPrunedWorkIndex);
         const auto end = _workList.end();
 
         // Erase work threads with lower-priority that are affected by the references.
         _workList.erase(
-            std::ranges::remove_if(begin, end, [&](const auto &thread) {
-                const auto doPrune = std::ranges::any_of(referencesToPrune, [&](const auto &ref) {
-                    return thread.captureGroupSet == ref;
-                });
-                if (doPrune) {
-                    // make sure we release the capture group set
-                    _captureGroupManager->release(thread.captureGroupSet);
-                }
-                return doPrune;
-            }).begin(),
-            end
-        );
+            std::ranges::remove_if(
+                begin,
+                end,
+                [&](const auto &thread) {
+                    const auto doPrune = std::ranges::any_of(
+                        referencesToPrune, [&](const auto &ref) { return thread.captureGroupSet == ref; });
+                    if (doPrune) {
+                        // make sure we release the capture group set
+                        _captureGroupManager->release(thread.captureGroupSet);
+                    }
+                    return doPrune;
+                })
+                .begin(),
+            end);
     }
 
 private:
     const CaptureGroupManagerPtr &_captureGroupManager; ///< Reference to the capture group manager from state.
     EngineThreadList _workList; ///< Helper for resolving next threads (priority-ordered work list).
-    std::size_t _workHead{0}; ///< Head index for the work list in `_workList`.
+    std::size_t _workHead{0};   ///< Head index for the work list in `_workList`.
 };
-
 
 }

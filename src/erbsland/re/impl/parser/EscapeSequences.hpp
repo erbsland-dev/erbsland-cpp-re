@@ -2,16 +2,13 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "../text/CharClass.hpp"
 #include "../text/UnicodeData.hpp"
 
 #include <thread>
 #include <vector>
 
-
 namespace erbsland::re::impl::parser {
-
 
 /// Read a fixed or dynamic character number.
 /// @param state The state.
@@ -53,7 +50,6 @@ inline auto readCharNumber(ParserState &state, const NumberBase base, const std:
     return ch;
 }
 
-
 /// Read octal character
 inline auto readOctalChar(ParserState &state) -> Char {
     if (!state.hasFeature(Feature::EscapeOctal)) {
@@ -66,7 +62,6 @@ inline auto readOctalChar(ParserState &state) -> Char {
     state.readNext();
     return readCharNumber(state, NumberBase::Octal);
 }
-
 
 /// Read hexadecimal character
 inline auto readHexadecimalChar(ParserState &state) -> Char {
@@ -83,7 +78,6 @@ inline auto readHexadecimalChar(ParserState &state) -> Char {
     return readCharNumber(state, NumberBase::Hexadecimal, 2U);
 }
 
-
 /// Handle unicode character.
 inline auto readUnicodeChar(ParserState &state) -> Char {
     // consume the 'u' or 'U'
@@ -99,7 +93,6 @@ inline auto readUnicodeChar(ParserState &state) -> Char {
     }
     return readCharNumber(state, NumberBase::Hexadecimal, isUpper ? 8U : 4U);
 }
-
 
 /// Read a Unicode property syntax
 inline auto readUnicodeProperty(ParserState &state) -> std::tuple<Category, bool> {
@@ -143,7 +136,6 @@ inline auto readUnicodeProperty(ParserState &state) -> std::tuple<Category, bool
     return {characterClass, isNegated};
 }
 
-
 inline auto readPcreControlCharacter(ParserState &state) -> Char {
     if (!state.hasFeature(Feature::EscapeControl)) {
         state.throwParsingError("This legacy escape sequence is not supported");
@@ -159,6 +151,4 @@ inline auto readPcreControlCharacter(ParserState &state) -> Char {
     return Char{static_cast<char32_t>(nextChar.raw() & 0x001FU)};
 }
 
-
 }
-

@@ -2,13 +2,10 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include <cstddef>
 #include <functional>
 
-
 namespace erbsland::re::impl {
-
 
 /// Combines two hash values into a single hash value.
 ///
@@ -35,7 +32,6 @@ void advanceHash(std::size_t &hash, const T &arg) noexcept {
     hash = combineHash(hash, std::hash<T>{}(arg));
 }
 
-
 /// Creates a new hash value from one or more arguments.
 ///
 /// This function computes a combined hash value for all provided arguments.
@@ -57,6 +53,4 @@ template <typename T1, typename... Rest>
     return hash;
 }
 
-
 }
-

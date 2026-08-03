@@ -1,17 +1,14 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
-
 
 using namespace el::re;
 
-
-TESTED_TARGETS(RegEx) TAGS(Api Newlines)
+TESTED_TARGETS(RegEx)
+TAGS(Api Newlines)
 class RegExCRLFTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
-
     void testFoldingMatch() {
         // Test that \r\n is matched by \n in the pattern when Flag::CRLF is set.
         WITH_CONTEXT(requireCompile(EL_STR("\n"), Flags{Flag::CRLF}));
@@ -37,7 +34,7 @@ public:
         // Test that a lone \r is NOT folded.
         WITH_CONTEXT(requireCompile(EL_STR("\r"), Flags{Flag::CRLF}));
         WITH_CONTEXT(requireMatch(EL_STR("\r")));
-        
+
         const auto expectedGroups = std::vector<std::string>{
             "00: 0000-0001 '\\u000D'",
         };

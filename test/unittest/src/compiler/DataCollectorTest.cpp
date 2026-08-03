@@ -1,31 +1,27 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "../TestHelper.hpp"
 
-#include <erbsland/re/impl/parser/PatternNode.hpp>
-#include <erbsland/re/impl/Limits.hpp>
 #include <erbsland/re/impl/compiler/DataCollector.hpp>
-
+#include <erbsland/re/impl/Limits.hpp>
+#include <erbsland/re/impl/parser/PatternNode.hpp>
 
 using namespace el::re;
 using impl::Char;
-using impl::CharRange;
 using impl::CharClass;
+using impl::CharRange;
 using impl::EngineData;
 using impl::PatternNode;
 using impl::PatternNodeId;
 using impl::PatternNodePtr;
 using namespace impl::node_data;
 
-
 static auto nextTestNodeId() -> PatternNodeId {
     static PatternNodeId id{0};
     id += 1;
     return id;
 }
-
 
 static auto makeCharSeqNode(std::u32string_view sv) -> PatternNodePtr {
     auto node = std::make_shared<PatternNode>(nextTestNodeId(), CharacterSequence{});
@@ -39,8 +35,8 @@ static auto makeRangesNode(const CharClass &ranges, bool isNegated) -> PatternNo
     return std::make_shared<PatternNode>(nextTestNodeId(), CharacterClass{ranges, isNegated});
 }
 
-
-TESTED_TARGETS(DataCollector) TAGS(Compilation)
+TESTED_TARGETS(DataCollector)
+TAGS(Compilation)
 class DataCollectorTest final : public UNITTEST_SUBCLASS(TestHelper) {
 public:
     void testCharacterSequenceCollection() {
@@ -48,8 +44,8 @@ public:
         auto root = std::make_shared<PatternNode>(nextTestNodeId(), Group{});
 
         auto seq1 = std::make_shared<PatternNode>(nextTestNodeId(), Sequence{});
-        auto n_abcd = makeCharSeqNode(U"abcd");   // len 4 -> collected
-        auto n_hi   = makeCharSeqNode(U"hi");     // len 2 -> ignored
+        auto n_abcd = makeCharSeqNode(U"abcd"); // len 4 -> collected
+        auto n_hi = makeCharSeqNode(U"hi");     // len 2 -> ignored
         seq1->addChild(n_abcd);
         seq1->addChild(n_hi);
 
@@ -62,7 +58,7 @@ public:
 
         auto seq3 = std::make_shared<PatternNode>(nextTestNodeId(), Sequence{});
         auto n_xyz12 = makeCharSeqNode(U"xyz12"); // len 5 -> collected
-        auto n_wxyz  = makeCharSeqNode(U"wxyz");  // len 4 -> collected
+        auto n_wxyz = makeCharSeqNode(U"wxyz");   // len 4 -> collected
         seq3->addChild(n_xyz12);
         seq3->addChild(n_wxyz);
 
@@ -109,9 +105,9 @@ public:
 
     void testCharacterClassCollection() {
         // Prepare ranges
-        CharClass r1 = CharClass::createPrepared(std::vector{ CharRange{U'A', U'Z'} });
-        CharClass r2 = CharClass::createPrepared(std::vector{ CharRange{U'a', U'c'}, CharRange{U'e', U'e'} });
-        CharClass r4 = CharClass::createPrepared(std::vector{ CharRange{U'0', U'9'} });
+        CharClass r1 = CharClass::createPrepared(std::vector{CharRange{U'A', U'Z'}});
+        CharClass r2 = CharClass::createPrepared(std::vector{CharRange{U'a', U'c'}, CharRange{U'e', U'e'}});
+        CharClass r4 = CharClass::createPrepared(std::vector{CharRange{U'0', U'9'}});
 
         // Build a deeply nested tree with ranges and duplicates/mixed negation
         auto root = std::make_shared<PatternNode>(nextTestNodeId(), Group{});
@@ -130,7 +126,7 @@ public:
         seq1->addChild(grp2);
 
         auto seq3 = std::make_shared<PatternNode>(nextTestNodeId(), Sequence{});
-        auto n_r4 = makeRangesNode(r4, false); // index 2
+        auto n_r4 = makeRangesNode(r4, false);     // index 2
         auto n_r2_dup = makeRangesNode(r2, false); // duplicate -> index 1
         seq3->addChild(n_r4);
         seq3->addChild(n_r2_dup);

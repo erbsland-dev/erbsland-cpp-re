@@ -2,34 +2,25 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include <algorithm>
 #include <cstdint>
 #include <span>
 #include <utility>
 #include <vector>
 
-
 namespace erbsland::re::impl {
-
 
 /// An entry in the Unicode data map.
 struct UnicodeData {
     using CodePoint = char32_t;
-    using MaskIndex = uint8_t; // index into mask table.
+    using MaskIndex = uint8_t;         // index into mask table.
     using FoldingDeltaIndex = uint8_t; // index into folding-delta table (0 => delta 0)
 
     constexpr UnicodeData() noexcept = default;
 
     constexpr UnicodeData(
-        const CodePoint start,
-        const MaskIndex maskIndex,
-        const FoldingDeltaIndex foldingDeltaIndex = 0) noexcept
-    :
-        start{start},
-        maskIndex{maskIndex},
-        foldingDeltaIndex{foldingDeltaIndex} {
-    }
+        const CodePoint start, const MaskIndex maskIndex, const FoldingDeltaIndex foldingDeltaIndex = 0) noexcept :
+        start{start}, maskIndex{maskIndex}, foldingDeltaIndex{foldingDeltaIndex} {}
     CodePoint start;
     MaskIndex maskIndex;
     FoldingDeltaIndex foldingDeltaIndex;
@@ -53,13 +44,15 @@ struct UnicodeData {
 [[nodiscard]] auto foldingDeltaTable() noexcept -> std::span<const int32_t>;
 
 /// Find a character in the unicode data map.
-[[nodiscard]] inline auto unicodeDataFor(const UnicodeData::CodePoint character) noexcept -> const UnicodeData& {
+[[nodiscard]] inline auto unicodeDataFor(const UnicodeData::CodePoint character) noexcept -> const UnicodeData & {
     if (character < 128) {
         return asciiUnicodeDataTable()[static_cast<std::size_t>(character)];
     }
     const auto unicodeData = unicodeDataMap();
     const auto it = std::upper_bound(
-        unicodeData.begin(), unicodeData.end(), character,
+        unicodeData.begin(),
+        unicodeData.end(),
+        character,
         [](const char32_t &testedCharacter, const UnicodeData &data) noexcept -> bool {
             return testedCharacter < data.start;
         });

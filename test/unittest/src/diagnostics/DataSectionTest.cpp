@@ -1,16 +1,14 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include <erbsland/re/impl/diagnostics/DataSection.hpp>
 #include <erbsland/unittest/UnitTest.hpp>
-
 
 using namespace el::re;
 using impl::DataSection;
 
-
-TESTED_TARGETS(DataSection) TAGS(Diagnostics)
+TESTED_TARGETS(DataSection)
+TAGS(Diagnostics)
 class DataSectionTest final : public el::UnitTest {
 public:
     void testToString() {

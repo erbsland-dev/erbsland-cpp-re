@@ -1,28 +1,23 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
-
 
 using namespace el::re;
 
-
 /// Test if atomic groups operations work at a minimal level.
 /// No pruning should be performed.
-TESTED_TARGETS(RegEx) TAGS(Api AtomicGroup)
-class RegExAtomicGroupMinimalTest final : public UNITTEST_SUBCLASS(RegExBase) {
+TESTED_TARGETS(RegEx)
+TAGS(Api AtomicGroup) class RegExAtomicGroupMinimalTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
-    void compilePattern() {
-        WITH_CONTEXT(requireCompile(EL_STR("(?>a)")));
-    }
+    void compilePattern() { WITH_CONTEXT(requireCompile(EL_STR("(?>a)"))); }
 
     void testIfAtomicOperationIsInCode() {
         compilePattern();
         const auto lines = diagnostics::Disassembler{regex}.disassemble();
         bool hasStartAtomic = false;
         bool hasStopAtomic = false;
-        for (const auto& line : lines) {
+        for (const auto &line : lines) {
             if (line.find("START ATOMIC") != std::string::npos) {
                 hasStartAtomic = true;
             }
@@ -38,9 +33,9 @@ public:
     void testMatch() {
         compilePattern();
         const auto matchCases = NoneCapGroupTestCases{
-                {EL_STR("a")},
-                {EL_STR("abc"), 0, EL_STR("a")},
-            };
+            {EL_STR("a")},
+            {EL_STR("abc"), 0, EL_STR("a")},
+        };
         WITH_CONTEXT(requireMatchWithNoneCapGroups(matchCases));
 
         const auto noMatchCases = std::vector<StringView>{
@@ -53,9 +48,7 @@ public:
     TESTED_TARGETS(fullMatch)
     void testFullMatch() {
         compilePattern();
-        const auto matchCases = std::vector<StringView>{
-            EL_STR("a")
-        };
+        const auto matchCases = std::vector<StringView>{EL_STR("a")};
         WITH_CONTEXT(requireFullMatchWithNoCaptures(matchCases));
 
         const auto noMatchCases = std::vector<StringView>{

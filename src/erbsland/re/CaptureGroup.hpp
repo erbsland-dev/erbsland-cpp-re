@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "CaptureGroupIndex.hpp"
 #include "CaptureRange.hpp"
 #include "InputPosition.hpp"
@@ -10,9 +9,7 @@
 #include <cstdint>
 #include <vector>
 
-
 namespace erbsland::re {
-
 
 /// The definition of a match group.
 class CaptureGroup {
@@ -24,15 +21,8 @@ public:
     /// @param index The index of the group. 0 = complete match, 1 = first capture group.
     /// @param range The character range for the group.
     /// @param name The name of the group.
-    constexpr CaptureGroup(
-        const CaptureGroupIndex index,
-        const CaptureRange range,
-        const StringView name) noexcept
-    :
-        _index{index},
-        _range{range},
-        _name{name} {
-    }
+    constexpr CaptureGroup(const CaptureGroupIndex index, const CaptureRange range, const StringView name) noexcept :
+        _index{index}, _range{range}, _name{name} {}
 
 public: // accessors
     /// Get the index of this capture group.
@@ -55,7 +45,6 @@ public: // accessors
     /// Get the name of the match group.
     [[nodiscard]] constexpr auto name() const noexcept -> StringView { return _name; }
 
-
 public: // modifiers
     /// Set the index for the group.
     /// @param index The group index.
@@ -76,9 +65,7 @@ private:
     StringView _name;
 };
 
-
 /// A list of capture groups.
 using CaptureGroupList = std::vector<CaptureGroup>;
-
 
 }

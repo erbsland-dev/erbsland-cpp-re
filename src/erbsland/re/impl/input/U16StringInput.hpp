@@ -2,16 +2,13 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
+#include "../text/U16Decoder.hpp"
 
 #include "../../Input16.hpp"
 
-#include "../text/U16Decoder.hpp"
-
 #include <string>
 
-
 namespace erbsland::re::impl {
-
 
 /// An input that reads from a UTF-16 string.
 class U16StringInput final : public Input16 {
@@ -33,6 +30,5 @@ private:
     const std::u16string &_str;
     InputPosition _position = 0;
 };
-
 
 }

@@ -2,16 +2,13 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "Assembler.hpp"
 
-
 #include "../Limits.hpp"
 
 #include <format>
 #include <stdexcept>
 #include <string>
 
-
 namespace erbsland::re::impl {
-
 
 void Assembler::processOperationLine() {
     auto operation = currentToken().getOperation();
@@ -19,7 +16,7 @@ void Assembler::processOperationLine() {
     if (!_modifiers.empty()) {
         try {
             operation = modifiedOperation(operation, _modifiers);
-        } catch (const std::out_of_range&) {
+        } catch (const std::out_of_range &) {
             std::string modifierStr;
             for (const auto &modifier : _modifiers) {
                 if (!modifierStr.empty()) {
@@ -28,13 +25,13 @@ void Assembler::processOperationLine() {
                 modifierStr += toString(modifier);
             }
             if (_modifiers.size() == 1) {
-                throwAssemblerError(std::format(
-                    "Modifier '{}' is not valid for the operation '{}'",
-                    modifierStr, toBaseName(baseOperation)));
+                throwAssemblerError(
+                    std::format(
+                        "Modifier '{}' is not valid for the operation '{}'", modifierStr, toBaseName(baseOperation)));
             } else {
-                throwAssemblerError(std::format(
-                    "Modifiers '{}' are not valid for the operation '{}'",
-                    modifierStr, toBaseName(baseOperation)));
+                throwAssemblerError(
+                    std::format(
+                        "Modifiers '{}' are not valid for the operation '{}'", modifierStr, toBaseName(baseOperation)));
             }
         }
     }
@@ -65,8 +62,8 @@ void Assembler::processOperationLine() {
     processOperation(operation, arguments);
 }
 
-
 void Assembler::processOperation(const Operation operation, const AssemblerTokens &arguments) {
+    // clang-format off
     switch (operation.raw()) {
     case Operation::None: _writer.writeNone(); break;
     case Operation::Split: processSplit(arguments); break;
@@ -102,8 +99,8 @@ void Assembler::processOperation(const Operation operation, const AssemblerToken
     case Operation::Any: _writer.writeAny(); break;
     default: throwAssemblerError("Operation '{}' is not supported");
     }
+    // clang-format on
 }
-
 
 void Assembler::processSplit(const AssemblerTokens &arguments) {
     const auto programCounterA = expectProgramCounter(arguments[0], 0);
@@ -111,30 +108,30 @@ void Assembler::processSplit(const AssemblerTokens &arguments) {
     _writer.writeSplit(programCounterA, programCounterB);
 }
 
-
 void Assembler::processJump(const AssemblerTokens &arguments) {
     const auto programCounter = expectProgramCounter(arguments[0], 0);
     _writer.writeJump(programCounter);
 }
-
 
 void Assembler::processAnchor(const AssemblerTokens &arguments) {
     const auto anchorName = expectIdentifier(arguments[0]);
     try {
         const auto anchor = TextAnchor::fromString(anchorName);
         _writer.writeAnchor(anchor);
-    } catch (const std::out_of_range&) {
+    } catch (const std::out_of_range &) {
         throwAssemblerError(std::format("Invalid anchor '{}'", anchorName));
     }
 }
 
-
 void Assembler::processCapture(const AssemblerTokens &arguments, const bool isNegated) {
     const auto captureGroup = expectCaptureGroup(arguments[0]);
     if (captureGroup >= _captureGroupNames.size()) {
-        throwAssemblerError(std::format(
-            "The capture group {} exceeds the defined number of {} groups. "
-            "Use '.groups' to increase the number of capture groups", captureGroup, _captureGroupNames.size()));
+        throwAssemblerError(
+            std::format(
+                "The capture group {} exceeds the defined number of {} groups. "
+                "Use '.groups' to increase the number of capture groups",
+                captureGroup,
+                _captureGroupNames.size()));
     }
     if (isNegated) {
         _writer.writeStopCapture(captureGroup);
@@ -142,7 +139,6 @@ void Assembler::processCapture(const AssemblerTokens &arguments, const bool isNe
         _writer.writeStartCapture(captureGroup);
     }
 }
-
 
 void Assembler::processAtomic(const AssemblerTokens &arguments, const bool isNegated) {
     const auto atomicGroupId = expectAtomicGroupId(arguments[0]);
@@ -153,13 +149,11 @@ void Assembler::processAtomic(const AssemblerTokens &arguments, const bool isNeg
     }
 }
 
-
 void Assembler::processCounter(const AssemblerTokens &arguments) {
     const auto counterIndex = expectCounterIndex(arguments[0]);
     const auto counterValue = expectCounterValue(arguments[1]);
     _writer.writeCounter(counterIndex, counterValue);
 }
-
 
 void Assembler::processAddCounter(const AssemblerTokens &arguments) {
     const auto counterIndex = expectCounterIndex(arguments[0]);
@@ -167,13 +161,11 @@ void Assembler::processAddCounter(const AssemblerTokens &arguments) {
     _writer.writeAddCounter(counterIndex, counterValue);
 }
 
-
 void Assembler::processMaximum(const AssemblerTokens &arguments) {
     const auto counterIndex = expectCounterIndex(arguments[0]);
     const auto counterValue = expectCounterValue(arguments[1]);
     _writer.writeMaximum(counterIndex, counterValue);
 }
-
 
 void Assembler::processSkipIfMaximum(const AssemblerTokens &arguments) {
     const auto counterIndex = expectCounterIndex(arguments[0]);
@@ -181,18 +173,13 @@ void Assembler::processSkipIfMaximum(const AssemblerTokens &arguments) {
     _writer.writeSkipIfMaximum(counterIndex, counterValue);
 }
 
-
 void Assembler::processMinimum(const AssemblerTokens &arguments) {
     const auto counterIndex = expectCounterIndex(arguments[0]);
     const auto counterValue = expectCounterValue(arguments[1]);
     _writer.writeMinimum(counterIndex, counterValue);
 }
 
-
-void Assembler::processChar(
-    const AssemblerTokens &arguments,
-    const bool isCaseInsensitive,
-    const bool isNegated) {
+void Assembler::processChar(const AssemblerTokens &arguments, const bool isCaseInsensitive, const bool isNegated) {
 
     const auto character = expectChar(arguments[0]);
     if (isCaseInsensitive) {
@@ -210,7 +197,6 @@ void Assembler::processChar(
     }
 }
 
-
 void Assembler::processSequence(const AssemblerTokens &arguments, const bool isCaseInsensitive) {
     const auto offset = expectSequenceIndex(arguments[0]);
     const auto length = expectSequenceLength(arguments[1]);
@@ -221,7 +207,6 @@ void Assembler::processSequence(const AssemblerTokens &arguments, const bool isC
     }
 }
 
-
 void Assembler::processCategory(const AssemblerTokens &arguments, const bool isNegated) {
     const auto categoryName = expectIdentifier(arguments[0]);
     try {
@@ -231,11 +216,10 @@ void Assembler::processCategory(const AssemblerTokens &arguments, const bool isN
         } else {
             _writer.writeCategory(category);
         }
-    } catch (const std::out_of_range&) {
+    } catch (const std::out_of_range &) {
         throwAssemblerError(std::format("Invalid category '{}'", categoryName));
     }
 }
-
 
 void Assembler::processAssertCategory(const AssemblerTokens &arguments, const bool isNegated) {
     const auto categoryName = expectIdentifier(arguments[0]);
@@ -246,11 +230,10 @@ void Assembler::processAssertCategory(const AssemblerTokens &arguments, const bo
         } else {
             _writer.writeAssertCategory(category);
         }
-    } catch (const std::out_of_range&) {
+    } catch (const std::out_of_range &) {
         throwAssemblerError(std::format("Invalid category '{}'", categoryName));
     }
 }
-
 
 void Assembler::processClass(const AssemblerTokens &arguments, const bool isCaseInsensitive, const bool isNegated) {
     const auto classIndex = expectCharClassIndex(arguments[0]);
@@ -271,6 +254,5 @@ void Assembler::processClass(const AssemblerTokens &arguments, const bool isCase
         }
     }
 }
-
 
 }

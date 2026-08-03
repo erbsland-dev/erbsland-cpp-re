@@ -2,18 +2,14 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include <erbsland/re/MatchView.hpp>
-
 
 using namespace erbsland::re;
 
-
 class MockStringMatchView : public MatchView {
 public:
-    MockStringMatchView(ConstRegExPtr regEx, CaptureGroupList captureGroupList, const StringView inputStringView)
-        : MatchView{std::move(regEx), std::move(captureGroupList)}, _inputStringView{inputStringView} {
-    }
+    MockStringMatchView(ConstRegExPtr regEx, CaptureGroupList captureGroupList, const StringView inputStringView) :
+        MatchView{std::move(regEx), std::move(captureGroupList)}, _inputStringView{inputStringView} {}
 
 protected:
     [[nodiscard]] auto getContentForGroup(const CaptureGroup &group) const noexcept -> StringView override {

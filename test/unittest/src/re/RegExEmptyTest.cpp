@@ -1,17 +1,14 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
-
 
 using namespace el::re;
 
-
-TESTED_TARGETS(RegEx) TAGS(Api)
+TESTED_TARGETS(RegEx)
+TAGS(Api)
 class RegExEmptyTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
-
     void compilePattern() {
         Settings settings;
         settings.enableFeature(Feature::EmptyGroups);
@@ -47,10 +44,10 @@ public:
 
         // Everything should match at the first position.
         const auto testCases = NoneCapGroupTestCases{
-                {EL_STR("")},
-                {EL_STR("abc"), 0, EL_STR("")},
-                {EL_STR("😀"), 0, EL_STR("")},
-            };
+            {EL_STR("")},
+            {EL_STR("abc"), 0, EL_STR("")},
+            {EL_STR("😀"), 0, EL_STR("")},
+        };
         WITH_CONTEXT(requireFindFirstNoCaptures(testCases));
     }
 

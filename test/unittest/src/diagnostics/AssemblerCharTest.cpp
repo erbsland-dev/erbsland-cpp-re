@@ -1,11 +1,10 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "AssemblerBase.hpp"
 
-
-TESTED_TARGETS(Assembler) TAGS(Diagnostics)
+TESTED_TARGETS(Assembler)
+TAGS(Diagnostics)
 class AssemblerCharTest final : public UNITTEST_SUBCLASS(AssemblerBase) {
 public:
     void testClassLabelOnClassLine() {
@@ -34,8 +33,8 @@ public:
 
     void testCharOperation() {
         WITH_CONTEXT(requireCompile({
-            "CHAR 97",    // decimal 'a'
-            "CHAR 'Z'",    // char format
+            "CHAR 97",  // decimal 'a'
+            "CHAR 'Z'", // char format
             "CHAR '\\\''",
             "CHAR '\\\\'",
             "CHAR '😄'",
@@ -59,7 +58,8 @@ public:
         WITH_CONTEXT(requireCompilerError({"CHAR 'ab'"}));
         WITH_CONTEXT(requireCompilerError({"CHAR 'a\\\''"}));
         WITH_CONTEXT(requireCompilerError({"CHAR 'a''"}));
-        WITH_CONTEXT(requireCompilerError({"CHAR 1114112"}), "Character code is out of the valid Unicode range"); // 0x110000
+        WITH_CONTEXT(
+            requireCompilerError({"CHAR 1114112"}), "Character code is out of the valid Unicode range"); // 0x110000
         WITH_CONTEXT(requireCompilerError({"CHAR 97x"}), "integer format");
         WITH_CONTEXT(requireCompilerError({"CHAR false"}));
     }
@@ -83,12 +83,7 @@ public:
     }
 
     void testClassOperation() {
-        WITH_CONTEXT(requireCompile({
-            "CLASS $0123",
-            "NOT CLASS 65533",
-            "CI CLASS 1",
-            "NOT CI CLASS 12"
-        }));
+        WITH_CONTEXT(requireCompile({"CLASS $0123", "NOT CLASS 65533", "CI CLASS 1", "NOT CI CLASS 12"}));
         WITH_CONTEXT(requireClass(0x0123U));
         WITH_CONTEXT(requireNotClass(65533U));
         WITH_CONTEXT(requireCiClass(1U));

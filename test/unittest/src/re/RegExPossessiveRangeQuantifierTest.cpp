@@ -1,15 +1,12 @@
 // Copyright (c) 2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
-
 
 using namespace el::re;
 
-
-TESTED_TARGETS(RegEx) TAGS(Api Quantifiers Possessive)
-class RegExPossessiveRangeQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
+TESTED_TARGETS(RegEx)
+TAGS(Api Quantifiers Possessive) class RegExPossessiveRangeQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
     void compileAmbiguousGroupRangePostfix() {
         // Possessive range quantifier: the quantified expression is ambiguous and must not backtrack.

@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "Feature.hpp"
 
 #include "impl/utilities/EnumFlags.hpp"
@@ -12,9 +11,7 @@
 #include <format>
 #include <string>
 
-
 namespace erbsland::re {
-
 
 /// Features for compiling regular expressions.
 class Features : public impl::EnumFlags<Features, Feature> {
@@ -56,9 +53,7 @@ public: // helpers
     }
 };
 
-
 }
-
 
 template <>
 struct std::formatter<erbsland::re::Features> : std::formatter<std::string> {

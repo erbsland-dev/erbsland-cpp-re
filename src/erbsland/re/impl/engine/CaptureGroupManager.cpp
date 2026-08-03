@@ -2,14 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "CaptureGroupManager.hpp"
 
-
 #include "CaptureGroupManagerWithAtomic.hpp"
 
 #include "../Limits.hpp"
 
-
 namespace erbsland::re::impl {
-
 
 #undef ERBSLAND_RE_CREATE_REGULAR_GROUP_MANAGER
 #define ERBSLAND_RE_CREATE_REGULAR_GROUP_MANAGER(minimumGroupCount)                                                    \
@@ -21,7 +18,6 @@ namespace erbsland::re::impl {
     if (captureGroupCount <= minimumGroupCount) {                                                                      \
         return std::make_unique<CaptureGroupManagerWithAtomic<minimumGroupCount>>();                                   \
     }
-
 
 auto CaptureGroupManager::create(const std::size_t captureGroupCount, bool hasAtomicGroups) -> CaptureGroupManagerPtr {
     // Allocation sizing strategy
@@ -61,6 +57,4 @@ auto CaptureGroupManager::create(const std::size_t captureGroupCount, bool hasAt
     return std::make_unique<CaptureGroupManagerBase<limits::maximumCaptureGroupCount + 1>>();
 }
 
-
 }
-

@@ -1,31 +1,20 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
-
 
 using namespace el::re;
 
-
-TESTED_TARGETS(RegEx) TAGS(Api Quantifiers Lazy)
-class RegExLazyStarQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
+TESTED_TARGETS(RegEx)
+TAGS(Api Quantifiers Lazy) class RegExLazyStarQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
-    void compileSingleCharLazyZeroOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("a*?")));
-    }
+    void compileSingleCharLazyZeroOrMore() { WITH_CONTEXT(requireCompile(EL_STR("a*?"))); }
 
-    void compilePrefixSingleCharLazyZeroOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("xa*?")));
-    }
+    void compilePrefixSingleCharLazyZeroOrMore() { WITH_CONTEXT(requireCompile(EL_STR("xa*?"))); }
 
-    void compilePrefixSingleCharLazyZeroOrMorePostfix() {
-        WITH_CONTEXT(requireCompile(EL_STR("xa*?a")));
-    }
+    void compilePrefixSingleCharLazyZeroOrMorePostfix() { WITH_CONTEXT(requireCompile(EL_STR("xa*?a"))); }
 
-    void compilePrefixGroupLazyZeroOrMorePostfix() {
-        WITH_CONTEXT(requireCompile(EL_STR("x(?:ab)*?y")));
-    }
+    void compilePrefixGroupLazyZeroOrMorePostfix() { WITH_CONTEXT(requireCompile(EL_STR("x(?:ab)*?y"))); }
 
     void compileNestedGroupsLazyZeroOrMore() {
         WITH_CONTEXT(requireCompile(EL_STR("x(?:a*?b*?c(?:xyz(?:123)*?)*?)*?y")));

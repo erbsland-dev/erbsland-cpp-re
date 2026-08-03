@@ -2,9 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "RegExBase.hpp"
-
 
 class RegExCharClassBase : public RegExBase {
 public:
@@ -60,9 +58,8 @@ public:
             while (pos < patternFormatStr.size()) {
                 auto c = StringDecoder::decodeChar(patternFormatStr, pos);
                 if (c == U'■') {
-                    StringDecoder{patternStr}.decodeAll([&result](const impl::Char pc) -> void {
-                        pc.appendTo(result.pattern);
-                    });
+                    StringDecoder{patternStr}.decodeAll(
+                        [&result](const impl::Char pc) -> void { pc.appendTo(result.pattern); });
                 } else {
                     c.appendTo(result.pattern);
                 }
@@ -70,10 +67,7 @@ public:
             pos = 0;
             std::size_t begin;
             std::string capturedText;
-            enum class State {
-                Outside,
-                Inside
-            } state = State::Outside;
+            enum class State { Outside, Inside } state = State::Outside;
             bool insertedChar = false;
             while (pos < textFormatStr.size()) {
                 auto c = StringDecoder::decodeChar(textFormatStr, pos);
@@ -84,8 +78,9 @@ public:
                 } else if (c == U'⟫') {
                     REQUIRE(state == State::Inside);
                     result.expectedMatchLocations.emplace_back(begin, result.text.size());
-                    result.expectedGroupLines.emplace_back(std::format(
-                        "00: {:04}-{:04} '{}'", begin, result.text.size(), impl::toSafeString(capturedText)));
+                    result.expectedGroupLines.emplace_back(
+                        std::format(
+                            "00: {:04}-{:04} '{}'", begin, result.text.size(), impl::toSafeString(capturedText)));
                     capturedText.clear();
                     state = State::Outside;
                 } else if (c == U'●') {
@@ -100,18 +95,19 @@ public:
                     }
                 }
             }
-            REQUIRE(state == State::Outside); // sanity
-            REQUIRE(insertedChar); // sanity
+            REQUIRE(state == State::Outside);                // sanity
+            REQUIRE(insertedChar);                           // sanity
             REQUIRE(!result.expectedMatchLocations.empty()); // sanity
             return result;
-        } catch (const el::AssertFailed&) {
-            consoleWriteLine(std::format(
-                "Sanity checks failed for buildPattern(patternFormatStr=\"{}\", patternStr=\"{}\","
-                "textFormatStr=\"{}\", testedChar={})",
-                impl::toSafeString(patternFormat),
-                impl::toSafeString(patternStr),
-                impl::toSafeString(textFormat),
-                testedChar.toSafeString()));
+        } catch (const el::AssertFailed &) {
+            consoleWriteLine(
+                std::format(
+                    "Sanity checks failed for buildPattern(patternFormatStr=\"{}\", patternStr=\"{}\","
+                    "textFormatStr=\"{}\", testedChar={})",
+                    impl::toSafeString(patternFormat),
+                    impl::toSafeString(patternStr),
+                    impl::toSafeString(textFormat),
+                    testedChar.toSafeString()));
             throw;
         }
     }
@@ -136,11 +132,7 @@ public:
                     for (const auto c : testCase.matches) {
                         textChar.clear();
                         impl::Char{c}.appendTo(textChar);
-                        auto prepared = buildPattern(
-                            testPattern.patternFormat,
-                            testCase.pattern,
-                            text,
-                            impl::Char{c});
+                        auto prepared = buildPattern(testPattern.patternFormat, testCase.pattern, text, impl::Char{c});
                         this->text = prepared.text;
                         testMatchFn(prepared);
                     }
@@ -163,11 +155,7 @@ public:
                     for (const auto c : testCase.notMatches) {
                         textChar.clear();
                         impl::Char{c}.appendTo(textChar);
-                        auto prepared = buildPattern(
-                            testPattern.patternFormat,
-                            testCase.pattern,
-                            text,
-                            impl::Char{c});
+                        auto prepared = buildPattern(testPattern.patternFormat, testCase.pattern, text, impl::Char{c});
                         testMatchFn(prepared);
                     }
                 }

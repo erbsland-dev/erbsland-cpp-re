@@ -1,11 +1,8 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
-#include "../TestHelper.hpp"
-
-
 #include "../engine/MockStringMatchView.hpp"
+#include "../TestHelper.hpp"
 
 #include <erbsland/re/Error.hpp>
 #include <erbsland/re/impl/Limits.hpp>
@@ -14,14 +11,12 @@
 
 #include <format>
 
-
 using namespace el::re;
 using impl::CaptureGroupNames;
 using impl::ReplacementParser;
 
-
-TESTED_TARGETS(ReplacementParser) TAGS(Text Replacement)
-class ReplacementParserTest final : public UNITTEST_SUBCLASS(TestHelper) {
+TESTED_TARGETS(ReplacementParser)
+TAGS(Text Replacement) class ReplacementParserTest final : public UNITTEST_SUBCLASS(TestHelper) {
 public:
     void testParse_EmptyText() {
         const CaptureGroupNames groupNames;
@@ -63,9 +58,7 @@ public:
             String{EL_STR("b")},
         };
 
-        auto parser = ReplacementParser{
-            StringView{EL_STR("{a}-{b}-{0}-{2}-{1}-{}-{{-}}")},
-            groupNames};
+        auto parser = ReplacementParser{StringView{EL_STR("{a}-{b}-{0}-{2}-{1}-{}-{{-}}")}, groupNames};
         const auto replacement = parser.parse();
 
         String out;
@@ -146,7 +139,8 @@ public:
             REQUIRE(false);
         } catch (const Error &e) {
             REQUIRE_EQUAL(e.category(), ErrorCategory::Format);
-            REQUIRE_EQUAL(e.message(), std::string("Invalid character in replacement expression. Expected a group index"));
+            REQUIRE_EQUAL(
+                e.message(), std::string("Invalid character in replacement expression. Expected a group index"));
             REQUIRE_EQUAL(e.index(), static_cast<std::size_t>(2));
         }
     }
@@ -160,7 +154,8 @@ public:
             REQUIRE(false);
         } catch (const Error &e) {
             REQUIRE_EQUAL(e.category(), ErrorCategory::Format);
-            REQUIRE_EQUAL(e.message(), std::string("Invalid character in replacement expression. Expected a group name"));
+            REQUIRE_EQUAL(
+                e.message(), std::string("Invalid character in replacement expression. Expected a group name"));
             REQUIRE_EQUAL(e.index(), static_cast<std::size_t>(3));
         }
     }

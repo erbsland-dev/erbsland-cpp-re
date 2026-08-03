@@ -1,18 +1,17 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include <erbsland/re/impl/text/CharSequence.hpp>
 #include <erbsland/re/impl/utilities/HashHelper.hpp>
 #include <erbsland/unittest/UnitTest.hpp>
 
 using namespace el::re;
-using impl::CharSequence;
 using impl::Char;
+using impl::CharSequence;
 using impl::combineHash;
 
-
-TESTED_TARGETS(CharSequence) TAGS(Text CharSequences)
+TESTED_TARGETS(CharSequence)
+TAGS(Text CharSequences)
 class CharSequenceTest final : public el::UnitTest {
 public:
     CharSequence seq;
@@ -65,7 +64,7 @@ public:
         CharSequence c;
         c.append(Char{U'x'});
         c.append(Char{U'y'});
-        REQUIRE(a == c);         // same hash, different SequencePtr, vector compare true
+        REQUIRE(a == c); // same hash, different SequencePtr, vector compare true
         REQUIRE_FALSE(a != c);
 
         // different content -> different hash -> early false
@@ -99,7 +98,8 @@ public:
 
         // Ensure original content intact
         std::vector<char32_t> oc;
-        for (auto ch : original) oc.push_back(static_cast<char32_t>(ch));
+        for (auto ch : original)
+            oc.push_back(static_cast<char32_t>(ch));
         REQUIRE_EQUAL(oc.size(), std::size_t{2});
         REQUIRE_EQUAL(oc[0], static_cast<char32_t>(Char{U'1'}));
         REQUIRE_EQUAL(oc[1], static_cast<char32_t>(Char{U'2'}));

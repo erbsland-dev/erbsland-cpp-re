@@ -12,16 +12,14 @@
 #include <erbsland/re/impl/diagnostics/Disassembler.hpp>
 #include <erbsland/unittest/UnitTest.hpp>
 
-
 using namespace el::re;
-using impl::EnginePtr;
 using impl::Compiler;
-using impl::GroupFlag;
-using impl::GroupFlags;
 using impl::Disassembler;
 using impl::DisassemblerFlag;
+using impl::EnginePtr;
+using impl::GroupFlag;
+using impl::GroupFlags;
 using impl::Lines;
-
 
 class CompilerBase : public TestHelper {
 public:
@@ -41,14 +39,10 @@ public:
         }
     }
 
-    void setUp() override {
-        engine = {};
-    }
+    void setUp() override { engine = {}; }
 
     void compileAndDisassemble(
-        const StringView patternView,
-        const GroupFlags flags = GroupFlags{},
-        const Settings &settings = Settings{}) {
+        const StringView patternView, const GroupFlags flags = GroupFlags{}, const Settings &settings = Settings{}) {
 
         pattern = String{patternView};
         groupFlags = flags;
@@ -58,4 +52,3 @@ public:
         lines = disassembler.disassemble();
     }
 };
-

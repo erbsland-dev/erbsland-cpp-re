@@ -1,20 +1,18 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include <erbsland/re/impl/diagnostics/Argument.hpp>
 #include <erbsland/unittest/UnitTest.hpp>
-
 
 using namespace el::re;
 using impl::ArgumentKind;
 using impl::ArgumentType;
-using impl::ArgumentValue;
 using impl::argumentTypeFromValue;
+using impl::ArgumentValue;
 using impl::toString;
 
-
-TESTED_TARGETS(Argument) TAGS(Diagnostics)
+TESTED_TARGETS(Argument)
+TAGS(Diagnostics)
 class ArgumentTest final : public el::UnitTest {
 public:
     void testToStringArgumentKindKnownValues() {

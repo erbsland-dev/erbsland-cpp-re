@@ -1,24 +1,19 @@
 // Copyright (c) 2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
-
 
 using namespace el::re;
 
-
-TESTED_TARGETS(RegEx) TAGS(Api Quantifiers Possessive)
-class RegExPossessivePlusQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
+TESTED_TARGETS(RegEx)
+TAGS(Api Quantifiers Possessive) class RegExPossessivePlusQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
     void compileAmbiguousGroupPlus() {
         // Possessive plus quantifier must not backtrack inside the repeated group.
         WITH_CONTEXT(requireCompile(EL_STR("(?:ab|a)++b")));
     }
 
-    void compileAmbiguousGroupPlusWithPrefixAndPostfix() {
-        WITH_CONTEXT(requireCompile(EL_STR("x(?:ab|a)++by")));
-    }
+    void compileAmbiguousGroupPlusWithPrefixAndPostfix() { WITH_CONTEXT(requireCompile(EL_STR("x(?:ab|a)++by"))); }
 
     void testMatchBehaviorDifferenceToGreedy() {
         // Greedy quantifiers could backtrack to match "ab" or "xaby".

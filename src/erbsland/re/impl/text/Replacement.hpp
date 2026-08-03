@@ -2,17 +2,14 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
+#include "../engine/CaptureGroupNames.hpp"
 
 #include "../../CaptureGroup.hpp"
 #include "../../MatchView.hpp"
 
-#include "../engine/CaptureGroupNames.hpp"
-
 #include <variant>
 
-
 namespace erbsland::re::impl {
-
 
 /// A replacement text for regular-expression matches.
 class Replacement {
@@ -37,17 +34,11 @@ public:
 
 public: // setup
     /// Add a new part with static text.
-    void addStaticText(const String &text) {
-        _parts.emplace_back(StaticText{text});
-    }
+    void addStaticText(const String &text) { _parts.emplace_back(StaticText{text}); }
     /// Add a new part with a capture group.
-    void addCaptureGroup(const CaptureGroupIndex index) {
-        _parts.emplace_back(CaptureGroup{index});
-    }
+    void addCaptureGroup(const CaptureGroupIndex index) { _parts.emplace_back(CaptureGroup{index}); }
     /// Add a new part.
-    void addPart(Part part) {
-        _parts.emplace_back(std::move(part));
-    }
+    void addPart(Part part) { _parts.emplace_back(std::move(part)); }
 
 public: // use
     /// Append this replacement to the given text.
@@ -77,7 +68,4 @@ private:
     std::vector<Part> _parts; ///< The parts
 };
 
-
 }
-
-

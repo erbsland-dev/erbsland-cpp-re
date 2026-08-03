@@ -2,20 +2,17 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "EngineThread.hpp"
-
-#include "../../InputPosition.hpp"
 
 #include "../text/Category.hpp"
 #include "../text/Char.hpp"
 
+#include "../../InputPosition.hpp"
+
 #include <algorithm>
 #include <utility>
 
-
 namespace erbsland::re::impl {
-
 
 /// The state related to one character in the stream.
 class EngineCharacterState final {
@@ -48,9 +45,7 @@ public:
         threads.clear();
     }
 
-    void resetForNextFind() noexcept {
-        threads.clear();
-    }
+    void resetForNextFind() noexcept { threads.clear(); }
 
 #ifdef ERBSLAND_RE_ENGINE_DEBUG_ENABLED
     [[nodiscard]] auto toDebugString() -> std::string {
@@ -65,18 +60,16 @@ public:
     }
 #endif
 
-public: // public fields
+public:                        // public fields
     InputPosition position{0}; ///< The start position of the character.
-    Char character; ///< The character.
-    Char caseFoldedCharacter; ///< A case-folded version of the character.
+    Char character;            ///< The character.
+    Char caseFoldedCharacter;  ///< A case-folded version of the character.
     /// The category mask of the character.
     /// Zero means that no category mask was computed yet. This works because every character is at least
     /// in one Unicode category, and therefore, at least one bit must be set if the mask was calculated.
     Category::Mask categoryMask{Category::cNotComputed};
-    EngineThreadList threads; ///< A list of threads.
+    EngineThreadList threads;                 ///< A list of threads.
     bool hasCaseInsensitiveOperations{false}; ///< If the threads contain at least one case-insensitive operation.
 };
 
-
 }
-

@@ -2,10 +2,10 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "PatternNode.hpp"
 
 #include "../Definitions.hpp"
+
 #include "../../Error.hpp"
 #include "../../Settings.hpp"
 
@@ -14,21 +14,14 @@
 #include <type_traits>
 #include <unordered_set>
 
-
 namespace erbsland::re::impl {
-
 
 /// A class with the parser state to allow splitting the implementation into regular functions.
 class ParserState {
 public:
     /// Create a new parser state for the given pattern.
-    explicit ParserState(
-        const StringView pattern,
-        const GroupFlags flags,
-        Settings &&settings)
-    :
-        _pattern{pattern},
-        _settings{std::move(settings)} {
+    explicit ParserState(const StringView pattern, const GroupFlags flags, Settings &&settings) :
+        _pattern{pattern}, _settings{std::move(settings)} {
 
         // Create the root structure with a group and sequence.
         _rootNode = std::make_shared<PatternNode>(0, node_data::Group::createNonCapturing(flags));
@@ -38,20 +31,16 @@ public:
     // defaults: allow move, disallow copy.
     ParserState(const ParserState &) = delete;
     ParserState(ParserState &&) = default;
-    auto operator=(const ParserState &) -> ParserState& = delete;
-    auto operator=(ParserState &&) -> ParserState& = default;
+    auto operator=(const ParserState &) -> ParserState & = delete;
+    auto operator=(ParserState &&) -> ParserState & = default;
     ~ParserState() = default;
 
 public: // accessors
     /// Access the pattern.
-    [[nodiscard]] auto pattern() const noexcept -> const StringView& {
-        return _pattern;
-    }
+    [[nodiscard]] auto pattern() const noexcept -> const StringView & { return _pattern; }
 
     /// Access the settings.
-    [[nodiscard]] auto settings() const noexcept -> const Settings& {
-        return _settings;
-    }
+    [[nodiscard]] auto settings() const noexcept -> const Settings & { return _settings; }
 
     /// Test if a feature is enabled.
     [[nodiscard]] auto hasFeature(const Feature feature) const noexcept -> bool {
@@ -60,7 +49,7 @@ public: // accessors
 
 public: // reading characters
     /// Throw a parsing error.
-    template<typename Fwd>
+    template <typename Fwd>
     [[noreturn]] void throwParsingError(Fwd &&message) const {
         throw Error{ErrorCategory::Parser, std::forward<Fwd>(message), {.index = _currentCharPosition}};
     }
@@ -77,9 +66,7 @@ public: // reading characters
     }
 
     /// Read the next character and make it the current one.
-    void readNext() {
-        _currentChar = next();
-    }
+    void readNext() { _currentChar = next(); }
 
     /// Read the next character, returning the current one.
     [[nodiscard]] auto readNextAndExchange() -> Char {
@@ -89,24 +76,16 @@ public: // reading characters
     }
 
     /// Access the current character.
-    [[nodiscard]] auto currentChar() const noexcept -> Char {
-        return _currentChar;
-    }
+    [[nodiscard]] auto currentChar() const noexcept -> Char { return _currentChar; }
 
     /// Access the current character position
-    [[nodiscard]] auto currentCharPosition() const noexcept -> std::size_t {
-        return _currentCharPosition;
-    }
+    [[nodiscard]] auto currentCharPosition() const noexcept -> std::size_t { return _currentCharPosition; }
 
     /// Access the current sequence.
-    [[nodiscard]] auto currentSequence() const noexcept -> const PatternNodePtr& {
-        return _currentSequence;
-    }
+    [[nodiscard]] auto currentSequence() const noexcept -> const PatternNodePtr & { return _currentSequence; }
 
     /// Access the current group.
-    [[nodiscard]] auto currentGroup() const noexcept -> const PatternNodePtr& {
-        return _groupStack.back();
-    }
+    [[nodiscard]] auto currentGroup() const noexcept -> const PatternNodePtr & { return _groupStack.back(); }
 
     /// Access the current active flags.
     [[nodiscard]] auto currentFlags() const noexcept -> GroupFlags {
@@ -121,14 +100,10 @@ public: // reading characters
     }
 
     /// Access the root node.
-    [[nodiscard]] auto rootNode() const noexcept -> const PatternNodePtr& {
-        return _rootNode;
-    }
+    [[nodiscard]] auto rootNode() const noexcept -> const PatternNodePtr & { return _rootNode; }
 
     /// Test if we reached the end.
-    [[nodiscard]] auto isAtEnd() const noexcept -> bool {
-        return _currentChar.isEndOfData();
-    }
+    [[nodiscard]] auto isAtEnd() const noexcept -> bool { return _currentChar.isEndOfData(); }
 
 public: // Node and group handling.
     /// Get the next capture group index.
@@ -137,8 +112,8 @@ public: // Node and group handling.
         // Capture group indices start at 1. Index 0 in node_data::Group means "no capture".
         _groupIndex += 1;
         if (_groupIndex > _settings.maximumCaptureGroupCount()) {
-            throwParsingError(std::format(
-                "Maximum capture group count of {} exceeded", _settings.maximumCaptureGroupCount()));
+            throwParsingError(
+                std::format("Maximum capture group count of {} exceeded", _settings.maximumCaptureGroupCount()));
         }
         return _groupIndex;
     }
@@ -152,9 +127,10 @@ public: // Node and group handling.
         }
 
         if (_atomicGroupIndex >= limits::maximumAtomicGroupCount) {
-            throwParsingError(std::format(
-                "Maximum atomic group count of {} exceeded. Please reduce the complexity of the pattern.",
-                limits::maximumAtomicGroupCount));
+            throwParsingError(
+                std::format(
+                    "Maximum atomic group count of {} exceeded. Please reduce the complexity of the pattern.",
+                    limits::maximumAtomicGroupCount));
         }
         return _atomicGroupIndex;
     }
@@ -171,8 +147,8 @@ public: // Node and group handling.
     void pushNode(const PatternNodePtr &node) {
         // As _groupStack also contains the implicit root group, add one to the maximum.
         if (_groupStack.size() >= (_settings.maximumGroupNestingDepth() + 1)) {
-            throwParsingError(std::format(
-                "Maximum group nesting depth of {} levels exceeded", _settings.maximumGroupNestingDepth()));
+            throwParsingError(
+                std::format("Maximum group nesting depth of {} levels exceeded", _settings.maximumGroupNestingDepth()));
         }
         _groupStack.push_back(node);
         if (_currentSequence != nullptr) {
@@ -184,8 +160,8 @@ public: // Node and group handling.
     }
 
     /// Push a new group to the stack and add it to the current sequence.
-    template<typename Fwd>
-    requires std::derived_from<std::remove_cvref_t<Fwd>, node_data::Group>
+    template <typename Fwd>
+        requires std::derived_from<std::remove_cvref_t<Fwd>, node_data::Group>
     void pushGroup(Fwd &&groupData) {
         pushNode(createNode(std::forward<Fwd>(groupData)));
     }
@@ -215,20 +191,18 @@ public: // Node and group handling.
     }
 
     /// Add a node to the current sequence
-    void addNode(const PatternNodePtr &node) {
-        _currentSequence->addChild(node);
-    }
+    void addNode(const PatternNodePtr &node) { _currentSequence->addChild(node); }
 
-    template<typename Fwd>
-    requires std::derived_from<std::remove_cvref_t<Fwd>, node_data::NodeData>
+    template <typename Fwd>
+        requires std::derived_from<std::remove_cvref_t<Fwd>, node_data::NodeData>
     [[nodiscard]] auto createNode(Fwd &&data) -> PatternNodePtr {
         _nextNodeId += 1;
         return std::make_shared<PatternNode>(_nextNodeId, PatternNode::Data{std::forward<Fwd>(data)});
     }
 
     /// Add data to the current sequence.
-    template<typename Fwd>
-    requires std::derived_from<std::remove_cvref_t<Fwd>, node_data::NodeData>
+    template <typename Fwd>
+        requires std::derived_from<std::remove_cvref_t<Fwd>, node_data::NodeData>
     void addNodeData(Fwd &&data) {
         addNode(createNode(std::forward<Fwd>(data)));
     }
@@ -240,7 +214,8 @@ public: // Node and group handling.
     }
 
     /// Check if the current alternative is empty and throw an error if not allowed.
-    /// @param allowEmptyGroup If true, an empty alternative is allowed if it is the only one in the group (empty group).
+    /// @param allowEmptyGroup If true, an empty alternative is allowed if it is the only one in the group (empty
+    /// group).
     void checkEmptyAlternative(bool allowEmptyGroup = false) const {
         if (_currentSequence->isEmpty() && !hasFeature(Feature::EmptyAlternatives)) {
             if (allowEmptyGroup && currentGroup()->size() == 1) {
@@ -264,13 +239,12 @@ private:
     String::size_type _readIndex{0};
     Char _currentChar{0};
     String::size_type _currentCharPosition{0};
-    PatternNodePtr _rootNode; ///< The root node of the parsed pattern.
-    PatternNodePtr _currentSequence; ///< The current sequence.
-    std::vector<PatternNodePtr> _groupStack; ///< A stack with all open groups.
-    uint32_t _groupIndex{0}; ///< The current group index.
+    PatternNodePtr _rootNode;                          ///< The root node of the parsed pattern.
+    PatternNodePtr _currentSequence;                   ///< The current sequence.
+    std::vector<PatternNodePtr> _groupStack;           ///< A stack with all open groups.
+    uint32_t _groupIndex{0};                           ///< The current group index.
     AtomicGroupId _atomicGroupIndex{cNoAtomicGroupId}; ///< The current atomic group index.
-    std::unordered_set<String> _groupNames; ///< All group names.
+    std::unordered_set<String> _groupNames;            ///< All group names.
 };
-
 
 }

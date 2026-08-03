@@ -1,14 +1,12 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
-
 
 using namespace el::re;
 
-
-TESTED_TARGETS(RegEx findAll) TAGS(Engine)
+TESTED_TARGETS(RegEx findAll)
+TAGS(Engine)
 class RegExFindAllCursorTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
     /// As an empty pattern always matches, `findAll` must match at every position.

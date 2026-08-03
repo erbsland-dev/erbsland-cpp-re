@@ -1,11 +1,10 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "AssemblerBase.hpp"
 
-
-TESTED_TARGETS(Assembler) TAGS(Diagnostics)
+TESTED_TARGETS(Assembler)
+TAGS(Diagnostics)
 class AssemblerBasicTest final : public UNITTEST_SUBCLASS(AssemblerBase) {
 public:
     void testNone() {
@@ -82,10 +81,7 @@ public:
 
     void testLabelsBasicsAndErrors() {
         // Valid label attached to op
-        WITH_CONTEXT(requireCompile({
-            "start: NONE",
-            "JUMP %start"
-        }));
+        WITH_CONTEXT(requireCompile({"start: NONE", "JUMP %start"}));
         WITH_CONTEXT(requireNone());
         WITH_CONTEXT(requireJump(0x0000));
 
@@ -99,10 +95,7 @@ public:
         WITH_CONTEXT(requireCompilerError({"1start: NONE"}), "cannot start with a digit");
 
         // Duplicate label
-        WITH_CONTEXT(requireCompilerError({
-            "dup: NONE",
-            "dup: SUCCESS"
-        }), "Duplicate label 'dup'");
+        WITH_CONTEXT(requireCompilerError({"dup: NONE", "dup: SUCCESS"}), "Duplicate label 'dup'");
     }
 
     void testRequireArgumentCount() {
@@ -112,15 +105,9 @@ public:
         WITH_CONTEXT(requireCompilerError({"Jump"}), "Operation 'Jump' requires 1 arguments");
     }
 
-    void testInvalidCharacterAfterArgument() {
-        WITH_CONTEXT(requireCompilerError({"JUMP 1 x"}), "character");
-    }
+    void testInvalidCharacterAfterArgument() { WITH_CONTEXT(requireCompilerError({"JUMP 1 x"}), "character"); }
 
-    void testInvalidCharacterInIdentifier() {
-        WITH_CONTEXT(requireCompilerError({"CATEGORY &Lu!"}), "character");
-    }
+    void testInvalidCharacterInIdentifier() { WITH_CONTEXT(requireCompilerError({"CATEGORY &Lu!"}), "character"); }
 
-    void testInvalidCharacterInInteger() {
-        WITH_CONTEXT(requireCompilerError({"JUMP 123abc"}), "character");
-    }
+    void testInvalidCharacterInInteger() { WITH_CONTEXT(requireCompilerError({"JUMP 123abc"}), "character"); }
 };

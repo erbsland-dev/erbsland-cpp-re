@@ -2,20 +2,14 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "Engine.hpp"
 
-
 #include "EngineDebug.hpp"
 
 #include <format>
 
-
 namespace erbsland::re::impl {
 
-
 auto Engine::handleChar(
-    EngineState &state,
-    EngineThread &thread,
-    const bool caseInsensitive,
-    const bool isNegated) const -> EngineResult {
+    EngineState &state, EngineThread &thread, const bool caseInsensitive, const bool isNegated) const -> EngineResult {
 
     ERBSLAND_RE_ENGINE_DEBUG_OP_VAR();
     const auto character = _programDecoder.readChar(thread.programCounter);
@@ -28,11 +22,8 @@ auto Engine::handleChar(
     return matches ? EngineResult::Continue : EngineResult::Stop;
 }
 
-
-auto Engine::handleSequence(
-    EngineState &state,
-    EngineThread &thread,
-    const bool caseInsensitive) const -> EngineResult {
+auto Engine::handleSequence(EngineState &state, EngineThread &thread, const bool caseInsensitive) const
+    -> EngineResult {
 
     ERBSLAND_RE_ENGINE_DEBUG_OP_VAR();
     const auto saveProgramCounter = thread.programCounter;
@@ -55,15 +46,14 @@ auto Engine::handleSequence(
     const auto character = _data->sequenceData[offset];
     const auto testedCharacter = caseInsensitive ? state.current.caseFoldedCharacter : state.current.character;
     const auto matches = (testedCharacter == character);
-    ERBSLAND_RE_ENGINE_DEBUG_MOP2(std::format("${:04X} + {} ({})", debugOriginalOffset, debugSequenceCounter, character.toSafeString()), length, matches);
+    ERBSLAND_RE_ENGINE_DEBUG_MOP2(
+        std::format("${:04X} + {} ({})", debugOriginalOffset, debugSequenceCounter, character.toSafeString()),
+        length,
+        matches);
     return matches ? EngineResult::Continue : EngineResult::Stop;
 }
 
-
-auto Engine::handleCategory(
-    EngineState &state,
-    EngineThread &thread,
-    const bool isNegated) const -> EngineResult {
+auto Engine::handleCategory(EngineState &state, EngineThread &thread, const bool isNegated) const -> EngineResult {
 
     ERBSLAND_RE_ENGINE_DEBUG_OP_VAR();
     const auto category = _programDecoder.readCategory(thread.programCounter);
@@ -75,12 +65,8 @@ auto Engine::handleCategory(
     return matches ? EngineResult::Continue : EngineResult::Stop;
 }
 
-
 auto Engine::handleClass(
-    EngineState &state,
-    EngineThread &thread,
-    const bool caseInsensitive,
-    const bool isNegated) const -> EngineResult {
+    EngineState &state, EngineThread &thread, const bool caseInsensitive, const bool isNegated) const -> EngineResult {
 
     ERBSLAND_RE_ENGINE_DEBUG_OP_VAR();
     const auto classIndex = _programDecoder.readClass(thread.programCounter);
@@ -95,13 +81,11 @@ auto Engine::handleClass(
     return matches ? EngineResult::Continue : EngineResult::Stop;
 }
 
-
 auto Engine::handleAny(EngineState &, EngineThread &thread) const -> EngineResult {
     ERBSLAND_RE_ENGINE_DEBUG_OP_VAR();
     _programDecoder.skipOperation(thread.programCounter);
     ERBSLAND_RE_ENGINE_DEBUG_MOP0(true);
     return EngineResult::Continue;
 }
-
 
 }

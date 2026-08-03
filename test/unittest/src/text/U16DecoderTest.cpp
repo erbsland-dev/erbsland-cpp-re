@@ -1,21 +1,19 @@
 // Copyright (c) 2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "../TestHelper.hpp"
 
-#include <erbsland/re/impl/text/U16Decoder.hpp>
 #include <erbsland/re/Error.hpp>
+#include <erbsland/re/impl/text/U16Decoder.hpp>
 #include <erbsland/unittest/UnitTest.hpp>
 
 #include <string>
 
-
 using namespace el::re;
 using impl::U16Decoder;
 
-
-TESTED_TARGETS(UtfDecoder) TAGS(Text Unicode)
+TESTED_TARGETS(UtfDecoder)
+TAGS(Text Unicode)
 class U16DecoderTest final : public UNITTEST_SUBCLASS(TestHelper) {
 public:
     void testDecodeCharBmpAndSurrogatePair() {

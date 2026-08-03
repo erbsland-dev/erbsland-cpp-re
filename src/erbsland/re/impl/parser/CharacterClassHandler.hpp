@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "CharacterClassState.hpp"
 #include "PatternNode.hpp"
 #include "QuantifierHandler.hpp"
@@ -13,9 +12,7 @@
 #include <utility>
 #include <vector>
 
-
 namespace erbsland::re::impl::parser {
-
 
 inline void handleCharacterClass(ParserState &state) {
     state.readNext(); // consume the initial `[`
@@ -54,6 +51,4 @@ inline void handleCharacterClass(ParserState &state) {
     state.addNode(handleQuantifier(state, newNode));
 }
 
-
 }
-

@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "CaptureGroupTypes.hpp"
 #include "CharClassData.hpp"
 #include "Counter.hpp"
@@ -15,9 +14,7 @@
 #include "../text/Char.hpp"
 #include "../text/TextAnchor.hpp"
 
-
 namespace erbsland::re::impl {
-
 
 /// A program writer.
 class ProgramWriter : public ProgramHelpers {
@@ -25,39 +22,24 @@ public:
     /// Create a new program writer that operates on the given program and counter.
     /// @param program The program to write.
     /// @param programCounter The program counter to use.
-    explicit ProgramWriter(Program &program, ProgramCounter &programCounter) noexcept
-        : _program{program}, _programCounter{programCounter}  {
-    }
+    explicit ProgramWriter(Program &program, ProgramCounter &programCounter) noexcept :
+        _program{program}, _programCounter{programCounter} {}
 
 public: // program counter
-    [[nodiscard]] auto programCounter() const noexcept -> ProgramCounter {
-        return _programCounter;
-    }
+    [[nodiscard]] auto programCounter() const noexcept -> ProgramCounter { return _programCounter; }
 
-    void setProgramCounter(const ProgramCounter programCounter) const noexcept {
-        _programCounter = programCounter;
-    }
+    void setProgramCounter(const ProgramCounter programCounter) const noexcept { _programCounter = programCounter; }
 
 public: // write code
-    void writeNone() {
-        _program.writeCode(Operation{Operation::None}.toCode(), _programCounter);
-    }
+    void writeNone() { _program.writeCode(Operation{Operation::None}.toCode(), _programCounter); }
 
-    void writeMatch() {
-        _program.writeCode(Operation{Operation::Match}.toCode(), _programCounter);
-    }
+    void writeMatch() { _program.writeCode(Operation{Operation::Match}.toCode(), _programCounter); }
 
-    void writeNotMatch() {
-        _program.writeCode(Operation{Operation::NotMatch}.toCode(), _programCounter);
-    }
+    void writeNotMatch() { _program.writeCode(Operation{Operation::NotMatch}.toCode(), _programCounter); }
 
-    void writeSuccess() {
-        _program.writeCode(Operation{Operation::Success}.toCode(), _programCounter);
-    }
+    void writeSuccess() { _program.writeCode(Operation{Operation::Success}.toCode(), _programCounter); }
 
-    void writeFailure() {
-        _program.writeCode(Operation{Operation::Failure}.toCode(), _programCounter);
-    }
+    void writeFailure() { _program.writeCode(Operation{Operation::Failure}.toCode(), _programCounter); }
 
     void writeSplit(const ProgramCounter programCounterA, const ProgramCounter programCounterB) {
         const auto code = Operation{Operation::Split}.toCode() | codeProgramCounter(programCounterA);
@@ -78,16 +60,16 @@ public: // write code
     /// Write a START_CAPTURE operation.
     /// @param captureIndex The capture index (0-based, representing the 1st capture group).
     void writeStartCapture(const std::size_t captureIndex) {
-        const auto code = Operation{Operation::StartCapture}.toCode() |
-            codeLowerWord(static_cast<uint16_t>(captureIndex));
+        const auto code =
+            Operation{Operation::StartCapture}.toCode() | codeLowerWord(static_cast<uint16_t>(captureIndex));
         _program.writeCode(code, _programCounter);
     }
 
     /// Write a STOP_CAPTURE operation.
     /// @param captureIndex The capture index (0-based, representing the 1st capture group).
     void writeStopCapture(const std::size_t captureIndex) {
-        const auto code = Operation{Operation::StopCapture}.toCode() |
-            codeLowerWord(static_cast<uint16_t>(captureIndex));
+        const auto code =
+            Operation{Operation::StopCapture}.toCode() | codeLowerWord(static_cast<uint16_t>(captureIndex));
         _program.writeCode(code, _programCounter);
     }
 
@@ -107,26 +89,26 @@ public: // write code
     }
 
     void writeAddCounter(const CounterIndex counterIndex, const CounterType value) {
-        const auto code = Operation{Operation::AddCounter}.toCode() |
-            codeHigherByte(counterIndex) | codeLowerWord(value);
+        const auto code =
+            Operation{Operation::AddCounter}.toCode() | codeHigherByte(counterIndex) | codeLowerWord(value);
         _program.writeCode(code, _programCounter);
     }
 
     void writeMaximum(const CounterIndex counterIndex, const CounterType maxValue) {
-        const auto code = Operation{Operation::Maximum}.toCode() |
-            codeHigherByte(counterIndex) | codeLowerWord(maxValue);
+        const auto code =
+            Operation{Operation::Maximum}.toCode() | codeHigherByte(counterIndex) | codeLowerWord(maxValue);
         _program.writeCode(code, _programCounter);
     }
 
     void writeSkipIfMaximum(const CounterIndex counterIndex, const CounterType maxValue) {
-        const auto code = Operation{Operation::SkipIfMaximum}.toCode() |
-            codeHigherByte(counterIndex) | codeLowerWord(maxValue);
+        const auto code =
+            Operation{Operation::SkipIfMaximum}.toCode() | codeHigherByte(counterIndex) | codeLowerWord(maxValue);
         _program.writeCode(code, _programCounter);
     }
 
     void writeMinimum(const CounterIndex counterIndex, const CounterType minValue) {
-        const auto code = Operation{Operation::Minimum}.toCode() |
-            codeHigherByte(counterIndex) | codeLowerWord(minValue);
+        const auto code =
+            Operation{Operation::Minimum}.toCode() | codeHigherByte(counterIndex) | codeLowerWord(minValue);
         _program.writeCode(code, _programCounter);
     }
 
@@ -152,18 +134,14 @@ public: // write code
 
     void writeSequence(const SequenceIndex offset, const SequenceLength length) {
         ERBSLAND_RE_REQUIRE_SAFETY(length <= 0xFF, "Sequence length out of bounds");
-        const auto code = Operation{
-            Operation::Sequence}.toCode() |
-            codeLowerWord(offset) |
+        const auto code = Operation{Operation::Sequence}.toCode() | codeLowerWord(offset) |
             codeHigherByte(static_cast<uint8_t>(length));
         _program.writeCode(code, _programCounter);
     }
 
     void writeCiSequence(const SequenceIndex offset, const SequenceLength length) {
         ERBSLAND_RE_REQUIRE_SAFETY(length <= 0xFF, "Sequence length out of bounds");
-        const auto code = Operation{
-            Operation::CiSequence}.toCode() |
-            codeLowerWord(offset) |
+        const auto code = Operation{Operation::CiSequence}.toCode() | codeLowerWord(offset) |
             codeHigherByte(static_cast<uint8_t>(length));
         _program.writeCode(code, _programCounter);
     }
@@ -208,9 +186,7 @@ public: // write code
         _program.writeCode(code, _programCounter);
     }
 
-    void writeAny() {
-        _program.writeCode(Operation{Operation::Any}.toCode(), _programCounter);
-    }
+    void writeAny() { _program.writeCode(Operation{Operation::Any}.toCode(), _programCounter); }
 
     void writeProgram(const Program &otherProgram) {
         for (const auto code : otherProgram.data()) {
@@ -258,7 +234,4 @@ private:
     ProgramCounter &_programCounter;
 };
 
-
-
 }
-

@@ -1,18 +1,16 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include <erbsland/re/impl/engine/Program.hpp>
 #include <erbsland/unittest/UnitTest.hpp>
 
-
 using namespace el::re;
 using impl::Program;
-using impl::ProgramPtr;
 using impl::ProgramCounter;
+using impl::ProgramPtr;
 
-
-TESTED_TARGETS(Program) TAGS(Matching)
+TESTED_TARGETS(Program)
+TAGS(Matching)
 class ProgramTest final : public el::UnitTest {
 public:
     ProgramPtr program;
@@ -23,9 +21,7 @@ public:
         programCounter = 0;
     }
 
-    void testConstruction() {
-        REQUIRE_EQUAL(program->size(), 0U);
-    }
+    void testConstruction() { REQUIRE_EQUAL(program->size(), 0U); }
 
     void testSize() {
         REQUIRE_EQUAL(program->size(), 0U);
@@ -120,4 +116,3 @@ public:
         REQUIRE_THROWS(program->writeCode(0x22222222U, programCounter));
     }
 };
-

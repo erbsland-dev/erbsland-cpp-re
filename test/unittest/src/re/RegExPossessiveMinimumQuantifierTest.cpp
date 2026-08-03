@@ -1,43 +1,27 @@
 // Copyright (c) 2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
-
 
 using namespace el::re;
 
-
-TESTED_TARGETS(RegEx) TAGS(Api Quantifiers Possessive)
+TESTED_TARGETS(RegEx)
+TAGS(Api Quantifiers Possessive)
 class RegExPossessiveMinimumQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
-    void compileSingleCharMinZeroOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("a{0,}+")));
-    }
+    void compileSingleCharMinZeroOrMore() { WITH_CONTEXT(requireCompile(EL_STR("a{0,}+"))); }
 
-    void compileSingleCharMinOneOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("a{1,}+")));
-    }
+    void compileSingleCharMinOneOrMore() { WITH_CONTEXT(requireCompile(EL_STR("a{1,}+"))); }
 
-    void compileSingleCharMinTwoOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("a{2,}+")));
-    }
+    void compileSingleCharMinTwoOrMore() { WITH_CONTEXT(requireCompile(EL_STR("a{2,}+"))); }
 
-    void compileSingleCharMinTwentyFiveOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("a{25,}+")));
-    }
+    void compileSingleCharMinTwentyFiveOrMore() { WITH_CONTEXT(requireCompile(EL_STR("a{25,}+"))); }
 
-    void compilePrefixSingleCharMinTwoOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("xa{2,}+")));
-    }
+    void compilePrefixSingleCharMinTwoOrMore() { WITH_CONTEXT(requireCompile(EL_STR("xa{2,}+"))); }
 
-    void compilePrefixSingleCharMinTwoOrMorePostfix() {
-        WITH_CONTEXT(requireCompile(EL_STR("xa{2,}+b")));
-    }
+    void compilePrefixSingleCharMinTwoOrMorePostfix() { WITH_CONTEXT(requireCompile(EL_STR("xa{2,}+b"))); }
 
-    void compileBacktrackingSensitiveMinTwoOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("a{2,}+a")));
-    }
+    void compileBacktrackingSensitiveMinTwoOrMore() { WITH_CONTEXT(requireCompile(EL_STR("a{2,}+a"))); }
 
     TESTED_TARGETS(match)
     void testMatch() {

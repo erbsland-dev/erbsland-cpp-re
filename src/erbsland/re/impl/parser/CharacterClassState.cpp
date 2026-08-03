@@ -2,44 +2,35 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "CharacterClassState.hpp"
 
-
 namespace erbsland::re::impl::parser {
-
 
 auto CharClassHandlerState::hasFeature(const Feature feature) const noexcept -> bool {
     return _state.hasFeature(feature);
 }
 
-
 void CharClassHandlerState::readNext() {
     _state.readNext();
 }
-
 
 auto CharClassHandlerState::isAtEnd() const noexcept -> bool {
     return _state.isAtEnd();
 }
 
-
 auto CharClassHandlerState::currentChar() const noexcept -> Char {
     return _state.currentChar();
 }
-
 
 auto CharClassHandlerState::currentFlags() const noexcept -> GroupFlags {
     return _state.currentFlags();
 }
 
-
 auto CharClassHandlerState::throwParsingError(const std::string_view message) -> void {
     _state.throwParsingError(message);
 }
 
-
 auto CharClassHandlerState::hasContent() const noexcept -> bool {
     return !_ranges.empty() || !_categories.empty();
 }
-
 
 void CharClassHandlerState::addCharacter(Char character) noexcept {
     if (_state.currentFlags().isSet(GroupFlag::IgnoreCase)) {
@@ -47,7 +38,6 @@ void CharClassHandlerState::addCharacter(Char character) noexcept {
     }
     _ranges.emplace_back(character, character);
 }
-
 
 void CharClassHandlerState::addRange(Char start, Char end) {
     // In ignore-case mode, use the folded (normalized to lower-case) endpoints only.
@@ -71,53 +61,43 @@ void CharClassHandlerState::addRange(Char start, Char end) {
     _ranges.emplace_back(start, end);
 }
 
-
 auto CharClassHandlerState::hasStartLiteral() const noexcept -> bool {
     return !_startLiteral.isEndOfData();
 }
-
 
 auto CharClassHandlerState::startLiteral() const noexcept -> Char {
     return _startLiteral;
 }
 
-
 void CharClassHandlerState::setStartLiteral(const Char literal) noexcept {
     _startLiteral = literal;
 }
-
 
 void CharClassHandlerState::clearStartLiteral() noexcept {
     _startLiteral = {};
 }
 
-
 auto CharClassHandlerState::isRange() const noexcept -> bool {
     return _isRange;
 }
-
 
 void CharClassHandlerState::setRange(const bool isRange) noexcept {
     _isRange = isRange;
 }
 
-
 auto CharClassHandlerState::isNegated() const noexcept -> bool {
     return _isNegated;
 }
 
-
 void CharClassHandlerState::setNegated(const bool negated) noexcept {
     _isNegated = negated;
 }
-
 
 void CharClassHandlerState::expectMore() {
     if (isAtEnd()) {
         throwParsingError("Unexpected end of pattern in '[...]' character class");
     }
 }
-
 
 void CharClassHandlerState::handleNegation() {
     readNext();
@@ -128,7 +108,6 @@ void CharClassHandlerState::handleNegation() {
     }
     setNegated(true);
 }
-
 
 void CharClassHandlerState::handleRangeChar() {
     if (!hasStartLiteral()) { // no previous literal?
@@ -156,14 +135,12 @@ void CharClassHandlerState::handleRangeChar() {
     setRange(true);
 }
 
-
 void CharClassHandlerState::handleRangeList(const std::vector<CharRange> &ranges) {
     processStartLiteralBeforeRange();
     for (const auto &range : ranges) {
         addRange(range.first(), range.last());
     }
 }
-
 
 void CharClassHandlerState::addCategory(const Category category) {
     processStartLiteralBeforeRange();
@@ -172,8 +149,6 @@ void CharClassHandlerState::addCategory(const Category category) {
         _categories.push_back(category);
     }
 }
-
-
 
 void CharClassHandlerState::processStartLiteralBeforeRange() {
     if (hasStartLiteral()) { // Process any open literals
@@ -184,7 +159,6 @@ void CharClassHandlerState::processStartLiteralBeforeRange() {
         clearStartLiteral();
     }
 }
-
 
 void CharClassHandlerState::processNewLiteral(const Char character) {
     if (hasStartLiteral()) {
@@ -203,7 +177,6 @@ void CharClassHandlerState::processNewLiteral(const Char character) {
         setStartLiteral(character);
     }
 }
-
 
 void CharClassHandlerState::parse() {
     while (currentChar() != U']') {
@@ -233,7 +206,4 @@ void CharClassHandlerState::parse() {
     readNext(); // consume the ending `]`
 }
 
-
 }
-
-

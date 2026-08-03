@@ -1,12 +1,12 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "ParserBase.hpp"
+
 #include <erbsland/re/impl/Limits.hpp>
 
-
-TESTED_TARGETS(Parser) TAGS(Parsing)
+TESTED_TARGETS(Parser)
+TAGS(Parsing)
 class ParserGroupHandlerEdgeTest final : public UNITTEST_SUBCLASS(ParserBase) {
 public:
     void testGroupFlags_MinusClearsImsx() {
@@ -32,11 +32,17 @@ public:
         // Build String at runtime (may be std::string or std::u8string)
         String patternU8;
         // append prefix
-        for (const char ch : std::string("(?<")) { patternU8.push_back(static_cast<String::value_type>(ch)); }
+        for (const char ch : std::string("(?<")) {
+            patternU8.push_back(static_cast<String::value_type>(ch));
+        }
         // append name
-        for (const char ch : longName) { patternU8.push_back(static_cast<String::value_type>(ch)); }
+        for (const char ch : longName) {
+            patternU8.push_back(static_cast<String::value_type>(ch));
+        }
         // append suffix
-        for (const char ch : std::string(">x)")) { patternU8.push_back(static_cast<String::value_type>(ch)); }
+        for (const char ch : std::string(">x)")) {
+            patternU8.push_back(static_cast<String::value_type>(ch));
+        }
         Parser p{StringView{patternU8}};
         REQUIRE_THROWS(node = p.parse());
     }

@@ -8,11 +8,11 @@
 
 #include <vector>
 
-
 using namespace el::re;
 using namespace el::unittest::fh;
 
-TESTED_TARGETS(RegEx) TAGS(RealWorld Performance)
+TESTED_TARGETS(RegEx)
+TAGS(RealWorld Performance)
 class RegExRealWorldTest final : public UNITTEST_SUBCLASS(RegExBase) {
     std::unique_ptr<String> _shakespeareText = nullptr;
     std::unique_ptr<String> _shakespeareHtml = nullptr;
@@ -78,10 +78,8 @@ class RegExRealWorldTest final : public UNITTEST_SUBCLASS(RegExBase) {
     }
 
     auto extractGroupsToLines(
-        const String &text,
-        const String &pattern,
-        const Flags flags,
-        const std::vector<std::size_t> &groupIndices) -> Lines {
+        const String &text, const String &pattern, const Flags flags, const std::vector<std::size_t> &groupIndices)
+        -> Lines {
 
         requireCompile(pattern, flags);
         this->text = text;

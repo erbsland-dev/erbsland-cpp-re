@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "NumberBase.hpp"
 
 #include "../utilities/ComparisonHelper.hpp"
@@ -11,9 +10,7 @@
 #include <format>
 #include <string>
 
-
 namespace erbsland::re::impl {
-
 
 /// A character that behaves like `char32_t`, but add some common methods.
 class Char {
@@ -109,7 +106,8 @@ public: // Tests
     }
 
     /// Test if this character is in the given range.
-    template <typename T> requires std::convertible_to<T, char32_t>
+    template <typename T>
+        requires std::convertible_to<T, char32_t>
     [[nodiscard]] constexpr auto isInRange(T first, T last) const noexcept {
         return _unicode >= first && _unicode <= last;
     }
@@ -122,9 +120,7 @@ public: // Tests
 
     /// Test if this is ASCII spacing.
     /// Not to be confused with the Unicode spacing category.
-    [[nodiscard]] auto isSpacing() const noexcept -> bool {
-        return _unicode == U' ' || _unicode == U'\t';
-    }
+    [[nodiscard]] auto isSpacing() const noexcept -> bool { return _unicode == U' ' || _unicode == U'\t'; }
 
     /// Test if this character is an ASCII digit.
     /// Not to be confused with the Unicode digit category.
@@ -165,47 +161,31 @@ public: // Tests
 
     /// Test if this character has a special meaning in regular expressions.
     [[nodiscard]] constexpr auto isSpecialRegexCharacter() const noexcept -> bool {
-        return _unicode == U'.' || _unicode == U'\\' || _unicode == U'^' || _unicode == U'$' || _unicode == U'|'
-        || _unicode == U'{' || _unicode == U'}' || _unicode == U'(' || _unicode == U')'
-        || _unicode == U'[' || _unicode == U']'
-        || _unicode == U'+' || _unicode == U'*' || _unicode == U'?';
+        return _unicode == U'.' || _unicode == U'\\' || _unicode == U'^' || _unicode == U'$' || _unicode == U'|' ||
+            _unicode == U'{' || _unicode == U'}' || _unicode == U'(' || _unicode == U')' || _unicode == U'[' ||
+            _unicode == U']' || _unicode == U'+' || _unicode == U'*' || _unicode == U'?';
     }
 
     /// Test if this is a safe unicode character for test and error output.
     [[nodiscard]] constexpr auto isSafeUnicode() const noexcept -> bool {
-        return isValidUnicode()
-            && !isInRange(0x0000U, 0x001FU)
-            && !isInRange(0x007FU, 0x009FU)
-            && _unicode != 0x061CU
-            && !isInRange(0x200EU, 0x200FU)
-            && !isInRange(0x202AU, 0x202EU)
-            && !isInRange(0x2066U, 0x2069U)
-            && !isInRange(0x2400U, 0x243FU)
-            && !isInRange(0xD800U, 0xDFFFU)
-            && !isInRange(0xFE00U, 0xFE0FU)
-            && !isInRange(0xFFF9U, 0xFFFBU)
-            && !isInRange(0xE0000U, 0xE007FU)
-            && !isInRange(0xE0100U, 0xE01EFU);
+        return isValidUnicode() && !isInRange(0x0000U, 0x001FU) && !isInRange(0x007FU, 0x009FU) &&
+            _unicode != 0x061CU && !isInRange(0x200EU, 0x200FU) && !isInRange(0x202AU, 0x202EU) &&
+            !isInRange(0x2066U, 0x2069U) && !isInRange(0x2400U, 0x243FU) && !isInRange(0xD800U, 0xDFFFU) &&
+            !isInRange(0xFE00U, 0xFE0FU) && !isInRange(0xFFF9U, 0xFFFBU) && !isInRange(0xE0000U, 0xE007FU) &&
+            !isInRange(0xE0100U, 0xE01EFU);
     }
 
     /// This if this is a group flag.
     [[nodiscard]] constexpr auto isGroupFlag() const noexcept -> bool {
-        return _unicode == U'i'
-            || _unicode == U'm'
-            || _unicode == U's'
-            || _unicode == U'x'
-            || _unicode == U'a'
-            || _unicode == U'u'
-            || _unicode == U'-';
+        return _unicode == U'i' || _unicode == U'm' || _unicode == U's' || _unicode == U'x' || _unicode == U'a' ||
+            _unicode == U'u' || _unicode == U'-';
     }
 
 protected:
     char32_t _unicode{0};
 };
 
-
 }
-
 
 namespace std {
 template <>
@@ -215,4 +195,3 @@ struct hash<erbsland::re::impl::Char> {
     }
 };
 }
-

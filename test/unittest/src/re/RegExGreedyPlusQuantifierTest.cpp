@@ -1,35 +1,22 @@
 // Copyright (c) 2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
-
 
 using namespace el::re;
 
-
-TESTED_TARGETS(RegEx) TAGS(Api Quantifiers Greedy)
-class RegExGreedyPlusQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
+TESTED_TARGETS(RegEx)
+TAGS(Api Quantifiers Greedy) class RegExGreedyPlusQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
-    void compileSingleCharOneOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("a+")));
-    }
+    void compileSingleCharOneOrMore() { WITH_CONTEXT(requireCompile(EL_STR("a+"))); }
 
-    void compilePrefixSingleCharOneOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("xa+")));
-    }
+    void compilePrefixSingleCharOneOrMore() { WITH_CONTEXT(requireCompile(EL_STR("xa+"))); }
 
-    void compilePrefixSingleCharOneOrMorePostfix() {
-        WITH_CONTEXT(requireCompile(EL_STR("xa+a")));
-    }
+    void compilePrefixSingleCharOneOrMorePostfix() { WITH_CONTEXT(requireCompile(EL_STR("xa+a"))); }
 
-    void compilePrefixGroupOneOrMorePostfix() {
-        WITH_CONTEXT(requireCompile(EL_STR("x(?:ab)+y")));
-    }
+    void compilePrefixGroupOneOrMorePostfix() { WITH_CONTEXT(requireCompile(EL_STR("x(?:ab)+y"))); }
 
-    void compileNestedGroupsOneOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("x(?:a+b+(?:xyz(?:123)+)+)+y")));
-    }
+    void compileNestedGroupsOneOrMore() { WITH_CONTEXT(requireCompile(EL_STR("x(?:a+b+(?:xyz(?:123)+)+)+y"))); }
 
     TESTED_TARGETS(match)
     void testMatch() {

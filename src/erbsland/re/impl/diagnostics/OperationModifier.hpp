@@ -2,28 +2,17 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include <cstdint>
 #include <format>
 #include <string>
 #include <string_view>
 
-
 namespace erbsland::re::impl {
 
-
-enum class OperationModifier : uint8_t {
-    Negated,
-    Assert,
-    CaseInsensitive,
-    Skip,
-    Add,
-    Start,
-    Stop
-};
-
+enum class OperationModifier : uint8_t { Negated, Assert, CaseInsensitive, Skip, Add, Start, Stop };
 
 [[nodiscard]] inline auto toString(const OperationModifier modifier) -> std::string_view {
+    // clang-format off
     switch (modifier) {
         case OperationModifier::Negated: return "NOT";
         case OperationModifier::Assert: return "ASSERT";
@@ -34,11 +23,10 @@ enum class OperationModifier : uint8_t {
         case OperationModifier::Stop: return "STOP";
     }
     return "unknown";
+    // clang-format on
 }
 
-
 }
-
 
 template <>
 struct std::formatter<erbsland::re::impl::OperationModifier> : std::formatter<std::string_view> {
@@ -46,5 +34,3 @@ struct std::formatter<erbsland::re::impl::OperationModifier> : std::formatter<st
         return std::formatter<std::string_view>::format(erbsland::re::impl::toString(modifier), ctx);
     }
 };
-
-

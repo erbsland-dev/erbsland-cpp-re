@@ -2,14 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "NodeData.hpp"
 
 #include "../text/Category.hpp"
 
-
 namespace erbsland::re::impl::node_data {
-
 
 /// A predefined character category.
 class CharacterCategory : public NodeData {
@@ -17,13 +14,13 @@ public:
     /// Fast constructor.
     /// @param category The character category
     /// @param isNegated If the character category is negated NOT(A)
-    explicit CharacterCategory(const Category category, const bool isNegated) noexcept
-        : categories{{category}}, isNegated(isNegated) {}
+    explicit CharacterCategory(const Category category, const bool isNegated) noexcept :
+        categories{{category}}, isNegated(isNegated) {}
     /// Fast constructor.
     /// @param categories A list of character categories (OR)
     /// @param isNegated If the character categories are negated NOT(A OR B OR C)
-    explicit CharacterCategory(std::vector<Category> categories, const bool isNegated) noexcept
-        : categories{std::move(categories)}, isNegated(isNegated) {}
+    explicit CharacterCategory(std::vector<Category> categories, const bool isNegated) noexcept :
+        categories{std::move(categories)}, isNegated(isNegated) {}
 
 public:
     /// Create a stable string used for validating node trees in tests.
@@ -50,20 +47,14 @@ public:
     }
 
     /// Access the children of this node as a zero‑overhead view (always empty for leaves).
-    [[nodiscard]] auto children() const noexcept -> std::span<const PatternNodePtr> {
-        return {};
-    }
+    [[nodiscard]] auto children() const noexcept -> std::span<const PatternNodePtr> { return {}; }
 
     /// Access the size of this data block.
-    [[nodiscard]] auto size() const noexcept -> std::size_t {
-        return categories.size();
-    }
+    [[nodiscard]] auto size() const noexcept -> std::size_t { return categories.size(); }
 
 public:
     std::vector<Category> categories; ///< The character categories (OR).
-    bool isNegated{false}; ///< If the character category is negated.
+    bool isNegated{false};            ///< If the character category is negated.
 };
 
-
 }
-

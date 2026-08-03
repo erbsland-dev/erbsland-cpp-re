@@ -2,16 +2,13 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "CharClass.hpp"
 
-
 #include "../utilities/InternalError.hpp"
 
 #include <algorithm>
 #include <memory>
 #include <ranges>
 
-
 namespace erbsland::re::impl {
-
 
 void CharClass::normalizeRanges() noexcept {
     if (_data->ranges->empty()) {
@@ -40,7 +37,6 @@ void CharClass::normalizeRanges() noexcept {
     _data->ranges->swap(merged);
 }
 
-
 void CharClass::buildHash() noexcept {
     std::size_t hash = 0;
     for (const auto &range : *_data->ranges) {
@@ -49,13 +45,11 @@ void CharClass::buildHash() noexcept {
     _data->hash = hash;
 }
 
-
 void CharClass::conditionalDetach() {
     if (_data.use_count() > 1) {
         _data = std::make_shared<Data>(*_data);
     }
 }
-
 
 auto CharClass::operator==(const CharClass &other) const -> bool {
     if (_data->hash == other._data->hash) {
@@ -67,11 +61,9 @@ auto CharClass::operator==(const CharClass &other) const -> bool {
     return false;
 }
 
-
 auto CharClass::operator!=(const CharClass &other) const -> bool {
     return !(*this == other);
 }
-
 
 void CharClass::add(Char character) noexcept {
     conditionalDetach();
@@ -80,7 +72,6 @@ void CharClass::add(Char character) noexcept {
     _data->readyForUse = false;
 }
 
-
 void CharClass::add(Char first, Char last) noexcept {
     conditionalDetach();
     _data->ranges->emplace_back(first, last);
@@ -88,16 +79,13 @@ void CharClass::add(Char first, Char last) noexcept {
     _data->readyForUse = false;
 }
 
-
 auto CharClass::size() const noexcept -> std::size_t {
     return _data->ranges->size();
 }
 
-
 auto CharClass::isSingleChar() const noexcept -> bool {
     return size() == 1 && ranges().front().isSingleChar();
 }
-
 
 void CharClass::prepareForUse() noexcept {
     if (!_data->readyForUse) {
@@ -107,7 +95,6 @@ void CharClass::prepareForUse() noexcept {
         _data->readyForUse = true;
     }
 }
-
 
 auto CharClass::matches(const Char character) const -> bool {
     const auto &data = *_data;
@@ -130,7 +117,6 @@ auto CharClass::matches(const Char character) const -> bool {
     return doesMatch;
 }
 
-
 auto CharClass::toString() const -> std::string {
     const auto &data = *_data;
     ERBSLAND_RE_REQUIRE_SAFETY(data.readyForUse, "CharClass::toString called before normalization");
@@ -140,6 +126,5 @@ auto CharClass::toString() const -> std::string {
     }
     return result;
 }
-
 
 }

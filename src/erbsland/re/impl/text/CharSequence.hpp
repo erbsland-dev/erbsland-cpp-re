@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "Char.hpp"
 
 #include "../utilities/HashHelper.hpp"
@@ -10,9 +9,7 @@
 #include <memory>
 #include <vector>
 
-
 namespace erbsland::re::impl {
-
 
 /// A character sequence optimized for later use in the compiler.
 class CharSequence {
@@ -25,7 +22,7 @@ public:
     // defaults
     ~CharSequence() = default;
     CharSequence(const CharSequence &other) noexcept = default;
-    auto operator=(const CharSequence &other) noexcept -> CharSequence& = default;
+    auto operator=(const CharSequence &other) noexcept -> CharSequence & = default;
 
 public: // operators
     auto operator==(const CharSequence &other) const noexcept -> bool;
@@ -35,7 +32,7 @@ public: // accessors
     /// Get the size of this character sequence.
     [[nodiscard]] auto size() const noexcept -> std::size_t;
     /// Access the sequence.
-    [[nodiscard]] auto sequence() const noexcept -> const SequencePtr&;
+    [[nodiscard]] auto sequence() const noexcept -> const SequencePtr &;
     /// Access the hash.
     [[nodiscard]] auto hash() const noexcept -> std::size_t;
     /// Access the sequence.
@@ -56,9 +53,7 @@ private:
     std::size_t _hash = 0; ///< The hash for this sequence.
 };
 
-
 }
-
 
 namespace std {
 template <>
@@ -68,4 +63,3 @@ struct hash<erbsland::re::impl::CharSequence> {
     }
 };
 }
-

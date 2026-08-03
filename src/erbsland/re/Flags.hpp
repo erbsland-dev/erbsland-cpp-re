@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "Flag.hpp"
 
 #include "impl/utilities/EnumFlags.hpp"
@@ -12,9 +11,7 @@
 #include <span>
 #include <type_traits>
 
-
 namespace erbsland::re {
-
 
 /// Flags for constructing a regular expression object.
 class Flags : public impl::EnumFlags<Flags, Flag> {
@@ -43,14 +40,11 @@ public: // diagnostics
 public: // helpers
     [[nodiscard]] constexpr static auto all() noexcept -> std::array<Flag, 6> {
         return std::array<Flag, 6>{
-            Flag::IgnoreCase, Flag::Multiline, Flag::DotAll, Flag::Ascii, Flag::Verbose, Flag::CRLF
-        };
+            Flag::IgnoreCase, Flag::Multiline, Flag::DotAll, Flag::Ascii, Flag::Verbose, Flag::CRLF};
     }
 };
 
-
 }
-
 
 template <>
 struct std::formatter<erbsland::re::Flags> : std::formatter<std::string> {

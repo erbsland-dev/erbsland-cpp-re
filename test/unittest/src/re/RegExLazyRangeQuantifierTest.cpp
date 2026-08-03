@@ -1,35 +1,22 @@
 // Copyright (c) 2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
-
 
 using namespace el::re;
 
-
-TESTED_TARGETS(RegEx) TAGS(Api Quantifiers Lazy)
-class RegExLazyRangeQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
+TESTED_TARGETS(RegEx)
+TAGS(Api Quantifiers Lazy) class RegExLazyRangeQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
-    void compileSingleCharLazyMinMaxZeroToThree() {
-        WITH_CONTEXT(requireCompile(EL_STR("a{0,3}?")));
-    }
+    void compileSingleCharLazyMinMaxZeroToThree() { WITH_CONTEXT(requireCompile(EL_STR("a{0,3}?"))); }
 
-    void compileSingleCharLazyMinMaxOneToThree() {
-        WITH_CONTEXT(requireCompile(EL_STR("a{1,3}?")));
-    }
+    void compileSingleCharLazyMinMaxOneToThree() { WITH_CONTEXT(requireCompile(EL_STR("a{1,3}?"))); }
 
-    void compilePrefixSingleCharLazyMinMaxZeroToThree() {
-        WITH_CONTEXT(requireCompile(EL_STR("xa{0,3}?")));
-    }
+    void compilePrefixSingleCharLazyMinMaxZeroToThree() { WITH_CONTEXT(requireCompile(EL_STR("xa{0,3}?"))); }
 
-    void compilePrefixSingleCharLazyMinMaxOneToThreePostfix() {
-        WITH_CONTEXT(requireCompile(EL_STR("xa{1,3}?a")));
-    }
+    void compilePrefixSingleCharLazyMinMaxOneToThreePostfix() { WITH_CONTEXT(requireCompile(EL_STR("xa{1,3}?a"))); }
 
-    void compilePrefixGroupLazyMinMaxPostfix() {
-        WITH_CONTEXT(requireCompile(EL_STR("x(?:ab){2,4}?y")));
-    }
+    void compilePrefixGroupLazyMinMaxPostfix() { WITH_CONTEXT(requireCompile(EL_STR("x(?:ab){2,4}?y"))); }
 
     void compileNestedGroupsLazyMinMax() {
         WITH_CONTEXT(requireCompile(EL_STR("x(?:a{1,2}?b{0,2}?(?:xyz(?:123){1,3}?){1,2}?){2,3}?y")));
@@ -129,7 +116,8 @@ public:
         {
             const auto matchCases = NoneCapGroupTestCases{
                 {EL_STR("xaxyz123axyz123y"), 0, EL_STR("xaxyz123axyz123y")},
-                {EL_STR("xaxyz123abxyz123xyz123123aabbxyz123123y"), 0,
+                {EL_STR("xaxyz123abxyz123xyz123123aabbxyz123123y"),
+                    0,
                     EL_STR("xaxyz123abxyz123xyz123123aabbxyz123123y")},
             };
             WITH_CONTEXT(requireMatchWithNoneCapGroups(matchCases));

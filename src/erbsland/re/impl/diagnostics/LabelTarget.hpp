@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "DataSection.hpp"
 
 #include "../utilities/HashHelper.hpp"
@@ -11,9 +10,7 @@
 #include <cstdint>
 #include <functional>
 
-
 namespace erbsland::re::impl {
-
 
 /// The offset of a label.
 using LabelOffset = uint32_t;
@@ -27,25 +24,19 @@ struct LabelTarget {
     auto operator!=(const LabelTarget &other) const noexcept -> bool = default;
 
     DataSection section{DataSection::Program}; ///< The section for which the label is defined.
-    LabelOffset offset{0}; ///< The label offset (program counter/index).
+    LabelOffset offset{0};                     ///< The label offset (program counter/index).
 };
 
 /// A label target with source information.
 struct LabelTargetWithSource : LabelTarget {
-    LabelTargetWithSource(const DataSection section, const LabelOffset offset, const std::size_t sourceLine)
-    :
-        LabelTarget{section, offset},
-        sourceLine{sourceLine}
-    {
-    }
+    LabelTargetWithSource(const DataSection section, const LabelOffset offset, const std::size_t sourceLine) :
+        LabelTarget{section, offset}, sourceLine{sourceLine} {}
     LabelTargetWithSource() = default;
 
     std::size_t sourceLine{0}; ///< The source line, where it was defined (for error reporting on duplicates).
 };
 
-
 }
-
 
 namespace std {
 template <>
@@ -61,4 +52,3 @@ struct hash<erbsland::re::impl::LabelTargetWithSource> {
     }
 };
 }
-

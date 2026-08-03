@@ -1,23 +1,20 @@
 // Copyright (c) 2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "../StringHelper.hpp"
 #include "../TestHelper.hpp"
 
-#include <erbsland/re/Error.hpp>
-#include <erbsland/re/RegEx.hpp>
 #include <erbsland/re/diagnostics/Assembler.hpp>
 #include <erbsland/re/diagnostics/Disassembler.hpp>
+#include <erbsland/re/Error.hpp>
+#include <erbsland/re/RegEx.hpp>
 #include <erbsland/unittest/UnitTest.hpp>
-
 
 using namespace el::re;
 using namespace el::re::diagnostics;
 
-
-TESTED_TARGETS(Assembler Disassembler) TAGS(Api Diagnostics)
-class DiagnosticsApiTest final : public UNITTEST_SUBCLASS(TestHelper) {
+TESTED_TARGETS(Assembler Disassembler)
+TAGS(Api Diagnostics) class DiagnosticsApiTest final : public UNITTEST_SUBCLASS(TestHelper) {
 public:
     void testAssemblerCompile() {
         Assembler assembler;

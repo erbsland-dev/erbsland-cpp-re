@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "CaptureGroupTypes.hpp"
 #include "Counter.hpp"
 #include "Operation.hpp"
@@ -13,22 +12,20 @@
 #include "../text/Category.hpp"
 #include "../text/TextAnchor.hpp"
 
-
 namespace erbsland::re::impl {
-
 
 /// Read the program instructions.
 class ProgramReader : public ProgramHelpers {
 public:
     /// Bind the program reader to a program.
-    explicit ProgramReader(const Program& program) noexcept : _program{program} {}
+    explicit ProgramReader(const Program &program) noexcept : _program{program} {}
 
     // defaults
     ~ProgramReader() = default;
     ProgramReader(const ProgramReader &) = delete;
     ProgramReader(ProgramReader &&) = default;
-    auto operator=(const ProgramReader &) -> ProgramReader& = delete;
-    auto operator=(ProgramReader &&) -> ProgramReader& = delete;
+    auto operator=(const ProgramReader &) -> ProgramReader & = delete;
+    auto operator=(ProgramReader &&) -> ProgramReader & = delete;
 
 public: // decode
     [[nodiscard]] auto peekOperation(const ProgramCounter programCounter) const -> Operation {
@@ -38,9 +35,7 @@ public: // decode
         return Operation::fromCode(_program.peekCode(programCounter));
     }
 
-    void skipOperation(ProgramCounter &programCounter) const {
-        _program.skipCode(programCounter);
-    }
+    void skipOperation(ProgramCounter &programCounter) const { _program.skipCode(programCounter); }
 
     /// @return Programm counter A and B.
     [[nodiscard]] auto readSplit(ProgramCounter &programCounter) const -> std::pair<ProgramCounter, ProgramCounter> {
@@ -127,6 +122,4 @@ private:
     const Program &_program;
 };
 
-
 }
-

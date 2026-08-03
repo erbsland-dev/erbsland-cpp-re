@@ -1,31 +1,26 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
-
 
 using namespace el::re;
 
-
 /// Test if atomic groups actually "lock-in" the greedy match and do not "back-track".
 /// Pruning should be performed to only keep the longest greedy match.
-TESTED_TARGETS(RegEx) TAGS(Api AtomicGroup)
-class RegExAtomicGroupQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
+TESTED_TARGETS(RegEx)
+TAGS(Api AtomicGroup) class RegExAtomicGroupQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
-    void compilePattern() {
-        WITH_CONTEXT(requireCompile(EL_STR("(?>a+)[ab]")));
-    }
+    void compilePattern() { WITH_CONTEXT(requireCompile(EL_STR("(?>a+)[ab]"))); }
 
     TESTED_TARGETS(match)
     void testMatch() {
         compilePattern();
         const auto matchCases = NoneCapGroupTestCases{
-                {EL_STR("ab")},
-                {EL_STR("aab")},
-                {EL_STR("aaab")},
-                {EL_STR("aaabxyz"), 0, EL_STR("aaab")},
-            };
+            {EL_STR("ab")},
+            {EL_STR("aab")},
+            {EL_STR("aaab")},
+            {EL_STR("aaabxyz"), 0, EL_STR("aaab")},
+        };
         WITH_CONTEXT(requireMatchWithNoneCapGroups(matchCases));
 
         const auto noMatchCases = std::vector<StringView>{

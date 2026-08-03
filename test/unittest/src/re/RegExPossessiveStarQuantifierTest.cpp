@@ -1,19 +1,14 @@
 // Copyright (c) 2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
-
 
 using namespace el::re;
 
-
-TESTED_TARGETS(RegEx) TAGS(Api Quantifiers Possessive)
-class RegExPossessiveStarQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
+TESTED_TARGETS(RegEx)
+TAGS(Api Quantifiers Possessive) class RegExPossessiveStarQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
-    void compileSingleCharZeroOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("a*+")));
-    }
+    void compileSingleCharZeroOrMore() { WITH_CONTEXT(requireCompile(EL_STR("a*+"))); }
 
     void compileAmbiguousGroupZeroOrMorePostfix() {
         // Possessive star quantifier: do not backtrack inside the quantified section.

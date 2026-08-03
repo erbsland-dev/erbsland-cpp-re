@@ -2,14 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "ParserState.hpp"
 
 #include "../../Settings.hpp"
 
-
 namespace erbsland::re::impl {
-
 
 /// A parser for regular expressions.
 /// Takes a regular expression text and parses it into a node tree.
@@ -27,8 +24,8 @@ public:
     // defaults: allow move, disallow copy.
     Parser(const Parser &) = delete;
     Parser(Parser &&) = default;
-    auto operator=(const Parser &) -> Parser& = delete;
-    auto operator=(Parser &&) -> Parser& = default;
+    auto operator=(const Parser &) -> Parser & = delete;
+    auto operator=(Parser &&) -> Parser & = default;
     ~Parser() = default;
 
 public:
@@ -45,6 +42,4 @@ private:
     ParserState _state;
 };
 
-
 }
-

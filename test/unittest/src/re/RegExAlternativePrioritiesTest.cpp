@@ -1,15 +1,12 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
-
 
 using namespace el::re;
 
-
-TESTED_TARGETS(RegEx) TAGS(Api Alternation)
-class RegExAlternativePrioritiesTest final : public UNITTEST_SUBCLASS(RegExBase) {
+TESTED_TARGETS(RegEx)
+TAGS(Api Alternation) class RegExAlternativePrioritiesTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
     void testPriorities() {
         // In the Thompson NFA, it's important that the order of the threads are correct,

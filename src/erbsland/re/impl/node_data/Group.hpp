@@ -2,16 +2,13 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "GroupFlags.hpp"
 #include "NodeData.hpp"
 
 #include "../engine/CaptureGroupTypes.hpp"
 #include "../text/U8Decoder.hpp"
 
-
 namespace erbsland::re::impl::node_data {
-
 
 /// A group that provides alternative branches.
 /// It optionally captures text and sets flags.
@@ -26,7 +23,8 @@ public:
     }
 
     /// Create a new, named capturing group.
-    [[nodiscard]] static auto createCapture(const GroupFlags flags, const std::size_t index, String &&name) noexcept -> Group {
+    [[nodiscard]] static auto createCapture(const GroupFlags flags, const std::size_t index, String &&name) noexcept
+        -> Group {
         Group result;
         result.flags = flags;
         result.index = index;
@@ -42,7 +40,8 @@ public:
     }
 
     /// Create a new atomic group.
-    [[nodiscard]] static auto createAtomic(const GroupFlags flags, const AtomicGroupId atomicGroupId) noexcept -> Group {
+    [[nodiscard]] static auto createAtomic(const GroupFlags flags, const AtomicGroupId atomicGroupId) noexcept
+        -> Group {
         Group result;
         result.flags = flags | GroupFlag::Atomic;
         result.atomicGroupId = atomicGroupId;
@@ -65,17 +64,14 @@ private:
     /// @param flags The group flags.
     /// @param index The capture group index (1-based).
     /// @param name The name of the group.
-    Group(const GroupFlags flags, const std::size_t index, String &&name) noexcept
-        : index{index}, name{std::move(name)}, flags{flags}  {
-    }
+    Group(const GroupFlags flags, const std::size_t index, String &&name) noexcept :
+        index{index}, name{std::move(name)}, flags{flags} {}
 
 public:
     /// Add a child node to this group.
     /// The order of insertion defines the evaluation order.
     /// @param node The child to append.
-    void addNode(const PatternNodePtr &node) {
-        nodes.push_back(node);
-    }
+    void addNode(const PatternNodePtr &node) { nodes.push_back(node); }
 
     /// Create a stable string used for validating node trees in tests.
     /// Note: To avoid string encoding conversions, the name length is reported instead of the actual name.
@@ -104,23 +100,17 @@ public:
     }
 
     /// Access the children of this node as a zero‑overhead view.
-    [[nodiscard]] auto children() const noexcept -> std::span<const PatternNodePtr> {
-        return nodes;
-    }
+    [[nodiscard]] auto children() const noexcept -> std::span<const PatternNodePtr> { return nodes; }
 
     /// Access the size of this data block.
-    [[nodiscard]] auto size() const noexcept -> std::size_t {
-        return nodes.size();
-    }
+    [[nodiscard]] auto size() const noexcept -> std::size_t { return nodes.size(); }
 
 public:
     std::vector<PatternNodePtr> nodes; ///< The list of alternative branches.
-    std::size_t index{0}; ///< The index of this capture group. 0 = no capture, 1+ = capture group.
+    std::size_t index{0};              ///< The index of this capture group. 0 = no capture, 1+ = capture group.
     AtomicGroupId atomicGroupId{cNoAtomicGroupId}; ///< The unique ID of the atomic group.
-    String name; ///< An optional name for this capture group.
-    GroupFlags flags; ///< Flags
+    String name;                                   ///< An optional name for this capture group.
+    GroupFlags flags;                              ///< Flags
 };
 
-
 }
-

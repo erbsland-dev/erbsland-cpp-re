@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "CaptureGroup.hpp"
 #include "InputPosition.hpp"
 
@@ -13,19 +12,15 @@
 #include <optional>
 #include <vector>
 
-
 namespace erbsland::re {
-
 
 class RegEx;
 /// A shared pointer to an immutable regular expression.
 using ConstRegExPtr = std::shared_ptr<const RegEx>;
 
-
 class MatchBase;
 /// A shared pointer to a match base result.
 using MatchBasePtr = std::shared_ptr<MatchBase>;
-
 
 /// The abstract baseclass for regular expression matches.
 class MatchBase {
@@ -78,17 +73,17 @@ public:
 
     /// Get the capture group of the match.
     /// @return A reference to the capture group instance.
-    [[nodiscard]] virtual auto group() const -> const CaptureGroup&;
+    [[nodiscard]] virtual auto group() const -> const CaptureGroup &;
     /// Get the capture group of the given group.
     /// @param groupIndex The index of the group.
     /// @return A reference to the capture group instance.
     /// @throws std::out_of_range if the group index is invalid.
-    [[nodiscard]] virtual auto group(std::size_t groupIndex) const -> const CaptureGroup&;
+    [[nodiscard]] virtual auto group(std::size_t groupIndex) const -> const CaptureGroup &;
     /// Get the capture group of the given group.
     /// @param groupName The name of the group.
     /// @return A reference to the capture group instance.
     /// @throws std::out_of_range if the group name is invalid.
-    [[nodiscard]] virtual auto group(StringView groupName) const -> const CaptureGroup&;
+    [[nodiscard]] virtual auto group(StringView groupName) const -> const CaptureGroup &;
 
     /// Get the number of capture groups, including the full match.
     /// If there are two capture groups `(a)(b)`, this function will return 3, as the full match counts as
@@ -117,7 +112,7 @@ protected:
     void buildGroupNameToGroupIndexMap() const noexcept;
 
 protected:
-    ConstRegExPtr _regEx; ///< A pointer to the regular expression that created this match.
+    ConstRegExPtr _regEx;     ///< A pointer to the regular expression that created this match.
     CaptureGroupList _groups; ///< The capture-groups of the match.
 
 private:
@@ -127,6 +122,5 @@ private:
     /// This cache only stores views to the names, it is linked to the lifetime of `_regEx`.
     mutable std::optional<impl::CaseFoldedMap<StringView, std::size_t>> _nameToGroupIndexMap;
 };
-
 
 }

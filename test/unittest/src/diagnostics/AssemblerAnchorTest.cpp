@@ -1,11 +1,10 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "AssemblerBase.hpp"
 
-
-TESTED_TARGETS(Assembler) TAGS(Diagnostics)
+TESTED_TARGETS(Assembler)
+TAGS(Diagnostics)
 class AssemblerAnchorTest final : public UNITTEST_SUBCLASS(AssemblerBase) {
 public:
     void testAnchorOperation() {

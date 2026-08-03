@@ -1,31 +1,20 @@
 // Copyright (c) 2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
-
 
 using namespace el::re;
 
-
-TESTED_TARGETS(RegEx) TAGS(Api Quantifiers Lazy)
-class RegExLazyPlusQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
+TESTED_TARGETS(RegEx)
+TAGS(Api Quantifiers Lazy) class RegExLazyPlusQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
-    void compileSingleCharLazyOneOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("a+?")));
-    }
+    void compileSingleCharLazyOneOrMore() { WITH_CONTEXT(requireCompile(EL_STR("a+?"))); }
 
-    void compilePrefixSingleCharLazyOneOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("xa+?")));
-    }
+    void compilePrefixSingleCharLazyOneOrMore() { WITH_CONTEXT(requireCompile(EL_STR("xa+?"))); }
 
-    void compilePrefixSingleCharLazyOneOrMorePostfix() {
-        WITH_CONTEXT(requireCompile(EL_STR("xa+?a")));
-    }
+    void compilePrefixSingleCharLazyOneOrMorePostfix() { WITH_CONTEXT(requireCompile(EL_STR("xa+?a"))); }
 
-    void compilePrefixGroupLazyOneOrMorePostfix() {
-        WITH_CONTEXT(requireCompile(EL_STR("x(?:ab)+?y")));
-    }
+    void compilePrefixGroupLazyOneOrMorePostfix() { WITH_CONTEXT(requireCompile(EL_STR("x(?:ab)+?y"))); }
 
     void compileNestedGroupsLazyOneOrMore() {
         WITH_CONTEXT(requireCompile(EL_STR("x(?:a+?b+?(?:xyz(?:123)+?)+?)+?y")));

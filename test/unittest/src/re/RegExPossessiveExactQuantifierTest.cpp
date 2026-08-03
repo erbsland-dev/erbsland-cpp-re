@@ -1,19 +1,14 @@
 // Copyright (c) 2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
-
 
 using namespace el::re;
 
-
-TESTED_TARGETS(RegEx) TAGS(Api Quantifiers Possessive)
-class RegExPossessiveExactQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
+TESTED_TARGETS(RegEx)
+TAGS(Api Quantifiers Possessive) class RegExPossessiveExactQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
-    void compileSingleCharExact() {
-        WITH_CONTEXT(requireCompile(EL_STR("a{3}+")));
-    }
+    void compileSingleCharExact() { WITH_CONTEXT(requireCompile(EL_STR("a{3}+"))); }
 
     void compileAmbiguousGroupExact() {
         // Possessive exact quantifier: repetitions are fixed (2), but the repeated expression is ambiguous.
@@ -21,9 +16,7 @@ public:
         WITH_CONTEXT(requireCompile(EL_STR("(?:aa|a){2}+a")));
     }
 
-    void compileAmbiguousGroupExactWithPrefixAndPostfix() {
-        WITH_CONTEXT(requireCompile(EL_STR("x(?:aa|a){2}+ay")));
-    }
+    void compileAmbiguousGroupExactWithPrefixAndPostfix() { WITH_CONTEXT(requireCompile(EL_STR("x(?:aa|a){2}+ay"))); }
 
     void testMatchBehaviorDifferenceToGreedy() {
         // Greedy variant can backtrack inside the quantified section and therefore matches "aaa".

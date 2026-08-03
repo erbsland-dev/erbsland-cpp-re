@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "MatchBase.hpp"
 
 #include "impl/utilities/Generator.hpp"
@@ -12,14 +11,11 @@
 #include <string_view>
 #include <vector>
 
-
 namespace erbsland::re {
-
 
 class Match32View;
 /// A shared pointer to a UTF-32 view-based match result.
 using Match32ViewPtr = std::shared_ptr<Match32View>;
-
 
 /// A UTF-32 view-based match result.
 ///
@@ -48,12 +44,10 @@ protected:
     [[nodiscard]] virtual auto getContentForGroup(const CaptureGroup &group) const noexcept -> std::u32string_view = 0;
 };
 
-
 /// A generator returning UTF-32 view-based matches.
 using Match32ViewGenerator = impl::Generator<Match32ViewPtr>;
 
 /// A list of UTF-32 view-based matches.
 using Match32ViewList = std::vector<Match32ViewPtr>;
-
 
 }

@@ -1,7 +1,6 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "../StringHelper.hpp"
 #include "../TestHelper.hpp"
 
@@ -10,23 +9,22 @@
 #include <erbsland/re/impl/engine/ProgramWriter.hpp>
 #include <erbsland/unittest/UnitTest.hpp>
 
-
 using namespace el::re;
-using impl::EngineData;
-using impl::ProgramWriter;
-using impl::ProgramCounter;
-using impl::Disassembler;
-using impl::DisassemblerFlag;
-using impl::Lines;
+using impl::Category;
 using impl::Char;
 using impl::CharClass;
 using impl::CharRange;
+using impl::Disassembler;
+using impl::DisassemblerFlag;
+using impl::EngineData;
+using impl::Lines;
 using impl::Operation;
+using impl::ProgramCounter;
+using impl::ProgramWriter;
 using impl::TextAnchor;
-using impl::Category;
 
-
-TESTED_TARGETS(Disassembler) TAGS(Diagnostics)
+TESTED_TARGETS(Disassembler)
+TAGS(Diagnostics)
 class DisassemblerTest final : public UNITTEST_SUBCLASS(TestHelper) {
 public:
     EngineData data;
@@ -87,48 +85,52 @@ public:
 
         disassemble();
 
-        WITH_CONTEXT(requireLines(lines, Lines{
-            "$0000: NONE",
-            "$0001: MATCH",
-            "$0002: NOT MATCH",
-            "$0003: SUCCESS",
-            "$0004: FAILURE",
-            "$0005: START ATOMIC 1",
-            "$0006: STOP ATOMIC 1",
-            "$0007: SPLIT $0001, $0002",
-            "$0009: JUMP $0003",
-            "$000A: ANCHOR &Start",
-            "$000B: START CAPTURE 5",
-            "$000C: STOP CAPTURE 5",
-            "$000D: COUNTER 1, 10",
-            "$000E: MAXIMUM 1, 20",
-            "$000F: MINIMUM 1, 5",
-            "$0010: CHAR 'a'",
-            "$0011: CI CHAR 'b'",
-            "$0012: NOT CHAR 'c'",
-            "$0013: NOT CI CHAR 'd'",
-            "$0014: SEQUENCE $0064, $0a",
-            "$0015: CI SEQUENCE $00c8, $14",
-            "$0016: CATEGORY &DigitAscii",
-            "$0017: NOT CATEGORY &WordAscii",
-            "$0018: CLASS $0001",
-            "$0019: CI CLASS $0002",
-            "$001A: NOT CLASS $0003",
-            "$001B: NOT CI CLASS $0004",
-            "$001C: ANY",
-        }));
+        WITH_CONTEXT(requireLines(
+            lines,
+            Lines{
+                "$0000: NONE",
+                "$0001: MATCH",
+                "$0002: NOT MATCH",
+                "$0003: SUCCESS",
+                "$0004: FAILURE",
+                "$0005: START ATOMIC 1",
+                "$0006: STOP ATOMIC 1",
+                "$0007: SPLIT $0001, $0002",
+                "$0009: JUMP $0003",
+                "$000A: ANCHOR &Start",
+                "$000B: START CAPTURE 5",
+                "$000C: STOP CAPTURE 5",
+                "$000D: COUNTER 1, 10",
+                "$000E: MAXIMUM 1, 20",
+                "$000F: MINIMUM 1, 5",
+                "$0010: CHAR 'a'",
+                "$0011: CI CHAR 'b'",
+                "$0012: NOT CHAR 'c'",
+                "$0013: NOT CI CHAR 'd'",
+                "$0014: SEQUENCE $0064, $0a",
+                "$0015: CI SEQUENCE $00c8, $14",
+                "$0016: CATEGORY &DigitAscii",
+                "$0017: NOT CATEGORY &WordAscii",
+                "$0018: CLASS $0001",
+                "$0019: CI CLASS $0002",
+                "$001A: NOT CLASS $0003",
+                "$001B: NOT CI CLASS $0004",
+                "$001C: ANY",
+            }));
     }
 
     void testSequenceData() {
-        data.sequenceData = { Char('H'), Char('e'), Char('l'), Char('l'), Char('o') };
+        data.sequenceData = {Char('H'), Char('e'), Char('l'), Char('l'), Char('o')};
 
         disassemble();
 
-        WITH_CONTEXT(requireLines(lines, Lines{
-            ".section &sequence",
-            "$0000: .data \"Hello\"",
-            ".section &program",
-        }));
+        WITH_CONTEXT(requireLines(
+            lines,
+            Lines{
+                ".section &sequence",
+                "$0000: .data \"Hello\"",
+                ".section &program",
+            }));
     }
 
     void testCharClassData() {
@@ -141,31 +143,33 @@ public:
         class2.add(Char('A'), Char('Z'));
         class2.prepareForUse();
 
-        data.charClassData = { class1, class2 };
+        data.charClassData = {class1, class2};
 
         disassemble();
 
-        WITH_CONTEXT(requireLines(lines, Lines{
-            ".section &class",
-            "$0000: .class",
-            "$0000: .data $000030-$000039",
-            "$0000: .data $000061-$00007A",
-            "$0001: .class",
-            "$0001: .data $000041-$00005A",
-            ".section &program",
-        }));
+        WITH_CONTEXT(requireLines(
+            lines,
+            Lines{
+                ".section &class",
+                "$0000: .class",
+                "$0000: .data $000030-$000039",
+                "$0000: .data $000061-$00007A",
+                "$0001: .class",
+                "$0001: .data $000041-$00005A",
+                ".section &program",
+            }));
     }
 
     void testCombined() {
         ProgramCounter pc = 0;
         ProgramWriter writer{data.program, pc};
 
-        data.sequenceData = { Char('a'), Char('b'), Char('c') };
+        data.sequenceData = {Char('a'), Char('b'), Char('c')};
 
         CharClass class1;
         class1.add(Char('0'), Char('9'));
         class1.prepareForUse();
-        data.charClassData = { class1 };
+        data.charClassData = {class1};
 
         writer.writeSequence(0, 3);
         writer.writeClass(0);
@@ -173,16 +177,18 @@ public:
 
         disassemble();
 
-        WITH_CONTEXT(requireLines(lines, Lines{
-            ".section &sequence",
-            "$0000: .data \"abc\"",
-            ".section &class",
-            "$0000: .class",
-            "$0000: .data $000030-$000039",
-            ".section &program",
-            "$0000: SEQUENCE $0000, $03",
-            "$0001: CLASS $0000",
-            "$0002: MATCH",
-        }));
+        WITH_CONTEXT(requireLines(
+            lines,
+            Lines{
+                ".section &sequence",
+                "$0000: .data \"abc\"",
+                ".section &class",
+                "$0000: .class",
+                "$0000: .data $000030-$000039",
+                ".section &program",
+                "$0000: SEQUENCE $0000, $03",
+                "$0001: CLASS $0000",
+                "$0002: MATCH",
+            }));
     }
 };

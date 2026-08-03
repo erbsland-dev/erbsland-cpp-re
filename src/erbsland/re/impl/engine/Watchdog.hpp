@@ -2,24 +2,19 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "../../Error.hpp"
 #include "../../Input.hpp"
 
 #include <chrono>
 #include <cstddef>
 
-
 namespace erbsland::re::impl {
-
 
 /// A watchdog that detects stuck engines and enforces optional timeouts.
 class Watchdog final {
 public:
     /// Reset the watchdog state for a new engine run.
-    void reset() noexcept {
-        _positionAtLastTimeoutCheck = 0;
-    }
+    void reset() noexcept { _positionAtLastTimeoutCheck = 0; }
 
     /// Set a timeout.
     void setTimeout(const std::chrono::milliseconds timeout) {
@@ -48,21 +43,18 @@ public:
 
 public:
     /// Access the current tick count.
-    [[nodiscard]] auto tickCount() const noexcept -> std::size_t {
-        return _tick;
-    }
+    [[nodiscard]] auto tickCount() const noexcept -> std::size_t { return _tick; }
     /// Access the input position when we did the last timeout check.
     [[nodiscard]] auto positionAtLastTimeoutCheck() const noexcept -> InputPosition {
         return _positionAtLastTimeoutCheck;
     }
 
 private:
-    bool _hasTimeoutTime{false}; ///< If a timeout time is set.
-    std::size_t _tick{0}; ///< Counting ticks
-    std::chrono::steady_clock::time_point _startTime; ///< The start time of the engine (if a timeout is set).
+    bool _hasTimeoutTime{false};                        ///< If a timeout time is set.
+    std::size_t _tick{0};                               ///< Counting ticks
+    std::chrono::steady_clock::time_point _startTime;   ///< The start time of the engine (if a timeout is set).
     std::chrono::steady_clock::time_point _timeoutTime; ///< The timeout time of the engine (if a timeout is set).
-    InputPosition _positionAtLastTimeoutCheck{}; ///< The input position when we did the last timeout check.
+    InputPosition _positionAtLastTimeoutCheck{};        ///< The input position when we did the last timeout check.
 };
-
 
 }

@@ -2,12 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "Argument.hpp"
 
-
 #include <unordered_map>
 
-
 namespace erbsland::re::impl {
-
 
 auto toString(ArgumentKind argumentKind) noexcept -> std::string_view {
     static std::unordered_map<ArgumentKind, std::string_view> stringMap = {
@@ -30,7 +27,6 @@ auto toString(ArgumentKind argumentKind) noexcept -> std::string_view {
     return {};
 }
 
-
 auto toString(ArgumentType argumentType) noexcept -> std::string_view {
     static std::unordered_map<ArgumentType, std::string_view> stringMap = {
         {ArgumentType::Text, "Text"},
@@ -42,7 +38,6 @@ auto toString(ArgumentType argumentType) noexcept -> std::string_view {
     }
     return {};
 }
-
 
 auto argumentTypeFromValue(const ArgumentValue &value) noexcept -> ArgumentType {
     return std::visit(
@@ -58,7 +53,4 @@ auto argumentTypeFromValue(const ArgumentValue &value) noexcept -> ArgumentType 
         value);
 }
 
-
 }
-
-

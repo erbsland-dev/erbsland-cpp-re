@@ -1,7 +1,6 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include <erbsland/re/impl/engine/Operation.hpp>
 #include <erbsland/unittest/UnitTest.hpp>
 
@@ -11,8 +10,8 @@
 using namespace el::re;
 using impl::Operation;
 
-
-TESTED_TARGETS(Operation) TAGS(Matching)
+TESTED_TARGETS(Operation)
+TAGS(Matching)
 class OperationTest final : public el::UnitTest {
 public:
     void testBasics() {
@@ -111,15 +110,20 @@ public:
         REQUIRE_FALSE(Operation{Operation::Class}.isCaseInsensitive());
 
         // Negated ops (flag is encoded into the opcode itself).
-        REQUIRE((static_cast<Operation::ValueNative>(Operation{Operation::NotMatch}.raw()) &
-                 static_cast<Operation::ValueNative>(Operation::NotMask)) != 0);
-        REQUIRE((static_cast<Operation::ValueNative>(Operation{Operation::Failure}.raw()) &
-                 static_cast<Operation::ValueNative>(Operation::NotMask)) != 0);
-        REQUIRE((static_cast<Operation::ValueNative>(Operation{Operation::NotChar}.raw()) &
-                 static_cast<Operation::ValueNative>(Operation::NotMask)) != 0);
-        REQUIRE((static_cast<Operation::ValueNative>(Operation{Operation::NotCategory}.raw()) &
-                 static_cast<Operation::ValueNative>(Operation::NotMask)) != 0);
-        REQUIRE((static_cast<Operation::ValueNative>(Operation{Operation::NotClass}.raw()) &
-                 static_cast<Operation::ValueNative>(Operation::NotMask)) != 0);
+        REQUIRE(
+            (static_cast<Operation::ValueNative>(Operation{Operation::NotMatch}.raw()) &
+                static_cast<Operation::ValueNative>(Operation::NotMask)) != 0);
+        REQUIRE(
+            (static_cast<Operation::ValueNative>(Operation{Operation::Failure}.raw()) &
+                static_cast<Operation::ValueNative>(Operation::NotMask)) != 0);
+        REQUIRE(
+            (static_cast<Operation::ValueNative>(Operation{Operation::NotChar}.raw()) &
+                static_cast<Operation::ValueNative>(Operation::NotMask)) != 0);
+        REQUIRE(
+            (static_cast<Operation::ValueNative>(Operation{Operation::NotCategory}.raw()) &
+                static_cast<Operation::ValueNative>(Operation::NotMask)) != 0);
+        REQUIRE(
+            (static_cast<Operation::ValueNative>(Operation{Operation::NotClass}.raw()) &
+                static_cast<Operation::ValueNative>(Operation::NotMask)) != 0);
     }
 };

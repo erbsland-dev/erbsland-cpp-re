@@ -2,14 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "NodeData.hpp"
 
 #include "../text/CharSequence.hpp"
 
-
 namespace erbsland::re::impl::node_data {
-
 
 /// A sequence of characters.
 class CharacterSequence : public NodeData {
@@ -18,9 +15,7 @@ public:
     CharacterSequence() = default;
     /// Fast constructor.
     /// @param character Create a single character sequence (will be merged later.)
-    explicit CharacterSequence(const Char character) noexcept {
-        chars.append(character);
-    }
+    explicit CharacterSequence(const Char character) noexcept { chars.append(character); }
     ~CharacterSequence() = default;
 
 public:
@@ -39,9 +34,7 @@ public:
     }
 
     /// Access the size of this data block.
-    [[nodiscard]] auto size() const noexcept -> std::size_t {
-        return chars.size();
-    }
+    [[nodiscard]] auto size() const noexcept -> std::size_t { return chars.size(); }
 
 public:
     /// The contiguous sequence of characters represented by this node.
@@ -51,6 +44,4 @@ public:
     int32_t dataIndex{-1};
 };
 
-
 }
-

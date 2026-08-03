@@ -2,19 +2,16 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "Argument.hpp"
 
 #include "../engine/ProgramReader.hpp"
 
-
 namespace erbsland::re::impl {
-
 
 /// An extension to the program reader with a generic interface for the disassembler.
 class GenericProgramReader : public ProgramReader {
 public:
-    explicit GenericProgramReader(const Program& program) noexcept : ProgramReader{program} {}
+    explicit GenericProgramReader(const Program &program) noexcept : ProgramReader{program} {}
 
 public:
     [[nodiscard]] auto readOperation(ProgramCounter &programCounter) const noexcept -> std::pair<Operation, Arguments> {
@@ -85,6 +82,4 @@ public:
     }
 };
 
-
 }
-

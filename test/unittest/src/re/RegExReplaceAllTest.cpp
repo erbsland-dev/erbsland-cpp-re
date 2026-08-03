@@ -1,19 +1,16 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
-
 
 #include <erbsland/re/Error.hpp>
 
 #include <stdexcept>
 
-
 using namespace el::re;
 
-
-TESTED_TARGETS(RegEx replaceAll) TAGS(Api)
+TESTED_TARGETS(RegEx replaceAll)
+TAGS(Api)
 class RegExReplaceAllTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
     void testReplaceAllExpression_BasicAndEdgeCases() {
@@ -93,7 +90,8 @@ public:
                 REQUIRE(false);
             } catch (const Error &e) {
                 REQUIRE_EQUAL(e.category(), ErrorCategory::Format);
-                REQUIRE_EQUAL(e.message(), std::string("Invalid character in replacement expression. Expected a group index"));
+                REQUIRE_EQUAL(
+                    e.message(), std::string("Invalid character in replacement expression. Expected a group index"));
             }
         }
         {
@@ -128,10 +126,14 @@ public:
 
         // Callback can return empty string.
         calls = 0;
-        REQUIRE_EQUAL(regex->replaceAll(EL_STR("ab cd"), [&calls](const MatchViewPtr &) -> String {
-            calls += 1;
-            return String{};
-        }), String{EL_STR(" ")});
+        REQUIRE_EQUAL(
+            regex->replaceAll(
+                EL_STR("ab cd"),
+                [&calls](const MatchViewPtr &) -> String {
+                    calls += 1;
+                    return String{};
+                }),
+            String{EL_STR(" ")});
         REQUIRE_EQUAL(calls, static_cast<std::size_t>(2));
     }
 

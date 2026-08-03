@@ -2,9 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "../Definitions.hpp"
-
 #include "../diagnostics/Lines.hpp"
 #include "../node_data/Anchor.hpp"
 #include "../node_data/CharacterCategory.hpp"
@@ -21,14 +19,11 @@
 #include <variant>
 #include <vector>
 
-
 namespace erbsland::re::impl {
-
 
 /// A unique ID for each pattern node.
 /// Root node always have ID 0.
 using PatternNodeId = uint32_t;
-
 
 /// A single node in the AST of a parsed regular expression.
 class PatternNode : public std::enable_shared_from_this<PatternNode> {
@@ -45,13 +40,7 @@ public:
 public:
     /// Create a new node from the given data structure.
     /// @param data The data structure.
-    constexpr explicit PatternNode(
-        const PatternNodeId id,
-        Data &&data) noexcept
-    :
-        _id{id},
-        _data(std::move(data)) {
-    }
+    constexpr explicit PatternNode(const PatternNodeId id, Data &&data) noexcept : _id{id}, _data(std::move(data)) {}
 
 public: // tests
     /// Test if this is a group node.
@@ -81,9 +70,9 @@ public: // accessors
     /// Access the parent.
     [[nodiscard]] auto parent() const noexcept -> PatternNodePtr { return _parent.lock(); }
     /// Access the raw data.
-    [[nodiscard]] auto data() const noexcept -> const Data& { return _data; }
+    [[nodiscard]] auto data() const noexcept -> const Data & { return _data; }
     /// Access the raw data.
-    [[nodiscard]] auto data() noexcept -> Data& { return _data; }
+    [[nodiscard]] auto data() noexcept -> Data & { return _data; }
     /// Access the child/children of this node.
     [[nodiscard]] auto children() const noexcept -> std::span<const PatternNodePtr> {
         return std::visit([](const auto &data) -> std::span<const PatternNodePtr> { return data.children(); }, _data);
@@ -93,9 +82,7 @@ public: // accessors
         return std::visit([](const auto &data) -> std::size_t { return data.size(); }, _data);
     }
     /// Test if this node is empty (size == 0)
-    [[nodiscard]] auto isEmpty() const noexcept -> bool {
-        return size() == 0;
-    }
+    [[nodiscard]] auto isEmpty() const noexcept -> bool { return size() == 0; }
 
 public: // modifiers
     /// Set a new parent.
@@ -109,25 +96,24 @@ public: // helper methods
     /// Append a character to this character sequence.
     void addCharacter(Char character);
     /// Traverse the node-tree and call the given function for each node.
-    void traverse(const std::function<void(PatternNode&, int)> &visitor);
+    void traverse(const std::function<void(PatternNode &, int)> &visitor);
     /// Traverse the node-tree and call the given function for each node.
-    void traverse(const std::function<void(const PatternNode&, int)> &visitor) const;
+    void traverse(const std::function<void(const PatternNode &, int)> &visitor) const;
 
     /// Traverse the node-tree and call `onEnter` when a node is first visited (root-to-leaf)
     /// and `onExit` after all children were visited (leaf-to-root).
     ///
     /// This traversal is non-recursive.
     void traverse(
-        const std::function<void(PatternNode&, int)> &onEnter,
-        const std::function<void(PatternNode&, int)> &onExit);
+        const std::function<void(PatternNode &, int)> &onEnter, const std::function<void(PatternNode &, int)> &onExit);
 
     /// Traverse the node-tree and call `onEnter` when a node is first visited (root-to-leaf)
     /// and `onExit` after all children were visited (leaf-to-root).
     ///
     /// This traversal is non-recursive.
     void traverse(
-        const std::function<void(const PatternNode&, int)> &onEnter,
-        const std::function<void(const PatternNode&, int)> &onExit) const;
+        const std::function<void(const PatternNode &, int)> &onEnter,
+        const std::function<void(const PatternNode &, int)> &onExit) const;
 
 public: // inspection
     /// Create a well-defined debug string that can be used to validate generated node trees in unit tests.
@@ -139,10 +125,9 @@ public: // inspection
     [[nodiscard]] auto toTestTree() const noexcept -> Lines;
 
 private:
-    PatternNodeId _id; ///< The unique ID of this node.
+    PatternNodeId _id;                  ///< The unique ID of this node.
     std::weak_ptr<PatternNode> _parent; ///< The parent of this node.
-    Data _data; ///< The data of this node.
+    Data _data;                         ///< The data of this node.
 };
-
 
 }

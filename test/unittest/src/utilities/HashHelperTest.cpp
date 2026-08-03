@@ -1,19 +1,18 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
+#include "erbsland/re/impl/utilities/HashHelper.hpp"
 
 #include "../TestHelper.hpp"
-#include "erbsland/re/impl/utilities/HashHelper.hpp"
 
 #include <string>
 #include <vector>
 
-
 using namespace el::re;
 using namespace el::re::impl;
 
-
-TESTED_TARGETS(HashHelper) TAGS(Utilities)
+TESTED_TARGETS(HashHelper)
+TAGS(Utilities)
 class HashHelperTest : public UNITTEST_SUBCLASS(TestHelper) {
 public:
     void testCombineHash() {
@@ -64,7 +63,7 @@ public:
 
         // Test with different number of arguments
         REQUIRE_EQUAL(createHash(i), combineHash(0, std::hash<int>{}(i)));
-        
+
         const std::size_t h2 = createHash(i, s);
         std::size_t expected2 = 0;
         advanceHash(expected2, i);
@@ -82,4 +81,3 @@ public:
         REQUIRE_NOT_EQUAL(createHash(1, 2, 3), createHash(1, 2));
     }
 };
-

@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "Compiler.hpp"
 
-
 #include "CodeGenerator.hpp"
 #include "DataCollector.hpp"
 
@@ -13,9 +12,7 @@
 #include <type_traits>
 #include <unordered_map>
 
-
 namespace erbsland::re::impl {
-
 
 auto Compiler::buildEngine() -> EnginePtr {
     parse();
@@ -25,13 +22,10 @@ auto Compiler::buildEngine() -> EnginePtr {
     return Engine::create(_engineData, _settings);
 }
 
-
-
 void Compiler::parse() {
     Parser parser{_pattern, _flags, _settings};
     _rootNode = parser.parse();
 }
-
 
 void Compiler::collectData() {
     ERBSLAND_RE_REQUIRE_SAFETY(_engineData != nullptr, "No engine data");
@@ -40,7 +34,6 @@ void Compiler::collectData() {
     dataCollector.collect();
 }
 
-
 void Compiler::generateCode() {
     ERBSLAND_RE_REQUIRE_SAFETY(_engineData != nullptr, "No engine data");
     ERBSLAND_RE_REQUIRE_SAFETY(_rootNode != nullptr, "No root node");
@@ -48,8 +41,4 @@ void Compiler::generateCode() {
     codeGenerator.generateCode();
 }
 
-
-
-
 }
-

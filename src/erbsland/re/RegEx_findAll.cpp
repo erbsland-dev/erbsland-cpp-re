@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "RegEx.hpp"
 
-
 #include "impl/input/StringInput.hpp"
 #include "impl/input/StringViewInput.hpp"
 #include "impl/input/U16StringInput.hpp"
@@ -10,9 +9,7 @@
 #include "impl/input/U32StringInput.hpp"
 #include "impl/input/U32StringViewInput.hpp"
 
-
 namespace erbsland::re {
-
 
 auto RegEx::findAllView(const StringView view) const -> MatchViewGenerator {
     const auto input = impl::StringViewInput::create(view);
@@ -41,7 +38,6 @@ auto RegEx::findAllView(const StringView view) const -> MatchViewGenerator {
     co_return;
 }
 
-
 auto RegEx::findAllView(const std::u16string_view view) const -> Match16ViewGenerator {
     const auto input = impl::U16StringViewInput::create(view);
     ERBSLAND_RE_REQUIRE_SAFETY(input != nullptr, "Expected input, got null");
@@ -65,7 +61,6 @@ auto RegEx::findAllView(const std::u16string_view view) const -> Match16ViewGene
     }
     co_return;
 }
-
 
 auto RegEx::findAllView(const std::u32string_view view) const -> Match32ViewGenerator {
     const auto input = impl::U32StringViewInput::create(view);
@@ -91,13 +86,11 @@ auto RegEx::findAllView(const std::u32string_view view) const -> Match32ViewGene
     co_return;
 }
 
-
 auto RegEx::findAll(const String &str) const -> MatchGenerator {
     auto input = impl::StringInput::create(str);
     ERBSLAND_RE_REQUIRE_SAFETY(input != nullptr, "Expected input, got null");
     return findAll(std::move(input));
 }
-
 
 auto RegEx::findAll(const std::u16string &str) const -> Match16Generator {
     auto input = impl::U16StringInput::create(str);
@@ -105,13 +98,11 @@ auto RegEx::findAll(const std::u16string &str) const -> Match16Generator {
     return findAll(std::move(input));
 }
 
-
 auto RegEx::findAll(const std::u32string &str) const -> Match32Generator {
     auto input = impl::U32StringInput::create(str);
     ERBSLAND_RE_REQUIRE_SAFETY(input != nullptr, "Expected input, got null");
     return findAll(std::move(input));
 }
-
 
 auto RegEx::findAll(const InputPtr input) const -> MatchGenerator {
     // Important note: `input` *must* be passed by copy because of the co-routines.
@@ -142,7 +133,6 @@ auto RegEx::findAll(const InputPtr input) const -> MatchGenerator {
     co_return;
 }
 
-
 auto RegEx::findAll(const Input16Ptr input) const -> Match16Generator {
     if (input == nullptr) {
         throw std::invalid_argument("Input cannot be null");
@@ -168,7 +158,6 @@ auto RegEx::findAll(const Input16Ptr input) const -> Match16Generator {
     co_return;
 }
 
-
 auto RegEx::findAll(const Input32Ptr input) const -> Match32Generator {
     if (input == nullptr) {
         throw std::invalid_argument("Input cannot be null");
@@ -193,6 +182,5 @@ auto RegEx::findAll(const Input32Ptr input) const -> Match32Generator {
     }
     co_return;
 }
-
 
 }

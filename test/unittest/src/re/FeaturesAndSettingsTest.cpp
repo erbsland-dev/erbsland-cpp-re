@@ -1,7 +1,6 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "../StringHelper.hpp"
 
 #include <erbsland/re/Error.hpp>
@@ -13,11 +12,10 @@
 #include <format>
 #include <string>
 
-
 using namespace el::re;
 
-
-TESTED_TARGETS(Settings) TAGS(Api Features)
+TESTED_TARGETS(Settings)
+TAGS(Api Features)
 class FeaturesAndSettingsTest final : public el::UnitTest {
 public:
     void testFeatureToStringAndFormatter() {
@@ -31,9 +29,7 @@ public:
 
         const auto features = Features{Feature::EscapeBell, Feature::PosixClasses, Feature::AnchorLowercaseZ};
         REQUIRE_EQUAL(features.toString(), std::string{"EscapeBell, PosixClasses, AnchorLowercaseZ"});
-        REQUIRE_EQUAL(
-            std::format("{}", features),
-            std::string{"EscapeBell, PosixClasses, AnchorLowercaseZ"});
+        REQUIRE_EQUAL(std::format("{}", features), std::string{"EscapeBell, PosixClasses, AnchorLowercaseZ"});
     }
 
     void testSettingsFeatureToggling() {

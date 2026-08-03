@@ -2,35 +2,33 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
-#include "../StringHelper.hpp"
 #include "erbsland/re/CaptureGroup.hpp"
 
+#include "../StringHelper.hpp"
+
 #include <erbsland/re/Error.hpp>
-#include <erbsland/re/impl/Limits.hpp>
 #include <erbsland/re/impl/diagnostics/Assembler.hpp>
 #include <erbsland/re/impl/diagnostics/Disassembler.hpp>
 #include <erbsland/re/impl/engine/ProgramReader.hpp>
+#include <erbsland/re/impl/Limits.hpp>
 #include <erbsland/unittest/UnitTest.hpp>
-
 
 using namespace el::re;
 using impl::Assembler;
-using impl::ProgramPtr;
-using impl::ProgramReader;
-using impl::ProgramCounter;
 using impl::AtomicGroupId;
-using impl::Operation;
-using impl::TextAnchor;
 using impl::Category;
-using impl::EngineDataPtr;
-using impl::LinesView;
-using impl::Disassembler;
-using impl::SequenceIndex;
-using impl::SequenceLength;
 using impl::CounterIndex;
 using impl::CounterType;
-
+using impl::Disassembler;
+using impl::EngineDataPtr;
+using impl::LinesView;
+using impl::Operation;
+using impl::ProgramCounter;
+using impl::ProgramPtr;
+using impl::ProgramReader;
+using impl::SequenceIndex;
+using impl::SequenceLength;
+using impl::TextAnchor;
 
 class AssemblerBase : public el::UnitTest {
 public:
@@ -54,15 +52,12 @@ public:
             }
             return msg;
         } catch (const std::exception &exc) {
-            return std::format(
-                "Unexpected exception while providing additional error messages: {}", exc.what());
+            return std::format("Unexpected exception while providing additional error messages: {}", exc.what());
         }
     }
 
     // Compile and expect an error. Test if a given string is part of the error message
-    void requireCompilerError(
-        const LinesView &lines,
-        const std::string_view expectedError = {}) {
+    void requireCompilerError(const LinesView &lines, const std::string_view expectedError = {}) {
 
         Assembler assembler;
         std::string errorMessage;
@@ -77,7 +72,8 @@ public:
         }
         if (!expectedError.empty()) {
             if (errorMessage.find(expectedError) == std::string::npos) {
-                consoleWriteLine(std::format("Expected error message to contain '{}', but got:\n{}", expectedError, errorMessage));
+                consoleWriteLine(
+                    std::format("Expected error message to contain '{}', but got:\n{}", expectedError, errorMessage));
             }
             REQUIRE(errorMessage.find(expectedError) != std::string::npos);
         }
@@ -103,29 +99,17 @@ public:
         reader->skipOperation(programCounter);
     }
 
-    void requireNone() {
-        requireOperation(Operation::None);
-    }
+    void requireNone() { requireOperation(Operation::None); }
 
-    void requireMatch() {
-        requireOperation(Operation::Match);
-    }
+    void requireMatch() { requireOperation(Operation::Match); }
 
-    void requireNotMatch() {
-        requireOperation(Operation::NotMatch);
-    }
+    void requireNotMatch() { requireOperation(Operation::NotMatch); }
 
-    void requireSuccess() {
-        requireOperation(Operation::Success);
-    }
+    void requireSuccess() { requireOperation(Operation::Success); }
 
-    void requireFailure() {
-        requireOperation(Operation::Failure);
-    }
+    void requireFailure() { requireOperation(Operation::Failure); }
 
-    void requireAny() {
-        requireOperation(Operation::Any);
-    }
+    void requireAny() { requireOperation(Operation::Any); }
 
     /// Require a JUMP with the given address.
     void requireJump(const ProgramCounter expectedAddress) {
@@ -155,24 +139,16 @@ public:
     }
 
     /// Require a CLASS with the given index.
-    void requireClass(const uint16_t expectedIndex) {
-        requireClassBase(expectedIndex, Operation::Class);
-    }
+    void requireClass(const uint16_t expectedIndex) { requireClassBase(expectedIndex, Operation::Class); }
 
     /// Require a NOT CLASS with the given index.
-    void requireNotClass(const uint16_t expectedIndex) {
-        requireClassBase(expectedIndex, Operation::NotClass);
-    }
+    void requireNotClass(const uint16_t expectedIndex) { requireClassBase(expectedIndex, Operation::NotClass); }
 
     /// Require a CI CLASS with the given index.
-    void requireCiClass(const uint16_t expectedIndex) {
-        requireClassBase(expectedIndex, Operation::CiClass);
-    }
+    void requireCiClass(const uint16_t expectedIndex) { requireClassBase(expectedIndex, Operation::CiClass); }
 
     /// Require a NOT CI CLASS with the given index.
-    void requireNotCiClass(const uint16_t expectedIndex) {
-        requireClassBase(expectedIndex, Operation::NotCiClass);
-    }
+    void requireNotCiClass(const uint16_t expectedIndex) { requireClassBase(expectedIndex, Operation::NotCiClass); }
 
     /// Require ANCHOR with the given value.
     void requireAnchor(const TextAnchor expectedAnchor) {
@@ -210,26 +186,16 @@ public:
     }
 
     /// Require CHAR with the given character.
-    void requireChar(const char32_t expectedChar) {
-        requireCharBase(expectedChar, Operation::Char);
-    }
+    void requireChar(const char32_t expectedChar) { requireCharBase(expectedChar, Operation::Char); }
     /// Require CI CHAR with the given character.
-    void requireCiChar(const char32_t expectedChar) {
-        requireCharBase(expectedChar, Operation::CiChar);
-    }
+    void requireCiChar(const char32_t expectedChar) { requireCharBase(expectedChar, Operation::CiChar); }
     /// Require NOT CHAR with the given character.
-    void requireNotChar(const char32_t expectedChar) {
-        requireCharBase(expectedChar, Operation::NotChar);
-    }
+    void requireNotChar(const char32_t expectedChar) { requireCharBase(expectedChar, Operation::NotChar); }
     /// Require NOT CI CHAR with the given character.
-    void requireNotCiChar(const char32_t expectedChar) {
-        requireCharBase(expectedChar, Operation::NotCiChar);
-    }
+    void requireNotCiChar(const char32_t expectedChar) { requireCharBase(expectedChar, Operation::NotCiChar); }
 
     void requireSequenceBase(
-        const SequenceIndex expectedOffset,
-        const SequenceLength expectedLength,
-        const Operation expectedOperation) {
+        const SequenceIndex expectedOffset, const SequenceLength expectedLength, const Operation expectedOperation) {
 
         REQUIRE(programCounter < engineData->program.size());
         const auto actualOperation = reader->peekOperation(programCounter);
@@ -278,9 +244,7 @@ public:
     }
 
     void requireCounterBase(
-        const CounterIndex expectedIndex,
-        const CounterType expectedValue,
-        const Operation expectedOperation) {
+        const CounterIndex expectedIndex, const CounterType expectedValue, const Operation expectedOperation) {
 
         REQUIRE(programCounter < engineData->program.size());
         const auto actualOperation = reader->peekOperation(programCounter);
@@ -329,4 +293,3 @@ public:
         REQUIRE_EQUAL(groupId, expectedGroupId);
     }
 };
-

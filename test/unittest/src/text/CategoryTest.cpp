@@ -1,7 +1,6 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include <erbsland/re/impl/text/Category.hpp>
 #include <erbsland/unittest/UnitTest.hpp>
 
@@ -11,12 +10,11 @@
 #include <string>
 #include <unordered_set>
 
-
 using namespace el::re;
 using impl::Category;
 
-
-TESTED_TARGETS(Category) TAGS(Text Categories)
+TESTED_TARGETS(Category)
+TAGS(Text Categories)
 class CategoryTest final : public el::UnitTest {
 public:
     void testDefaultAndValueAndOperators() {
@@ -61,7 +59,7 @@ public:
     void testFromUnprocessedString() {
         // Valid long name
         REQUIRE_EQUAL(Category::fromUnprocessedString("Letter").raw(), Category::Letter);
-        
+
         // Valid short name
         REQUIRE_EQUAL(Category::fromUnprocessedString("Lu").raw(), Category::UppercaseLetter);
 

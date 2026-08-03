@@ -2,14 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "impl/Definitions.hpp"
 
 #include <cstddef>
 
-
 namespace erbsland::re {
-
 
 /// A position in the input stream.
 /// This is a valid position in the input.
@@ -19,6 +16,4 @@ namespace erbsland::re {
 /// - UTF32 => the position of the character (char32_t).
 using InputPosition = std::size_t;
 
-
 }
-

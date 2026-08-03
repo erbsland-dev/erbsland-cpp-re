@@ -1,11 +1,10 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "AssemblerBase.hpp"
 
-
-TESTED_TARGETS(Assembler) TAGS(Diagnostics)
+TESTED_TARGETS(Assembler)
+TAGS(Diagnostics)
 class AssemblerCounterTest final : public UNITTEST_SUBCLASS(AssemblerBase) {
 public:
     void testCounterOperations() {
@@ -45,9 +44,11 @@ public:
         }));
         WITH_CONTEXT(requireCounter(static_cast<CounterIndex>(impl::limits::maximumCounterCount - 1), 0));
 
-        WITH_CONTEXT(requireCompilerError({
-            std::format("COUNTER {}, 0", impl::limits::maximumCounterCount),
-        }), "out of range");
+        WITH_CONTEXT(
+            requireCompilerError({
+                std::format("COUNTER {}, 0", impl::limits::maximumCounterCount),
+            }),
+            "out of range");
 
         // Value is stored in a single code unit (lower word in the VM).
         WITH_CONTEXT(requireCompilerError({"COUNTER 0, 65536"}), "out of range");

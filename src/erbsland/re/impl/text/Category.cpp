@@ -2,21 +2,17 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "Category.hpp"
 
-
 #include "U8Decoder.hpp"
 #include "UnicodeData.hpp"
 
 #include <algorithm>
 #include <ranges>
 
-
 namespace erbsland::re::impl {
-
 
 auto Category::includes(const Category &other) const noexcept -> bool {
     return (mask() & other.mask()) == mask();
 }
-
 
 auto Category::contains(const Char character) const noexcept -> bool {
     if (!character.isValidUnicode()) {
@@ -28,14 +24,12 @@ auto Category::contains(const Char character) const noexcept -> bool {
     return (dataMask & mask()) == mask();
 }
 
-
 auto Category::fromString(const std::string &str) -> Category {
     if (const auto foundId = nameToValueMap().find(str); foundId != nameToValueMap().end()) {
         return foundId->second;
     }
     return {};
 }
-
 
 auto Category::fromUnprocessedString(const std::string_view &str) -> Category {
     std::string normalized;
@@ -53,15 +47,13 @@ auto Category::fromUnprocessedString(const std::string_view &str) -> Category {
     throw std::out_of_range{"Invalid category name"};
 }
 
-
-auto Category::toLongString() const -> const std::string& {
+auto Category::toLongString() const -> const std::string & {
     static std::string empty;
     if (const auto foundName = valueToNameMap().find(_value); foundName != valueToNameMap().end()) {
         return foundName->second.unicodeLong;
     }
     return empty;
 }
-
 
 auto Category::toShortString() const -> const std::string & {
     static std::string empty;
@@ -71,7 +63,6 @@ auto Category::toShortString() const -> const std::string & {
     return empty;
 }
 
-
 void Category::normalizeList(std::vector<Category> &list) noexcept {
     std::ranges::sort(list);
     list.erase(std::ranges::unique(list).begin(), list.end());
@@ -79,16 +70,11 @@ void Category::normalizeList(std::vector<Category> &list) noexcept {
         std::ranges::remove_if(
             list,
             [&](const auto &x) {
-                return std::ranges::any_of(
-                    list, [&](const auto &other) {
-                        return x != other && other.includes(x);
-                    });
+                return std::ranges::any_of(list, [&](const auto &other) { return x != other && other.includes(x); });
             })
             .begin(),
-        list.end()
-    );
+        list.end());
 }
-
 
 auto Category::nameToValueMap() noexcept -> const NameToValueMap & {
     static const NameToValueMap map = {
@@ -185,7 +171,6 @@ auto Category::nameToValueMap() noexcept -> const NameToValueMap & {
     return map;
 }
 
-
 auto Category::valueToNameMap() noexcept -> const ValueToNameMap & {
     static const ValueToNameMap map = {
         {Other, Names{"C", "Other"}},
@@ -242,6 +227,5 @@ auto Category::valueToNameMap() noexcept -> const ValueToNameMap & {
     };
     return map;
 }
-
 
 }

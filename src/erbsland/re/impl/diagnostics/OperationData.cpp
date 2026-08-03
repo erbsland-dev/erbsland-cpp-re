@@ -2,14 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "OperationData.hpp"
 
-
 #include "../text/U8Decoder.hpp"
-
 
 namespace erbsland::re::impl {
 
-
-auto operationData() noexcept -> const std::vector<OperationData>& {
+auto operationData() noexcept -> const std::vector<OperationData> & {
     static std::vector<OperationData> data = {
         {
             Operation::None,
@@ -17,7 +14,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             "NONE",
             {},
             "NONE",
-            {}
+            {},
         },
         {
             Operation::Split,
@@ -28,7 +25,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             {
                 {ArgumentKind::ProgramCounter, ArgumentType::Integer},
                 {ArgumentKind::ProgramCounter, ArgumentType::Integer},
-            }
+            },
         },
         {
             Operation::Jump,
@@ -36,7 +33,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             "JUMP",
             {},
             "JUMP",
-            {{ArgumentKind::ProgramCounter, ArgumentType::Integer}}
+            {{ArgumentKind::ProgramCounter, ArgumentType::Integer}},
         },
         {
             Operation::Match,
@@ -44,7 +41,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             "MATCH",
             {},
             "MATCH",
-            {}
+            {},
         },
         {
             Operation::NotMatch,
@@ -52,7 +49,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             "MATCH",
             {OperationModifier::Negated},
             "NOT MATCH",
-            {}
+            {},
         },
         {
             Operation::Anchor,
@@ -60,7 +57,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             "ANCHOR",
             {},
             "ANCHOR",
-            {{ArgumentKind::Anchor, ArgumentType::Integer}}
+            {{ArgumentKind::Anchor, ArgumentType::Integer}},
         },
         {
             Operation::StartCapture,
@@ -68,7 +65,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             "CAPTURE",
             {OperationModifier::Start},
             "START CAPTURE",
-            {{ArgumentKind::CaptureGroup, ArgumentType::Integer}}
+            {{ArgumentKind::CaptureGroup, ArgumentType::Integer}},
         },
         {
             Operation::StopCapture,
@@ -76,7 +73,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             "CAPTURE",
             {OperationModifier::Stop},
             "STOP CAPTURE",
-            {{ArgumentKind::CaptureGroup, ArgumentType::Integer}}
+            {{ArgumentKind::CaptureGroup, ArgumentType::Integer}},
         },
         {
             Operation::StartAtomic,
@@ -84,7 +81,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             "ATOMIC",
             {OperationModifier::Start},
             "START ATOMIC",
-            {{ArgumentKind::AtomicGroupId, ArgumentType::Integer}}
+            {{ArgumentKind::AtomicGroupId, ArgumentType::Integer}},
         },
         {
             Operation::StopAtomic,
@@ -92,7 +89,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             "ATOMIC",
             {OperationModifier::Stop},
             "STOP ATOMIC",
-            {{ArgumentKind::AtomicGroupId, ArgumentType::Integer}}
+            {{ArgumentKind::AtomicGroupId, ArgumentType::Integer}},
         },
         {
             Operation::Counter,
@@ -103,7 +100,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             {
                 {ArgumentKind::CounterIndex, ArgumentType::Integer},
                 {ArgumentKind::CounterValue, ArgumentType::Integer},
-            }
+            },
         },
         {
             Operation::AddCounter,
@@ -114,7 +111,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             {
                 {ArgumentKind::CounterIndex, ArgumentType::Integer},
                 {ArgumentKind::CounterValue, ArgumentType::Integer},
-            }
+            },
         },
         {
             Operation::Maximum,
@@ -125,7 +122,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             {
                 {ArgumentKind::CounterIndex, ArgumentType::Integer},
                 {ArgumentKind::CounterValue, ArgumentType::Integer},
-            }
+            },
         },
         {
             Operation::SkipIfMaximum,
@@ -136,7 +133,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             {
                 {ArgumentKind::CounterIndex, ArgumentType::Integer},
                 {ArgumentKind::CounterValue, ArgumentType::Integer},
-            }
+            },
         },
         {
             Operation::Minimum,
@@ -147,7 +144,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             {
                 {ArgumentKind::CounterIndex, ArgumentType::Integer},
                 {ArgumentKind::CounterValue, ArgumentType::Integer},
-            }
+            },
         },
         {
             Operation::Success,
@@ -155,7 +152,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             "SUCCESS",
             {},
             "SUCCESS",
-            {}
+            {},
         },
         {
             Operation::Failure,
@@ -163,7 +160,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             "FAILURE",
             {},
             "FAILURE",
-            {}
+            {},
         },
         {
             Operation::Char,
@@ -171,7 +168,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             "CHAR",
             {},
             "CHAR",
-            {{ArgumentKind::Char, ArgumentType::Integer}}
+            {{ArgumentKind::Char, ArgumentType::Integer}},
         },
         {
             Operation::CiChar,
@@ -179,7 +176,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             "CHAR",
             {OperationModifier::CaseInsensitive},
             "CI CHAR",
-            {{ArgumentKind::Char, ArgumentType::Integer}}
+            {{ArgumentKind::Char, ArgumentType::Integer}},
         },
         {
             Operation::NotChar,
@@ -187,7 +184,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             "CHAR",
             {OperationModifier::Negated},
             "NOT CHAR",
-            {{ArgumentKind::Char, ArgumentType::Integer}}
+            {{ArgumentKind::Char, ArgumentType::Integer}},
         },
         {
             Operation::NotCiChar,
@@ -195,7 +192,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             "CHAR",
             {OperationModifier::CaseInsensitive, OperationModifier::Negated},
             "NOT CI CHAR",
-            {{ArgumentKind::Char, ArgumentType::Integer}}
+            {{ArgumentKind::Char, ArgumentType::Integer}},
         },
         {
             Operation::Sequence,
@@ -206,7 +203,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             {
                 {ArgumentKind::SequenceIndex, ArgumentType::Integer},
                 {ArgumentKind::SequenceLength, ArgumentType::Integer},
-            }
+            },
         },
         {
             Operation::CiSequence,
@@ -217,7 +214,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             {
                 {ArgumentKind::SequenceIndex, ArgumentType::Integer},
                 {ArgumentKind::SequenceLength, ArgumentType::Integer},
-            }
+            },
         },
         {
             Operation::Category,
@@ -225,7 +222,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             "CATEGORY",
             {},
             "CATEGORY",
-            {{ArgumentKind::Category, ArgumentType::Integer}}
+            {{ArgumentKind::Category, ArgumentType::Integer}},
         },
         {
             Operation::NotCategory,
@@ -233,7 +230,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             "CATEGORY",
             {OperationModifier::Negated},
             "NOT CATEGORY",
-            {{ArgumentKind::Category, ArgumentType::Integer}}
+            {{ArgumentKind::Category, ArgumentType::Integer}},
         },
         {
             Operation::AssertCategory,
@@ -241,7 +238,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             "CATEGORY",
             {OperationModifier::Assert},
             "ASSERT CATEGORY",
-            {{ArgumentKind::Category, ArgumentType::Integer}}
+            {{ArgumentKind::Category, ArgumentType::Integer}},
         },
         {
             Operation::NotAssertCategory,
@@ -249,7 +246,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             "CATEGORY",
             {OperationModifier::Negated, OperationModifier::Assert},
             "NOT ASSERT CATEGORY",
-            {{ArgumentKind::Category, ArgumentType::Integer}}
+            {{ArgumentKind::Category, ArgumentType::Integer}},
         },
         {
             Operation::Class,
@@ -257,7 +254,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             "CLASS",
             {},
             "CLASS",
-            {{ArgumentKind::CharClassIndex, ArgumentType::Integer}}
+            {{ArgumentKind::CharClassIndex, ArgumentType::Integer}},
         },
         {
             Operation::CiClass,
@@ -265,7 +262,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             "CLASS",
             {OperationModifier::CaseInsensitive},
             "CI CLASS",
-            {{ArgumentKind::CharClassIndex, ArgumentType::Integer}}
+            {{ArgumentKind::CharClassIndex, ArgumentType::Integer}},
         },
         {
             Operation::NotClass,
@@ -273,7 +270,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             "CLASS",
             {OperationModifier::Negated},
             "NOT CLASS",
-            {{ArgumentKind::CharClassIndex, ArgumentType::Integer}}
+            {{ArgumentKind::CharClassIndex, ArgumentType::Integer}},
         },
         {
             Operation::NotCiClass,
@@ -281,7 +278,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             "CLASS",
             {OperationModifier::CaseInsensitive, OperationModifier::Negated},
             "NOT CI CLASS",
-            {{ArgumentKind::CharClassIndex, ArgumentType::Integer}}
+            {{ArgumentKind::CharClassIndex, ArgumentType::Integer}},
         },
         {
             Operation::Any,
@@ -289,7 +286,7 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             "ANY",
             {},
             "ANY",
-            {}
+            {},
         },
         {
             Operation::Unknown,
@@ -297,14 +294,13 @@ auto operationData() noexcept -> const std::vector<OperationData>& {
             "???",
             {},
             "???",
-            {}
-        }
+            {},
+        },
     };
     return data;
 }
 
-
-auto dataForOperation(const Operation operation) noexcept -> const OperationData& {
+auto dataForOperation(const Operation operation) noexcept -> const OperationData & {
     for (const auto &data : operationData()) {
         if (data.operation == operation) {
             return data;
@@ -312,7 +308,6 @@ auto dataForOperation(const Operation operation) noexcept -> const OperationData
     }
     return operationData().back();
 }
-
 
 auto baseOperationForString(const std::string_view baseName) -> Operation {
     for (const auto &data : operationData()) {
@@ -323,9 +318,8 @@ auto baseOperationForString(const std::string_view baseName) -> Operation {
     throw std::out_of_range{"Invalid operation name"};
 }
 
-
-auto modifiedOperation(const Operation baseOperation,
-    const std::set<OperationModifier> &operationModifiers) -> Operation {
+auto modifiedOperation(const Operation baseOperation, const std::set<OperationModifier> &operationModifiers)
+    -> Operation {
 
     for (const auto &data : operationData()) {
         if (data.baseOperation == baseOperation && data.modifiers == operationModifiers) {
@@ -335,15 +329,12 @@ auto modifiedOperation(const Operation baseOperation,
     throw std::out_of_range{"Invalid operation modifiers"};
 }
 
-
 auto toString(const Operation operation) noexcept -> std::string_view {
     return dataForOperation(operation).displayName;
 }
 
-
 auto toBaseName(const Operation operation) noexcept -> std::string_view {
     return dataForOperation(operation).baseName;
 }
-
 
 }

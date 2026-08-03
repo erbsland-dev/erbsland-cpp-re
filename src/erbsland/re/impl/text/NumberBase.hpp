@@ -2,36 +2,29 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "../utilities/InternalError.hpp"
 
 #include <cstdint>
 #include <format>
 #include <string>
 
-
 namespace erbsland::re::impl {
 
-
-enum class NumberBase : std::uint8_t {
-    Decimal,
-    Hexadecimal,
-    Octal
-};
-
+enum class NumberBase : std::uint8_t { Decimal, Hexadecimal, Octal };
 
 [[nodiscard]] inline auto toString(NumberBase base) noexcept -> std::string {
     switch (base) {
-        case NumberBase::Decimal: return "decimal";
-        case NumberBase::Hexadecimal: return "hexadecimal";
-        case NumberBase::Octal: return "octal";
+    case NumberBase::Decimal:
+        return "decimal";
+    case NumberBase::Hexadecimal:
+        return "hexadecimal";
+    case NumberBase::Octal:
+        return "octal";
     }
     throwInternalError("Invalid number base");
 }
 
-
 }
-
 
 template <>
 struct std::formatter<erbsland::re::impl::NumberBase> : std::formatter<std::string> {
@@ -39,4 +32,3 @@ struct std::formatter<erbsland::re::impl::NumberBase> : std::formatter<std::stri
         return std::formatter<std::string>::format(erbsland::re::impl::toString(base), ctx);
     }
 };
-

@@ -2,12 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "../RegEx.hpp"
 
-
 namespace erbsland::re::diagnostics {
-
 
 /// A disassembler for the regular expression engine data.
 class Disassembler {
@@ -22,6 +19,5 @@ public:
 private:
     ConstRegExPtr _regEx;
 };
-
 
 }

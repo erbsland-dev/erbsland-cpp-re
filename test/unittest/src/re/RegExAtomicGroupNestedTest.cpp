@@ -1,16 +1,13 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
-
 
 using namespace el::re;
 
-
 /// Test if a nested atomic group works as expected.
-TESTED_TARGETS(RegEx) TAGS(Api AtomicGroup)
-class RegExAtomicGroupNestedTest final : public UNITTEST_SUBCLASS(RegExBase) {
+TESTED_TARGETS(RegEx)
+TAGS(Api AtomicGroup) class RegExAtomicGroupNestedTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
     void testPattern1() {
         // Inner atomic must block backtracking inside the outer group

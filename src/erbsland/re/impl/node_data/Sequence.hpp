@@ -2,12 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "NodeData.hpp"
 
-
 namespace erbsland::re::impl::node_data {
-
 
 class Sequence : public NodeData {
 public:
@@ -18,31 +15,21 @@ public:
 public:
     /// Append a child node to the sequence.
     /// @param node The child to append.
-    void addNode(const PatternNodePtr &node) {
-        sequence.push_back(node);
-    }
+    void addNode(const PatternNodePtr &node) { sequence.push_back(node); }
     /// Replace the last node in this sequence.
-    void replaceLastNode(const PatternNodePtr &node) {
-        sequence.back() = node;
-    }
+    void replaceLastNode(const PatternNodePtr &node) { sequence.back() = node; }
     /// Create a stable string used for validating node trees in tests.
     [[nodiscard]] auto toTestString() const noexcept -> std::string {
         return std::format("Sequence(size={})", sequence.size());
     }
     /// Access the children of this node as a zero‑overhead view.
-    [[nodiscard]] auto children() const noexcept -> std::span<const PatternNodePtr> {
-        return sequence;
-    }
+    [[nodiscard]] auto children() const noexcept -> std::span<const PatternNodePtr> { return sequence; }
     /// Access the size of this data block.
-    [[nodiscard]] auto size() const noexcept -> std::size_t {
-        return sequence.size();
-    }
+    [[nodiscard]] auto size() const noexcept -> std::size_t { return sequence.size(); }
 
 public:
     /// The ordered list of child nodes.
     std::vector<PatternNodePtr> sequence;
 };
 
-
 }
-

@@ -2,12 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "Assembler.hpp"
 
-
 #include "../impl/diagnostics/Assembler.hpp"
 
-
 namespace erbsland::re::diagnostics {
-
 
 auto Assembler::compile(const std::vector<std::string_view> &lines) const -> RegExPtr {
     impl::Assembler assembler{};
@@ -17,4 +14,3 @@ auto Assembler::compile(const std::vector<std::string_view> &lines) const -> Reg
 }
 
 }
-

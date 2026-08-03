@@ -2,20 +2,16 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "InputBase.hpp"
 #include "Match.hpp"
 
 #include <memory>
 
-
 namespace erbsland::re {
-
 
 class Input;
 /// A shared pointer to an input instance.
 using InputPtr = std::shared_ptr<Input>;
-
 
 /// An abstract input for regular expression matching.
 class Input : public InputBase {
@@ -33,6 +29,4 @@ public:
     [[nodiscard]] virtual auto createMatch(ConstRegExPtr regEx, CaptureGroupList captureGroupList) -> MatchPtr = 0;
 };
 
-
 }
-

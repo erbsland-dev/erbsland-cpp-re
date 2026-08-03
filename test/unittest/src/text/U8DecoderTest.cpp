@@ -1,27 +1,25 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "../StringHelper.hpp"
 #include "../TestHelper.hpp"
 
-#include <erbsland/re/impl/text/U8Decoder.hpp>
 #include <erbsland/re/impl/Definitions.hpp>
+#include <erbsland/re/impl/text/U8Decoder.hpp>
 #include <erbsland/unittest/UnitTest.hpp>
 
-#include <format>
 #include <compare>
+#include <format>
 #include <string>
 #include <vector>
 
-
 using namespace el::re;
-using impl::U8Decoder;
 using erbsland::re::Error;
+using impl::U8Decoder;
 using namespace string_helper;
 
-
-TESTED_TARGETS(UtfDecoder) TAGS(Text Unicode)
+TESTED_TARGETS(UtfDecoder)
+TAGS(Text Unicode)
 class U8DecoderTest final : public UNITTEST_SUBCLASS(TestHelper) {
 public:
     using Decoder = StringDecoder;
@@ -58,9 +56,7 @@ public:
         Decoder decoder{text};
 
         std::vector<impl::Char> decoded;
-        decoder.decodeAll([&](const impl::Char c) {
-            decoded.push_back(c);
-        });
+        decoder.decodeAll([&](const impl::Char c) { decoded.push_back(c); });
 
         REQUIRE_EQUAL(decoded.size(), 4U);
         REQUIRE_EQUAL(static_cast<char32_t>(decoded[0]), static_cast<char32_t>(U'A'));
@@ -209,17 +205,27 @@ public:
         cases.push_back({"continuation with no start (0xAF)", bytesToString({0x41, 0x42, 0x43, 0xAF, 0x41, 0x42})});
         cases.push_back({"continuation with no start (0xBF)", bytesToString({0x41, 0x42, 0x43, 0xBF, 0x41, 0x42})});
         cases.push_back({"low surrogate", bytesToString({0x20, 0xED, 0xA0, 0x80, 0x40})});
-        cases.push_back({"high surrogate", bytesToString({0x40, 0x41, 0x42, 0x43, 0xED, 0xBF, 0xBF, 0x40, 0x41, 0x42})});
+        cases.push_back(
+            {"high surrogate", bytesToString({0x40, 0x41, 0x42, 0x43, 0xED, 0xBF, 0xBF, 0x40, 0x41, 0x42})});
         cases.push_back({"too high F4", bytesToString({0x41, 0xF4, 0x90, 0x80, 0x80, 0x41})});
         cases.push_back({"too high F5", bytesToString({0x41, 0xF5, 0x90, 0x80, 0x80, 0x80, 0x41})});
         cases.push_back({"too high F6", bytesToString({0x41, 0xF6, 0x90, 0x80, 0x80, 0x80, 0x80, 0x41})});
         cases.push_back({"too high F7", bytesToString({0x41, 0xF7, 0x90, 0x80, 0x80, 0x80, 0x80, 0x80, 0x41})});
         cases.push_back({"too high F8", bytesToString({0x41, 0xF8, 0x90, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x41})});
-        cases.push_back({"too high F9", bytesToString({0x41, 0xF9, 0x90, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x41})});
-        cases.push_back({"too high FA", bytesToString({0x41, 0xFA, 0x90, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x41})});
-        cases.push_back({"too high FB", bytesToString({0x41, 0xFB, 0x90, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x41})});
-        cases.push_back({"too high FC", bytesToString({0x41, 0xFC, 0x90, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x41})});
-        cases.push_back({"too high FD", bytesToString({0x41, 0xFD, 0x90, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x41})});
+        cases.push_back(
+            {"too high F9", bytesToString({0x41, 0xF9, 0x90, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x41})});
+        cases.push_back(
+            {"too high FA", bytesToString({0x41, 0xFA, 0x90, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x41})});
+        cases.push_back(
+            {"too high FB",
+                bytesToString({0x41, 0xFB, 0x90, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x41})});
+        cases.push_back(
+            {"too high FC",
+                bytesToString({0x41, 0xFC, 0x90, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x41})});
+        cases.push_back(
+            {"too high FD",
+                bytesToString(
+                    {0x41, 0xFD, 0x90, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x41})});
         cases.push_back({"overlong C0", bytesToString({0x41, 0x42, 0x43, 0xC0, 0x80, 0x41, 0x42})});
         cases.push_back({"overlong C1", bytesToString({0x41, 0x42, 0x43, 0xC1, 0x80, 0x41, 0x42})});
         cases.push_back({"overlong E0", bytesToString({0x41, 0x42, 0x43, 0xE0, 0x9F, 0xBF, 0x41, 0x42})});
@@ -230,17 +236,18 @@ public:
 
         for (std::size_t i = 0; i < cases.size(); ++i) {
             const auto &entry = cases[i];
-            runWithContext(SOURCE_LOCATION(), [&]() {
-                Decoder decoder{entry.data};
+            runWithContext(
+                SOURCE_LOCATION(),
+                [&]() {
+                    Decoder decoder{entry.data};
 
-                // verify() must report invalid UTF-8
-                REQUIRE_FALSE(decoder.verify());
+                    // verify() must report invalid UTF-8
+                    REQUIRE_FALSE(decoder.verify());
 
-                // decodeAll must throw an Error somewhere while processing
-                REQUIRE_THROWS_AS(Error, decoder.decodeAll([](const impl::Char &) {}));
-            }, [&]() {
-                return std::format("Invalid UTF-8 case {}: {}", i, entry.description);
-            });
+                    // decodeAll must throw an Error somewhere while processing
+                    REQUIRE_THROWS_AS(Error, decoder.decodeAll([](const impl::Char &) {}));
+                },
+                [&]() { return std::format("Invalid UTF-8 case {}: {}", i, entry.description); });
         }
     }
 
@@ -255,9 +262,7 @@ public:
         REQUIRE(decEmpty.verify());
         // decodeAll should invoke callback zero times
         std::size_t calls = 0;
-        decEmpty.decodeAll([&](const impl::Char&) {
-            calls += 1;
-        });
+        decEmpty.decodeAll([&](const impl::Char &) { calls += 1; });
         REQUIRE_EQUAL(calls, 0U);
 
         // skipChar on empty buffer should be a no-op
@@ -303,23 +308,24 @@ public:
             if (entry.truncated) {
                 entry.expectedIndex = entry.data.size();
             }
-            runWithContext(SOURCE_LOCATION(), [&]() {
-                Decoder decoder{entry.data};
-                auto span = decoder.buffer();
-                std::size_t pos = 0;
+            runWithContext(
+                SOURCE_LOCATION(),
+                [&]() {
+                    Decoder decoder{entry.data};
+                    auto span = decoder.buffer();
+                    std::size_t pos = 0;
 
-                REQUIRE_THROWS_AS(Error, Decoder::skipChar(span, pos));
-                // Position must not have advanced on error
-                REQUIRE_EQUAL(pos, 0U);
+                    REQUIRE_THROWS_AS(Error, Decoder::skipChar(span, pos));
+                    // Position must not have advanced on error
+                    REQUIRE_EQUAL(pos, 0U);
 
-                // countAll should throw with the same error as it internally uses skipChar
-                REQUIRE_THROWS_AS(Error, decoder.countAll());
+                    // countAll should throw with the same error as it internally uses skipChar
+                    REQUIRE_THROWS_AS(Error, decoder.countAll());
 
-                // verify uses decodeAll and should also fail on these inputs
-                REQUIRE_FALSE(decoder.verify());
-            }, [&]() {
-                return std::format("skipChar error case {}: {}", i, entry.desc);
-            });
+                    // verify uses decodeAll and should also fail on these inputs
+                    REQUIRE_FALSE(decoder.verify());
+                },
+                [&]() { return std::format("skipChar error case {}: {}", i, entry.desc); });
         }
     }
 };

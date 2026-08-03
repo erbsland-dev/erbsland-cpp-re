@@ -1,20 +1,21 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "ParserBase.hpp"
 
-
-TESTED_TARGETS(Parser) TAGS(Parsing)
+TESTED_TARGETS(Parser)
+TAGS(Parsing)
 class ParserFlagsAndVerboseTest final : public UNITTEST_SUBCLASS(ParserBase) {
 public:
     void testStartFlagsAtPatternStart() {
         // (?i) at the start sets the root flags and does not create a new group
-        parseAndTest(EL_STR("(?i)abc"), {
-            "Group(size=1,flags=i)",
-            "  Sequence(size=1)",
-            "    CharacterSequence(\"abc\")",
-        });
+        parseAndTest(
+            EL_STR("(?i)abc"),
+            {
+                "Group(size=1,flags=i)",
+                "  Sequence(size=1)",
+                "    CharacterSequence(\"abc\")",
+            });
     }
 
     void testStartFlagsNotAtPatternStartError() {
@@ -25,82 +26,98 @@ public:
 
     void testGroupWithFlags() {
         // (?-i:...) should create a non-capturing group with flags applied to the group only
-        parseAndTest(EL_STR("(?-i:abc)"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Group(size=1)",
-            "      Sequence(size=1)",
-            "        CharacterSequence(\"abc\")",
-        });
+        parseAndTest(
+            EL_STR("(?-i:abc)"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Group(size=1)",
+                "      Sequence(size=1)",
+                "        CharacterSequence(\"abc\")",
+            });
     }
 
     void testStartFlags_AllLetters() {
         // All supported letters at pattern start (order does not matter for behavior, but toString is imsax)
-        parseAndTest(EL_STR("(?imsax)ab"), {
-            "Group(size=1,flags=imsax)",
-            "  Sequence(size=1)",
-            "    CharacterSequence(\"ab\")",
-        });
+        parseAndTest(
+            EL_STR("(?imsax)ab"),
+            {
+                "Group(size=1,flags=imsax)",
+                "  Sequence(size=1)",
+                "    CharacterSequence(\"ab\")",
+            });
 
         // Unicode switch at start: (?u) should be accepted and clear ASCII mode (no visible flag)
-        parseAndTest(EL_STR("(?u)ab"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    CharacterSequence(\"ab\")",
-        });
+        parseAndTest(
+            EL_STR("(?u)ab"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    CharacterSequence(\"ab\")",
+            });
 
         // ASCII then switch back to Unicode: result is no ASCII flag
-        parseAndTest(EL_STR("(?a)(?u)ab"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    CharacterSequence(\"ab\")",
-        });
+        parseAndTest(
+            EL_STR("(?a)(?u)ab"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    CharacterSequence(\"ab\")",
+            });
     }
 
     void testLocalGroupFlags_AllLetters() {
         // Local flags on a non-capturing group
-        parseAndTest(EL_STR("(?imsax:ab)"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Group(size=1,flags=imsax)",
-            "      Sequence(size=1)",
-            "        CharacterSequence(\"ab\")",
-        });
+        parseAndTest(
+            EL_STR("(?imsax:ab)"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Group(size=1,flags=imsax)",
+                "      Sequence(size=1)",
+                "        CharacterSequence(\"ab\")",
+            });
     }
 
     void testNestedFlagClearingAndSwitching() {
         // Clear -i in nested group
-        parseAndTest(EL_STR("(?ia:a(?-i:b)c)"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Group(size=1,flags=ia)",
-            "      Sequence(size=3)",
-            "        CharacterSequence(\"a\")",
-            "        Group(size=1,flags=a)",
-            "          Sequence(size=1)",
-            "            CharacterSequence(\"b\")",
-            "        CharacterSequence(\"c\")",
-        });
+        parseAndTest(
+            EL_STR("(?ia:a(?-i:b)c)"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Group(size=1,flags=ia)",
+                "      Sequence(size=3)",
+                "        CharacterSequence(\"a\")",
+                "        Group(size=1,flags=a)",
+                "          Sequence(size=1)",
+                "            CharacterSequence(\"b\")",
+                "        CharacterSequence(\"c\")",
+            });
 
         // ASCII in outer, switch to Unicode in inner: inner has no visible flags
-        parseAndTest(EL_STR("(?a:(?u:xy))"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Group(size=1,flags=a)",
-            "      Sequence(size=1)",
-            "        Group(size=1)",
-            "          Sequence(size=1)",
-            "            CharacterSequence(\"xy\")",
-        });
+        parseAndTest(
+            EL_STR("(?a:(?u:xy))"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Group(size=1,flags=a)",
+                "      Sequence(size=1)",
+                "        Group(size=1)",
+                "          Sequence(size=1)",
+                "            CharacterSequence(\"xy\")",
+            });
     }
 
     void testVerbose_InitialAndLocal() {
         // Initial verbose via start flags at pattern start: ignore whitespace and inline # comments
-        parseAndTest(EL_STR("(?x)  a  # comment\n  b  "), {
-            "Group(size=1,flags=x)",
-            "  Sequence(size=1)",
-            "    CharacterSequence(\"ab\")",
-        });
+        parseAndTest(
+            EL_STR("(?x)  a  # comment\n  b  "),
+            {
+                "Group(size=1,flags=x)",
+                "  Sequence(size=1)",
+                "    CharacterSequence(\"ab\")",
+            });
 
         // Initial verbose via constructor flags
         parser = Parser{EL_STR("  a  # c\n  b  "), GroupFlags{GroupFlag::Verbose}};
@@ -116,16 +133,18 @@ public:
         }
 
         // Local verbose on a non-capturing group should only apply inside that group
-        parseAndTest(EL_STR("(?x:  a  # c\n  b  )(c)"), {
-            "Group(size=1)",
-            "  Sequence(size=2)",
-            "    Group(size=1,flags=x)",
-            "      Sequence(size=1)",
-            "        CharacterSequence(\"ab\")",
-            "    Group(size=1,index=1)",
-            "      Sequence(size=1)",
-            "        CharacterSequence(\"c\")",
-        });
+        parseAndTest(
+            EL_STR("(?x:  a  # c\n  b  )(c)"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=2)",
+                "    Group(size=1,flags=x)",
+                "      Sequence(size=1)",
+                "        CharacterSequence(\"ab\")",
+                "    Group(size=1,index=1)",
+                "      Sequence(size=1)",
+                "        CharacterSequence(\"c\")",
+            });
     }
 
     void testErrors_GroupFlagsVariants() {

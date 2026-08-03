@@ -2,15 +2,12 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "../Definitions.hpp"
-#include "../../InputForView.hpp"
-
 #include "../text/U8Decoder.hpp"
 
+#include "../../InputForView.hpp"
 
 namespace erbsland::re::impl {
-
 
 /// An input that reads from a string view.
 class StringViewInput final : public InputForView {
@@ -35,6 +32,4 @@ private:
     InputPosition _position = 0;
 };
 
-
 }
-

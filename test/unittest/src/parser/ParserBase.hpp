@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "../StringHelper.hpp"
 #include "../TestHelper.hpp"
 
@@ -13,32 +12,29 @@
 
 #include <regex>
 
-
 using namespace el::re;
-using impl::Parser;
-using impl::PatternNodePtr;
-using impl::PatternNode;
-using impl::U8Decoder;
-using impl::LinesView;
-using impl::Lines;
-using impl::GroupFlags;
 using impl::GroupFlag;
-
+using impl::GroupFlags;
+using impl::Lines;
+using impl::LinesView;
+using impl::Parser;
+using impl::PatternNode;
+using impl::PatternNodePtr;
+using impl::U8Decoder;
 
 /// Shared base class for parser tests.
 class ParserBase : public TestHelper {
 public:
-    Parser parser; ///< The last parser used.
+    Parser parser;       ///< The last parser used.
     PatternNodePtr node; ///< The last root node from the parser.
-    Lines tree; ///< last parsed tree for diagnostics
-    String lastPattern; ///< last parsed pattern for diagnostics
+    Lines tree;          ///< last parsed tree for diagnostics
+    String lastPattern;  ///< last parsed pattern for diagnostics
 
     struct TestCase {
         StringView pattern;
         LinesView expected;
     };
     using TestCases = std::vector<TestCase>;
-
 
     auto additionalErrorMessages() -> std::string override {
         std::string msg;
@@ -70,10 +66,7 @@ public:
     /// @param pattern The tested pattern.
     /// @param flags Optional flags
     /// @param settings Optional settings
-    auto parseTree(
-        const StringView pattern,
-        const GroupFlags flags = {},
-        const Settings &settings = {}) {
+    auto parseTree(const StringView pattern, const GroupFlags flags = {}, const Settings &settings = {}) {
 
         lastPattern = String{pattern};
         parser = Parser{pattern, flags, settings};
@@ -108,8 +101,7 @@ public:
         const LinesView &prefix,
         const LinesView &alternatives,
         const LinesView &trail = {},
-        const GroupFlags flags = {}
-    ) {
+        const GroupFlags flags = {}) {
         parseTree(pattern, flags);
 
         // Check prefix
@@ -144,13 +136,14 @@ public:
     /// @param testCases A list of test cases.
     void requireTestCases(const TestCases &testCases) {
         for (const auto &[pattern, expected] : testCases) {
-            runWithContext(SOURCE_LOCATION(), [&] {
-                parseAndTest(pattern, expected);
-            }, [&]() -> std::string {
-                std::string message;
-                message += std::format("Failed at pattern \"{}\"", U8Decoder{pattern}.toSafeString());
-                return message;
-            });
+            runWithContext(
+                SOURCE_LOCATION(),
+                [&] { parseAndTest(pattern, expected); },
+                [&]() -> std::string {
+                    std::string message;
+                    message += std::format("Failed at pattern \"{}\"", U8Decoder{pattern}.toSafeString());
+                    return message;
+                });
         }
     }
 

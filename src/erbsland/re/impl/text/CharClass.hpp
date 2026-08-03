@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "CharRange.hpp"
 
 #include <array>
@@ -10,17 +9,15 @@
 #include <string>
 #include <vector>
 
-
 namespace erbsland::re::impl {
-
 
 /// A combined character class that consists of multiple character ranges.
 class CharClass {
     using RangeVector = std::vector<CharRange>;
     using RangesPtr = std::shared_ptr<RangeVector>;
     struct Data {
-        RangesPtr ranges; ///< The shared vector of ranges.
-        std::size_t hash = 0; ///< The hash of this object.
+        RangesPtr ranges;         ///< The shared vector of ranges.
+        std::size_t hash = 0;     ///< The hash of this object.
         bool readyForUse = false; ///< Flag if this object is ready to use.
     };
     using DataPtr = std::shared_ptr<Data>;
@@ -28,29 +25,24 @@ class CharClass {
 public:
     /// Create a new char ranges instance from a vector of character ranges.
     /// @param ranges The character ranges to combine.
-    template<typename Fwd>
-    requires std::constructible_from<std::vector<CharRange>, Fwd>
-    explicit CharClass(Fwd &&ranges) noexcept
-    : _data{std::make_shared<Data>(
-        std::make_shared<RangeVector>(std::forward<Fwd>(ranges)))} {
-    }
-    CharClass() noexcept
-    : _data{std::make_shared<Data>(
-        std::make_shared<RangeVector>(std::vector<CharRange>()))} {
-    }
+    template <typename Fwd>
+        requires std::constructible_from<std::vector<CharRange>, Fwd>
+    explicit CharClass(Fwd &&ranges) noexcept :
+        _data{std::make_shared<Data>(std::make_shared<RangeVector>(std::forward<Fwd>(ranges)))} {}
+    CharClass() noexcept : _data{std::make_shared<Data>(std::make_shared<RangeVector>(std::vector<CharRange>()))} {}
 
     // defaults
     ~CharClass() = default;
     CharClass(const CharClass &) noexcept = default;
     CharClass(CharClass &&) noexcept = default;
-    auto operator=(const CharClass &) noexcept -> CharClass& = default;
-    auto operator=(CharClass &&) noexcept -> CharClass& = default;
+    auto operator=(const CharClass &) noexcept -> CharClass & = default;
+    auto operator=(CharClass &&) noexcept -> CharClass & = default;
     auto operator==(const CharClass &) const -> bool;
     auto operator!=(const CharClass &) const -> bool;
 
     /// Create and prepare a hash for use.
-    template<typename Fwd>
-    requires std::constructible_from<std::vector<CharRange>, Fwd>
+    template <typename Fwd>
+        requires std::constructible_from<std::vector<CharRange>, Fwd>
     static auto createPrepared(Fwd &&ranges) noexcept -> CharClass {
         auto result = CharClass(std::forward<Fwd>(ranges));
         result.prepareForUse();
@@ -84,7 +76,7 @@ public: // use
     /// Access the hash.
     [[nodiscard]] auto hash() const noexcept -> std::size_t { return _data->hash; }
     /// Access the ranges.
-    [[nodiscard]] auto ranges() const noexcept -> const RangeVector& { return *_data->ranges; }
+    [[nodiscard]] auto ranges() const noexcept -> const RangeVector & { return *_data->ranges; }
 
 private:
     /// Normalize a vector of ranges: sort by first, then merge overlapping or adjacent ranges.
@@ -99,9 +91,7 @@ private:
     DataPtr _data;
 };
 
-
 }
-
 
 namespace std {
 template <>

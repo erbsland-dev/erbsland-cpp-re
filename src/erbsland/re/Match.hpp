@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "MatchBase.hpp"
 
 #include "impl/utilities/Generator.hpp"
@@ -10,14 +9,11 @@
 #include <memory>
 #include <vector>
 
-
 namespace erbsland::re {
-
 
 class Match;
 /// A shared pointer to a match result.
 using MatchPtr = std::shared_ptr<Match>;
-
 
 /// An owning match result.
 ///
@@ -46,12 +42,10 @@ protected:
     [[nodiscard]] virtual auto getContentForGroup(const CaptureGroup &group) const noexcept -> StringView = 0;
 };
 
-
 /// A generator returning matches.
 using MatchGenerator = impl::Generator<MatchPtr>;
 
 /// A list of matches.
 using MatchList = std::vector<MatchPtr>;
-
 
 }

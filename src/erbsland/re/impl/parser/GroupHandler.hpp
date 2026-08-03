@@ -2,21 +2,16 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "ParserState.hpp"
 
 #include "../Limits.hpp"
 
-
 namespace erbsland::re::impl::parser {
 
-
 inline auto isAtPatternStart(ParserState &state) noexcept -> bool {
-    return state.currentGroup() == state.rootNode() &&
-        state.currentGroup()->size() == 1U &&
+    return state.currentGroup() == state.rootNode() && state.currentGroup()->size() == 1U &&
         state.currentSequence()->isEmpty();
 }
-
 
 inline void handleGroupFlags(ParserState &state) {
     auto flags = state.inheritGroupFlags();
@@ -26,6 +21,7 @@ inline void handleGroupFlags(ParserState &state) {
         if (flagsCount > limits::maximumFlagCount) {
             state.throwParsingError("Too many group flags");
         }
+        // clang-format off
         if (isMinus) {
             switch (state.currentChar().raw()) {
             case U'i': flags.clear(GroupFlag::IgnoreCase); break;
@@ -49,6 +45,8 @@ inline void handleGroupFlags(ParserState &state) {
             default: throwInternalError("Unexpected group flag");
             }
         }
+        // clang-format on
+
         state.readNext();
         flagsCount += 1;
     }
@@ -73,12 +71,10 @@ inline void handleGroupFlags(ParserState &state) {
     }
 }
 
-
 inline void handleAtomicGroup(ParserState &state) {
     state.readNext(); // consume '>'
     state.pushGroup(node_data::Group::createAtomic(state.inheritGroupFlags(), state.nextAtomicGroupId()));
 }
-
 
 inline void handleGroupComment(ParserState &state) {
     while (state.currentChar() != U')') {
@@ -97,19 +93,14 @@ inline void handleGroupComment(ParserState &state) {
     state.readNext(); // consume the closing ')'
 }
 
-
 inline void handleNonCapturingGroup(ParserState &state) {
     state.readNext(); // consume ':'
     state.pushGroup(node_data::Group::createNonCapturing(state.inheritGroupFlags()));
 }
 
-
 inline void handleCapturingGroup(ParserState &state) {
-    state.pushGroup(node_data::Group::createCapture(
-        state.inheritGroupFlags(),
-        state.nextCaptureGroupIndex()));
+    state.pushGroup(node_data::Group::createCapture(state.inheritGroupFlags(), state.nextCaptureGroupIndex()));
 }
-
 
 inline void handleNamedGroup(ParserState &state) {
     const auto openChar = state.readNextAndExchange();
@@ -119,9 +110,8 @@ inline void handleNamedGroup(ParserState &state) {
     String name;
     while (state.currentChar().isGroupNameChar()) {
         if (name.size() > limits::maximumGroupNameLength) {
-            state.throwParsingError(std::format(
-                "The group name exceeds {} characters",
-                limits::maximumGroupNameLength));
+            state.throwParsingError(
+                std::format("The group name exceeds {} characters", limits::maximumGroupNameLength));
         }
         state.currentChar().toCaseFolded().appendTo(name);
         state.readNext();
@@ -135,20 +125,18 @@ inline void handleNamedGroup(ParserState &state) {
     if (openChar == U'<' && state.currentChar() != U'>') {
         state.throwParsingError("Expected closing angle bracket after group name");
     }
-    state.readNext(); // consume the closing character ('>' or '\'')
+    state.readNext();         // consume the closing character ('>' or '\'')
     state.addGroupName(name); // Check for duplicates
-    state.pushGroup(node_data::Group::createCapture(
-        state.inheritGroupFlags(),
-        state.nextCaptureGroupIndex(),
-        std::move(name)));
+    state.pushGroup(
+        node_data::Group::createCapture(state.inheritGroupFlags(), state.nextCaptureGroupIndex(), std::move(name)));
 }
-
 
 inline void handleGroupOpen(ParserState &state) {
     state.readNext(); // consume the open parenthesis
     // check if this is an advanced group.
     if (state.currentChar() == U'?') {
         state.readNext();
+        // clang-format off
         switch (state.currentChar().raw()) {
         case U'i': case U'm': case U's': case U'x': case U'a': case U'u': case U'-':
             handleGroupFlags(state);
@@ -186,24 +174,24 @@ inline void handleGroupOpen(ParserState &state) {
         default:
             state.throwParsingError("Unexpected character after advanced group open sequence");
         }
+        // clang-format on
+
         return;
     }
     handleCapturingGroup(state);
 }
-
 
 inline void handleAlternative(ParserState &state) {
     state.checkEmptyAlternative();
 
     state.readNext(); // consume the '|' character introducing a new alternative
     if (state.currentGroup()->size() >= state.settings().maximumAlternativeCount()) {
-        state.throwParsingError(std::format(
-            "Too many alternatives. Maximum is {} alternatives",
-            state.settings().maximumAlternativeCount()));
+        state.throwParsingError(
+            std::format(
+                "Too many alternatives. Maximum is {} alternatives", state.settings().maximumAlternativeCount()));
     }
     state.addSequence();
 }
-
 
 inline void handleGroupClose(ParserState &state) {
     state.checkEmptyGroup();
@@ -217,6 +205,4 @@ inline void handleGroupClose(ParserState &state) {
     state.replaceLastNode(handleQuantifier(state, closedGroup));
 }
 
-
 }
-

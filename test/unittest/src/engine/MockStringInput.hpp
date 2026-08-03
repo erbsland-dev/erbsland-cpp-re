@@ -2,18 +2,14 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "MockStringMatch.hpp"
 
 #include <erbsland/re/Input.hpp>
 
-
 using namespace erbsland::re;
-
 
 class MockStringInput;
 using MockStringInputPtr = std::shared_ptr<MockStringInput>;
-
 
 class MockStringInput : public Input {
 public:
@@ -52,4 +48,3 @@ public:
     InputPosition position = 0;
     mutable std::vector<std::string> callLog;
 };
-

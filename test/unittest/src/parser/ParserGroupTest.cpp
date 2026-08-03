@@ -1,93 +1,108 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "ParserBase.hpp"
 
-
-TESTED_TARGETS(Parser) TAGS(Parsing)
+TESTED_TARGETS(Parser)
+TAGS(Parsing)
 class ParserGroupTest final : public UNITTEST_SUBCLASS(ParserBase) {
 public:
     void testAtomicAndNonCapturingGroups() {
         // Atomic group (?>...)
-        parseAndTest(EL_STR("(?>abc)"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Group(size=1,atomicGroupId=0,atomic)",
-            "      Sequence(size=1)",
-            "        CharacterSequence(\"abc\")",
-        });
+        parseAndTest(
+            EL_STR("(?>abc)"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Group(size=1,atomicGroupId=0,atomic)",
+                "      Sequence(size=1)",
+                "        CharacterSequence(\"abc\")",
+            });
 
         // Non‑capturing group (?:...)
-        parseAndTest(EL_STR("(?:abc)"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Group(size=1)",
-            "      Sequence(size=1)",
-            "        CharacterSequence(\"abc\")",
-        });
+        parseAndTest(
+            EL_STR("(?:abc)"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Group(size=1)",
+                "      Sequence(size=1)",
+                "        CharacterSequence(\"abc\")",
+            });
     }
 
     void testCapturingGroupsSingleMultipleNested() {
         // Single capturing group
-        parseAndTest(EL_STR("(abc)"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Group(size=1,index=1)",
-            "      Sequence(size=1)",
-            "        CharacterSequence(\"abc\")",
-        });
+        parseAndTest(
+            EL_STR("(abc)"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Group(size=1,index=1)",
+                "      Sequence(size=1)",
+                "        CharacterSequence(\"abc\")",
+            });
 
         // Multiple sequential capturing groups
-        parseAndTest(EL_STR("(a)(b)"), {
-            "Group(size=1)",
-            "  Sequence(size=2)",
-            "    Group(size=1,index=1)",
-            "      Sequence(size=1)",
-            "        CharacterSequence(\"a\")",
-            "    Group(size=1,index=2)",
-            "      Sequence(size=1)",
-            "        CharacterSequence(\"b\")",
-        });
+        parseAndTest(
+            EL_STR("(a)(b)"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=2)",
+                "    Group(size=1,index=1)",
+                "      Sequence(size=1)",
+                "        CharacterSequence(\"a\")",
+                "    Group(size=1,index=2)",
+                "      Sequence(size=1)",
+                "        CharacterSequence(\"b\")",
+            });
 
         // Nested capturing groups
-        parseAndTest(EL_STR("((xy)z)"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Group(size=1,index=1)",
-            "      Sequence(size=2)",
-            "        Group(size=1,index=2)",
-            "          Sequence(size=1)",
-            "            CharacterSequence(\"xy\")",
-            "        CharacterSequence(\"z\")",
-        });
+        parseAndTest(
+            EL_STR("((xy)z)"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Group(size=1,index=1)",
+                "      Sequence(size=2)",
+                "        Group(size=1,index=2)",
+                "          Sequence(size=1)",
+                "            CharacterSequence(\"xy\")",
+                "        CharacterSequence(\"z\")",
+            });
     }
 
     void testNamedGroupsAllForms() {
         // Perl/Python compatible variants
-        parseAndTest(EL_STR("(?<name>abc)"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Group(size=1,index=1,name=\"name\")",
-            "      Sequence(size=1)",
-            "        CharacterSequence(\"abc\")",
-        });
+        parseAndTest(
+            EL_STR("(?<name>abc)"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Group(size=1,index=1,name=\"name\")",
+                "      Sequence(size=1)",
+                "        CharacterSequence(\"abc\")",
+            });
 
-        parseAndTest(EL_STR("(?'name'abc)"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Group(size=1,index=1,name=\"name\")",
-            "      Sequence(size=1)",
-            "        CharacterSequence(\"abc\")",
-        });
+        parseAndTest(
+            EL_STR("(?'name'abc)"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Group(size=1,index=1,name=\"name\")",
+                "      Sequence(size=1)",
+                "        CharacterSequence(\"abc\")",
+            });
 
-        parseAndTest(EL_STR("(?P<name>abc)"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Group(size=1,index=1,name=\"name\")",
-            "      Sequence(size=1)",
-            "        CharacterSequence(\"abc\")",
-        });
+        parseAndTest(
+            EL_STR("(?P<name>abc)"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Group(size=1,index=1,name=\"name\")",
+                "      Sequence(size=1)",
+                "        CharacterSequence(\"abc\")",
+            });
     }
 
     void testErrors_NamedGroups() {
@@ -130,29 +145,33 @@ public:
 
     void testNamedGroups_NestedAndMultiple() {
         // Nested named groups
-        parseAndTest(EL_STR("(?<outer>a(?<inner>y)c)"), {
-            "Group(size=1)",
-            "  Sequence(size=1)",
-            "    Group(size=1,index=1,name=\"outer\")",
-            "      Sequence(size=3)",
-            "        CharacterSequence(\"a\")",
-            "        Group(size=1,index=2,name=\"inner\")",
-            "          Sequence(size=1)",
-            "            CharacterSequence(\"y\")",
-            "        CharacterSequence(\"c\")",
-        });
+        parseAndTest(
+            EL_STR("(?<outer>a(?<inner>y)c)"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=1)",
+                "    Group(size=1,index=1,name=\"outer\")",
+                "      Sequence(size=3)",
+                "        CharacterSequence(\"a\")",
+                "        Group(size=1,index=2,name=\"inner\")",
+                "          Sequence(size=1)",
+                "            CharacterSequence(\"y\")",
+                "        CharacterSequence(\"c\")",
+            });
 
         // Multiple named groups sequentially
-        parseAndTest(EL_STR("(?<a>x)(?<b>y)"), {
-            "Group(size=1)",
-            "  Sequence(size=2)",
-            "    Group(size=1,index=1,name=\"a\")",
-            "      Sequence(size=1)",
-            "        CharacterSequence(\"x\")",
-            "    Group(size=1,index=2,name=\"b\")",
-            "      Sequence(size=1)",
-            "        CharacterSequence(\"y\")",
-        });
+        parseAndTest(
+            EL_STR("(?<a>x)(?<b>y)"),
+            {
+                "Group(size=1)",
+                "  Sequence(size=2)",
+                "    Group(size=1,index=1,name=\"a\")",
+                "      Sequence(size=1)",
+                "        CharacterSequence(\"x\")",
+                "    Group(size=1,index=2,name=\"b\")",
+                "      Sequence(size=1)",
+                "        CharacterSequence(\"y\")",
+            });
     }
 
     void testNamedGroup_DuplicateNameErrors() {

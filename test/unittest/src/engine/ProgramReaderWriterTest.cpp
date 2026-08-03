@@ -1,28 +1,26 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "erbsland/re/impl/engine/ProgramReader.hpp"
 #include "erbsland/re/impl/engine/ProgramWriter.hpp"
 
 #include <erbsland/re/impl/engine/Program.hpp>
 #include <erbsland/unittest/UnitTest.hpp>
 
-
 using namespace el::re;
-using impl::Program;
-using impl::ProgramPtr;
-using impl::ProgramCounter;
-using impl::ProgramReader;
-using impl::ProgramWriter;
 using impl::AtomicGroupId;
-using impl::Operation;
-using impl::TextAnchor;
 using impl::Category;
 using impl::Char;
+using impl::Operation;
+using impl::Program;
+using impl::ProgramCounter;
+using impl::ProgramPtr;
+using impl::ProgramReader;
+using impl::ProgramWriter;
+using impl::TextAnchor;
 
-
-TESTED_TARGETS(ProgramReader ProgramWriter) TAGS(Matching)
+TESTED_TARGETS(ProgramReader ProgramWriter)
+TAGS(Matching)
 class ProgramReaderWriterTest final : public el::UnitTest {
 public:
     Program program;
@@ -120,7 +118,10 @@ public:
         writer.writeAnchor(anchor);
         REQUIRE_EQUAL(programCounter, 1U);
         REQUIRE_EQUAL(program.size(), 1U);
-        REQUIRE_EQUAL(program.data()[0], static_cast<Program::Code>(Operation{Operation::Anchor}.toCode() | (static_cast<Program::Code>(anchor) & 0xFFU)));
+        REQUIRE_EQUAL(
+            program.data()[0],
+            static_cast<Program::Code>(
+                Operation{Operation::Anchor}.toCode() | (static_cast<Program::Code>(anchor) & 0xFFU)));
         programCounter = 0;
         REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::Anchor);
         const auto ra = reader.readAnchor(programCounter);
@@ -137,11 +138,11 @@ public:
 
         REQUIRE_EQUAL(programCounter, 2U);
         REQUIRE_EQUAL(program.size(), 2U);
-        const auto startCode = static_cast<Program::Code>(
-            Operation{Operation::StartCapture}.toCode() | (startIdx & 0xFFFFU));
+        const auto startCode =
+            static_cast<Program::Code>(Operation{Operation::StartCapture}.toCode() | (startIdx & 0xFFFFU));
         REQUIRE_EQUAL(program.data()[0], startCode);
-        const auto stopCode = static_cast<Program::Code>(
-            Operation{Operation::StopCapture}.toCode() | (stopIdx & 0xFFFFU));
+        const auto stopCode =
+            static_cast<Program::Code>(Operation{Operation::StopCapture}.toCode() | (stopIdx & 0xFFFFU));
         REQUIRE_EQUAL(program.data()[1], stopCode);
 
         programCounter = 0;
@@ -180,7 +181,10 @@ public:
         writer.writeChar(ch);
         REQUIRE_EQUAL(programCounter, 1U);
         REQUIRE_EQUAL(program.size(), 1U);
-        REQUIRE_EQUAL(program.data()[0], static_cast<Program::Code>(Operation{Operation::Char}.toCode() | (static_cast<Program::Code>(ch.raw()) & 0x00FFFFFFU)));
+        REQUIRE_EQUAL(
+            program.data()[0],
+            static_cast<Program::Code>(
+                Operation{Operation::Char}.toCode() | (static_cast<Program::Code>(ch.raw()) & 0x00FFFFFFU)));
         programCounter = 0;
         REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::Char);
         const auto rc = reader.readChar(programCounter);
@@ -255,18 +259,16 @@ public:
     }
 
     void testSequence() {
-        const uint32_t offset = 0xBEEFU;   // uses low 16 bits
-        const uint32_t length = 0x7FU;     // uses 8 bits (bit 16..23)
+        const uint32_t offset = 0xBEEFU; // uses low 16 bits
+        const uint32_t length = 0x7FU;   // uses 8 bits (bit 16..23)
 
         writer.writeSequence(offset, length);
         REQUIRE_EQUAL(programCounter, 1U);
         REQUIRE_EQUAL(program.size(), 1U);
 
         const auto expected = static_cast<Program::Code>(
-            Operation{Operation::Sequence}.toCode() |
-            static_cast<Program::Code>(offset & 0x0000FFFFU) |
-            static_cast<Program::Code>((length & 0x000000FFU) << 16)
-        );
+            Operation{Operation::Sequence}.toCode() | static_cast<Program::Code>(offset & 0x0000FFFFU) |
+            static_cast<Program::Code>((length & 0x000000FFU) << 16));
         REQUIRE_EQUAL(program.data()[0], expected);
 
         programCounter = 0;
@@ -344,10 +346,9 @@ public:
 
         REQUIRE_EQUAL(reader.peekOperation(programCounter), Operation::None);
 
-        writer.setProgramCounter(0x0004U); // -> Split (second word of first Split)
+        writer.setProgramCounter(0x0004U);              // -> Split (second word of first Split)
         REQUIRE_THROWS(writer.patchOffset(0x0001U, 0));
-        writer.setProgramCounter(0x000BU); // -> None
+        writer.setProgramCounter(0x000BU);              // -> None
         REQUIRE_THROWS(writer.patchOffset(0x0001U, 0)); // None can't be patched.
     }
 };
-

@@ -2,9 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 namespace erbsland::re::impl {
-
 
 /// If there is a match or not.
 enum class EngineHasMatch : bool {
@@ -12,6 +10,4 @@ enum class EngineHasMatch : bool {
     Yes = true, ///< There is a match.
 };
 
-
 }
-

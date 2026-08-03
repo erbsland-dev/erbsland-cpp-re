@@ -1,35 +1,22 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
-
 
 using namespace el::re;
 
-
-TESTED_TARGETS(RegEx) TAGS(Api Quantifiers Greedy)
-class RegExGreedyStarQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
+TESTED_TARGETS(RegEx)
+TAGS(Api Quantifiers Greedy) class RegExGreedyStarQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
-    void compileSingleCharZeroOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("a*")));
-    }
+    void compileSingleCharZeroOrMore() { WITH_CONTEXT(requireCompile(EL_STR("a*"))); }
 
-    void compilePrefixSingleCharZeroOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("xa*")));
-    }
+    void compilePrefixSingleCharZeroOrMore() { WITH_CONTEXT(requireCompile(EL_STR("xa*"))); }
 
-    void compilePrefixSingleCharZeroOrMorePostfix() {
-        WITH_CONTEXT(requireCompile(EL_STR("xa*a")));
-    }
+    void compilePrefixSingleCharZeroOrMorePostfix() { WITH_CONTEXT(requireCompile(EL_STR("xa*a"))); }
 
-    void compilePrefixGroupZeroOrMorePostfix() {
-        WITH_CONTEXT(requireCompile(EL_STR("x(?:ab)*y")));
-    }
+    void compilePrefixGroupZeroOrMorePostfix() { WITH_CONTEXT(requireCompile(EL_STR("x(?:ab)*y"))); }
 
-    void compileNestedGroupsZeroOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("x(?:a*b*c(?:xyz(?:123)*)*)*y")));
-    }
+    void compileNestedGroupsZeroOrMore() { WITH_CONTEXT(requireCompile(EL_STR("x(?:a*b*c(?:xyz(?:123)*)*)*y"))); }
 
     TESTED_TARGETS(match)
     void testMatch() {

@@ -2,22 +2,16 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "Disassembler.hpp"
 
-
 #include "../impl/diagnostics/Disassembler.hpp"
-
 
 namespace erbsland::re::diagnostics {
 
-
 Disassembler::Disassembler(const ConstRegExPtr &regEx) : _regEx{regEx} {
 }
-
 
 auto Disassembler::disassemble() const -> std::vector<std::string> {
     impl::Disassembler disassembler{_regEx->engine()->data()};
     return disassembler.disassemble();
 }
 
-
 }
-

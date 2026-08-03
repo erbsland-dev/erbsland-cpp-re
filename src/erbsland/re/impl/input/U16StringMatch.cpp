@@ -2,9 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "U16StringMatch.hpp"
 
-
 namespace erbsland::re::impl {
-
 
 auto U16StringMatch::getContentForGroup(const CaptureGroup &group) const noexcept -> std::u16string_view {
     auto beginIndex = group.begin();
@@ -21,6 +19,5 @@ auto U16StringMatch::getContentForGroup(const CaptureGroup &group) const noexcep
     }
     return std::u16string_view{_capturedText}.substr(beginIndex, endIndex - beginIndex);
 }
-
 
 }

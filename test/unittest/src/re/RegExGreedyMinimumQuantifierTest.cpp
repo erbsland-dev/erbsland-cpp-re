@@ -1,47 +1,28 @@
 // Copyright (c) 2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "RegExBase.hpp"
-
 
 using namespace el::re;
 
-
-TESTED_TARGETS(RegEx) TAGS(Api Quantifiers Greedy)
-class RegExGreedyMinimumQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
+TESTED_TARGETS(RegEx)
+TAGS(Api Quantifiers Greedy) class RegExGreedyMinimumQuantifierTest final : public UNITTEST_SUBCLASS(RegExBase) {
 public:
-    void compileSingleCharMinZeroOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("a{0,}")));
-    }
+    void compileSingleCharMinZeroOrMore() { WITH_CONTEXT(requireCompile(EL_STR("a{0,}"))); }
 
-    void compileSingleCharMinOneOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("a{1,}")));
-    }
+    void compileSingleCharMinOneOrMore() { WITH_CONTEXT(requireCompile(EL_STR("a{1,}"))); }
 
-    void compileSingleCharMinTwoOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("a{2,}")));
-    }
+    void compileSingleCharMinTwoOrMore() { WITH_CONTEXT(requireCompile(EL_STR("a{2,}"))); }
 
-    void compileSingleCharMinTwentyFiveOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("a{25,}")));
-    }
+    void compileSingleCharMinTwentyFiveOrMore() { WITH_CONTEXT(requireCompile(EL_STR("a{25,}"))); }
 
-    void compilePrefixSingleCharMinTwoOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("xa{2,}")));
-    }
+    void compilePrefixSingleCharMinTwoOrMore() { WITH_CONTEXT(requireCompile(EL_STR("xa{2,}"))); }
 
-    void compilePrefixSingleCharMinTwoOrMorePostfix() {
-        WITH_CONTEXT(requireCompile(EL_STR("xa{2,}a")));
-    }
+    void compilePrefixSingleCharMinTwoOrMorePostfix() { WITH_CONTEXT(requireCompile(EL_STR("xa{2,}a"))); }
 
-    void compilePrefixGroupMinTwoOrMorePostfix() {
-        WITH_CONTEXT(requireCompile(EL_STR("x(?:ab){2,}y")));
-    }
+    void compilePrefixGroupMinTwoOrMorePostfix() { WITH_CONTEXT(requireCompile(EL_STR("x(?:ab){2,}y"))); }
 
-    void compileNestedGroupsMinTwoOrMore() {
-        WITH_CONTEXT(requireCompile(EL_STR("x(?:a{2,}b{2,}(?:xy){2,}){2,}y")));
-    }
+    void compileNestedGroupsMinTwoOrMore() { WITH_CONTEXT(requireCompile(EL_STR("x(?:a{2,}b{2,}(?:xy){2,}){2,}y"))); }
 
     TESTED_TARGETS(match)
     void testMatch() {

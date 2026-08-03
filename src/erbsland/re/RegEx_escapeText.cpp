@@ -2,9 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "RegEx.hpp"
 
-
 namespace erbsland::re {
-
 
 auto RegEx::escapeText(const StringView text) noexcept -> String {
     String result;
@@ -17,6 +15,5 @@ auto RegEx::escapeText(const StringView text) noexcept -> String {
     });
     return String{text};
 }
-
 
 }

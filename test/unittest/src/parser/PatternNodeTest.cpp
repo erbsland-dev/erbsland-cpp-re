@@ -1,7 +1,6 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "../StringHelper.hpp"
 #include "../TestHelper.hpp"
 
@@ -10,17 +9,16 @@
 
 #include <format>
 
-
 using namespace el::re;
 using impl::Char;
-using impl::CharRange;
 using impl::CharClass;
-using impl::PatternNodePtr;
+using impl::CharRange;
 using impl::PatternNode;
+using impl::PatternNodePtr;
 using namespace impl::node_data;
 
-
-TESTED_TARGETS(PatternNode) TAGS(Parsing)
+TESTED_TARGETS(PatternNode)
+TAGS(Parsing)
 class patternNodeTest final : public UNITTEST_SUBCLASS(TestHelper) {
 public:
     PatternNodePtr node;
@@ -72,10 +70,7 @@ public:
     }
 
     void testCharacterClass() {
-        auto charClass = CharClass{std::vector{
-            CharRange{U'g', U'g'},
-            CharRange{U'A', U'Z'}
-        }};
+        auto charClass = CharClass{std::vector{CharRange{U'g', U'g'}, CharRange{U'A', U'Z'}}};
         charClass.prepareForUse();
         node = std::make_shared<PatternNode>(0, CharacterClass{std::move(charClass), false});
         REQUIRE(node->isCharacterClass());
@@ -135,4 +130,3 @@ public:
         WITH_CONTEXT(requireLines(exit, expectedExit))
     }
 };
-

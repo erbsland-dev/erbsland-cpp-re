@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "Char.hpp"
 
 #include "../../Error.hpp"
@@ -11,26 +10,21 @@
 #include <span>
 #include <string>
 
-
 namespace erbsland::re::impl {
 
-
 /// A safe and reliable UTF-16 decoder.
-template<typename T>
-requires (std::is_integral_v<T> && sizeof(T) == 2)
+template <typename T>
+    requires(std::is_integral_v<T> && sizeof(T) == 2)
 class U16Decoder final {
 public:
-    constexpr explicit U16Decoder(const std::span<T> buffer) : _buffer{buffer} {
-    }
-    constexpr explicit U16Decoder(const std::basic_string<std::remove_const_t<T>> &text) : _buffer{text} {
-    }
-    constexpr explicit U16Decoder(const std::basic_string_view<std::remove_const_t<T>> text) : _buffer{text} {
-    }
+    constexpr explicit U16Decoder(const std::span<T> buffer) : _buffer{buffer} {}
+    constexpr explicit U16Decoder(const std::basic_string<std::remove_const_t<T>> &text) : _buffer{text} {}
+    constexpr explicit U16Decoder(const std::basic_string_view<std::remove_const_t<T>> text) : _buffer{text} {}
 
     U16Decoder(const U16Decoder &) = delete;
     U16Decoder(U16Decoder &&) = delete;
-    auto operator=(const U16Decoder &) -> U16Decoder& = delete;
-    auto operator=(U16Decoder &&) -> U16Decoder& = delete;
+    auto operator=(const U16Decoder &) -> U16Decoder & = delete;
+    auto operator=(U16Decoder &&) -> U16Decoder & = delete;
 
 public:
     /// Throw an encoding error at the current document position.
@@ -38,10 +32,9 @@ public:
     /// @param index The index of the error.
     /// @throws Error Always thrown.
     static void throwEncodingError(
-        const std::string_view message,
-        const std::size_t index = ErrorSupplements::cNoValue) {
+        const std::string_view message, const std::size_t index = ErrorSupplements::cNoValue) {
 
-        throw Error(ErrorCategory::Encoding, message, {.index=index});
+        throw Error(ErrorCategory::Encoding, message, {.index = index});
     }
 
     /// Decode a single UTF-16 character in the buffer and advance the position.
@@ -86,9 +79,7 @@ public:
         return result;
     }
 
-    [[nodiscard]] auto decodeChar(std::size_t &position) const -> Char {
-        return decodeChar(_buffer, position);
-    }
+    [[nodiscard]] auto decodeChar(std::size_t &position) const -> Char { return decodeChar(_buffer, position); }
 
     /// Skip a UTF-16 character in the buffer and advance the position.
     /// @param buffer The UTF-16 buffer.
@@ -121,9 +112,7 @@ private:
     std::span<T> _buffer;
 };
 
-
-U16Decoder(const std::u16string&) -> U16Decoder<const char16_t>;
+U16Decoder(const std::u16string &) -> U16Decoder<const char16_t>;
 U16Decoder(std::u16string_view) -> U16Decoder<const char16_t>;
-
 
 }

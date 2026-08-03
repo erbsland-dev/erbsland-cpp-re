@@ -2,12 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "CodeGenerator.hpp"
 
-
 #include "../engine/ProgramWriter.hpp"
 
-
 namespace erbsland::re::impl {
-
 
 void CodeGenerator::generateCodeForData(const PatternNode &node, const node_data::Quantifier &data) {
     auto &segment = createSegment(node);
@@ -54,16 +51,14 @@ void CodeGenerator::generateCodeForData(const PatternNode &node, const node_data
     _segments.erase(segmentId);
 }
 
-
 void CodeGenerator::generateFixedCount(
-    ProgramWriter &writer,
-    const node_data::Quantifier &data,
-    const Program &childProgram) {
+    ProgramWriter &writer, const node_data::Quantifier &data, const Program &childProgram) {
 
     // The parser should already resolve the special case 1-1.
     // A fixed count must have at least two repetitions and min==max.
     ERBSLAND_RE_REQUIRE_SAFETY(data.minimum >= 2 && data.maximum >= 2, "Invalid fixed count quantifier");
-    ERBSLAND_RE_REQUIRE_SAFETY(data.minimum == data.maximum, "Fixed count quantifier must have equal minimum and maximum");
+    ERBSLAND_RE_REQUIRE_SAFETY(
+        data.minimum == data.maximum, "Fixed count quantifier must have equal minimum and maximum");
     // Ignore all modes for fixed count.
     // loop:                ... ; child program
     //                      SKIP MAXIMUM <counter>, <maximum> - 1
@@ -75,13 +70,10 @@ void CodeGenerator::generateFixedCount(
     writer.writeJump(createDeltaJump(jumpDelta));
 }
 
-
 void CodeGenerator::generateZeroOrOne(
-    ProgramWriter &writer,
-    const node_data::Quantifier &data,
-    const Program &childProgram) {
+    ProgramWriter &writer, const node_data::Quantifier &data, const Program &childProgram) {
 
-    constexpr RelativeJump childProgramDelta = 2; // SPLIT = 2 ops
+    constexpr RelativeJump childProgramDelta = 2;         // SPLIT = 2 ops
     const auto skipDelta = childProgramDelta + static_cast<RelativeJump>(childProgram.size());
     if (data.mode != node_data::Quantifier::Mode::Lazy) { // greedy and possessive
         //                  SPLIT %childProgram, %skip
@@ -99,11 +91,8 @@ void CodeGenerator::generateZeroOrOne(
     writer.writeProgram(childProgram);
 }
 
-
 void CodeGenerator::generateZeroOrMore(
-    ProgramWriter &writer,
-    const node_data::Quantifier &data,
-    const Program &childProgram) {
+    ProgramWriter &writer, const node_data::Quantifier &data, const Program &childProgram) {
 
     constexpr RelativeJump childProgramDelta = 2; // SPLIT = 2 ops
     const auto skipDelta = childProgramDelta + static_cast<RelativeJump>(childProgram.size()) + 1;
@@ -127,14 +116,11 @@ void CodeGenerator::generateZeroOrMore(
     writer.writeJump(createDeltaJump(loopDelta));
 }
 
-
 void CodeGenerator::generateOneOrMore(
-    ProgramWriter &writer,
-    const node_data::Quantifier &data,
-    const Program &childProgram) {
+    ProgramWriter &writer, const node_data::Quantifier &data, const Program &childProgram) {
 
     const auto loopDelta = -static_cast<RelativeJump>(childProgram.size());
-    constexpr auto endDelta = 2; // SPLIT = 2 ops
+    constexpr auto endDelta = 2;                          // SPLIT = 2 ops
     writer.writeProgram(childProgram);
     if (data.mode != node_data::Quantifier::Mode::Lazy) { // greedy and possessive
         // loop:            ; ... child program ...
@@ -151,14 +137,12 @@ void CodeGenerator::generateOneOrMore(
     }
 }
 
-
 void CodeGenerator::generateZeroToMaximum(
-    ProgramWriter &writer,
-    const node_data::Quantifier &data,
-    const Program &childProgram) {
+    ProgramWriter &writer, const node_data::Quantifier &data, const Program &childProgram) {
 
     ERBSLAND_RE_REQUIRE_SAFETY(data.minimum == 0, "Minimum must be zero");
-    ERBSLAND_RE_REQUIRE_SAFETY(data.maximum != node_data::Quantifier::infinitelyMany(), "Maximum must be less than infinity");
+    ERBSLAND_RE_REQUIRE_SAFETY(
+        data.maximum != node_data::Quantifier::infinitelyMany(), "Maximum must be less than infinity");
 
     const auto loopDelta = -(static_cast<RelativeJump>(childProgram.size()) + 3);
     const auto endDelta = static_cast<RelativeJump>(childProgram.size()) + 4;
@@ -192,14 +176,12 @@ void CodeGenerator::generateZeroToMaximum(
     }
 }
 
-
 void CodeGenerator::generateOneToMaximum(
-    ProgramWriter &writer,
-    const node_data::Quantifier &data,
-    const Program &childProgram) {
+    ProgramWriter &writer, const node_data::Quantifier &data, const Program &childProgram) {
 
     ERBSLAND_RE_REQUIRE_SAFETY(data.minimum == 1, "Minimum must be one");
-    ERBSLAND_RE_REQUIRE_SAFETY(data.maximum != node_data::Quantifier::infinitelyMany(), "Maximum must be less than infinity");
+    ERBSLAND_RE_REQUIRE_SAFETY(
+        data.maximum != node_data::Quantifier::infinitelyMany(), "Maximum must be less than infinity");
 
     const auto loopDelta = -(static_cast<RelativeJump>(childProgram.size()) + 1);
     const auto endDelta = 2U;
@@ -228,14 +210,12 @@ void CodeGenerator::generateOneToMaximum(
     }
 }
 
-
 void CodeGenerator::generateMinimumMaximum(
-    ProgramWriter &writer,
-    const node_data::Quantifier &data,
-    const Program &childProgram) {
+    ProgramWriter &writer, const node_data::Quantifier &data, const Program &childProgram) {
 
     ERBSLAND_RE_REQUIRE_SAFETY(data.minimum > 1, "Minimum must be greater than one");
-    ERBSLAND_RE_REQUIRE_SAFETY(data.maximum != node_data::Quantifier::infinitelyMany(), "Maximum must be less than infinity");
+    ERBSLAND_RE_REQUIRE_SAFETY(
+        data.maximum != node_data::Quantifier::infinitelyMany(), "Maximum must be less than infinity");
 
     if (data.mode != node_data::Quantifier::Mode::Lazy) { // greedy and possessive
         const auto loopDelta = -(static_cast<RelativeJump>(childProgram.size()) + 1);
@@ -266,11 +246,8 @@ void CodeGenerator::generateMinimumMaximum(
     writer.writeMinimum(data.counterIndex, data.minimum);
 }
 
-
 void CodeGenerator::generateMinimumToMany(
-    ProgramWriter &writer,
-    const node_data::Quantifier &data,
-    const Program &childProgram) {
+    ProgramWriter &writer, const node_data::Quantifier &data, const Program &childProgram) {
 
     ERBSLAND_RE_REQUIRE_SAFETY(data.minimum > 1, "Minimum must be greater than one");
     ERBSLAND_RE_REQUIRE_SAFETY(data.maximum == node_data::Quantifier::infinitelyMany(), "Maximum must be infinity");
@@ -298,6 +275,5 @@ void CodeGenerator::generateMinimumToMany(
     }
     writer.writeMinimum(data.counterIndex, data.minimum);
 }
-
 
 }

@@ -1,8 +1,8 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "../StringHelper.hpp"
+
 #include <erbsland/re/Error.hpp>
 #include <erbsland/re/impl/diagnostics/AssemblerTokenizer.hpp>
 #include <erbsland/unittest/UnitTest.hpp>
@@ -13,7 +13,6 @@
 #include <string_view>
 #include <vector>
 
-
 using namespace el::re;
 using namespace string_helper;
 using impl::AssemblerToken;
@@ -21,15 +20,13 @@ using impl::AssemblerTokenizer;
 using impl::Operation;
 using impl::OperationModifier;
 
-
-TESTED_TARGETS(AssemblerTokenizer) TAGS(Diagnostics)
+TESTED_TARGETS(AssemblerTokenizer)
+TAGS(Diagnostics)
 class AssemblerTokenizerTest final : public el::UnitTest {
 public:
     std::vector<AssemblerToken> tokens;
 
-    void setUp() override {
-        tokens.clear();
-    }
+    void setUp() override { tokens.clear(); }
 
     auto additionalErrorMessages() -> std::string override {
         try {
@@ -42,8 +39,7 @@ public:
             }
             return msg;
         } catch (const std::exception &exc) {
-            return std::format(
-                "Unexpected exception while providing additional error messages: {}", exc.what());
+            return std::format("Unexpected exception while providing additional error messages: {}", exc.what());
         }
     }
 
@@ -75,9 +71,7 @@ public:
     }
 
     void requireTokensCallTwiceFails(
-        const std::string_view line,
-        const ErrorCategory expectedCategory,
-        const std::string_view expectedMessage) {
+        const std::string_view line, const ErrorCategory expectedCategory, const std::string_view expectedMessage) {
 
         AssemblerTokenizer tokenizer{line};
         REQUIRE_EQUAL(tokenizer.tokens().size(), 1U);
@@ -225,23 +219,25 @@ public:
         WITH_CONTEXT(requireTokenizeFail(longText, ErrorCategory::Assembler, "Text literal too long"));
 
         const auto invalidCharText = std::string{"\""} + std::string{static_cast<char>(0x01)} + std::string{"\""};
-        WITH_CONTEXT(requireTokenizeFail(invalidCharText, ErrorCategory::Assembler, "Invalid character in text literal"));
+        WITH_CONTEXT(
+            requireTokenizeFail(invalidCharText, ErrorCategory::Assembler, "Invalid character in text literal"));
     }
 
     void testErrorCharacterLiteralCases() {
-        WITH_CONTEXT(requireTokenizeFail(
-            "'ab'", ErrorCategory::Assembler, "Character literal must have a single code-point"));
+        WITH_CONTEXT(
+            requireTokenizeFail("'ab'", ErrorCategory::Assembler, "Character literal must have a single code-point"));
         WITH_CONTEXT(requireTokenizeFail("'", ErrorCategory::Assembler, "Unterminated character literal"));
         WITH_CONTEXT(requireTokenizeFail("'\\x'", ErrorCategory::Assembler, "Invalid escape sequence"));
 
         const auto invalidCharText = std::string{"'"} + std::string{static_cast<char>(0x01)} + std::string{"'"};
-        WITH_CONTEXT(requireTokenizeFail(invalidCharText, ErrorCategory::Assembler, "Invalid character in character literal"));
+        WITH_CONTEXT(
+            requireTokenizeFail(invalidCharText, ErrorCategory::Assembler, "Invalid character in character literal"));
     }
 
     void testErrorLabelOffsetIdentifierCommandCases() {
         WITH_CONTEXT(requireTokenizeFail("%", ErrorCategory::Assembler, "Expected a label after '%'", 1U));
-        WITH_CONTEXT(requireTokenizeFail(
-            "%1", ErrorCategory::Assembler, "Unexpected character after '%'. Expected a letter"));
+        WITH_CONTEXT(
+            requireTokenizeFail("%1", ErrorCategory::Assembler, "Unexpected character after '%'. Expected a letter"));
         WITH_CONTEXT(requireTokenizeFail("$", ErrorCategory::Assembler, "Missing offset after '$'"));
         WITH_CONTEXT(requireTokenizeFail("$123456789", ErrorCategory::Assembler, "Offset has too many digits"));
         WITH_CONTEXT(requireTokenizeFail("&", ErrorCategory::Assembler, "Missing identifier after '&'"));
@@ -260,7 +256,8 @@ public:
     }
 
     void testErrorIdentifierTooLong() {
-        const std::string identifier = std::string{"&"} + std::string(AssemblerTokenizer::maxIdentifierLength + 1U, 'a');
+        const std::string identifier =
+            std::string{"&"} + std::string(AssemblerTokenizer::maxIdentifierLength + 1U, 'a');
         WITH_CONTEXT(requireTokenizeFail(identifier, ErrorCategory::Assembler, "identifier too long"));
     }
 

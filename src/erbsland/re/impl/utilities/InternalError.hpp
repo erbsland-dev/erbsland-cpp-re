@@ -2,25 +2,21 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "../../Error.hpp"
 
 #include <format>
 #include <string_view>
 
-
 namespace erbsland::re::impl {
-
 
 /// Throw an internal error.
 /// This dedicated method exists as a convenient breakpoint for debugging.
 /// @param message The error message.
-template<typename Fwd>
-requires std::is_constructible_v<std::string, Fwd>
+template <typename Fwd>
+    requires std::is_constructible_v<std::string, Fwd>
 [[noreturn]] void throwInternalError(Fwd &&message) {
     throw Error{ErrorCategory::Internal, std::forward<Fwd>(message)};
 }
-
 
 /// Require an expression to be true.
 /// @param condition The condition that must be true.
@@ -39,7 +35,6 @@ inline void require(const bool condition, const std::string_view message) {
     }
 }
 
-
 // A test that is performed at runtime.
 // We perform these tests at places where we want to ensure correctness for safety reasons.
 #define ERBSLAND_RE_REQUIRE_SAFETY(condition, message) ::erbsland::re::impl::require(condition, message)
@@ -51,7 +46,4 @@ inline void require(const bool condition, const std::string_view message) {
 #define ERBSLAND_RE_REQUIRE_DEBUG(condition, message)
 #endif
 
-
 }
-
-

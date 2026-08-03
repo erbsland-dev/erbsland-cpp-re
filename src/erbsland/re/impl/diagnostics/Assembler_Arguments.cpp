@@ -2,14 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "Assembler.hpp"
 
-
 #include "../Limits.hpp"
 
 #include <format>
 
-
 namespace erbsland::re::impl {
-
 
 void Assembler::validateArgumentTypes(const Operation operation, const AssemblerTokens &arguments) const {
     const auto &data = dataForOperation(operation);
@@ -20,19 +17,14 @@ void Assembler::validateArgumentTypes(const Operation operation, const Assembler
         const auto &argument = arguments[i];
         const auto &definition = data.arguments[i];
         if (!doesArgumentMatch(argument, definition)) {
-            throwAssemblerError(std::format(
-                "Argument {} of operation '{}' must be a {}.",
-                i + 1,
-                operation,
-                definition.kind));
+            throwAssemblerError(
+                std::format("Argument {} of operation '{}' must be a {}.", i + 1, operation, definition.kind));
         }
     }
 }
 
-
-auto Assembler::doesArgumentMatch(
-    const AssemblerToken &argument,
-    const ArgumentDefinition &definition) noexcept -> bool {
+auto Assembler::doesArgumentMatch(const AssemblerToken &argument, const ArgumentDefinition &definition) noexcept
+    -> bool {
 
     switch (definition.kind) {
     case ArgumentKind::ProgramCounter:
@@ -62,14 +54,12 @@ auto Assembler::doesArgumentMatch(
     }
 }
 
-
 auto Assembler::expectIdentifier(const AssemblerToken &argument) const -> std::string {
     if (argument.isIdentifier()) {
         return argument.getText();
     }
     throwAssemblerError("Expected an identifier");
 }
-
 
 auto Assembler::expectCounterIndex(const AssemblerToken &argument) const -> ArgumentIndex {
     if (argument.isInteger() || argument.isOffset()) {
@@ -82,7 +72,6 @@ auto Assembler::expectCounterIndex(const AssemblerToken &argument) const -> Argu
     throwAssemblerError("Expected a counter index as integer expression");
 }
 
-
 auto Assembler::expectCounterValue(const AssemblerToken &argument) const -> uint16_t {
     if (argument.isInteger() || argument.isOffset()) {
         const auto value = argument.getInteger();
@@ -93,7 +82,6 @@ auto Assembler::expectCounterValue(const AssemblerToken &argument) const -> uint
     }
     throwAssemblerError("Expected a counter value as integer expression");
 }
-
 
 auto Assembler::expectChar(const AssemblerToken &argument) const -> Char {
     if (argument.isInteger() || argument.isOffset() || argument.isChar()) {
@@ -106,7 +94,6 @@ auto Assembler::expectChar(const AssemblerToken &argument) const -> Char {
     throwAssemblerError("Expected a character as integer or char expression");
 }
 
-
 auto Assembler::expectCaptureGroup(const AssemblerToken &argument) const -> std::size_t {
     if (!(argument.isInteger() || argument.isOffset())) {
         throwAssemblerError("Expected a capture group index as integer expression");
@@ -118,7 +105,6 @@ auto Assembler::expectCaptureGroup(const AssemblerToken &argument) const -> std:
     return captureGroup;
 }
 
-
 auto Assembler::expectAtomicGroupId(const AssemblerToken &argument) const -> AtomicGroupId {
     if (!(argument.isInteger() || argument.isOffset())) {
         throwAssemblerError("Expected an atomic group ID as integer expression");
@@ -129,7 +115,6 @@ auto Assembler::expectAtomicGroupId(const AssemblerToken &argument) const -> Ato
     }
     return atomicGroupId;
 }
-
 
 auto Assembler::expectProgramCounter(const AssemblerToken &argument, ArgumentIndex argumentIndex) -> ProgramCounter {
     if (argument.isInteger() || argument.isOffset()) {
@@ -148,12 +133,12 @@ auto Assembler::expectProgramCounter(const AssemblerToken &argument, ArgumentInd
             }
             return static_cast<ProgramCounter>(labelTarget.offset);
         }
-        _patches.emplace_back(_lineNumber, label, DataSection::Program, _programCounter, static_cast<ArgumentIndex>(argumentIndex));
+        _patches.emplace_back(
+            _lineNumber, label, DataSection::Program, _programCounter, static_cast<ArgumentIndex>(argumentIndex));
         return 0x0000fffeU;
     }
     throwAssemblerError("Expected a program counter as integer or label expression");
 }
-
 
 auto Assembler::expectCharClassIndex(const AssemblerToken &argument) -> CharClassIndex {
     if (argument.isInteger() || argument.isOffset()) {
@@ -178,7 +163,6 @@ auto Assembler::expectCharClassIndex(const AssemblerToken &argument) -> CharClas
     throwAssemblerError("Expected a character class index as integer or label expression");
 }
 
-
 auto Assembler::expectSequenceIndex(const AssemblerToken &argument) -> SequenceIndex {
     if (argument.isInteger() || argument.isOffset()) {
         const auto value = argument.getInteger();
@@ -202,7 +186,6 @@ auto Assembler::expectSequenceIndex(const AssemblerToken &argument) -> SequenceI
     throwAssemblerError("Expected a sequence index as integer or label expression");
 }
 
-
 auto Assembler::expectSequenceLength(const AssemblerToken &argument) -> SequenceLength {
     if (argument.isInteger() || argument.isOffset()) {
         const auto value = argument.getInteger();
@@ -214,13 +197,11 @@ auto Assembler::expectSequenceLength(const AssemblerToken &argument) -> Sequence
     throwAssemblerError("Expected a sequence length as integer expression");
 }
 
-
 void Assembler::throwAssemblerError(std::string_view message, std::optional<std::size_t> column) const {
     if (column.has_value()) {
         throw Error{ErrorCategory::Assembler, message, {.line = _lineNumber, .column = column.value()}};
     }
     throw Error{ErrorCategory::Assembler, message, {.line = _lineNumber}};
 }
-
 
 }

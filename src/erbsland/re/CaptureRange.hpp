@@ -2,14 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-
 #include "InputPosition.hpp"
 
 #include <format>
 
-
 namespace erbsland::re {
-
 
 /// Represents a range in the input, defined by begin and end positions.
 ///
@@ -27,7 +24,7 @@ public:
     CaptureRange() = default;
     ~CaptureRange() = default;
     CaptureRange(const CaptureRange &) = default;
-    auto operator=(const CaptureRange &) noexcept -> CaptureRange& = default;
+    auto operator=(const CaptureRange &) noexcept -> CaptureRange & = default;
     auto operator==(const CaptureRange &) const noexcept -> bool = default;
     auto operator!=(const CaptureRange &) const noexcept -> bool = default;
 
@@ -56,18 +53,14 @@ public: // modifiers
 public:
     /// Convert the range into a short, human-readable string.
     /// @return The formatted range as `"begin-end"`.
-    [[nodiscard]] auto toString() const noexcept -> std::string {
-        return std::format("{}-{}", _begin, _end);
-    }
+    [[nodiscard]] auto toString() const noexcept -> std::string { return std::format("{}-{}", _begin, _end); }
 
 private:
     InputPosition _begin;
     InputPosition _end;
 };
 
-
 }
-
 
 template <>
 /// A `std::format` formatter for `CaptureRange`.

@@ -2,12 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "TextAnchor.hpp"
 
-
 #include "U8Decoder.hpp"
 
-
 namespace erbsland::re::impl {
-
 
 auto TextAnchor::toString() const -> const std::string & {
     static std::string empty;
@@ -19,7 +16,6 @@ auto TextAnchor::toString() const -> const std::string & {
     return empty;
 }
 
-
 auto TextAnchor::fromString(std::string_view str) -> TextAnchor {
     for (const auto &[value, name] : valueToNameList()) {
         if (U8Decoder(name).compareCaseFolded(str) == std::strong_ordering::equal) {
@@ -29,8 +25,7 @@ auto TextAnchor::fromString(std::string_view str) -> TextAnchor {
     throw std::out_of_range{"Invalid text anchor name"};
 }
 
-
-auto TextAnchor::valueToNameList() noexcept -> const ValueToNameList& {
+auto TextAnchor::valueToNameList() noexcept -> const ValueToNameList & {
     static const ValueToNameList list = {
         {Start, "Start"},
         {End, "End"},
@@ -48,6 +43,5 @@ auto TextAnchor::valueToNameList() noexcept -> const ValueToNameList& {
     };
     return list;
 }
-
 
 }

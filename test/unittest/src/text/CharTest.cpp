@@ -1,7 +1,6 @@
 // Copyright (c) 2025-2026 Tobias Erbsland - https://erbsland.dev
 // SPDX-License-Identifier: Apache-2.0
 
-
 #include "../StringHelper.hpp"
 #include "../TestHelper.hpp"
 
@@ -10,13 +9,12 @@
 
 #include <string>
 
-
 using namespace el::re;
 using impl::Char;
 using namespace string_helper;
 
-
-TESTED_TARGETS(Char) TAGS(Text)
+TESTED_TARGETS(Char)
+TAGS(Text)
 class CharTest final : public UNITTEST_SUBCLASS(TestHelper) {
 public:
     void testDefaultAndConstructionAndConversion() {
@@ -220,7 +218,7 @@ public:
     void testToLowerCase() {
         REQUIRE_EQUAL(Char{U'A'}.toLowerCase(), Char{U'a'});
         REQUIRE_EQUAL(Char{U'a'}.toLowerCase(), Char{U'a'});
-        REQUIRE_EQUAL(Char{0x00C4U}.toLowerCase(), Char{0x00C4U}); // non-ASCII unchanged
+        REQUIRE_EQUAL(Char{0x00C4U}.toLowerCase(), Char{0x00C4U});   // non-ASCII unchanged
         REQUIRE_EQUAL(Char{0x1F600U}.toLowerCase(), Char{0x1F600U}); // emoji unchanged
     }
 
@@ -261,7 +259,7 @@ public:
         REQUIRE(Char{U'z'}.compare(Char{U'a'}, false) == std::strong_ordering::greater);
 
         // Non-ASCII case-sensitive
-        REQUIRE(Char{0x03A3U}.compare(Char{0x03C3U}, false) == std::strong_ordering::less); // Σ < σ (by code point)
+        REQUIRE(Char{0x03A3U}.compare(Char{0x03C3U}, false) == std::strong_ordering::less);    // Σ < σ (by code point)
         REQUIRE(Char{0x1E9EU}.compare(Char{0x00DFU}, false) == std::strong_ordering::greater); // ẞ > ß
 
         // Case-insensitive equality for ASCII
@@ -277,7 +275,7 @@ public:
 
         // Case-insensitive ordering when different after folding
         REQUIRE(Char{U'B'}.compare(Char{U'a'}, true) == std::strong_ordering::greater); // 'b' > 'a'
-        REQUIRE(Char{0x212AU}.compare(Char{U'l'}, true) == std::strong_ordering::less);     // 'k' < 'l'
+        REQUIRE(Char{0x212AU}.compare(Char{U'l'}, true) == std::strong_ordering::less); // 'k' < 'l'
 
         // Invalid codepoint behaves as-is
         REQUIRE(Char{0x110000U}.compare(Char{U'a'}, true) == std::strong_ordering::greater);
@@ -303,7 +301,7 @@ public:
 
         // isSafeUnicode
         REQUIRE(Char{U'a'}.isSafeUnicode());
-        REQUIRE(Char{0x00E4U}.isSafeUnicode()); // ä
+        REQUIRE(Char{0x00E4U}.isSafeUnicode());  // ä
         REQUIRE(Char{0x1F600U}.isSafeUnicode()); // 😀
         REQUIRE_FALSE(Char{0x0000U}.isSafeUnicode());
         REQUIRE_FALSE(Char{0x007FU}.isSafeUnicode());
