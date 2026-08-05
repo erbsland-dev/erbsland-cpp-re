@@ -60,6 +60,9 @@ public: // Low-level peek, read and write.
     }
     /// Clear this program.
     void clear() noexcept { _data.clear(); }
+    /// Append another program without decoding its instructions.
+    /// @param other The program to append.
+    void append(const Program &other) { _data.insert(_data.end(), other._data.begin(), other._data.end()); }
 
 private:
     std::vector<Code> _data;

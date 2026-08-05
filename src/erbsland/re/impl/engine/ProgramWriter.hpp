@@ -10,9 +10,12 @@
 #include "ProgramHelpers.hpp"
 #include "SequenceData.hpp"
 
+#include "../Limits.hpp"
 #include "../text/Category.hpp"
 #include "../text/Char.hpp"
 #include "../text/TextAnchor.hpp"
+
+#include "../../Error.hpp"
 
 namespace erbsland::re::impl {
 
@@ -189,9 +192,12 @@ public: // write code
     void writeAny() { _program.writeCode(Operation{Operation::Any}.toCode(), _programCounter); }
 
     void writeProgram(const Program &otherProgram) {
-        for (const auto code : otherProgram.data()) {
-            _program.writeCode(code, _programCounter);
+        ERBSLAND_RE_REQUIRE_SAFETY(_programCounter == _program.size(), "Programs can only be appended at the end");
+        if (_program.size() + otherProgram.size() > limits::maximumProgramLength) {
+            throw Error{ErrorCategory::Limit, "The generated program exceeds the maximum program length"};
         }
+        _program.append(otherProgram);
+        _programCounter += static_cast<ProgramCounter>(otherProgram.size());
     }
 
 public:

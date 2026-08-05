@@ -32,7 +32,7 @@ public: // decode
         if (programCounter >= _program.size()) {
             return Operation::Failure;
         }
-        return Operation::fromCode(_program.peekCode(programCounter));
+        return Operation::fromCode(_program.data()[programCounter]);
     }
 
     void skipOperation(ProgramCounter &programCounter) const { _program.skipCode(programCounter); }

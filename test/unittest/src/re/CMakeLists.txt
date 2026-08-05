@@ -7,6 +7,7 @@ target_sources(unittest PRIVATE
         DiagnosticsApiTest.cpp
         ErrorTest.cpp
         FeaturesAndSettingsTest.cpp
+        InternalErrorTest.cpp
         MatchTest.cpp
         RegExAlternativePrioritiesTest.cpp
         RegExAtomicGroupMinimalNestedTest.cpp

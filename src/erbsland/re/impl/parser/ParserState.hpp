@@ -57,8 +57,10 @@ public: // reading characters
     /// Get the next character from the pattern.
     [[nodiscard]] auto next() -> Char {
         if (_currentCharPosition >= _settings.maximumPatternLength()) {
-            // important: This isn't redundant.
-            throwParsingError("Maximum pattern length exceeded");
+            // Enforce the limit incrementally to avoid a separate full UTF scan before parsing.
+            throwParsingError(
+                std::format(
+                    "The pattern exceeds the maximum length of {} characters", _settings.maximumPatternLength()));
         }
         const auto result = StringDecoder::decodeChar(_pattern, _readIndex);
         _currentCharPosition += 1;

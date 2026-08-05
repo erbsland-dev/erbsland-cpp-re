@@ -96,117 +96,100 @@ int main() {
 Direct performance comparisons between regular expression engines are often misleading.  
 The following benchmarks are provided **only as a rough indication** of performance characteristics.
 
-All benchmarks were run on a **2021 MacBook Pro** with an **Apple M1 Max** CPU and ample memory.
+All benchmarks were run on an **Apple M5 Max** CPU and ample memory.
 
-Important notes:
+Important notes to put these comparisons into context:
 
-- The Erbsland Regular Expression Library:
+* The Erbsland Regular Expression Library:
   - Always reads **and validates UTF-8 input**
   - Performs Unicode-aware comparisons in all modes
   - The compiled program from the pattern is not optimized for performance
-  - The engine has almost no speed optimizations
-- Neither PCRE nor `std::regex` enforce strict UTF-8 validation (for this benchmark).
-- “ASCII mode” in Erbsland RE only affects character class handling; input is still processed as Unicode.
+* Neither PCRE nor `std::regex` enforce strict UTF-8 validation (for this benchmark).
+* “ASCII mode” in Erbsland RE only affects character class handling; input is still processed as Unicode.
+* `std::regex` is only compared for ASCII only cases, since it does not support Unicode.
+* `pcre2` is compared in the non-JIT mode.
 
-### Benchmark Results
+### Version
 
-These are the results for version 1.0.0 of the library.
+These are *selected* results for version 1.1.0 of the library.
 
-```text
-Benchmarking file: war_and_peace.txt (3.20 MB)
-┌─────────────┬─────────────┬─────────┬───────────┬─────┬───────────────────────┬─────────┐
-│ Pattern     │ Library     │ Mode    │ Time (ms) │ %   │ Bar                   │ Matches │
-├─────────────┼─────────────┼─────────┼───────────┼─────┼───────────────────────┼─────────┤
-│ Words       │ erbsland-re │ Unicode │   145.751 │ 100 │ ██████████            │  576584 │
-│             │ pcre2       │ Unicode │    66.280 │  45 │ ████▌                 │  576584 │
-│             │ erbsland-re │ Ascii   │   144.482 │  99 │ ██████████            │  586871 │
-│             │ std::regex  │ Ascii   │   232.292 │ 159 │ ████████████████      │  586871 │
-│             │ pcre2       │ Ascii   │    45.934 │  32 │ ███                   │  586871 │
-├─────────────┼─────────────┼─────────┼───────────┼─────┼───────────────────────┼─────────┤
-│ Capitalized │ erbsland-re │ Unicode │    86.961 │ 100 │ ██████████            │   50038 │
-│             │ pcre2       │ Unicode │     8.242 │   9 │ █                     │   50038 │
-│             │ erbsland-re │ Ascii   │    86.307 │  99 │ ██████████            │   60182 │
-│             │ std::regex  │ Ascii   │   215.900 │ 248 │ ████████████████████► │   60182 │
-│             │ pcre2       │ Ascii   │     7.872 │   9 │ █                     │   60182 │
-└─────────────┴─────────────┴─────────┴───────────┴─────┴───────────────────────┴─────────┘
-```
+### Shakespeare — plain text
 
-```text
-Benchmarking file: shakespeare.html (6.98 MB)
-┌───────────────────┬─────────────┬─────────┬───────────┬─────┬───────────────────────┬─────────┐
-│ Pattern           │ Library     │ Mode    │ Time (ms) │ %   │ Bar                   │ Matches │
-├───────────────────┼─────────────┼─────────┼───────────┼─────┼───────────────────────┼─────────┤
-│ Words             │ erbsland-re │ Unicode │   310.203 │ 100 │ ██████████            │ 1301628 │
-│                   │ pcre2       │ Unicode │   166.467 │  54 │ █████▌                │ 1301628 │
-│                   │ erbsland-re │ Ascii   │   309.185 │ 100 │ ██████████            │ 1301773 │
-│                   │ std::regex  │ Ascii   │   521.527 │ 168 │ █████████████████     │ 1301773 │
-│                   │ pcre2       │ Ascii   │   100.895 │  33 │ ███▌                  │ 1301773 │
-├───────────────────┼─────────────┼─────────┼───────────┼─────┼───────────────────────┼─────────┤
-│ Capitalized       │ erbsland-re │ Unicode │   205.873 │ 100 │ ██████████            │  184903 │
-│                   │ pcre2       │ Unicode │    29.793 │  14 │ █▌                    │  184903 │
-│                   │ erbsland-re │ Ascii   │   217.043 │ 105 │ ██████████▌           │  185027 │
-│                   │ std::regex  │ Ascii   │   493.012 │ 239 │ ████████████████████► │  185027 │
-│                   │ pcre2       │ Ascii   │    27.376 │  13 │ █▌                    │  185027 │
-├───────────────────┼─────────────┼─────────┼───────────┼─────┼───────────────────────┼─────────┤
-│ URI               │ erbsland-re │ Unicode │   146.271 │ 100 │ ██████████            │      10 │
-│                   │ pcre2       │ Unicode │     8.598 │   6 │ ▌                     │      10 │
-│                   │ erbsland-re │ Ascii   │   146.246 │ 100 │ ██████████            │      10 │
-│                   │ std::regex  │ Ascii   │   409.767 │ 280 │ ████████████████████► │      10 │
-│                   │ pcre2       │ Ascii   │     8.365 │   6 │ ▌                     │      10 │
-├───────────────────┼─────────────┼─────────┼───────────┼─────┼───────────────────────┼─────────┤
-│ ExtractTocLinks   │ erbsland-re │ Unicode │   432.889 │ 100 │ ██████████            │      44 │
-│                   │ pcre2       │ Unicode │     6.351 │   1 │                       │      44 │
-│                   │ erbsland-re │ Ascii   │   432.571 │ 100 │ ██████████            │      44 │
-│                   │ std::regex  │ Ascii   │   557.580 │ 129 │ █████████████         │      44 │
-│                   │ pcre2       │ Ascii   │     6.175 │   1 │                       │      44 │
-├───────────────────┼─────────────┼─────────┼───────────┼─────┼───────────────────────┼─────────┤
-│ ExtractLicenseDiv │ erbsland-re │ Unicode │   432.680 │ 100 │ ██████████            │       1 │
-│                   │ pcre2       │ Unicode │     6.412 │   1 │                       │       1 │
-│                   │ erbsland-re │ Ascii   │   432.290 │ 100 │ ██████████            │       1 │
-│                   │ std::regex  │ Ascii   │   543.849 │ 126 │ ████████████▌         │       1 │
-│                   │ pcre2       │ Ascii   │     6.205 │   1 │                       │       1 │
-├───────────────────┼─────────────┼─────────┼───────────┼─────┼───────────────────────┼─────────┤
-│ HTML Tags         │ erbsland-re │ Unicode │   195.751 │ 100 │ ██████████            │  159584 │
-│                   │ pcre2       │ Unicode │    18.203 │   9 │ █                     │  159584 │
-│                   │ erbsland-re │ Ascii   │   190.732 │  97 │ █████████▌            │  159584 │
-│                   │ std::regex  │ Ascii   │   416.028 │ 213 │ ████████████████████► │  159584 │
-│                   │ pcre2       │ Ascii   │    18.031 │   9 │ █                     │  159584 │
-└───────────────────┴─────────────┴─────────┴───────────┴─────┴───────────────────────┴─────────┘
-```
+`shakespeare.txt` (0.65 MB)
 
-```text
-Benchmarking file: shakespeare.txt (5.38 MB)
-┌─────────────┬─────────────┬─────────┬───────────┬─────┬────────────────────┬─────────┐
-│ Pattern     │ Library     │ Mode    │ Time (ms) │ %   │ Bar                │ Matches │
-├─────────────┼─────────────┼─────────┼───────────┼─────┼────────────────────┼─────────┤
-│ Words       │ erbsland-re │ Unicode │   247.719 │ 100 │ ██████████         │  996052 │
-│             │ pcre2       │ Unicode │   119.407 │  48 │ █████              │  996052 │
-│             │ erbsland-re │ Ascii   │   242.508 │  98 │ ██████████         │  996199 │
-│             │ std::regex  │ Ascii   │   403.254 │ 163 │ ████████████████▌  │  996199 │
-│             │ pcre2       │ Ascii   │    79.064 │  32 │ ███                │  996199 │
-├─────────────┼─────────────┼─────────┼───────────┼─────┼────────────────────┼─────────┤
-│ Capitalized │ erbsland-re │ Unicode │   212.670 │ 100 │ ██████████         │  180019 │
-│             │ pcre2       │ Unicode │    27.846 │  13 │ █▌                 │  180019 │
-│             │ erbsland-re │ Ascii   │   162.808 │  77 │ ███████▌           │  180140 │
-│             │ std::regex  │ Ascii   │   380.359 │ 179 │ ██████████████████ │  180140 │
-│             │ pcre2       │ Ascii   │    26.088 │  12 │ █                  │  180140 │
-└─────────────┴─────────────┴─────────┴───────────┴─────┴────────────────────┴─────────┘
-```
+A cropped UTF-8 plain-text edition of Shakespeare's collected works, including its Project Gutenberg notice and license.
 
-### Pattern Legend
+#### Search
 
-- **Words**  
-  `\w+`
-- **Capitalized**  
-  `\b[A-Z][a-z]*\b`
-- **URI**  
-  `https?://[a-zA-Z0-9\.]+`
-- **ExtractTocLinks**  
-  `<a href="#(chap([0-9]{2}))" class="pginternal">([^<]+)</a>`
-- **ExtractLicenseDiv**  
-  `<div id="(([^-\"]+)-([^-"]+)-([^"]+))">([^<]+)</div>`
-- **HTML Tags**  
-  `<[a-z1-6]+[^>]*>`
+| Pattern | Library       | Mode    | Median (ms) |   % | Bar                 | Matches |
+|:--------|:--------------|:--------|------------:|----:|:--------------------|--------:|
+| A       | erbsland-re   | Unicode |      18.574 | 100 | ██████████          |  114596 |
+| A       | pcre2         | Unicode |       6.549 |  35 | ███▌                |  114596 |
+| A       | erbsland-re   | Ascii   |      18.311 | 100 | ██████████          |  114600 |
+| A       | pcre2         | Ascii   |       3.693 |  20 | ██                  |  114600 |
+| A       | std::regex    | Ascii   |      31.090 | 170 | █████████████████   |  114600 |
+| B       | erbsland-re   | Unicode |      15.526 | 100 | ██████████          |   19380 |
+| B       | pcre2         | Unicode |       1.668 |  11 | █                   |   19380 |
+| B       | erbsland-re   | Ascii   |      14.550 | 100 | ██████████          |   19387 |
+| B       | pcre2         | Ascii   |       1.570 |  11 | █                   |   19387 |
+| B       | std::regex    | Ascii   |      27.278 | 187 | ██████████████████▌ |   19387 |
+
+#### Pattern legend
+
+- **A — Words:** `\w+` — Finds word-character runs; a basic full-corpus token scan.
+- **B — Capitalized words:** `\b[A-Z][a-z]*\b` — Finds ASCII-style capitalized words using two word-boundary assertions.
+
+
+### Amerika Monogatari — plain text
+
+`amerika-monogatari.txt` (0.47 MB)
+
+The complete UTF-8 plain-text Project Gutenberg edition of Nagai Kafū's あめりか物語, containing Japanese prose, kana, kanji, punctuation, and ruby readings in parentheses.
+
+#### Search
+
+| Pattern | Library       | Mode    | Median (ms) |   % | Bar           | Matches |
+|:--------|:--------------|:--------|------------:|----:|:--------------|--------:|
+| A       | erbsland-re   | Unicode |       6.262 | 100 | ██████████    |   13815 |
+| A       | pcre2         | Unicode |       0.919 |  15 | █▌            |   13815 |
+| G       | erbsland-re   | Unicode |       6.146 | 100 | ██████████    |   13712 |
+| G       | pcre2         | Unicode |       0.899 |  15 | █▌            |   13712 |
+| H       | erbsland-re   | Unicode |       4.317 | 100 | ██████████    |   11148 |
+| H       | pcre2         | Unicode |       2.249 |  52 | █████         |   11148 |
+| I       | erbsland-re   | Unicode |       4.665 | 100 | ██████████    |   27630 |
+| I       | pcre2         | Unicode |       3.608 |  77 | ███████▌      |   27630 |
+| J       | erbsland-re   | Unicode |       4.573 | 100 | ██████████    |   36457 |
+| J       | pcre2         | Unicode |       1.431 |  31 | ███           |   36457 |
+
+#### Pattern legend
+
+- **A — Words:** `\w+` — Finds Unicode word-character runs across Japanese prose.
+- **G — Unicode letter runs:** `\p{L}+` — Exercises Unicode general-category lookup while finding contiguous letter runs.
+- **H — Unicode punctuation runs:** `\p{P}+` — Exercises Unicode general-category lookup on Japanese and Western punctuation.
+- **I — Word boundaries:** `\b` — Scans for zero-width Unicode word boundaries throughout Japanese prose.
+- **J — Kanji runs:** `[一-龯]+` — Finds contiguous runs in a commonly used CJK ideograph range.
+
+### Security Related Patterns
+
+#### Search
+
+| Pattern | Library       | Mode  | Median (ms) |     % | Bar                   | Matches |
+|:--------|:--------------|:------|------------:|------:|:----------------------|--------:|
+| L       | erbsland-re   | Ascii |       0.002 |   100 | ██████████            |       0 |
+| L       | pcre2         | Ascii |       1.076 | 53886 | ████████████████████► |       0 |
+| L       | std::regex    | Ascii |      failed |     – | –                     |       – |
+| M       | erbsland-re   | Ascii |       0.004 |   100 | ██████████            |       0 |
+| M       | pcre2         | Ascii |       0.853 | 21934 | ████████████████████► |       0 |
+| M       | std::regex    | Ascii |      failed |     – | –                     |       – |
+| N       | erbsland-re   | Ascii |       0.001 |   100 | ██████████            |       0 |
+| N       | pcre2         | Ascii |       0.544 | 59520 | ████████████████████► |       0 |
+| N       | std::regex    | Ascii |      failed |     – | –                     |       – |
+
+#### Pattern legend
+
+- **L — Solidus email validator:** `^([^@.]|[^@.]([^@\s]*)[^@.])@([^@\s]+\.)+[^@\s]+$` — A historical Solidus email validator; a rejecting dotted domain exercises ambiguous nested repetition (CVE-2021-43805).
+- **M — Tapestry content-type validator:** `^(.+)/([^;]+)(;(.+=[^;]+))*$` — A historical Apache Tapestry validator; malformed parameters exercise overlapping repetitions (CVE-2022-31781).
+- **N — Nested quantifier:** `^([A-Za-z0-9]+)*$` — A canonical nested-quantifier ReDoS probe; a final rejecting character forces ambiguous repetition.
 
 ---
 

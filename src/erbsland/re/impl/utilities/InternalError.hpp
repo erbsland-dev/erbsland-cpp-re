@@ -18,32 +18,27 @@ template <typename Fwd>
     throw Error{ErrorCategory::Internal, std::forward<Fwd>(message)};
 }
 
-/// Require an expression to be true.
-/// @param condition The condition that must be true.
-inline void require(const bool condition) {
-    if (!condition) {
-        throwInternalError("Assertion failed");
-    }
-}
-
-/// Require an expression to be true.
-/// @param condition The condition that must be true.
-/// @param message The message in case the condition is false.
-inline void require(const bool condition, const std::string_view message) {
-    if (!condition) {
-        throwInternalError(message);
-    }
-}
-
 // A test that is performed at runtime.
 // We perform these tests at places where we want to ensure correctness for safety reasons.
-#define ERBSLAND_RE_REQUIRE_SAFETY(condition, message) ::erbsland::re::impl::require(condition, message)
+#define ERBSLAND_RE_REQUIRE_SAFETY(condition, message)                                                                 \
+    do {                                                                                                               \
+        if (!(condition)) [[unlikely]] {                                                                               \
+            ::erbsland::re::impl::throwInternalError(message);                                                         \
+        }                                                                                                              \
+    } while (false)
 // A test that is only performed in debug builds.
 // We perform these tests just to get better debugging information, but the program would fail safely otherwise.
-#if defined(_DEBUG) || !defined(NDEBUG)
-#define ERBSLAND_RE_REQUIRE_DEBUG(condition, message) ::erbsland::re::impl::require(condition, message)
+#if defined(_DEBUG) || !defined(NDEBUG) || defined(ERBSLAND_UNITTEST_BUILD)
+#define ERBSLAND_RE_REQUIRE_DEBUG(condition, message)                                                                  \
+    do {                                                                                                               \
+        if (!(condition)) [[unlikely]] {                                                                               \
+            ::erbsland::re::impl::throwInternalError(message);                                                         \
+        }                                                                                                              \
+    } while (false)
 #else
-#define ERBSLAND_RE_REQUIRE_DEBUG(condition, message)
+#define ERBSLAND_RE_REQUIRE_DEBUG(condition, message)                                                                  \
+    do {                                                                                                               \
+    } while (false)
 #endif
 
 }

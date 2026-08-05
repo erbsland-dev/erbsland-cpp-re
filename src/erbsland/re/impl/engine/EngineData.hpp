@@ -7,6 +7,9 @@
 #include "Program.hpp"
 #include "SequenceData.hpp"
 
+#include "../Limits.hpp"
+
+#include <cstddef>
 #include <memory>
 
 namespace erbsland::re::impl {
@@ -21,6 +24,7 @@ public:
     CharClassData charClassData;
     Program program;
     CaptureGroupNames captureGroupNames;
+    std::size_t counterCount{limits::maximumCounterCount};
     bool hasAtomicGroups{false};
 };
 

@@ -22,32 +22,26 @@ public:
         REQUIRE_THROWS(node = parser.parse());
     }
 
-    void testExceedByFastSizeHeuristic() {
-        // Use an ASCII pattern with length where size/4 > limit triggers early error.
+    void testExceedLimitWithLongAsciiPattern() {
         Settings settings;
         settings.setMaximumPatternLength(2);
 
-        // 12 ASCII bytes, 12/4 = 3 > 2 -> must throw
         parser = Parser{EL_STR("aaaaaaaaaaaa"), {}, settings};
         REQUIRE_THROWS(node = parser.parse());
     }
 
-    void testExceedByCharacterCountOnly() {
-        // Ensure size/4 <= limit but UTF-8 character count exceeds the limit.
+    void testExceedLimitWithShortAsciiPattern() {
         Settings settings;
         settings.setMaximumPatternLength(5);
 
-        // 6 ASCII chars => bytes=6, 6/4=1 <= 5; char count=6 > 5 -> must throw
         parser = Parser{EL_STR("aaaaaa"), {}, settings};
         REQUIRE_THROWS(node = parser.parse());
     }
 
-    void testExceedByCharacterCountOnlyWithMultibyte() {
-        // Same idea with multibyte (2-byte) characters to exercise the counting path.
+    void testExceedLimitWithMultibytePattern() {
         Settings settings;
         settings.setMaximumPatternLength(2);
 
-        // Five 2-byte characters (e.g., "é") -> bytes=10, 10/4=2 <= 2; char count=5 > 2 -> must throw
         parser = Parser{EL_STR("ééééé"), {}, settings};
         REQUIRE_THROWS(node = parser.parse());
     }

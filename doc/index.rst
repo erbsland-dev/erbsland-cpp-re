@@ -73,6 +73,7 @@ Contents at a Glance
     contribute/index
     requirements
     goals
+    changelog
     license
 
 Indices and Tables
@@ -81,4 +82,3 @@ Indices and Tables
 * :ref:`genindex`
 * :ref:`modindex`
 * :ref:`search`
-

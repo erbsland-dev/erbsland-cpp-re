@@ -79,20 +79,6 @@ void Parser::preFlightChecks() const {
     if (_state.currentFlags().isSet(GroupFlag::Atomic)) {
         _state.throwParsingError("The atomic flag is not allowed as initial flag");
     }
-    checkPatternSize();
-}
-
-void Parser::checkPatternSize() const {
-    const auto maximumLength = _state.settings().maximumPatternLength();
-    if (_state.pattern().size() <= maximumLength) {
-        return; // the pattern is definitely in the limit.
-    }
-    // If size * 4 > maximumLength, we definitely exceed the limit.
-    // If between these two extremes, we need to count the characters.
-    if (_state.pattern().size() / 4U > maximumLength || U8Decoder{_state.pattern()}.countAll() > maximumLength) {
-
-        _state.throwParsingError(std::format("The pattern exceeds the maximum length of {} characters", maximumLength));
-    }
 }
 
 }

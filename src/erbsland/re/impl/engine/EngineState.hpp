@@ -11,7 +11,6 @@
 #include "Watchdog.hpp"
 
 #include "../text/Category.hpp"
-#include "../text/UnicodeData.hpp"
 
 #include "../../Input.hpp"
 
@@ -30,10 +29,17 @@ class EngineState final {
 public:
     /// Create a new state for the given input.
     explicit EngineState(
-        InputBasePtr input, const std::size_t captureGroupCount, const EngineFlags flags = EngineFlags{}) :
+        InputBasePtr input,
+        const std::size_t captureGroupCount,
+        const EngineFlags flags = EngineFlags{},
+        const std::size_t counterCount = limits::maximumCounterCount) :
         _flags{flags},
         _input{std::move(input)},
-        _captureGroupManager{CaptureGroupManager::create(captureGroupCount, flags.isSet(EngineFlag::AtomicGroups))} {}
+        _captureGroupManager{CaptureGroupManager::create(captureGroupCount, flags.isSet(EngineFlag::AtomicGroups))},
+        _counterCount{counterCount} {
+
+        ERBSLAND_RE_REQUIRE_SAFETY(_counterCount <= limits::maximumCounterCount, "Counter count exceeds maximum");
+    }
 
     /// Default constructor for unit tests.
     /// @note Do not use this in production code, it is only for testing purposes.
@@ -122,8 +128,7 @@ public: // input handling
     /// Test the character category of the current character.
     [[nodiscard]] auto isCurrentInCategory(const Category category) noexcept -> bool {
         if (current.categoryMask == Category::cNotComputed) {
-            const auto &data = unicodeDataFor(current.character);
-            current.categoryMask = categoryMaskTable()[data.maskIndex];
+            current.categoryMask = Category::maskFor(current.character);
         }
         return (current.categoryMask & category.mask()) == category.mask();
     }
@@ -131,8 +136,7 @@ public: // input handling
     /// Test the character category of the next character.
     [[nodiscard]] auto isNextInCategory(const Category category) noexcept -> bool {
         if (next.categoryMask == Category::cNotComputed) {
-            const auto &data = unicodeDataFor(next.character);
-            next.categoryMask = categoryMaskTable()[data.maskIndex];
+            next.categoryMask = Category::maskFor(next.character);
         }
         return (next.categoryMask & category.mask()) == category.mask();
     }
@@ -205,7 +209,7 @@ public: // threads
     void addNextThread(EngineThread thread, const bool isCaseInsensitiveOperation) {
         // fold equal threads as they will result in equal outcomes.
         for (auto &existingThread : next.threads) {
-            if (existingThread == thread) { // merge is possible?
+            if (existingThread.hasSameExecutionState(thread, _counterCount)) { // merge is possible?
                 _captureGroupManager->release(thread.captureGroupSet);
                 return;
             }
@@ -322,7 +326,8 @@ private:
     InputBasePtr _input; ///< The input the engine is operating on.
 
     // tools
-    CaptureGroupManagerPtr _captureGroupManager; ///< The capture group manager.
+    CaptureGroupManagerPtr _captureGroupManager;            ///< The capture group manager.
+    std::size_t _counterCount{limits::maximumCounterCount}; ///< Number of counters used by the compiled program.
 
     // match
     std::size_t _bestMatchThreadIndex{0};   ///< The thread index of the best match.

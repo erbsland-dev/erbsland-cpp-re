@@ -8,6 +8,7 @@
 #include <erbsland/unittest/UnitTest.hpp>
 
 #include <format>
+#include <functional>
 #include <string_view>
 
 using namespace el::re;
@@ -129,6 +130,23 @@ public:
 
         WITH_CONTEXT(requireLines(enter, expectedEnter))
         WITH_CONTEXT(requireLines(exit, expectedExit))
+    }
+
+    void testLegacyTraversalOverload() {
+        node = std::make_shared<PatternNode>(0, Sequence{});
+        node->addChild(std::make_shared<PatternNode>(1, CharacterSequence{}));
+        node->addChild(std::make_shared<PatternNode>(2, CharacterSequence{}));
+        auto visited = impl::Lines{};
+        const auto visitor = std::function<void(PatternNode &, int)>{
+            [&visited](const PatternNode &visitedNode, const int depth) -> void {
+                visited.push_back(std::format("{}:{}", visitedNode.id(), depth));
+            }};
+
+        const auto traverse =
+            static_cast<void (PatternNode::*)(const std::function<void(PatternNode &, int)> &)>(&PatternNode::traverse);
+        (node.get()->*traverse)(visitor);
+
+        WITH_CONTEXT(requireLines(visited, impl::LinesView{"0:0", "1:1", "2:1"}))
     }
 
 private:

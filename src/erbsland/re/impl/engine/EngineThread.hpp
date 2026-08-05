@@ -8,6 +8,8 @@
 
 #include "../Limits.hpp"
 
+#include <algorithm>
+#include <cstddef>
 #include <vector>
 
 namespace erbsland::re::impl {
@@ -32,6 +34,14 @@ public:
             counter == other.counter;
     }
     auto operator!=(const EngineThread &other) const noexcept -> bool { return !(*this == other); }
+
+    /// Test if two threads have the same execution state, comparing only counters used by the program.
+    [[nodiscard]] auto hasSameExecutionState(const EngineThread &other, const std::size_t counterCount) const noexcept
+        -> bool {
+        return programCounter == other.programCounter && sequenceCounter == other.sequenceCounter &&
+            std::equal(
+                counter.begin(), counter.begin() + static_cast<std::ptrdiff_t>(counterCount), other.counter.begin());
+    }
 
 public:
     ProgramCounter programCounter{0};                               ///< The program counter.

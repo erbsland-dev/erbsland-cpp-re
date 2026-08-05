@@ -8,6 +8,7 @@
 #include "../text/CharRange.hpp"
 #include "../text/CharSequence.hpp"
 
+#include <algorithm>
 #include <unordered_map>
 
 namespace erbsland::re::impl {
@@ -101,6 +102,7 @@ private:
             }
         } else if (node.isQuantifier()) {
             auto &data = std::get<node_data::Quantifier>(node.data());
+            _data->counterCount = std::max(_data->counterCount, static_cast<std::size_t>(data.counterIndex) + 1U);
             if (data.atomicGroupId != cNoAtomicGroupId) {
                 _data->hasAtomicGroups = true;
             }

@@ -5,6 +5,7 @@
 #include "erbsland/re/impl/engine/ProgramWriter.hpp"
 
 #include <erbsland/re/impl/engine/Program.hpp>
+#include <erbsland/re/impl/Limits.hpp>
 #include <erbsland/unittest/UnitTest.hpp>
 
 using namespace el::re;
@@ -312,6 +313,48 @@ public:
         REQUIRE_EQUAL(roffset, expectedOffset);
         REQUIRE_EQUAL(rlength, expectedLength);
         REQUIRE_EQUAL(programCounter, 1U);
+    }
+
+    void testWriteProgramAtEnd() {
+        writer.writeNone();
+        auto other = Program{};
+        auto otherCounter = ProgramCounter{};
+        other.writeCode(Operation{Operation::Match}.toCode(), otherCounter);
+        other.writeCode(Operation{Operation::Success}.toCode(), otherCounter);
+
+        writer.writeProgram(other);
+        REQUIRE_EQUAL(programCounter, ProgramCounter{3U});
+        REQUIRE_EQUAL(program.size(), std::size_t{3U});
+        REQUIRE_EQUAL(program.data()[0], Operation{Operation::None}.toCode());
+        REQUIRE_EQUAL(program.data()[1], Operation{Operation::Match}.toCode());
+        REQUIRE_EQUAL(program.data()[2], Operation{Operation::Success}.toCode());
+    }
+
+    void testWriteProgramRejectsNonTailPosition() {
+        writer.writeNone();
+        writer.writeMatch();
+        auto other = Program{};
+        auto otherCounter = ProgramCounter{};
+        other.writeCode(Operation{Operation::Success}.toCode(), otherCounter);
+
+        writer.setProgramCounter(0U);
+        REQUIRE_THROWS_AS(Error, writer.writeProgram(other));
+        REQUIRE_EQUAL(program.size(), std::size_t{2U});
+        REQUIRE_EQUAL(programCounter, ProgramCounter{});
+    }
+
+    void testWriteProgramRejectsLengthOverflow() {
+        writer.writeNone();
+        auto other = Program{};
+        other.reserve(impl::limits::maximumProgramLength);
+        auto otherCounter = ProgramCounter{};
+        for (auto i = std::size_t{}; i < impl::limits::maximumProgramLength; ++i) {
+            other.writeCode(Operation{Operation::None}.toCode(), otherCounter);
+        }
+
+        REQUIRE_THROWS_AS(Error, writer.writeProgram(other));
+        REQUIRE_EQUAL(program.size(), std::size_t{1U});
+        REQUIRE_EQUAL(programCounter, ProgramCounter{1U});
     }
 
     void testPatch() {

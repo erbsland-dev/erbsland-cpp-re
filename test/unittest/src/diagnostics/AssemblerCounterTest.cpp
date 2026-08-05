@@ -20,6 +20,12 @@ public:
         WITH_CONTEXT(requireMaximum(1, 3));
         WITH_CONTEXT(requireSkipMaximum(0, 3));
         WITH_CONTEXT(requireMinimum(0, 1));
+        REQUIRE_EQUAL(engineData->counterCount, std::size_t{2U});
+    }
+
+    void testCounterCountWithoutCounters() {
+        WITH_CONTEXT(requireCompile({"MATCH"}));
+        REQUIRE_EQUAL(engineData->counterCount, std::size_t{});
     }
 
     void testCounterOperationErrors() {
@@ -43,6 +49,7 @@ public:
             std::format("COUNTER {}, 0", impl::limits::maximumCounterCount - 1),
         }));
         WITH_CONTEXT(requireCounter(static_cast<CounterIndex>(impl::limits::maximumCounterCount - 1), 0));
+        REQUIRE_EQUAL(engineData->counterCount, impl::limits::maximumCounterCount);
 
         WITH_CONTEXT(
             requireCompilerError({

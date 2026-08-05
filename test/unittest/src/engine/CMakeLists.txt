@@ -21,6 +21,8 @@ target_sources(unittest PRIVATE
         EngineSequenceTest.cpp
         EngineSkipIfMaximumTest.cpp
         EngineSplitTest.cpp
+        EngineThreadTest.cpp
+        EngineWorkTest.cpp
         MockStringInput.hpp
         MockStringMatch.hpp
         MockStringMatchView.hpp

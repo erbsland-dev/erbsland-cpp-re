@@ -17,6 +17,7 @@ namespace erbsland::re::impl {
 auto Compiler::buildEngine() -> EnginePtr {
     parse();
     _engineData = std::make_shared<EngineData>();
+    _engineData->counterCount = 0U;
     collectData();
     generateCode();
     return Engine::create(_engineData, _settings);

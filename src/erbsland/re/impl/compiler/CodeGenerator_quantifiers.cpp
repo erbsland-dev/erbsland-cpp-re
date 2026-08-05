@@ -10,9 +10,9 @@ void CodeGenerator::generateCodeForData(const PatternNode &node, const node_data
     auto &segment = createSegment(node);
     ERBSLAND_RE_REQUIRE_SAFETY(node.children().size() == 1, "Quantifiers can only be applied to single child node");
     const auto segmentId = node.children()[0]->id();
-    const auto &childProgram = _segments.at(segmentId);
+    const auto &childProgram = getSegment(segmentId);
     if (childProgram.size() == 0) { // sanity logic / should not happen
-        _segments.erase(segmentId);
+        releaseSegment(segmentId);
         return;
     }
     ProgramCounter programCounter = 0;
@@ -48,7 +48,7 @@ void CodeGenerator::generateCodeForData(const PatternNode &node, const node_data
     if (data.mode == node_data::Quantifier::Mode::Possessive) {
         writer.writeStopAtomic(data.atomicGroupId);
     }
-    _segments.erase(segmentId);
+    releaseSegment(segmentId);
 }
 
 void CodeGenerator::generateFixedCount(

@@ -104,6 +104,24 @@ public:
         REQUIRE_EQUAL(program->size(), 0U);
     }
 
+    void testAppend() {
+        program->writeCode(0x11111111U, programCounter);
+        auto other = Program{};
+        auto otherCounter = ProgramCounter{};
+        other.writeCode(0x22222222U, otherCounter);
+        other.writeCode(0x33333333U, otherCounter);
+
+        program->append(other);
+        REQUIRE_EQUAL(program->size(), std::size_t{3U});
+        REQUIRE_EQUAL(program->data()[0], 0x11111111U);
+        REQUIRE_EQUAL(program->data()[1], 0x22222222U);
+        REQUIRE_EQUAL(program->data()[2], 0x33333333U);
+
+        const auto empty = Program{};
+        program->append(empty);
+        REQUIRE_EQUAL(program->size(), std::size_t{3U});
+    }
+
     void testErrors() {
         // empty, read is not possible.
         REQUIRE_THROWS(program->readCode(programCounter));

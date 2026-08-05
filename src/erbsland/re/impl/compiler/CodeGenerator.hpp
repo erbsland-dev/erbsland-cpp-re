@@ -77,6 +77,10 @@ private:
 
     /// Create a new segment for the given node.
     [[nodiscard]] auto createSegment(const PatternNode &node) -> Program &;
+    /// Access an active node segment.
+    [[nodiscard]] auto getSegment(PatternNodeId nodeId) -> Program &;
+    /// Mark a merged node segment as inactive.
+    void releaseSegment(PatternNodeId nodeId);
 
     /// Access the currently active group.
     [[nodiscard]] auto currentGroup() const noexcept -> const GroupInfo & { return _groupStack.back(); }
@@ -88,9 +92,11 @@ private:
     PatternNodePtr _rootNode;           ///< The root node from the parser.
     EngineDataPtr _engineData;          ///< The engine data with all collected sequences and character classes.
     std::vector<GroupInfo> _groupStack; ///< A stack of group info.
-    std::unordered_map<PatternNodeId, Program> _segments; ///< Prepared program segments.
-    /// In the first pass, any written program counter is just a relative jump location from this map.
-    std::unordered_map<ProgramCounter, RelativeJump> _jumpLocations;
+    std::vector<Program> _segments;     ///< Prepared program segments, indexed by dense node ID.
+    std::vector<bool> _activeSegments;  ///< Marks program segments that have not been merged yet.
+    std::size_t _activeSegmentCount{};  ///< Number of active program segments.
+    /// In the first pass, any written program counter is an index into this relative-jump table.
+    std::vector<RelativeJump> _jumpLocations;
 };
 
 }

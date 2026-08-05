@@ -271,6 +271,19 @@ public:
         }
     }
 
+    void testMaskForCachedAndUncachedCharacters() {
+        const auto asciiMask = Category::maskFor(Char{U'A'});
+        REQUIRE((asciiMask & Category::UppercaseLetter) == Category::UppercaseLetter);
+        REQUIRE((asciiMask & Category::WordAscii) == Category::WordAscii);
+
+        const auto unicodeMask = Category::maskFor(Char{U'Ä'});
+        REQUIRE((unicodeMask & Category::UppercaseLetter) == Category::UppercaseLetter);
+        REQUIRE((unicodeMask & Category::WordUnicode) == Category::WordUnicode);
+
+        REQUIRE_EQUAL(Category::maskFor(Char{0xD800U}), Category::Mask{});
+        REQUIRE_EQUAL(Category::maskFor(Char{0x110000U}), Category::Mask{});
+    }
+
     /// Tests for the special category ReDotAll: it must match every valid Unicode scalar value.
     void testReDotAll() {
         using V = Category::Value;

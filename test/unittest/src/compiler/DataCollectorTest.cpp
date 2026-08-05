@@ -161,4 +161,20 @@ public:
         REQUIRE_EQUAL(r4Index, 2);
         REQUIRE_EQUAL(r2DuplicateIndex, 1);
     }
+
+    void testCounterCountCollection() {
+        auto root = std::make_shared<PatternNode>(nextTestNodeId(), Group{});
+        auto sequence = std::make_shared<PatternNode>(nextTestNodeId(), Sequence{});
+        auto quantifier = std::make_shared<PatternNode>(
+            nextTestNodeId(), Quantifier{makeCharSeqNode(U"a"), 4U, 1U, 3U, Quantifier::Mode::Greedy});
+        sequence->addChild(quantifier);
+        root->addChild(sequence);
+
+        const auto engineData = std::make_shared<EngineData>();
+        engineData->counterCount = 0U;
+        impl::DataCollector collector{root, engineData};
+        collector.collect();
+
+        REQUIRE_EQUAL(engineData->counterCount, std::size_t{5U});
+    }
 };

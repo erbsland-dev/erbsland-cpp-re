@@ -6,6 +6,7 @@
 #include "UnicodeData.hpp"
 
 #include <algorithm>
+#include <array>
 #include <ranges>
 
 namespace erbsland::re::impl {
@@ -14,14 +15,37 @@ auto Category::includes(const Category &other) const noexcept -> bool {
     return (mask() & other.mask()) == mask();
 }
 
+auto Category::computeMaskFor(const Char character) noexcept -> Mask {
+    if (!character.isValidUnicode()) {
+        return 0U;
+    }
+    // Do a character lookup. It's fast: binary search with about 12 branches.
+    const auto data = unicodeDataFor(character.raw());
+    return categoryMaskTable()[data.maskIndex];
+}
+
+auto Category::maskFor(const Char character) noexcept -> Mask {
+    constexpr auto cAsciiCharacterCount = std::size_t{128U};
+    static const auto asciiMasks = []() {
+        auto result = std::array<Mask, cAsciiCharacterCount>{};
+        for (auto value = std::size_t{}; value < result.size(); ++value) {
+            result[value] = computeMaskFor(Char{static_cast<char32_t>(value)});
+        }
+        return result;
+    }();
+    const auto value = character.raw();
+    if (static_cast<std::size_t>(value) < asciiMasks.size()) {
+        return asciiMasks[static_cast<std::size_t>(value)];
+    }
+    return computeMaskFor(character);
+}
+
 auto Category::contains(const Char character) const noexcept -> bool {
     if (!character.isValidUnicode()) {
         return false;
     }
-    // Do a character lookup. It's fast: binary search with about 12 branches.
-    const auto data = unicodeDataFor(character.raw());
-    const auto dataMask = categoryMaskTable()[data.maskIndex];
-    return (dataMask & mask()) == mask();
+    const auto characterMask = maskFor(character);
+    return (characterMask & mask()) == mask();
 }
 
 auto Category::fromString(const std::string &str) -> Category {

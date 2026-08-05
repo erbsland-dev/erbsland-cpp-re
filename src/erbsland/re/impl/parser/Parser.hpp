@@ -35,8 +35,6 @@ public:
 private:
     /// Pre-flight checks.
     void preFlightChecks() const;
-    /// Check the pattern size.
-    void checkPatternSize() const;
 
 private:
     ParserState _state;

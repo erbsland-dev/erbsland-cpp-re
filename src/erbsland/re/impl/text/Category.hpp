@@ -147,6 +147,9 @@ public: // test
     [[nodiscard]] auto includes(const Category &other) const noexcept -> bool;
     /// Test if a character is contained in this character category.
     [[nodiscard]] auto contains(Char character) const noexcept -> bool;
+    /// Compute the complete regular-expression category mask for a Unicode scalar value.
+    /// Invalid Unicode values and signals return an empty mask.
+    [[nodiscard]] static auto maskFor(Char character) noexcept -> Mask;
 
 public: // conversion
     /// Get the character class for a given name.
@@ -179,6 +182,9 @@ public: // helper methods.
     /// - Remove subcategories that are covered by other categories.
     /// @param list The list of categories to normalize.
     static void normalizeList(std::vector<Category> &list) noexcept;
+
+private:
+    [[nodiscard]] static auto computeMaskFor(Char character) noexcept -> Mask;
 
 private:
     using NameToValueMap = std::unordered_map<std::string, Value>;
