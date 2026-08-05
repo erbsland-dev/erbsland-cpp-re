@@ -1,0 +1,257 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pattern Syntax &mdash; Erbsland Regular Expression Library 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=b36a4cad" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="https://erbsland.dev/ext/fa7/js/all.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Syntax Overview" href="overview.html" />
+    <link rel="prev" title="Compile and Run the Application" href="../get-started/04-compile-and-run.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+ 
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Erbsland Regular Expression Library
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../usage/index.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get-started/index.html">Getting Started</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Pattern Syntax</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="overview.html">Syntax Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quoting.html">Quoting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="special-characters.html">Special Characters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-types.html">Character Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-classes.html">Character Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantifiers.html">Quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="anchors.html">Anchors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alternatives.html">Alternatives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="groups.html">Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modes-and-flags.html">Modes and Flags</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unsupported-expressions.html">Unsupported Expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api/index.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/assembler/index.html">Assembler, Usage and Syntax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contribute/index.html">Contributing Guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../goals.html">Goals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Erbsland Regular Expression Library</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Pattern Syntax</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/syntax/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pattern-syntax">
+<h1>Pattern Syntax<a class="headerlink" href="#pattern-syntax" title="Link to this heading"></a></h1>
+<p>This chapter contains focuses on the pattern syntax for regular expressions. It starts with an overview and details for each pattern element.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Syntax Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#quoting">Quoting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#special-characters">Special Characters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#character-types">Character Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#character-classes">Character Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#quantifiers">Quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#anchors">Anchors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#alternatives">Alternatives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#groups">Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#modes-and-flags">Modes and Flags</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#unsupported-expressions">Unsupported Expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="quoting.html">Quoting</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quoting.html#strict-escaping">Strict Escaping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quoting.html#literal-quoting-escapes">Literal Quoting Escapes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quoting.html#quoting-inside-character-classes">Quoting Inside Character Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quoting.html#legacy-and-compatibility-expressions">Legacy and Compatibility Expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="special-characters.html">Special Characters</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="special-characters.html#n"><span class="esc-expression">\n</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="special-characters.html#r"><span class="esc-expression">\r</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="special-characters.html#t"><span class="esc-expression">\t</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="special-characters.html#uhhhh"><span class="esc-expression">\u</span><em class="esc-parameter">hhhh</em></a></li>
+<li class="toctree-l2"><a class="reference internal" href="special-characters.html#u-hh"><span class="esc-expression">\u{</span><em class="esc-parameter">hh…</em><span class="esc-expression">}</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="special-characters.html#legacy-and-compatibility-expressions">Legacy and Compatibility Expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="character-types.html">Character Types</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="character-types.html#id1"><span class="esc-expression">.</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-types.html#d"><span class="esc-expression">\d</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-types.html#id2"><span class="esc-expression">\D</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-types.html#s"><span class="esc-expression">\s</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-types.html#id3"><span class="esc-expression">\S</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-types.html#w"><span class="esc-expression">\w</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-types.html#id4"><span class="esc-expression">\W</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-types.html#p-category"><span class="esc-expression">\p{</span><em class="esc-parameter">category</em><span class="esc-expression">}</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-types.html#id5"><span class="esc-expression">\P{</span><em class="esc-parameter">category</em><span class="esc-expression">}</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-types.html#supported-unicode-categories">Supported Unicode Categories</a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-types.html#legacy-and-compatibility-expressions">Legacy and Compatibility Expressions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-types.html#differences-from-common-regex-engines">Differences from Common Regex Engines</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="character-classes.html">Character Classes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="character-classes.html#id1"><span class="esc-expression">[…]</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-classes.html#id2"><span class="esc-expression">[^…]</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-classes.html#legacy-and-compatibility-features">Legacy and Compatibility Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-classes.html#differences-from-common-regex-engines">Differences from Common Regex Engines</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="quantifiers.html">Quantifiers</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quantifiers.html#quantifier-flavors">Quantifier Flavors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantifiers.html#quantifier-overview">Quantifier Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantifiers.html#optional-quantifiers">Optional Quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantifiers.html#repetition-quantifiers">Repetition Quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantifiers.html#one-or-more-quantifiers">One-or-More Quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantifiers.html#counted-quantifiers">Counted Quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantifiers.html#open-ended-counted-quantifiers">Open-Ended Counted Quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantifiers.html#possessive-quantifiers">Possessive Quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantifiers.html#counted-quantifier-limits">Counted Quantifier Limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantifiers.html#legacy-and-compatibility-quantifiers">Legacy and Compatibility Quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantifiers.html#differences-from-common-regex-engines">Differences from Common Regex Engines</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="anchors.html">Anchors</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="anchors.html#a"><span class="esc-expression">\A</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="anchors.html#b"><span class="esc-expression">\b</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="anchors.html#id1"><span class="esc-expression">\B</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="anchors.html#z"><span class="esc-expression">\Z</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="anchors.html#id2"><span class="esc-expression">^</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="anchors.html#id3"><span class="esc-expression">$</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="anchors.html#legacy-and-compatibility-anchors">Legacy and Compatibility Anchors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="anchors.html#notes-and-compatibility">Notes and Compatibility</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="alternatives.html">Alternatives</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="alternatives.html#a-b-c"><span class="esc-expression">A|B|C</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="alternatives.html#id1"><span class="esc-expression">(?:A|B|C)</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="alternatives.html#empty-alternatives-and-empty-groups">Empty alternatives and empty groups</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="groups.html">Groups</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="groups.html#id1"><span class="esc-expression">(…)</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="groups.html#name"><span class="esc-expression">(?&lt;</span><em class="esc-parameter">name</em><span class="esc-expression">&gt;…)</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="groups.html#id2"><span class="esc-expression">(?:…)</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="groups.html#id3"><span class="esc-expression">(?&gt;…)</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="groups.html#legacy-and-compatibility-syntax">Legacy and Compatibility Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="groups.html#differences-from-common-regex-engines">Differences from Common Regex Engines</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="modes-and-flags.html">Modes and Flags</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="modes-and-flags.html#standard-flags">Standard Flags</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modes-and-flags.html#inline-flag-sets">Inline Flag Sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modes-and-flags.html#local-flag-overrides">Local Flag Overrides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modes-and-flags.html#unsupported-standalone-flag-removal">Unsupported Standalone Flag Removal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modes-and-flags.html#legacy-and-compatibility-flags">Legacy and Compatibility Flags</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modes-and-flags.html#differences-from-other-regex-engines">Differences from Other Regex Engines</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="unsupported-expressions.html">Unsupported Expressions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="unsupported-expressions.html#numeric-and-ambiguous-escapes">Numeric and Ambiguous Escapes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unsupported-expressions.html#byte-oriented-and-line-oriented-escapes">Byte-Oriented and Line-Oriented Escapes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unsupported-expressions.html#unicode-and-text-segmentation">Unicode and Text Segmentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unsupported-expressions.html#backtracking-dependent-constructs">Backtracking-Dependent Constructs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unsupported-expressions.html#control-flow-and-state-based-syntax">Control-Flow and State-Based Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unsupported-expressions.html#parser-and-engine-directives">Parser and Engine Directives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unsupported-expressions.html#conditional-patterns">Conditional Patterns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unsupported-expressions.html#empty-groups-and-alternatives">Empty Groups and Alternatives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unsupported-expressions.html#summary">Summary</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../get-started/04-compile-and-run.html" class="btn btn-neutral float-left" title="Compile and Run the Application" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="overview.html" class="btn btn-neutral float-right" title="Syntax Overview" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Tobias Erbsland - Erbsland DEV.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

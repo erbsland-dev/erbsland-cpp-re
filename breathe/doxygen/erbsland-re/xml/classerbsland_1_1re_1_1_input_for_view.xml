@@ -1,0 +1,169 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classerbsland_1_1re_1_1_input_for_view" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>erbsland::re::InputForView</compoundname>
+    <basecompoundref refid="classerbsland_1_1re_1_1_input_base" prot="public" virt="non-virtual">erbsland::re::InputBase</basecompoundref>
+    <includes refid="_input_for_view_8hpp" local="no">erbsland/re/InputForView.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_input_for_view_1a04d31da6edd047c70ff3d54ccdf92171" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>erbsland::re::InputForView::~InputForView</definition>
+        <argsstring>() override=default</argsstring>
+        <name>~InputForView</name>
+        <qualifiedname>erbsland::re::InputForView::~InputForView</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/InputForView.hpp" line="22" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_input_for_view_1aeeca9c0fe75e6cf8200af04275b4bd2b" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>MatchViewPtr</type>
+        <definition>virtual MatchViewPtr erbsland::re::InputForView::createMatch</definition>
+        <argsstring>(ConstRegExPtr regEx, CaptureGroupList captureGroupList)=0</argsstring>
+        <name>createMatch</name>
+        <qualifiedname>erbsland::re::InputForView::createMatch</qualifiedname>
+        <param>
+          <type>ConstRegExPtr</type>
+          <declname>regEx</declname>
+        </param>
+        <param>
+          <type>CaptureGroupList</type>
+          <declname>captureGroupList</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Create a match object for this input. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>regEx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The regular expression object that created the match. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>captureGroupList</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The list of capture groups. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An owning match result that holds a copy of the matched text. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/InputForView.hpp" line="29" column="27"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_input_for_view_1a175d4449a045a7a217a673596bdbb6bc" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>erbsland::re::InputBase::InputBase</definition>
+        <argsstring>()=default</argsstring>
+        <name>InputBase</name>
+        <qualifiedname>erbsland::re::InputForView::InputBase</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/InputForView.hpp" line="19" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_input_for_view_1ae672c4d4622d0acc08c615148622f450" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>erbsland::re::InputBase::InputBase</definition>
+        <argsstring>(const InputBase &amp;)=delete</argsstring>
+        <name>InputBase</name>
+        <qualifiedname>erbsland::re::InputForView::InputBase</qualifiedname>
+        <param>
+          <type>const <ref refid="classerbsland_1_1re_1_1_input_base" kindref="compound">InputBase</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/InputForView.hpp" line="19" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_input_for_view_1a186be2c7669553b5ab1eab06e7d82649" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classerbsland_1_1re_1_1_input_base" kindref="compound">InputBase</ref> &amp;</type>
+        <definition>InputBase &amp; erbsland::re::InputBase::InputBase</definition>
+        <argsstring>(InputBase &amp;&amp;)=delete</argsstring>
+        <name>InputBase</name>
+        <qualifiedname>erbsland::re::InputForView::InputBase</qualifiedname>
+        <param>
+          <type><ref refid="classerbsland_1_1re_1_1_input_base" kindref="compound">InputBase</ref> &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/InputForView.hpp" line="19" column="5"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>An abstract input for regular expression matching for view-based methods. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>erbsland::re::InputBase</label>
+        <link refid="classerbsland_1_1re_1_1_input_base"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>erbsland::re::InputForView</label>
+        <link refid="classerbsland_1_1re_1_1_input_for_view"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>std::enable_shared_from_this&lt; InputBase &gt;</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>erbsland::re::InputBase</label>
+        <link refid="classerbsland_1_1re_1_1_input_base"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>erbsland::re::InputForView</label>
+        <link refid="classerbsland_1_1re_1_1_input_for_view"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>std::enable_shared_from_this&lt; InputBase &gt;</label>
+      </node>
+    </collaborationgraph>
+    <location file="erbsland/re/InputForView.hpp" line="17" column="1" bodyfile="erbsland/re/InputForView.hpp" bodystart="17" bodyend="30"/>
+    <listofallmembers>
+      <member refid="classerbsland_1_1re_1_1_input_for_view_1aeeca9c0fe75e6cf8200af04275b4bd2b" prot="public" virt="pure-virtual"><scope>erbsland::re::InputForView</scope><name>createMatch</name></member>
+      <member refid="classerbsland_1_1re_1_1_input_for_view_1a175d4449a045a7a217a673596bdbb6bc" prot="protected" virt="non-virtual"><scope>erbsland::re::InputForView</scope><name>InputBase</name></member>
+      <member refid="classerbsland_1_1re_1_1_input_for_view_1ae672c4d4622d0acc08c615148622f450" prot="protected" virt="non-virtual"><scope>erbsland::re::InputForView</scope><name>InputBase</name></member>
+      <member refid="classerbsland_1_1re_1_1_input_for_view_1a186be2c7669553b5ab1eab06e7d82649" prot="protected" virt="non-virtual"><scope>erbsland::re::InputForView</scope><name>InputBase</name></member>
+      <member refid="classerbsland_1_1re_1_1_input_base_1a5ecfced59331c01e4b4135778d32112d" prot="public" virt="pure-virtual"><scope>erbsland::re::InputForView</scope><name>peek</name></member>
+      <member refid="classerbsland_1_1re_1_1_input_base_1afdd18a119fb065bca6c306068d2e621b" prot="public" virt="non-virtual"><scope>erbsland::re::InputForView</scope><name>peekChar</name></member>
+      <member refid="classerbsland_1_1re_1_1_input_base_1adfb22440d9fce9fda5069500d41d327d" prot="public" virt="pure-virtual"><scope>erbsland::re::InputForView</scope><name>read</name></member>
+      <member refid="classerbsland_1_1re_1_1_input_base_1a9faf053e4da97bdbcf34dea75d1e65a4" prot="public" virt="non-virtual"><scope>erbsland::re::InputForView</scope><name>readChar</name></member>
+      <member refid="classerbsland_1_1re_1_1_input_base_1a289ba5ab3d5f9eaa5375b228984d6220" prot="public" virt="pure-virtual"><scope>erbsland::re::InputForView</scope><name>skip</name></member>
+      <member refid="classerbsland_1_1re_1_1_input_base_1aa9b089f86e0c4e88f691fb707dab0531" prot="public" virt="virtual"><scope>erbsland::re::InputForView</scope><name>~InputBase</name></member>
+      <member refid="classerbsland_1_1re_1_1_input_for_view_1a04d31da6edd047c70ff3d54ccdf92171" prot="public" virt="non-virtual"><scope>erbsland::re::InputForView</scope><name>~InputForView</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

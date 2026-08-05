@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classerbsland_1_1re_1_1diagnostics_1_1_disassembler" kind="class" language="C++" prot="public">
+    <compoundname>erbsland::re::diagnostics::Disassembler</compoundname>
+    <includes refid="_disassembler_8hpp" local="no">erbsland/re/diagnostics/Disassembler.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classerbsland_1_1re_1_1diagnostics_1_1_disassembler_1a02e776dc76df690b6625701e151cef2d" prot="private" static="no" mutable="no">
+        <type>ConstRegExPtr</type>
+        <definition>ConstRegExPtr erbsland::re::diagnostics::Disassembler::_regEx</definition>
+        <argsstring></argsstring>
+        <name>_regEx</name>
+        <qualifiedname>erbsland::re::diagnostics::Disassembler::_regEx</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/diagnostics/Disassembler.hpp" line="20" column="19" bodyfile="erbsland/re/diagnostics/Disassembler.hpp" bodystart="20" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classerbsland_1_1re_1_1diagnostics_1_1_disassembler_1afa571957ec2542b00de70b11440684b0" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>erbsland::re::diagnostics::Disassembler::Disassembler</definition>
+        <argsstring>(const ConstRegExPtr &amp;regEx)</argsstring>
+        <name>Disassembler</name>
+        <qualifiedname>erbsland::re::diagnostics::Disassembler::Disassembler</qualifiedname>
+        <param>
+          <type>const ConstRegExPtr &amp;</type>
+          <declname>regEx</declname>
+        </param>
+        <briefdescription>
+<para>Create a new instance for the given regular expression. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/diagnostics/Disassembler.hpp" line="13" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1diagnostics_1_1_disassembler_1a794a8d1be6cfd209e89cd79c4c13ea90" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt; std::string &gt; erbsland::re::diagnostics::Disassembler::disassemble</definition>
+        <argsstring>() const</argsstring>
+        <name>disassemble</name>
+        <qualifiedname>erbsland::re::diagnostics::Disassembler::disassemble</qualifiedname>
+        <briefdescription>
+<para>Disassemble the engine data into human-readable instructions. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/diagnostics/Disassembler.hpp" line="17" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A disassembler for the regular expression engine data. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="erbsland/re/diagnostics/Disassembler.hpp" line="10" column="1" bodyfile="erbsland/re/diagnostics/Disassembler.hpp" bodystart="10" bodyend="21"/>
+    <listofallmembers>
+      <member refid="classerbsland_1_1re_1_1diagnostics_1_1_disassembler_1a02e776dc76df690b6625701e151cef2d" prot="private" virt="non-virtual"><scope>erbsland::re::diagnostics::Disassembler</scope><name>_regEx</name></member>
+      <member refid="classerbsland_1_1re_1_1diagnostics_1_1_disassembler_1a794a8d1be6cfd209e89cd79c4c13ea90" prot="public" virt="non-virtual"><scope>erbsland::re::diagnostics::Disassembler</scope><name>disassemble</name></member>
+      <member refid="classerbsland_1_1re_1_1diagnostics_1_1_disassembler_1afa571957ec2542b00de70b11440684b0" prot="public" virt="non-virtual"><scope>erbsland::re::diagnostics::Disassembler</scope><name>Disassembler</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

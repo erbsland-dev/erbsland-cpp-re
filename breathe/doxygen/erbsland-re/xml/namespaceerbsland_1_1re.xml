@@ -1,0 +1,883 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="namespaceerbsland_1_1re" kind="namespace" language="C++">
+    <compoundname>erbsland::re</compoundname>
+    <innerclass refid="classerbsland_1_1re_1_1_capture_group" prot="public">erbsland::re::CaptureGroup</innerclass>
+    <innerclass refid="classerbsland_1_1re_1_1_capture_range" prot="public">erbsland::re::CaptureRange</innerclass>
+    <innerclass refid="structerbsland_1_1re_1_1_char_and_position" prot="public">erbsland::re::CharAndPosition</innerclass>
+    <innerclass refid="classerbsland_1_1re_1_1_error" prot="public">erbsland::re::Error</innerclass>
+    <innerclass refid="structerbsland_1_1re_1_1_error_supplements" prot="public">erbsland::re::ErrorSupplements</innerclass>
+    <innerclass refid="classerbsland_1_1re_1_1_features" prot="public">erbsland::re::Features</innerclass>
+    <innerclass refid="classerbsland_1_1re_1_1_flags" prot="public">erbsland::re::Flags</innerclass>
+    <innerclass refid="classerbsland_1_1re_1_1_input" prot="public">erbsland::re::Input</innerclass>
+    <innerclass refid="classerbsland_1_1re_1_1_input16" prot="public">erbsland::re::Input16</innerclass>
+    <innerclass refid="classerbsland_1_1re_1_1_input16_for_view" prot="public">erbsland::re::Input16ForView</innerclass>
+    <innerclass refid="classerbsland_1_1re_1_1_input32" prot="public">erbsland::re::Input32</innerclass>
+    <innerclass refid="classerbsland_1_1re_1_1_input32_for_view" prot="public">erbsland::re::Input32ForView</innerclass>
+    <innerclass refid="classerbsland_1_1re_1_1_input_base" prot="public">erbsland::re::InputBase</innerclass>
+    <innerclass refid="classerbsland_1_1re_1_1_input_for_view" prot="public">erbsland::re::InputForView</innerclass>
+    <innerclass refid="classerbsland_1_1re_1_1_match" prot="public">erbsland::re::Match</innerclass>
+    <innerclass refid="classerbsland_1_1re_1_1_match16" prot="public">erbsland::re::Match16</innerclass>
+    <innerclass refid="classerbsland_1_1re_1_1_match16_view" prot="public">erbsland::re::Match16View</innerclass>
+    <innerclass refid="classerbsland_1_1re_1_1_match32" prot="public">erbsland::re::Match32</innerclass>
+    <innerclass refid="classerbsland_1_1re_1_1_match32_view" prot="public">erbsland::re::Match32View</innerclass>
+    <innerclass refid="classerbsland_1_1re_1_1_match_base" prot="public">erbsland::re::MatchBase</innerclass>
+    <innerclass refid="classerbsland_1_1re_1_1_match_view" prot="public">erbsland::re::MatchView</innerclass>
+    <innerclass refid="classerbsland_1_1re_1_1_reg_ex" prot="public">erbsland::re::RegEx</innerclass>
+    <innerclass refid="classerbsland_1_1re_1_1_settings" prot="public">erbsland::re::Settings</innerclass>
+    <innernamespace refid="namespaceerbsland_1_1re_1_1diagnostics">erbsland::re::diagnostics</innernamespace>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="_error_category_8hpp_1a07e0f4cab34c9adf1b0a6680a25051be" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>ErrorCategory</name>
+        <qualifiedname>erbsland::re::ErrorCategory</qualifiedname>
+        <enumvalue id="_error_category_8hpp_1a07e0f4cab34c9adf1b0a6680a25051bea169a6f6b44766410bffebf76ff3dcf17" prot="public">
+          <name>Encoding</name>
+          <briefdescription>
+<para>An encoding error. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_error_category_8hpp_1a07e0f4cab34c9adf1b0a6680a25051bea9a83ab0d60fed7c37d928ccb30d1b6ae" prot="public">
+          <name>Parser</name>
+          <briefdescription>
+<para>A parser error. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_error_category_8hpp_1a07e0f4cab34c9adf1b0a6680a25051bea520d0db389f362bf79ef56ca0af3dcab" prot="public">
+          <name>Format</name>
+          <briefdescription>
+<para>A format error in a replacement string. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_error_category_8hpp_1a07e0f4cab34c9adf1b0a6680a25051bea17890d645ed41b2a5b1166f427d0e31c" prot="public">
+          <name>Assembler</name>
+          <briefdescription>
+<para>An assembler error. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_error_category_8hpp_1a07e0f4cab34c9adf1b0a6680a25051bea7bfa30721c5e726ff17e3f972237a82c" prot="public">
+          <name>Engine</name>
+          <briefdescription>
+<para>An engine error. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_error_category_8hpp_1a07e0f4cab34c9adf1b0a6680a25051beac85a251cc457840f1e032f1b733e9398" prot="public">
+          <name>Timeout</name>
+          <briefdescription>
+<para>A timeout error. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_error_category_8hpp_1a07e0f4cab34c9adf1b0a6680a25051bea80d2677cf518f4d04320042f4ea6c146" prot="public">
+          <name>Limit</name>
+          <briefdescription>
+<para>A limit error. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_error_category_8hpp_1a07e0f4cab34c9adf1b0a6680a25051beaafbf0897a5a83fdd873dfb032ec695d3" prot="public">
+          <name>Internal</name>
+          <briefdescription>
+<para>An internal error. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>The category of an <computeroutput><ref refid="classerbsland_1_1re_1_1_error" kindref="compound">Error</ref></computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/ErrorCategory.hpp" line="15" column="1" bodyfile="erbsland/re/ErrorCategory.hpp" bodystart="15" bodyend="24"/>
+      </memberdef>
+      <memberdef kind="enum" id="_feature_8hpp_1aed89468c1f251d402337188cfacf101a" prot="public" static="no" strong="yes">
+        <type>uint16_t</type>
+        <name>Feature</name>
+        <qualifiedname>erbsland::re::Feature</qualifiedname>
+        <enumvalue id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aa1708c360910622e200098387a82c003f" prot="public">
+          <name>QuotedLiterals</name>
+          <initializer>= 1U &lt;&lt; 0U</initializer>
+          <briefdescription>
+<para>Using quotes <computeroutput>\\Q...\\E</computeroutput>. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aaf602229a913986085d7d9c65c28e18ca" prot="public">
+          <name>EscapeBell</name>
+          <initializer>= 1U &lt;&lt; 1U</initializer>
+          <briefdescription>
+<para>The escape sequence <computeroutput>\\a</computeroutput> for bell character. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aaf6dd2175939028d13195f511c259d1c0" prot="public">
+          <name>EscapeControl</name>
+          <initializer>= 1U &lt;&lt; 2U</initializer>
+          <briefdescription>
+<para>The escape sequence <computeroutput>\\cX</computeroutput> for control character. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aaa01f53f95b4b05f2c5713afb71b947ba" prot="public">
+          <name>EscapeEscape</name>
+          <initializer>= 1U &lt;&lt; 3U</initializer>
+          <briefdescription>
+<para>The escape sequence <computeroutput>\\e</computeroutput> for the escape character. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aa25ef65d34f9e620f4eb5ab5eb9ee4bd7" prot="public">
+          <name>EscapeFormFeed</name>
+          <initializer>= 1U &lt;&lt; 4U</initializer>
+          <briefdescription>
+<para>The escape sequence <computeroutput>\\f</computeroutput> for form feed character. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aa5dca3f8dd33e942606cf6af50307a26b" prot="public">
+          <name>EscapeOctal</name>
+          <initializer>= 1U &lt;&lt; 5U</initializer>
+          <briefdescription>
+<para>The escape sequence <computeroutput>\\o{nnn}</computeroutput> for octal character. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aae75a518363f94ca993093c7d086df079" prot="public">
+          <name>EscapeHex</name>
+          <initializer>= 1U &lt;&lt; 6U</initializer>
+          <briefdescription>
+<para>The escape sequence <computeroutput>\\xnn</computeroutput> and <computeroutput>\\x{nnnn}</computeroutput> for hexadecimal character. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aad295c5b3baa61e65f073753dbb2328aa" prot="public">
+          <name>EscapeLongUnicode</name>
+          <initializer>= 1U &lt;&lt; 7U</initializer>
+          <briefdescription>
+<para>The escape sequence <computeroutput>\\Unnnnnnnn</computeroutput> for 32-bit Unicode character. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aaa565515535a1bbfce47dfb889596fcb8" prot="public">
+          <name>EscapeHorizontalSpace</name>
+          <initializer>= 1U &lt;&lt; 8U</initializer>
+          <briefdescription>
+<para>The escape sequence <computeroutput>\\h</computeroutput> for horizontal space character. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aaed633c5d613d2430f70bd9da507b463d" prot="public">
+          <name>EscapeVerticalSpace</name>
+          <initializer>= 1U &lt;&lt; 9U</initializer>
+          <briefdescription>
+<para>The escape sequence <computeroutput>\\v</computeroutput> for vertical space character. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aaf27fe6a482050b5ddb17dbec50433f95" prot="public">
+          <name>PosixClasses</name>
+          <initializer>= 1U &lt;&lt; 10U</initializer>
+          <briefdescription>
+<para>Using POSIX character classes like <computeroutput>[:digit:]</computeroutput> </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aaaed7dc74b64351ec2babcc578f9fd472" prot="public">
+          <name>AnchorLowercaseZ</name>
+          <initializer>= 1U &lt;&lt; 11U</initializer>
+          <briefdescription>
+<para>Using the anchor <computeroutput>\\z</computeroutput> for the end of the string. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aa2eef322034785d0861c6576710f652b2" prot="public">
+          <name>EmptyAlternatives</name>
+          <initializer>= 1U &lt;&lt; 12U</initializer>
+          <briefdescription>
+<para>Allow empty alternatives, like <computeroutput>(?:a|b|)</computeroutput> </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aa714eafc106b4f856d7029fe0cb0e5348" prot="public">
+          <name>EmptyGroups</name>
+          <initializer>= 1U &lt;&lt; 13U</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+<para>Allow empty groups, like <computeroutput>()</computeroutput> </para>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aa9adcd4c5b5716849dfee24db6239b7ba" prot="public">
+          <name>AllCompatibility</name>
+          <initializer>= QuotedLiterals | EscapeBell | EscapeControl | EscapeEscape | EscapeFormFeed | EscapeOctal |
+        EscapeHex | EscapeLongUnicode | EscapeHorizontalSpace | EscapeVerticalSpace | PosixClasses | AnchorLowercaseZ</initializer>
+          <briefdescription>
+<para>All compatibility options. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aa7a1920d61156abc05a60135aefe8bc67" prot="public">
+          <name>Default</name>
+          <initializer>= AllCompatibility</initializer>
+          <briefdescription>
+<para>The default value (enable all compatibility features by default) </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>A feature of the regular expression syntax or engine. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Feature.hpp" line="14" column="1" bodyfile="erbsland/re/Feature.hpp" bodystart="14" bodyend="36"/>
+      </memberdef>
+      <memberdef kind="enum" id="_flag_8hpp_1ad298c58f92bbf5fa50f9004ac076889a" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>Flag</name>
+        <qualifiedname>erbsland::re::Flag</qualifiedname>
+        <enumvalue id="_flag_8hpp_1ad298c58f92bbf5fa50f9004ac076889aa6adf97f83acf6453d4a6a4b1070f3754" prot="public">
+          <name>None</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_flag_8hpp_1ad298c58f92bbf5fa50f9004ac076889aa37c903d9b43d2f21b2ad8ea520914e7a" prot="public">
+          <name>IgnoreCase</name>
+          <initializer>= 1U &lt;&lt; 0</initializer>
+          <briefdescription>
+<para>Ignore case when matching text. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_flag_8hpp_1ad298c58f92bbf5fa50f9004ac076889aa9ef28508538c9b6936b69e7ea8e1a7b7" prot="public">
+          <name>Multiline</name>
+          <initializer>= 1U &lt;&lt; 1</initializer>
+          <briefdescription>
+<para><ref refid="classerbsland_1_1re_1_1_match" kindref="compound">Match</ref> at the beginning and end of each line. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_flag_8hpp_1ad298c58f92bbf5fa50f9004ac076889aa21ff4ff0bd8e9bb361669d5094f2df74" prot="public">
+          <name>DotAll</name>
+          <initializer>= 1U &lt;&lt; 2</initializer>
+          <briefdescription>
+<para>The dot operator also matches newlines. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_flag_8hpp_1ad298c58f92bbf5fa50f9004ac076889aa76b8d0dcd02ccaf203c167ced6d7ef31" prot="public">
+          <name>Ascii</name>
+          <initializer>= 1U &lt;&lt; 3</initializer>
+          <briefdescription>
+<para>Restrict <computeroutput>\\w</computeroutput>, <computeroutput>\\d</computeroutput>, <computeroutput>\\s</computeroutput> to ASCII only matching. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_flag_8hpp_1ad298c58f92bbf5fa50f9004ac076889aad4a9fa383ab700c5bdd6f31cf7df0faf" prot="public">
+          <name>Verbose</name>
+          <initializer>= 1U &lt;&lt; 4</initializer>
+          <briefdescription>
+<para>Ignore spacing in the regular expression. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_flag_8hpp_1ad298c58f92bbf5fa50f9004ac076889aa50d5a4893c775dd805a095efef17ef3d" prot="public">
+          <name>CRLF</name>
+          <initializer>= 1U &lt;&lt; 5</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+<para>Interpret CRLF line endings like a single LF. <verbatim>Both characters of such line-endings are preserved when capturing text.
+This works similar to the folding of multi-code point Unicode characters.
+E.g. ``a¨`` is interpreted as ``ä``, but both code-points are preserved in text.
+</verbatim> </para>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>A single flag. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Flag.hpp" line="12" column="1" bodyfile="erbsland/re/Flag.hpp" bodystart="12" bodyend="27"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="_capture_group_8hpp_1a2cc5b473e497d3d90cb45a1ece19f466" prot="public" static="no">
+        <type>std::vector&lt; <ref refid="classerbsland_1_1re_1_1_capture_group" kindref="compound">CaptureGroup</ref> &gt;</type>
+        <definition>using erbsland::re::CaptureGroupList = typedef std::vector&lt;CaptureGroup&gt;</definition>
+        <argsstring></argsstring>
+        <name>CaptureGroupList</name>
+        <qualifiedname>erbsland::re::CaptureGroupList</qualifiedname>
+        <briefdescription>
+<para>A list of capture groups. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureGroup.hpp" line="69" column="1" bodyfile="erbsland/re/CaptureGroup.hpp" bodystart="69" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_capture_group_index_8hpp_1ac7d99f9cb618b7e19f1880bbf9be3721" prot="public" static="no">
+        <type>uint16_t</type>
+        <definition>using erbsland::re::CaptureGroupIndex = typedef uint16_t</definition>
+        <argsstring></argsstring>
+        <name>CaptureGroupIndex</name>
+        <qualifiedname>erbsland::re::CaptureGroupIndex</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>The index of a capture group.</para>
+<para>Group index 0 is the full match, 1 is the first capture group, etc. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureGroupIndex.hpp" line="12" column="1" bodyfile="erbsland/re/CaptureGroupIndex.hpp" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_input_8hpp_1ab06db2e420b417ad4ce3edc622fb2391" prot="public" static="no">
+        <type>std::shared_ptr&lt; <ref refid="classerbsland_1_1re_1_1_input" kindref="compound">Input</ref> &gt;</type>
+        <definition>using erbsland::re::InputPtr = typedef std::shared_ptr&lt;Input&gt;</definition>
+        <argsstring></argsstring>
+        <name>InputPtr</name>
+        <qualifiedname>erbsland::re::InputPtr</qualifiedname>
+        <briefdescription>
+<para>A shared pointer to an input instance. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Input.hpp" line="14" column="1" bodyfile="erbsland/re/Input.hpp" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_input16_8hpp_1a7438ab933ee9c64792d971f6e266d11c" prot="public" static="no">
+        <type>std::shared_ptr&lt; <ref refid="classerbsland_1_1re_1_1_input16" kindref="compound">Input16</ref> &gt;</type>
+        <definition>using erbsland::re::Input16Ptr = typedef std::shared_ptr&lt;Input16&gt;</definition>
+        <argsstring></argsstring>
+        <name>Input16Ptr</name>
+        <qualifiedname>erbsland::re::Input16Ptr</qualifiedname>
+        <briefdescription>
+<para>A shared pointer to a UTF-16 input instance. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Input16.hpp" line="14" column="1" bodyfile="erbsland/re/Input16.hpp" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_input16_for_view_8hpp_1a080a27c23ea1ac729e89ba6d2c687877" prot="public" static="no">
+        <type>std::shared_ptr&lt; <ref refid="classerbsland_1_1re_1_1_input16_for_view" kindref="compound">Input16ForView</ref> &gt;</type>
+        <definition>using erbsland::re::Input16ForViewPtr = typedef std::shared_ptr&lt;Input16ForView&gt;</definition>
+        <argsstring></argsstring>
+        <name>Input16ForViewPtr</name>
+        <qualifiedname>erbsland::re::Input16ForViewPtr</qualifiedname>
+        <briefdescription>
+<para>A shared pointer to a UTF-16 input instance used for view-based methods. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Input16ForView.hpp" line="14" column="1" bodyfile="erbsland/re/Input16ForView.hpp" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_input32_8hpp_1ae32a6205522c2b93937c3fca98aa215c" prot="public" static="no">
+        <type>std::shared_ptr&lt; <ref refid="classerbsland_1_1re_1_1_input32" kindref="compound">Input32</ref> &gt;</type>
+        <definition>using erbsland::re::Input32Ptr = typedef std::shared_ptr&lt;Input32&gt;</definition>
+        <argsstring></argsstring>
+        <name>Input32Ptr</name>
+        <qualifiedname>erbsland::re::Input32Ptr</qualifiedname>
+        <briefdescription>
+<para>A shared pointer to a UTF-32 input instance. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Input32.hpp" line="14" column="1" bodyfile="erbsland/re/Input32.hpp" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_input32_for_view_8hpp_1a26bff94249df60c6adc207846843553c" prot="public" static="no">
+        <type>std::shared_ptr&lt; <ref refid="classerbsland_1_1re_1_1_input32_for_view" kindref="compound">Input32ForView</ref> &gt;</type>
+        <definition>using erbsland::re::Input32ForViewPtr = typedef std::shared_ptr&lt;Input32ForView&gt;</definition>
+        <argsstring></argsstring>
+        <name>Input32ForViewPtr</name>
+        <qualifiedname>erbsland::re::Input32ForViewPtr</qualifiedname>
+        <briefdescription>
+<para>A shared pointer to a UTF-32 input instance used for view-based methods. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Input32ForView.hpp" line="14" column="1" bodyfile="erbsland/re/Input32ForView.hpp" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_input_base_8hpp_1ac38d7498c4fea6f241fd36bf49a716c0" prot="public" static="no">
+        <type>std::shared_ptr&lt; <ref refid="classerbsland_1_1re_1_1_input_base" kindref="compound">InputBase</ref> &gt;</type>
+        <definition>using erbsland::re::InputBasePtr = typedef std::shared_ptr&lt;InputBase&gt;</definition>
+        <argsstring></argsstring>
+        <name>InputBasePtr</name>
+        <qualifiedname>erbsland::re::InputBasePtr</qualifiedname>
+        <briefdescription>
+<para>A shared pointer to an input instance. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/InputBase.hpp" line="15" column="1" bodyfile="erbsland/re/InputBase.hpp" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_input_for_view_8hpp_1afcf192771c070c7c15d17dcb16286242" prot="public" static="no">
+        <type>std::shared_ptr&lt; <ref refid="classerbsland_1_1re_1_1_input_for_view" kindref="compound">InputForView</ref> &gt;</type>
+        <definition>using erbsland::re::InputForViewPtr = typedef std::shared_ptr&lt;InputForView&gt;</definition>
+        <argsstring></argsstring>
+        <name>InputForViewPtr</name>
+        <qualifiedname>erbsland::re::InputForViewPtr</qualifiedname>
+        <briefdescription>
+<para>A shared pointer to an input instance. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/InputForView.hpp" line="14" column="1" bodyfile="erbsland/re/InputForView.hpp" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_input_position_8hpp_1a8f2b7e4492e605dcb62b5123c2d1b554" prot="public" static="no">
+        <type>std::size_t</type>
+        <definition>using erbsland::re::InputPosition = typedef std::size_t</definition>
+        <argsstring></argsstring>
+        <name>InputPosition</name>
+        <qualifiedname>erbsland::re::InputPosition</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>A position in the input stream. This is a valid position in the input. The concrete meaning depends on the used <computeroutput><ref refid="classerbsland_1_1re_1_1_input" kindref="compound">Input</ref></computeroutput> implementation.<itemizedlist>
+<listitem><para>UTF8 =&gt; the position of the start byte (char, char8_t) for a character.</para>
+</listitem><listitem><para>UTF16 =&gt; the position of the start word (char16_t) for a character.</para>
+</listitem><listitem><para>UTF32 =&gt; the position of the character (char32_t). </para>
+</listitem></itemizedlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/InputPosition.hpp" line="17" column="1" bodyfile="erbsland/re/InputPosition.hpp" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_match_8hpp_1a30d399cfd6197bfea004fb51fafee268" prot="public" static="no">
+        <type>std::shared_ptr&lt; <ref refid="classerbsland_1_1re_1_1_match" kindref="compound">Match</ref> &gt;</type>
+        <definition>using erbsland::re::MatchPtr = typedef std::shared_ptr&lt;Match&gt;</definition>
+        <argsstring></argsstring>
+        <name>MatchPtr</name>
+        <qualifiedname>erbsland::re::MatchPtr</qualifiedname>
+        <briefdescription>
+<para>A shared pointer to a match result. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Match.hpp" line="16" column="1" bodyfile="erbsland/re/Match.hpp" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_match_8hpp_1a0a29d8661648519d96eb968b1c01c963" prot="public" static="no">
+        <type>impl::Generator&lt; MatchPtr &gt;</type>
+        <definition>using erbsland::re::MatchGenerator = typedef impl::Generator&lt;MatchPtr&gt;</definition>
+        <argsstring></argsstring>
+        <name>MatchGenerator</name>
+        <qualifiedname>erbsland::re::MatchGenerator</qualifiedname>
+        <briefdescription>
+<para>A generator returning matches. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Match.hpp" line="46" column="1" bodyfile="erbsland/re/Match.hpp" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_match_8hpp_1af7b2a9603c57b36d2c399b42a6dff09e" prot="public" static="no">
+        <type>std::vector&lt; MatchPtr &gt;</type>
+        <definition>using erbsland::re::MatchList = typedef std::vector&lt;MatchPtr&gt;</definition>
+        <argsstring></argsstring>
+        <name>MatchList</name>
+        <qualifiedname>erbsland::re::MatchList</qualifiedname>
+        <briefdescription>
+<para>A list of matches. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Match.hpp" line="49" column="1" bodyfile="erbsland/re/Match.hpp" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_match16_8hpp_1a58cc67f0c1c3a0ecd27068fd82c89c0f" prot="public" static="no">
+        <type>std::shared_ptr&lt; <ref refid="classerbsland_1_1re_1_1_match16" kindref="compound">Match16</ref> &gt;</type>
+        <definition>using erbsland::re::Match16Ptr = typedef std::shared_ptr&lt;Match16&gt;</definition>
+        <argsstring></argsstring>
+        <name>Match16Ptr</name>
+        <qualifiedname>erbsland::re::Match16Ptr</qualifiedname>
+        <briefdescription>
+<para>A shared pointer to a UTF-16 match result. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Match16.hpp" line="18" column="1" bodyfile="erbsland/re/Match16.hpp" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_match16_8hpp_1add30f811bca8d9d62b102ee7b242ec1e" prot="public" static="no">
+        <type>impl::Generator&lt; Match16Ptr &gt;</type>
+        <definition>using erbsland::re::Match16Generator = typedef impl::Generator&lt;Match16Ptr&gt;</definition>
+        <argsstring></argsstring>
+        <name>Match16Generator</name>
+        <qualifiedname>erbsland::re::Match16Generator</qualifiedname>
+        <briefdescription>
+<para>A generator returning UTF-16 matches. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Match16.hpp" line="48" column="1" bodyfile="erbsland/re/Match16.hpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_match16_8hpp_1a5ed32f41ecd8b1130824d7ae69a0ab0a" prot="public" static="no">
+        <type>std::vector&lt; Match16Ptr &gt;</type>
+        <definition>using erbsland::re::Match16List = typedef std::vector&lt;Match16Ptr&gt;</definition>
+        <argsstring></argsstring>
+        <name>Match16List</name>
+        <qualifiedname>erbsland::re::Match16List</qualifiedname>
+        <briefdescription>
+<para>A list of UTF-16 matches. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Match16.hpp" line="51" column="1" bodyfile="erbsland/re/Match16.hpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_match16_view_8hpp_1a6a06923fa7094365227ad49a15c461b1" prot="public" static="no">
+        <type>std::shared_ptr&lt; <ref refid="classerbsland_1_1re_1_1_match16_view" kindref="compound">Match16View</ref> &gt;</type>
+        <definition>using erbsland::re::Match16ViewPtr = typedef std::shared_ptr&lt;Match16View&gt;</definition>
+        <argsstring></argsstring>
+        <name>Match16ViewPtr</name>
+        <qualifiedname>erbsland::re::Match16ViewPtr</qualifiedname>
+        <briefdescription>
+<para>A shared pointer to a UTF-16 view-based match result. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Match16View.hpp" line="18" column="1" bodyfile="erbsland/re/Match16View.hpp" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_match16_view_8hpp_1af2a92465426ec63bfe9ccbdd3d47dff1" prot="public" static="no">
+        <type>impl::Generator&lt; Match16ViewPtr &gt;</type>
+        <definition>using erbsland::re::Match16ViewGenerator = typedef impl::Generator&lt;Match16ViewPtr&gt;</definition>
+        <argsstring></argsstring>
+        <name>Match16ViewGenerator</name>
+        <qualifiedname>erbsland::re::Match16ViewGenerator</qualifiedname>
+        <briefdescription>
+<para>A generator returning UTF-16 view-based matches. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Match16View.hpp" line="48" column="1" bodyfile="erbsland/re/Match16View.hpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_match16_view_8hpp_1a299a921a9800c286637329d2c8939bec" prot="public" static="no">
+        <type>std::vector&lt; Match16ViewPtr &gt;</type>
+        <definition>using erbsland::re::Match16ViewList = typedef std::vector&lt;Match16ViewPtr&gt;</definition>
+        <argsstring></argsstring>
+        <name>Match16ViewList</name>
+        <qualifiedname>erbsland::re::Match16ViewList</qualifiedname>
+        <briefdescription>
+<para>A list of UTF-16 view-based matches. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Match16View.hpp" line="51" column="1" bodyfile="erbsland/re/Match16View.hpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_match32_8hpp_1a719d98b763000f7d5295a538af07ef71" prot="public" static="no">
+        <type>std::shared_ptr&lt; <ref refid="classerbsland_1_1re_1_1_match32" kindref="compound">Match32</ref> &gt;</type>
+        <definition>using erbsland::re::Match32Ptr = typedef std::shared_ptr&lt;Match32&gt;</definition>
+        <argsstring></argsstring>
+        <name>Match32Ptr</name>
+        <qualifiedname>erbsland::re::Match32Ptr</qualifiedname>
+        <briefdescription>
+<para>A shared pointer to a UTF-32 match result. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Match32.hpp" line="18" column="1" bodyfile="erbsland/re/Match32.hpp" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_match32_8hpp_1aa5db8a274916d15247b9e49239048c11" prot="public" static="no">
+        <type>impl::Generator&lt; Match32Ptr &gt;</type>
+        <definition>using erbsland::re::Match32Generator = typedef impl::Generator&lt;Match32Ptr&gt;</definition>
+        <argsstring></argsstring>
+        <name>Match32Generator</name>
+        <qualifiedname>erbsland::re::Match32Generator</qualifiedname>
+        <briefdescription>
+<para>A generator returning UTF-32 matches. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Match32.hpp" line="48" column="1" bodyfile="erbsland/re/Match32.hpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_match32_8hpp_1ad569d400de2213dbe634868d3d4725ba" prot="public" static="no">
+        <type>std::vector&lt; Match32Ptr &gt;</type>
+        <definition>using erbsland::re::Match32List = typedef std::vector&lt;Match32Ptr&gt;</definition>
+        <argsstring></argsstring>
+        <name>Match32List</name>
+        <qualifiedname>erbsland::re::Match32List</qualifiedname>
+        <briefdescription>
+<para>A list of UTF-32 matches. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Match32.hpp" line="51" column="1" bodyfile="erbsland/re/Match32.hpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_match32_view_8hpp_1add259038bae7a193e0bfc4b2a5053538" prot="public" static="no">
+        <type>std::shared_ptr&lt; <ref refid="classerbsland_1_1re_1_1_match32_view" kindref="compound">Match32View</ref> &gt;</type>
+        <definition>using erbsland::re::Match32ViewPtr = typedef std::shared_ptr&lt;Match32View&gt;</definition>
+        <argsstring></argsstring>
+        <name>Match32ViewPtr</name>
+        <qualifiedname>erbsland::re::Match32ViewPtr</qualifiedname>
+        <briefdescription>
+<para>A shared pointer to a UTF-32 view-based match result. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Match32View.hpp" line="18" column="1" bodyfile="erbsland/re/Match32View.hpp" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_match32_view_8hpp_1af86090af6bd541ef60984acf453a932f" prot="public" static="no">
+        <type>impl::Generator&lt; Match32ViewPtr &gt;</type>
+        <definition>using erbsland::re::Match32ViewGenerator = typedef impl::Generator&lt;Match32ViewPtr&gt;</definition>
+        <argsstring></argsstring>
+        <name>Match32ViewGenerator</name>
+        <qualifiedname>erbsland::re::Match32ViewGenerator</qualifiedname>
+        <briefdescription>
+<para>A generator returning UTF-32 view-based matches. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Match32View.hpp" line="48" column="1" bodyfile="erbsland/re/Match32View.hpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_match32_view_8hpp_1a5bda5c5226712708f468e2ed3a7b6b46" prot="public" static="no">
+        <type>std::vector&lt; Match32ViewPtr &gt;</type>
+        <definition>using erbsland::re::Match32ViewList = typedef std::vector&lt;Match32ViewPtr&gt;</definition>
+        <argsstring></argsstring>
+        <name>Match32ViewList</name>
+        <qualifiedname>erbsland::re::Match32ViewList</qualifiedname>
+        <briefdescription>
+<para>A list of UTF-32 view-based matches. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Match32View.hpp" line="51" column="1" bodyfile="erbsland/re/Match32View.hpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_match_base_8hpp_1a94b92509e2cf8e71de32af91a14c2512" prot="public" static="no">
+        <type>std::shared_ptr&lt; const <ref refid="classerbsland_1_1re_1_1_reg_ex" kindref="compound">RegEx</ref> &gt;</type>
+        <definition>typedef std::shared_ptr&lt; const RegEx &gt; erbsland::re::ConstRegExPtr</definition>
+        <argsstring></argsstring>
+        <name>ConstRegExPtr</name>
+        <qualifiedname>erbsland::re::ConstRegExPtr</qualifiedname>
+        <briefdescription>
+<para>A shared pointer to an immutable regular expression. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>A shared pointer to an immutable compiled regular expression. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/MatchBase.hpp" line="19" column="1" bodyfile="erbsland/re/MatchBase.hpp" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_match_base_8hpp_1a413c156fb9e6b1479d5e9aad19c2982d" prot="public" static="no">
+        <type>std::shared_ptr&lt; <ref refid="classerbsland_1_1re_1_1_match_base" kindref="compound">MatchBase</ref> &gt;</type>
+        <definition>using erbsland::re::MatchBasePtr = typedef std::shared_ptr&lt;MatchBase&gt;</definition>
+        <argsstring></argsstring>
+        <name>MatchBasePtr</name>
+        <qualifiedname>erbsland::re::MatchBasePtr</qualifiedname>
+        <briefdescription>
+<para>A shared pointer to a match base result. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/MatchBase.hpp" line="23" column="1" bodyfile="erbsland/re/MatchBase.hpp" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_match_view_8hpp_1a5019163e974385f65950f73fdf389fe0" prot="public" static="no">
+        <type>std::shared_ptr&lt; <ref refid="classerbsland_1_1re_1_1_match_view" kindref="compound">MatchView</ref> &gt;</type>
+        <definition>using erbsland::re::MatchViewPtr = typedef std::shared_ptr&lt;MatchView&gt;</definition>
+        <argsstring></argsstring>
+        <name>MatchViewPtr</name>
+        <qualifiedname>erbsland::re::MatchViewPtr</qualifiedname>
+        <briefdescription>
+<para>A shared pointer to a view-based match result. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/MatchView.hpp" line="16" column="1" bodyfile="erbsland/re/MatchView.hpp" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_match_view_8hpp_1a9df111bc6730327df60742b79d8664ad" prot="public" static="no">
+        <type>impl::Generator&lt; MatchViewPtr &gt;</type>
+        <definition>using erbsland::re::MatchViewGenerator = typedef impl::Generator&lt;MatchViewPtr&gt;</definition>
+        <argsstring></argsstring>
+        <name>MatchViewGenerator</name>
+        <qualifiedname>erbsland::re::MatchViewGenerator</qualifiedname>
+        <briefdescription>
+<para>A generator returning view-based matches. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/MatchView.hpp" line="45" column="1" bodyfile="erbsland/re/MatchView.hpp" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_match_view_8hpp_1af676b23a870b175ca751c8c362cf18d5" prot="public" static="no">
+        <type>std::vector&lt; MatchViewPtr &gt;</type>
+        <definition>using erbsland::re::MatchViewList = typedef std::vector&lt;MatchViewPtr&gt;</definition>
+        <argsstring></argsstring>
+        <name>MatchViewList</name>
+        <qualifiedname>erbsland::re::MatchViewList</qualifiedname>
+        <briefdescription>
+<para>A list of view-based matches. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/MatchView.hpp" line="48" column="1" bodyfile="erbsland/re/MatchView.hpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_reg_ex_8hpp_1aef2680ea8ad23f386dd74c9dc2c5c62f" prot="public" static="no">
+        <type>std::shared_ptr&lt; <ref refid="classerbsland_1_1re_1_1_reg_ex" kindref="compound">RegEx</ref> &gt;</type>
+        <definition>using erbsland::re::RegExPtr = typedef std::shared_ptr&lt;RegEx&gt;</definition>
+        <argsstring></argsstring>
+        <name>RegExPtr</name>
+        <qualifiedname>erbsland::re::RegExPtr</qualifiedname>
+        <briefdescription>
+<para>A shared pointer to a compiled regular expression. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="28" column="1" bodyfile="erbsland/re/RegEx.hpp" bodystart="28" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="_error_category_8hpp_1ac570d8536c523247e7bc3da81d276af1" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>std::string_view</type>
+        <definition>std::string_view erbsland::re::toString</definition>
+        <argsstring>(const ErrorCategory category) noexcept</argsstring>
+        <name>toString</name>
+        <qualifiedname>erbsland::re::toString</qualifiedname>
+        <param>
+          <type>const ErrorCategory</type>
+          <declname>category</declname>
+        </param>
+        <briefdescription>
+<para>Convert an error category into a stable, human-readable name. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/ErrorCategory.hpp" line="27" column="26" bodyfile="erbsland/re/ErrorCategory.hpp" bodystart="27" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="function" id="_feature_8hpp_1aaa451b65ebe2b8aea182a4d36550ebc6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string_view</type>
+        <definition>std::string_view erbsland::re::toString</definition>
+        <argsstring>(const Feature feature)</argsstring>
+        <name>toString</name>
+        <qualifiedname>erbsland::re::toString</qualifiedname>
+        <param>
+          <type>const Feature</type>
+          <declname>feature</declname>
+        </param>
+        <briefdescription>
+<para>Convert a feature to a string representation. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Feature.hpp" line="39" column="26" bodyfile="erbsland/re/Feature.hpp" bodystart="39" bodyend="59"/>
+      </memberdef>
+      <memberdef kind="function" id="_flag_8hpp_1a59d8c176f3df6aaaa7373ea5e601b0dd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string_view</type>
+        <definition>std::string_view erbsland::re::toString</definition>
+        <argsstring>(const Flag flag)</argsstring>
+        <name>toString</name>
+        <qualifiedname>erbsland::re::toString</qualifiedname>
+        <param>
+          <type>const Flag</type>
+          <declname>flag</declname>
+        </param>
+        <briefdescription>
+<para>Convert a flag to a string representation. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Flag.hpp" line="30" column="26" bodyfile="erbsland/re/Flag.hpp" bodystart="30" bodyend="47"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="erbsland/re/CaptureGroup.hpp" line="12" column="1"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structerbsland_1_1re_1_1_char_and_position" kind="struct" language="C++" prot="public">
+    <compoundname>erbsland::re::CharAndPosition</compoundname>
+    <includes refid="_input_base_8hpp" local="no">erbsland/re/InputBase.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structerbsland_1_1re_1_1_char_and_position_1ab53b157a4dc5c5235ae2c2b671997807" prot="public" static="no" mutable="no">
+        <type>char32_t</type>
+        <definition>char32_t erbsland::re::CharAndPosition::character</definition>
+        <argsstring></argsstring>
+        <name>character</name>
+        <qualifiedname>erbsland::re::CharAndPosition::character</qualifiedname>
+        <briefdescription>
+<para>The read character. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/InputBase.hpp" line="19" column="14" bodyfile="erbsland/re/InputBase.hpp" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structerbsland_1_1re_1_1_char_and_position_1a3087b41d11079ec45eeb7f16a164ec3d" prot="public" static="no" mutable="no">
+        <type>InputPosition</type>
+        <definition>InputPosition erbsland::re::CharAndPosition::position</definition>
+        <argsstring></argsstring>
+        <name>position</name>
+        <qualifiedname>erbsland::re::CharAndPosition::position</qualifiedname>
+        <briefdescription>
+<para>The start position of the read character. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/InputBase.hpp" line="20" column="19" bodyfile="erbsland/re/InputBase.hpp" bodystart="20" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A read character and its start position. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="erbsland/re/InputBase.hpp" line="18" column="1" bodyfile="erbsland/re/InputBase.hpp" bodystart="18" bodyend="21"/>
+    <listofallmembers>
+      <member refid="structerbsland_1_1re_1_1_char_and_position_1ab53b157a4dc5c5235ae2c2b671997807" prot="public" virt="non-virtual"><scope>erbsland::re::CharAndPosition</scope><name>character</name></member>
+      <member refid="structerbsland_1_1re_1_1_char_and_position_1a3087b41d11079ec45eeb7f16a164ec3d" prot="public" virt="non-virtual"><scope>erbsland::re::CharAndPosition</scope><name>position</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,387 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Write the Main Functionality &mdash; Erbsland Regular Expression Library 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=b36a4cad" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="https://erbsland.dev/ext/fa7/js/all.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Compile and Run the Application" href="04-compile-and-run.html" />
+    <link rel="prev" title="The CMake Configuration" href="02-cmake-configuration.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+ 
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Erbsland Regular Expression Library
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../usage/index.html">Usage</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Getting Started</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-project-structure.html">The Project Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-cmake-configuration.html">The CMake Configuration</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Write the Main Functionality</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#create-main-cpp">Create <code class="docutils literal notranslate"><span class="pre">main.cpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#code-breakdown">Code Breakdown</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#include-and-namespace-setup">Include and namespace setup</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#two-compiled-expressions-reused-many-times">Two compiled expressions, reused many times</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#capturing-exactly-what-you-need">Capturing exactly what you need</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scanning-with-findallview-and-why-it-matters">Scanning with <code class="docutils literal notranslate"><span class="pre">findAllView</span></code> (and why it matters)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#counting-tags-and-attribute-names">Counting tags and attribute names</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#from-raw-counts-to-readable-output">From raw counts to readable output</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#error-handling-and-user-experience">Error handling and user experience</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#the-current-project-state">The Current Project State</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="04-compile-and-run.html">Compile and Run the Application</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../syntax/index.html">Pattern Syntax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api/index.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/assembler/index.html">Assembler, Usage and Syntax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contribute/index.html">Contributing Guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../goals.html">Goals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Erbsland Regular Expression Library</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Getting Started</a></li>
+      <li class="breadcrumb-item active">Write the Main Functionality</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/get-started/03-write-the-main.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="write-the-main-functionality">
+<h1>Write the Main Functionality<a class="headerlink" href="#write-the-main-functionality" title="Link to this heading"></a></h1>
+<p>Now you’ll implement the core logic of our small command-line tool:</p>
+<ul class="simple">
+<li><p>Read an HTML file into memory.</p></li>
+<li><p>Use the <em>Erbsland Regular Expression Library</em> to find HTML tags.</p></li>
+<li><p>Extract and count attribute names inside these tags.</p></li>
+<li><p>Print the results as a simple summary table.</p></li>
+</ul>
+<section id="create-main-cpp">
+<h2>Create <code class="docutils literal notranslate"><span class="pre">main.cpp</span></code><a class="headerlink" href="#create-main-cpp" title="Link to this heading"></a></h2>
+<ol class="arabic">
+<li><p>Create and open the file:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>nano<span class="w"> </span>htmlstats/src/main.cpp
+</pre></div>
+</div>
+</li>
+<li><p>Add the following code:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;erbsland/all_re.hpp&gt;</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;algorithm&gt;</span>
+<span class="linenos"> 4</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;format&gt;</span>
+<span class="linenos"> 5</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;fstream&gt;</span>
+<span class="linenos"> 6</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="linenos"> 7</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+<span class="linenos"> 8</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;unordered_map&gt;</span>
+<span class="linenos"> 9</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">el</span><span class="o">::</span><span class="nn">re</span><span class="p">;</span>
+<span class="linenos">12</span><span class="k">using</span><span class="w"> </span><span class="n">CountMap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">unordered_map</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="linenos">13</span><span class="k">using</span><span class="w"> </span><span class="n">Rows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;&gt;</span><span class="p">;</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span><span class="k">auto</span><span class="w"> </span><span class="n">readFileToString</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="n">path</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">16</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">ifstream</span><span class="w"> </span><span class="n">in</span><span class="p">{</span><span class="n">path</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">ios</span><span class="o">::</span><span class="n">in</span><span class="p">};</span>
+<span class="linenos">17</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">18</span><span class="w">        </span><span class="k">throw</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">runtime_error</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">format</span><span class="p">(</span><span class="s">&quot;Failed to open file: {}&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">path</span><span class="p">));</span>
+<span class="linenos">19</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">20</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="n">std</span><span class="o">::</span><span class="n">istreambuf_iterator</span><span class="o">&lt;</span><span class="kt">char</span><span class="o">&gt;</span><span class="p">{</span><span class="n">in</span><span class="p">},</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">istreambuf_iterator</span><span class="o">&lt;</span><span class="kt">char</span><span class="o">&gt;</span><span class="p">{}};</span>
+<span class="linenos">21</span><span class="p">}</span>
+<span class="linenos">22</span>
+<span class="linenos">23</span><span class="k">auto</span><span class="w"> </span><span class="n">sortedRowsFromCounts</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">CountMap</span><span class="w"> </span><span class="o">&amp;</span><span class="n">tagCounts</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Rows</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">24</span><span class="w">    </span><span class="n">Rows</span><span class="w"> </span><span class="n">rows</span><span class="p">;</span>
+<span class="linenos">25</span><span class="w">    </span><span class="n">rows</span><span class="p">.</span><span class="n">reserve</span><span class="p">(</span><span class="n">tagCounts</span><span class="p">.</span><span class="n">size</span><span class="p">());</span>
+<span class="linenos">26</span><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="p">[</span><span class="n">tag</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">]</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">tagCounts</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">27</span><span class="w">        </span><span class="n">rows</span><span class="p">.</span><span class="n">emplace_back</span><span class="p">(</span><span class="n">tag</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">);</span>
+<span class="linenos">28</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">29</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">ranges</span><span class="o">::</span><span class="n">sort</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span><span class="w"> </span><span class="p">[](</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">30</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">second</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">second</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">second</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">second</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">first</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">first</span><span class="p">);</span>
+<span class="linenos">31</span><span class="w">    </span><span class="p">});</span>
+<span class="linenos">32</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">rows</span><span class="p">;</span>
+<span class="linenos">33</span><span class="p">}</span>
+<span class="linenos">34</span>
+<span class="linenos">35</span><span class="kt">void</span><span class="w"> </span><span class="n">printStats</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Rows</span><span class="w"> </span><span class="o">&amp;</span><span class="n">rows</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="o">&amp;</span><span class="n">title</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">36</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">format</span><span class="p">(</span><span class="s">&quot;{}</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">title</span><span class="p">);</span>
+<span class="linenos">37</span><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="p">[</span><span class="n">tag</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">]</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">rows</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">38</span><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">format</span><span class="p">(</span><span class="s">&quot;{:&lt;10} {:&gt;}</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="p">);</span>
+<span class="linenos">39</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">40</span><span class="p">}</span>
+<span class="linenos">41</span>
+<span class="linenos">42</span><span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">43</span><span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">44</span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">argc</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">45</span><span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">runtime_error</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">format</span><span class="p">(</span><span class="s">&quot;Usage: {} &lt;html-file&gt;</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="mi">0</span><span class="p">]));</span>
+<span class="linenos">46</span><span class="w">        </span><span class="p">}</span>
+<span class="linenos">47</span><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">reTag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RegEx</span><span class="o">::</span><span class="n">compile</span><span class="p">(</span><span class="sa">R</span><span class="s">&quot;</span><span class="dl">(</span><span class="s">(?is)&lt;([a-z]+)([^&gt;]*)&gt;</span><span class="dl">)</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="linenos">48</span><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">reAttribute</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RegEx</span><span class="o">::</span><span class="n">compile</span><span class="p">(</span><span class="sa">R</span><span class="s">&quot;</span><span class="dl">(</span><span class="s">(?is)\s+([a-z]+)=(&quot;[^&quot;]*&quot;|\S+)?</span><span class="dl">)</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="linenos">49</span><span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="n">html</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">readFileToString</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">]);</span>
+<span class="linenos">50</span><span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="n">tagCounts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CountMap</span><span class="p">{};</span>
+<span class="linenos">51</span><span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="n">attributeCounts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CountMap</span><span class="p">{};</span>
+<span class="linenos">52</span><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Scanning file</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
+<span class="linenos">53</span><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="n">match</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">reTag</span><span class="o">-&gt;</span><span class="n">findAllView</span><span class="p">(</span><span class="n">html</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">54</span><span class="w">            </span><span class="n">tagCounts</span><span class="p">[</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">(</span><span class="n">match</span><span class="o">-&gt;</span><span class="n">contentView</span><span class="p">(</span><span class="mi">1</span><span class="p">))]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="linenos">55</span><span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="n">attributeMatch</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">reAttribute</span><span class="o">-&gt;</span><span class="n">findAllView</span><span class="p">(</span><span class="n">match</span><span class="o">-&gt;</span><span class="n">contentView</span><span class="p">(</span><span class="mi">2</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">56</span><span class="w">                </span><span class="n">attributeCounts</span><span class="p">[</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">(</span><span class="n">attributeMatch</span><span class="o">-&gt;</span><span class="n">contentView</span><span class="p">(</span><span class="mi">1</span><span class="p">))]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="linenos">57</span><span class="w">            </span><span class="p">}</span>
+<span class="linenos">58</span><span class="w">        </span><span class="p">}</span>
+<span class="linenos">59</span><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">tagRows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sortedRowsFromCounts</span><span class="p">(</span><span class="n">tagCounts</span><span class="p">);</span>
+<span class="linenos">60</span><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">attributeRows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sortedRowsFromCounts</span><span class="p">(</span><span class="n">attributeCounts</span><span class="p">);</span>
+<span class="linenos">61</span><span class="w">        </span><span class="n">printStats</span><span class="p">(</span><span class="n">tagRows</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Tag Statistics:&quot;</span><span class="p">);</span>
+<span class="linenos">62</span><span class="w">        </span><span class="n">printStats</span><span class="p">(</span><span class="n">attributeRows</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Attribute Statistics:&quot;</span><span class="p">);</span>
+<span class="linenos">63</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">64</span><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">runtime_error</span><span class="w"> </span><span class="o">&amp;</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">65</span><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">error</span><span class="p">.</span><span class="n">what</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">&#39;\n&#39;</span><span class="p">;</span>
+<span class="linenos">66</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="linenos">67</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">68</span><span class="p">}</span>
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="code-breakdown">
+<h2>Code Breakdown<a class="headerlink" href="#code-breakdown" title="Link to this heading"></a></h2>
+<p>This example intentionally uses regular expressions for a pragmatic task: gathering quick statistics from HTML.
+It is <em>not</em> a full HTML parser (HTML is not a regular language), but for “count tags and attributes” it works well
+and keeps the example compact and easy to understand.</p>
+<section id="include-and-namespace-setup">
+<h3>Include and namespace setup<a class="headerlink" href="#include-and-namespace-setup" title="Link to this heading"></a></h3>
+<p>At the top of the file you include the library’s public API:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;erbsland/all_re.hpp&gt;</span>
+</pre></div>
+</div>
+<p>Then you make the regular expression types directly available:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">el</span><span class="o">::</span><span class="nn">re</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>This allows you to use types such as <code class="docutils literal notranslate"><span class="pre">RegEx</span></code> directly, without prefixing them with the full namespace.</p>
+</section>
+<section id="two-compiled-expressions-reused-many-times">
+<h3>Two compiled expressions, reused many times<a class="headerlink" href="#two-compiled-expressions-reused-many-times" title="Link to this heading"></a></h3>
+<p>The key performance and design idea is: <strong>compile once, then reuse</strong>.</p>
+<p>Inside <code class="docutils literal notranslate"><span class="pre">main</span></code> you compile two regular expression patterns:</p>
+<ol class="arabic">
+<li><p>A tag expression:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">reTag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RegEx</span><span class="o">::</span><span class="n">compile</span><span class="p">(</span><span class="sa">R</span><span class="s">&quot;</span><span class="dl">(</span><span class="s">(?is)&lt;([a-z]+)([^&gt;]*)&gt;</span><span class="dl">)</span><span class="s">&quot;</span><span class="p">);</span>
+</pre></div>
+</div>
+</li>
+<li><p>An attribute expression:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">reAttribute</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RegEx</span><span class="o">::</span><span class="n">compile</span><span class="p">(</span><span class="sa">R</span><span class="s">&quot;</span><span class="dl">(</span><span class="s">(?is)\s+([a-z]+)=(&quot;[^&quot;]*&quot;|\S+)?</span><span class="dl">)</span><span class="s">&quot;</span><span class="p">);</span>
+</pre></div>
+</div>
+</li>
+</ol>
+<p>Both expressions are stored in <code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">auto</span></code> variables so they can be applied repeatedly while scanning the input text.</p>
+<p>The inline flags <code class="docutils literal notranslate"><span class="pre">(?is)</span></code> are important here:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">i</span></code> enables case-insensitive matching, so <code class="docutils literal notranslate"><span class="pre">DIV</span></code> and <code class="docutils literal notranslate"><span class="pre">div</span></code> are treated the same.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">s</span></code> enables <em>dot-matches-newline</em> mode, which is defensive when attributes span multiple lines.</p></li>
+</ul>
+</section>
+<section id="capturing-exactly-what-you-need">
+<h3>Capturing exactly what you need<a class="headerlink" href="#capturing-exactly-what-you-need" title="Link to this heading"></a></h3>
+<p>The tag pattern <code class="docutils literal notranslate"><span class="pre">&lt;([a-z]+)([^&gt;]*)&gt;</span></code> uses capture groups to isolate the relevant parts of each match:</p>
+<ul class="simple">
+<li><p>Group <code class="docutils literal notranslate"><span class="pre">1</span></code>: <code class="docutils literal notranslate"><span class="pre">([a-z]+)</span></code> — the <em>tag name</em> (for example <code class="docutils literal notranslate"><span class="pre">div</span></code>, <code class="docutils literal notranslate"><span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">span</span></code>).</p></li>
+<li><p>Group <code class="docutils literal notranslate"><span class="pre">2</span></code>: <code class="docutils literal notranslate"><span class="pre">([^&gt;]*)</span></code> — the <em>attribute region</em> (everything between the tag name and <code class="docutils literal notranslate"><span class="pre">&gt;</span></code>).</p></li>
+</ul>
+<p>When iterating over matches, you access these capture groups via <code class="docutils literal notranslate"><span class="pre">content(n)</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">match-&gt;content(1)</span></code> → tag name</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">match-&gt;content(2)</span></code> → attribute text</p></li>
+</ul>
+<p>This “compile → match → access capture groups” workflow is central to how the
+<em>Erbsland Regular Expression Library</em> is used throughout this example.</p>
+</section>
+<section id="scanning-with-findallview-and-why-it-matters">
+<h3>Scanning with <code class="docutils literal notranslate"><span class="pre">findAllView</span></code> (and why it matters)<a class="headerlink" href="#scanning-with-findallview-and-why-it-matters" title="Link to this heading"></a></h3>
+<p>The main scan loop uses:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">reTag</span><span class="o">-&gt;</span><span class="n">findAllView</span><span class="p">(</span><span class="n">html</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This call returns a coroutine-based generator that iterates over all matches in the input string.
+The <code class="docutils literal notranslate"><span class="pre">*View</span></code> variant is used here, which means all match results reference the original string
+instead of creating copies. This avoids unnecessary allocations and provides excellent performance
+when scanning large inputs.</p>
+<p>Inside the loop, a nested scan is performed over the attribute region of each tag:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">reAttribute</span><span class="o">-&gt;</span><span class="n">findAllView</span><span class="p">(</span><span class="n">match</span><span class="o">-&gt;</span><span class="n">content</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Here, the attribute expression operates only on the <em>view</em> returned from the tag match.
+This keeps responsibilities clean: one expression finds tags, the other extracts attributes.</p>
+</section>
+<section id="counting-tags-and-attribute-names">
+<h3>Counting tags and attribute names<a class="headerlink" href="#counting-tags-and-attribute-names" title="Link to this heading"></a></h3>
+<p>The counting logic is intentionally minimal and easy to read:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">tagCounts</span><span class="p">[</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">(</span><span class="n">match</span><span class="o">-&gt;</span><span class="n">content</span><span class="p">(</span><span class="mi">1</span><span class="p">))]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>At this point, the tag name view is converted into a <code class="docutils literal notranslate"><span class="pre">std::string</span></code> key for use in a
+<code class="docutils literal notranslate"><span class="pre">std::unordered_map</span></code>. While this introduces a copy, it keeps the example simple.
+In a real application, you would likely use a more efficient approach that better
+leverages the lifetime of the underlying views.</p>
+<p>The same approach is used for attribute names:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">attributeCounts</span><span class="p">[</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">(</span><span class="n">attributeMatch</span><span class="o">-&gt;</span><span class="n">content</span><span class="p">(</span><span class="mi">1</span><span class="p">))]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>While the <code class="docutils literal notranslate"><span class="pre">*View</span></code> variants (such as <code class="docutils literal notranslate"><span class="pre">findAllView</span></code>) are the most efficient way
+to work with compiled regular expressions, you must ensure that the original input
+string remains alive for as long as you use the match results.</p>
+<p>In contrast, the non-view methods (for example <code class="docutils literal notranslate"><span class="pre">findAll</span></code>) create copies of the
+matched text. This allows you to discard the original input string while continuing
+to work with the results, at the cost of additional allocations.</p>
+</div>
+</section>
+<section id="from-raw-counts-to-readable-output">
+<h3>From raw counts to readable output<a class="headerlink" href="#from-raw-counts-to-readable-output" title="Link to this heading"></a></h3>
+<p>After scanning, <code class="docutils literal notranslate"><span class="pre">sortedRowsFromCounts</span></code> converts the unordered maps into sortable row lists.
+The results are then printed using <code class="docutils literal notranslate"><span class="pre">printStats</span></code>, which formats aligned output via
+<code class="docutils literal notranslate"><span class="pre">std::format</span></code>.</p>
+<p>This separation keeps the matching logic independent from presentation and makes the
+code easier to extend later.</p>
+</section>
+<section id="error-handling-and-user-experience">
+<h3>Error handling and user experience<a class="headerlink" href="#error-handling-and-user-experience" title="Link to this heading"></a></h3>
+<p>Error handling in the <em>Erbsland Regular Expression Library</em> is intentionally simple.
+The library uses a single <a class="reference internal" href="../reference/api/error.html#_CPPv4N8erbsland2re5ErrorE" title="erbsland::re::Error"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Error</span></code></a> type, derived from
+<code class="docutils literal notranslate"><span class="pre">std::runtime_error</span></code>. As a result, this example wraps <code class="docutils literal notranslate"><span class="pre">main</span></code> in a single
+<code class="docutils literal notranslate"><span class="pre">try</span></code>/<code class="docutils literal notranslate"><span class="pre">catch</span></code> block.</p>
+<p>In real-world applications with static regular expression patterns, you may decide
+<em>not</em> to catch errors during pattern compilation. Letting the program terminate on
+an invalid pattern often simplifies debugging and makes errors immediately visible.</p>
+<p>For runtime operations such as <code class="docutils literal notranslate"><span class="pre">match</span></code>, <code class="docutils literal notranslate"><span class="pre">findFirst</span></code>, or <code class="docutils literal notranslate"><span class="pre">findAll</span></code>, it is important
+to catch <a class="reference internal" href="../reference/api/error.html#_CPPv4N8erbsland2re5ErrorE" title="erbsland::re::Error"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Error</span></code></a>, as errors may occur due to:</p>
+<ul class="simple">
+<li><p>Invalid UTF-8 sequences in the input text.</p></li>
+<li><p>Timeouts (when configured or triggered by malformed patterns).</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This application is intentionally small and serves as an example for using the
+<em>Erbsland Regular Expression Library</em> in a real-world-style workflow.</p>
+<p>The regular expression patterns used here are <strong>heuristics</strong>, not a complete HTML
+grammar. They will <strong>not</strong> correctly handle all cases, such as:</p>
+<ul class="simple">
+<li><p>Boolean attributes (for example <code class="docutils literal notranslate"><span class="pre">checked</span></code> or <code class="docutils literal notranslate"><span class="pre">disabled</span></code>)</p></li>
+<li><p>Self-closing tags</p></li>
+<li><p>Comments, scripts, or malformed markup</p></li>
+</ul>
+<p>For production-grade HTML processing, a dedicated HTML parser should be used.
+In this tutorial, the focus is on demonstrating how to compile expressions,
+iterate matches, and work with capture groups efficiently.</p>
+</div>
+</section>
+</section>
+<section id="the-current-project-state">
+<h2>The Current Project State<a class="headerlink" href="#the-current-project-state" title="Link to this heading"></a></h2>
+<p>At this point, your project directory structure should look like this, with the newly added components marked:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>htmlstats
+    ├── erbsland-cpp-re
+    ├── htmlstats
+    │   ├── src
+    │   │   └── main.cpp             # [new] The main entry point
+<span class="hll">    │   └── CMakeLists.txt
+</span>    └── CMakeLists.txt
+</pre></div>
+</div>
+<p class="sd-text-center"><span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-success sd-fs-5 sd-font-weight-bold sd-p-2 sd-my-4 reference internal" href="04-compile-and-run.html"><span class="doc">Compile and Run the Application →</span></a></span></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="02-cmake-configuration.html" class="btn btn-neutral float-left" title="The CMake Configuration" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="04-compile-and-run.html" class="btn btn-neutral float-right" title="Compile and Run the Application" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Tobias Erbsland - Erbsland DEV.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

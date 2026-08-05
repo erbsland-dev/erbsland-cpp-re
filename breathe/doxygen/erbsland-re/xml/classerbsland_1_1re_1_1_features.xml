@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classerbsland_1_1re_1_1_features" kind="class" language="C++" prot="public">
+    <compoundname>erbsland::re::Features</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">impl::EnumFlags&lt; Features, Feature &gt;</basecompoundref>
+    <includes refid="_features_8hpp" local="no">erbsland/re/Features.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_features_1a3f99fdbd6de2e5be8defd0ab2facb59e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>erbsland::re::Features::ERBSLAND_RE_ENUM_FLAGS_CTOR</definition>
+        <argsstring>(Features)</argsstring>
+        <name>ERBSLAND_RE_ENUM_FLAGS_CTOR</name>
+        <qualifiedname>erbsland::re::Features::ERBSLAND_RE_ENUM_FLAGS_CTOR</qualifiedname>
+        <param>
+          <type><ref refid="classerbsland_1_1re_1_1_features" kindref="compound">Features</ref></type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Features.hpp" line="19" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_features_1afc646dc0f9795cc1e08420a1d7193c93" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string erbsland::re::Features::toString</definition>
+        <argsstring>() const</argsstring>
+        <name>toString</name>
+        <qualifiedname>erbsland::re::Features::toString</qualifiedname>
+        <briefdescription>
+<para>Create a diagnostic string for the enabled features. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Features.hpp" line="23" column="18" bodyfile="erbsland/re/Features.hpp" bodystart="23" bodyend="35"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_features_1af63569a8f4a2998596e239a509029131" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr std::array&lt; Feature, 12 &gt;</type>
+        <definition>static constexpr std::array&lt; Feature, 12 &gt; erbsland::re::Features::all</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>all</name>
+        <qualifiedname>erbsland::re::Features::all</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Features.hpp" line="38" column="34" bodyfile="erbsland/re/Features.hpp" bodystart="38" bodyend="53"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="classerbsland_1_1re_1_1_features" kindref="compound">Features</ref> for compiling regular expressions. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>erbsland::re::Features</label>
+        <link refid="classerbsland_1_1re_1_1_features"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>impl::EnumFlags&lt; Features, Feature &gt;</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>erbsland::re::Features</label>
+        <link refid="classerbsland_1_1re_1_1_features"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>impl::EnumFlags&lt; Features, Feature &gt;</label>
+      </node>
+    </collaborationgraph>
+    <location file="erbsland/re/Features.hpp" line="17" column="1" bodyfile="erbsland/re/Features.hpp" bodystart="17" bodyend="54"/>
+    <listofallmembers>
+      <member refid="classerbsland_1_1re_1_1_features_1af63569a8f4a2998596e239a509029131" prot="public" virt="non-virtual"><scope>erbsland::re::Features</scope><name>all</name></member>
+      <member refid="classerbsland_1_1re_1_1_features_1a3f99fdbd6de2e5be8defd0ab2facb59e" prot="public" virt="non-virtual"><scope>erbsland::re::Features</scope><name>ERBSLAND_RE_ENUM_FLAGS_CTOR</name></member>
+      <member refid="classerbsland_1_1re_1_1_features_1afc646dc0f9795cc1e08420a1d7193c93" prot="public" virt="non-virtual"><scope>erbsland::re::Features</scope><name>toString</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

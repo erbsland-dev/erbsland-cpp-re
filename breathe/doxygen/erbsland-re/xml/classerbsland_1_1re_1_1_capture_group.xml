@@ -1,0 +1,373 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classerbsland_1_1re_1_1_capture_group" kind="class" language="C++" prot="public">
+    <compoundname>erbsland::re::CaptureGroup</compoundname>
+    <includes refid="_capture_group_8hpp" local="no">erbsland/re/CaptureGroup.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classerbsland_1_1re_1_1_capture_group_1ad3c92fa13544012d0c7d7a5690ef7ae4" prot="private" static="no" mutable="no">
+        <type>CaptureGroupIndex</type>
+        <definition>CaptureGroupIndex erbsland::re::CaptureGroup::_index</definition>
+        <argsstring></argsstring>
+        <name>_index</name>
+        <qualifiedname>erbsland::re::CaptureGroup::_index</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureGroup.hpp" line="63" column="23" bodyfile="erbsland/re/CaptureGroup.hpp" bodystart="63" bodyend="63"/>
+      </memberdef>
+      <memberdef kind="variable" id="classerbsland_1_1re_1_1_capture_group_1a14bd35daf0ee0b1feb7a860cac25a763" prot="private" static="no" mutable="no">
+        <type><ref refid="classerbsland_1_1re_1_1_capture_range" kindref="compound">CaptureRange</ref></type>
+        <definition>CaptureRange erbsland::re::CaptureGroup::_range</definition>
+        <argsstring></argsstring>
+        <name>_range</name>
+        <qualifiedname>erbsland::re::CaptureGroup::_range</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureGroup.hpp" line="64" column="18" bodyfile="erbsland/re/CaptureGroup.hpp" bodystart="64" bodyend="64"/>
+      </memberdef>
+      <memberdef kind="variable" id="classerbsland_1_1re_1_1_capture_group_1a916cfd42944fdbc65cd3f2a04681b9d5" prot="private" static="no" mutable="no">
+        <type>StringView</type>
+        <definition>StringView erbsland::re::CaptureGroup::_name</definition>
+        <argsstring></argsstring>
+        <name>_name</name>
+        <qualifiedname>erbsland::re::CaptureGroup::_name</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureGroup.hpp" line="65" column="16" bodyfile="erbsland/re/CaptureGroup.hpp" bodystart="65" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_capture_group_1a6823cc492a67873c5538a58a286f6bb9" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>constexpr erbsland::re::CaptureGroup::CaptureGroup</definition>
+        <argsstring>() noexcept=default</argsstring>
+        <name>CaptureGroup</name>
+        <qualifiedname>erbsland::re::CaptureGroup::CaptureGroup</qualifiedname>
+        <briefdescription>
+<para>Create an empty capture group. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureGroup.hpp" line="18" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_capture_group_1a2c7aa4713c5c71b4828a11cb890b01fa" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>constexpr erbsland::re::CaptureGroup::CaptureGroup</definition>
+        <argsstring>(const CaptureGroupIndex index, const CaptureRange range, const StringView name) noexcept</argsstring>
+        <name>CaptureGroup</name>
+        <qualifiedname>erbsland::re::CaptureGroup::CaptureGroup</qualifiedname>
+        <param>
+          <type>const CaptureGroupIndex</type>
+          <declname>index</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classerbsland_1_1re_1_1_capture_range" kindref="compound">CaptureRange</ref></type>
+          <declname>range</declname>
+        </param>
+        <param>
+          <type>const StringView</type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Create a new match group with the given capture range, and name. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>index</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The index of the group. 0 = complete match, 1 = first capture group. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The character range for the group. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The name of the group. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureGroup.hpp" line="24" column="15" bodyfile="erbsland/re/CaptureGroup.hpp" bodystart="24" bodyend="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_capture_group_1a85cdb0f515fbf7a86f790fde3f3e55dd" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr CaptureGroupIndex</type>
+        <definition>constexpr CaptureGroupIndex erbsland::re::CaptureGroup::index</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>index</name>
+        <qualifiedname>erbsland::re::CaptureGroup::index</qualifiedname>
+        <briefdescription>
+<para>Get the index of this capture group. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureGroup.hpp" line="29" column="34" bodyfile="erbsland/re/CaptureGroup.hpp" bodystart="29" bodyend="29"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_capture_group_1a51b7a6d5f631f8273c986a5bd58fad15" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr bool</type>
+        <definition>constexpr bool erbsland::re::CaptureGroup::isEmpty</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>isEmpty</name>
+        <qualifiedname>erbsland::re::CaptureGroup::isEmpty</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Test if the group is empty. <simplesect kind="return"><para>True if begin equals end, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureGroup.hpp" line="32" column="21" bodyfile="erbsland/re/CaptureGroup.hpp" bodystart="32" bodyend="32"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_capture_group_1a815de753b4dd11e342bc869caefb9865" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr std::size_t</type>
+        <definition>constexpr std::size_t erbsland::re::CaptureGroup::size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>size</name>
+        <qualifiedname>erbsland::re::CaptureGroup::size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Get the size of the group. <simplesect kind="return"><para>The number of positions between begin and end. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureGroup.hpp" line="35" column="28" bodyfile="erbsland/re/CaptureGroup.hpp" bodystart="35" bodyend="35"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_capture_group_1aa1adbbaf3195adf12476b148bbdfd4ee" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr InputPosition</type>
+        <definition>constexpr InputPosition erbsland::re::CaptureGroup::begin</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>begin</name>
+        <qualifiedname>erbsland::re::CaptureGroup::begin</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Get the start position for the match. <simplesect kind="return"><para>The begin position (inclusive). </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureGroup.hpp" line="38" column="30" bodyfile="erbsland/re/CaptureGroup.hpp" bodystart="38" bodyend="38"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_capture_group_1aacaa084a64766a10efcbf959d9f2f6db" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr InputPosition</type>
+        <definition>constexpr InputPosition erbsland::re::CaptureGroup::end</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>end</name>
+        <qualifiedname>erbsland::re::CaptureGroup::end</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Get the end position for the match. <simplesect kind="return"><para>The end position (exclusive). </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureGroup.hpp" line="41" column="30" bodyfile="erbsland/re/CaptureGroup.hpp" bodystart="41" bodyend="41"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_capture_group_1a95472b4135875ca80ceccec87a540065" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr <ref refid="classerbsland_1_1re_1_1_capture_range" kindref="compound">CaptureRange</ref></type>
+        <definition>constexpr CaptureRange erbsland::re::CaptureGroup::range</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>range</name>
+        <qualifiedname>erbsland::re::CaptureGroup::range</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Get the range of for the match. <simplesect kind="return"><para>The range. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureGroup.hpp" line="44" column="29" bodyfile="erbsland/re/CaptureGroup.hpp" bodystart="44" bodyend="44"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_capture_group_1a33c7dabaeb71cd07412721bc0fe26ac8" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr StringView</type>
+        <definition>constexpr StringView erbsland::re::CaptureGroup::name</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>name</name>
+        <qualifiedname>erbsland::re::CaptureGroup::name</qualifiedname>
+        <briefdescription>
+<para>Get the name of the match group. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureGroup.hpp" line="46" column="27" bodyfile="erbsland/re/CaptureGroup.hpp" bodystart="46" bodyend="46"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_capture_group_1a649c8cfe3a7cb203e49beaea539fe007" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void erbsland::re::CaptureGroup::setIndex</definition>
+        <argsstring>(const CaptureGroupIndex index) noexcept</argsstring>
+        <name>setIndex</name>
+        <qualifiedname>erbsland::re::CaptureGroup::setIndex</qualifiedname>
+        <param>
+          <type>const CaptureGroupIndex</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Set the index for the group. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>index</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The group index. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureGroup.hpp" line="51" column="10" bodyfile="erbsland/re/CaptureGroup.hpp" bodystart="51" bodyend="51"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_capture_group_1a725104e94e9521058f742446b297aab4" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void erbsland::re::CaptureGroup::setBegin</definition>
+        <argsstring>(const InputPosition begin) noexcept</argsstring>
+        <name>setBegin</name>
+        <qualifiedname>erbsland::re::CaptureGroup::setBegin</qualifiedname>
+        <param>
+          <type>const InputPosition</type>
+          <declname>begin</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Set the start position for the match. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>begin</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The begin position (inclusive). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureGroup.hpp" line="54" column="10" bodyfile="erbsland/re/CaptureGroup.hpp" bodystart="54" bodyend="54"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_capture_group_1a754216ffa70be5837a3aa180edf0be81" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void erbsland::re::CaptureGroup::setEnd</definition>
+        <argsstring>(const InputPosition end) noexcept</argsstring>
+        <name>setEnd</name>
+        <qualifiedname>erbsland::re::CaptureGroup::setEnd</qualifiedname>
+        <param>
+          <type>const InputPosition</type>
+          <declname>end</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Set the end position for the match. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>end</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The end position (exclusive). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureGroup.hpp" line="57" column="10" bodyfile="erbsland/re/CaptureGroup.hpp" bodystart="57" bodyend="57"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_capture_group_1ada72a54946f88b1634e2b9e9c835b381" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void erbsland::re::CaptureGroup::setName</definition>
+        <argsstring>(const StringView name) noexcept</argsstring>
+        <name>setName</name>
+        <qualifiedname>erbsland::re::CaptureGroup::setName</qualifiedname>
+        <param>
+          <type>const StringView</type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Set the name of the match group. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The name of the group. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureGroup.hpp" line="60" column="10" bodyfile="erbsland/re/CaptureGroup.hpp" bodystart="60" bodyend="60"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The definition of a match group. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="erbsland/re/CaptureGroup.hpp" line="15" column="1" bodyfile="erbsland/re/CaptureGroup.hpp" bodystart="15" bodyend="66"/>
+    <listofallmembers>
+      <member refid="classerbsland_1_1re_1_1_capture_group_1ad3c92fa13544012d0c7d7a5690ef7ae4" prot="private" virt="non-virtual"><scope>erbsland::re::CaptureGroup</scope><name>_index</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_group_1a916cfd42944fdbc65cd3f2a04681b9d5" prot="private" virt="non-virtual"><scope>erbsland::re::CaptureGroup</scope><name>_name</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_group_1a14bd35daf0ee0b1feb7a860cac25a763" prot="private" virt="non-virtual"><scope>erbsland::re::CaptureGroup</scope><name>_range</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_group_1aa1adbbaf3195adf12476b148bbdfd4ee" prot="public" virt="non-virtual"><scope>erbsland::re::CaptureGroup</scope><name>begin</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_group_1a6823cc492a67873c5538a58a286f6bb9" prot="public" virt="non-virtual"><scope>erbsland::re::CaptureGroup</scope><name>CaptureGroup</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_group_1a2c7aa4713c5c71b4828a11cb890b01fa" prot="public" virt="non-virtual"><scope>erbsland::re::CaptureGroup</scope><name>CaptureGroup</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_group_1aacaa084a64766a10efcbf959d9f2f6db" prot="public" virt="non-virtual"><scope>erbsland::re::CaptureGroup</scope><name>end</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_group_1a85cdb0f515fbf7a86f790fde3f3e55dd" prot="public" virt="non-virtual"><scope>erbsland::re::CaptureGroup</scope><name>index</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_group_1a51b7a6d5f631f8273c986a5bd58fad15" prot="public" virt="non-virtual"><scope>erbsland::re::CaptureGroup</scope><name>isEmpty</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_group_1a33c7dabaeb71cd07412721bc0fe26ac8" prot="public" virt="non-virtual"><scope>erbsland::re::CaptureGroup</scope><name>name</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_group_1a95472b4135875ca80ceccec87a540065" prot="public" virt="non-virtual"><scope>erbsland::re::CaptureGroup</scope><name>range</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_group_1a725104e94e9521058f742446b297aab4" prot="public" virt="non-virtual"><scope>erbsland::re::CaptureGroup</scope><name>setBegin</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_group_1a754216ffa70be5837a3aa180edf0be81" prot="public" virt="non-virtual"><scope>erbsland::re::CaptureGroup</scope><name>setEnd</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_group_1a649c8cfe3a7cb203e49beaea539fe007" prot="public" virt="non-virtual"><scope>erbsland::re::CaptureGroup</scope><name>setIndex</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_group_1ada72a54946f88b1634e2b9e9c835b381" prot="public" virt="non-virtual"><scope>erbsland::re::CaptureGroup</scope><name>setName</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_group_1a815de753b4dd11e342bc869caefb9865" prot="public" virt="non-virtual"><scope>erbsland::re::CaptureGroup</scope><name>size</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,474 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Character Types &mdash; Erbsland Regular Expression Library 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=b36a4cad" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="https://erbsland.dev/ext/fa7/js/all.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Character Classes" href="character-classes.html" />
+    <link rel="prev" title="Special Characters" href="special-characters.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+ 
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Erbsland Regular Expression Library
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../usage/index.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get-started/index.html">Getting Started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Pattern Syntax</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="overview.html">Syntax Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quoting.html">Quoting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="special-characters.html">Special Characters</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Character Types</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1"><span class="esc-expression">.</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#d"><span class="esc-expression">\d</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2"><span class="esc-expression">\D</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#s"><span class="esc-expression">\s</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3"><span class="esc-expression">\S</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#w"><span class="esc-expression">\w</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4"><span class="esc-expression">\W</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#p-category"><span class="esc-expression">\p{</span><em class="esc-parameter">category</em><span class="esc-expression">}</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5"><span class="esc-expression">\P{</span><em class="esc-parameter">category</em><span class="esc-expression">}</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#supported-unicode-categories">Supported Unicode Categories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#legacy-and-compatibility-expressions">Legacy and Compatibility Expressions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#h-h"><span class="esc-expression">\h</span> / <span class="esc-expression">\H</span></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#v-v"><span class="esc-expression">\v</span> / <span class="esc-expression">\V</span></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#differences-from-common-regex-engines">Differences from Common Regex Engines</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#dot-does-not-silently-match-newlines">Dot does not silently match newlines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#whitespace-handling-is-aligned-with-dotall">Whitespace handling is aligned with DotAll</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unicode-categories-are-not-affected-by-flags">Unicode categories are not affected by flags</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#word-characters-are-explicitly-defined">Word characters are explicitly defined</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#legacy-escapes-are-opt-in">Legacy escapes are opt-in</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#summary">Summary</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="character-classes.html">Character Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantifiers.html">Quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="anchors.html">Anchors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alternatives.html">Alternatives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="groups.html">Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modes-and-flags.html">Modes and Flags</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unsupported-expressions.html">Unsupported Expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api/index.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/assembler/index.html">Assembler, Usage and Syntax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contribute/index.html">Contributing Guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../goals.html">Goals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Erbsland Regular Expression Library</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Pattern Syntax</a></li>
+      <li class="breadcrumb-item active">Character Types</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/syntax/character-types.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="character-types">
+<span id="index-0"></span><h1>Character Types<a class="headerlink" href="#character-types" title="Link to this heading"></a></h1>
+<p>Character type escapes match common character categories without requiring you to write
+explicit character classes. Like character classes, they always match <strong>exactly one character</strong>.</p>
+<p>Use character type escapes for readability and intent, especially when working with Unicode
+text or when the exact set of characters is secondary to their semantic meaning.</p>
+<section id="id1">
+<h2><span class="esc-expression">.</span><a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>Matches any single character.</p>
+<p>By default, this escape matches any character <strong>except</strong> the line feed character
+(<span class="esc-expression">\n</span>, LF, <span class="unicode-codepoint">U+000A</span>).</p>
+<p>When the <a class="reference internal" href="../reference/api/regex.html#_CPPv4N8erbsland2re4Flag6DotAllE" title="erbsland::re::Flag::DotAll"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Flag::DotAll</span></code></a> flag is enabled, the dot also
+matches line feed characters.</p>
+<p>You can enable <a class="reference internal" href="../reference/api/regex.html#_CPPv4N8erbsland2re4Flag6DotAllE" title="erbsland::re::Flag::DotAll"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">DotAll</span></code></a> mode either programmatically or inline using <span class="esc-expression">(?s)</span>.</p>
+</section>
+<section id="d">
+<h2><span class="esc-expression">\d</span><a class="headerlink" href="#d" title="Link to this heading"></a></h2>
+<p>Matches a digit character.</p>
+<p>The exact set depends on the active ASCII or Unicode mode:</p>
+<ul class="simple">
+<li><p>In Unicode mode (default), it matches Unicode decimal digits
+(equivalent to <span class="esc-expression">\p{Nd}</span>).</p></li>
+<li><p>In ASCII mode, it matches only ASCII digits
+(equivalent to <span class="esc-expression">[0-9]</span>).</p></li>
+</ul>
+<p>Enable ASCII mode programmatically via
+<a class="reference internal" href="../reference/api/regex.html#_CPPv4N8erbsland2re4Flag5AsciiE" title="erbsland::re::Flag::Ascii"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Flag::Ascii</span></code></a> or inline using <span class="esc-expression">(?a)</span>.</p>
+</section>
+<section id="id2">
+<h2><span class="esc-expression">\D</span><a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>Matches any character that is <strong>not</strong> a digit as defined by <span class="esc-expression">\d</span>.</p>
+<p>This is the negated form of <span class="esc-expression">\d</span>.</p>
+</section>
+<section id="s">
+<h2><span class="esc-expression">\s</span><a class="headerlink" href="#s" title="Link to this heading"></a></h2>
+<p>Matches a whitespace character.</p>
+<p>The exact set depends on the active ASCII or Unicode mode.</p>
+<p>When the <a class="reference internal" href="../reference/api/regex.html#_CPPv4N8erbsland2re4Flag6DotAllE" title="erbsland::re::Flag::DotAll"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Flag::DotAll</span></code></a> flag is enabled, the whitespace
+set is extended to include the line feed character. This keeps the behavior of
+<span class="esc-expression">\s</span> consistent with <span class="esc-expression">.</span> when matching across lines.</p>
+<p>You can enable <a class="reference internal" href="../reference/api/regex.html#_CPPv4N8erbsland2re4Flag6DotAllE" title="erbsland::re::Flag::DotAll"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">DotAll</span></code></a> mode programmatically or inline using <span class="esc-expression">(?s)</span>.
+ASCII mode can be enabled via <span class="esc-expression">(?a)</span> or
+<a class="reference internal" href="../reference/api/regex.html#_CPPv4N8erbsland2re4Flag5AsciiE" title="erbsland::re::Flag::Ascii"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Flag::Ascii</span></code></a>.</p>
+</section>
+<section id="id3">
+<h2><span class="esc-expression">\S</span><a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>Matches any character that is <strong>not</strong> whitespace as defined by <span class="esc-expression">\s</span>.</p>
+<p>This is the negated form of <span class="esc-expression">\s</span>.</p>
+</section>
+<section id="w">
+<h2><span class="esc-expression">\w</span><a class="headerlink" href="#w" title="Link to this heading"></a></h2>
+<p>Matches a <em>word</em> character.</p>
+<p>The exact definition depends on the active ASCII or Unicode mode:</p>
+<ul class="simple">
+<li><p>In Unicode mode (default), it matches Unicode letters and digits, plus underscore.</p></li>
+<li><p>In ASCII mode, it matches only ASCII letters, digits, and underscore.</p></li>
+</ul>
+<p>This definition is consistent with word-boundary handling via <span class="esc-expression">\b</span>.</p>
+<p>Enable ASCII mode programmatically using
+<a class="reference internal" href="../reference/api/regex.html#_CPPv4N8erbsland2re4Flag5AsciiE" title="erbsland::re::Flag::Ascii"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Flag::Ascii</span></code></a> or inline with <span class="esc-expression">(?a)</span>.</p>
+</section>
+<section id="id4">
+<h2><span class="esc-expression">\W</span><a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>Matches any character that is <strong>not</strong> a word character as defined by <span class="esc-expression">\w</span>.</p>
+<p>This is the negated form of <span class="esc-expression">\w</span>.</p>
+</section>
+<section id="p-category">
+<h2><span class="esc-expression">\p{</span><em class="esc-parameter">category</em><span class="esc-expression">}</span><a class="headerlink" href="#p-category" title="Link to this heading"></a></h2>
+<p>Matches a character belonging to the given Unicode <em>general category</em>.</p>
+<p>The category name is normalized before matching:</p>
+<ul class="simple">
+<li><p>Matching is <strong>case-insensitive</strong>.</p></li>
+<li><p>Underscores are ignored.</p></li>
+<li><p>Only category name characters (<code class="docutils literal notranslate"><span class="pre">a-z</span></code>, <code class="docutils literal notranslate"><span class="pre">A-Z</span></code>, <code class="docutils literal notranslate"><span class="pre">_</span></code>) are accepted.</p></li>
+<li><p>Unknown or invalid category names raise a parse error.</p></li>
+</ul>
+<p>Examples:</p>
+<ul class="simple">
+<li><p><span class="esc-expression">\p{Lu}</span> matches any uppercase letter.</p></li>
+<li><p><span class="esc-expression">\p{Uppercase_Letter}</span> is accepted as well.</p></li>
+</ul>
+<p>Unicode category matching is <strong>not affected</strong> by the following flags:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../reference/api/regex.html#_CPPv4N8erbsland2re4Flag6DotAllE" title="erbsland::re::Flag::DotAll"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Flag::DotAll</span></code></a></p></li>
+<li><p><a class="reference internal" href="../reference/api/regex.html#_CPPv4N8erbsland2re4Flag10IgnoreCaseE" title="erbsland::re::Flag::IgnoreCase"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Flag::IgnoreCase</span></code></a></p></li>
+<li><p><a class="reference internal" href="../reference/api/regex.html#_CPPv4N8erbsland2re4Flag5AsciiE" title="erbsland::re::Flag::Ascii"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Flag::Ascii</span></code></a></p></li>
+</ul>
+<p>For example, even in case-insensitive mode,
+<span class="esc-expression">\p{UppercaseLetter}</span> still matches <strong>only uppercase letters</strong>.</p>
+</section>
+<section id="id5">
+<h2><span class="esc-expression">\P{</span><em class="esc-parameter">category</em><span class="esc-expression">}</span><a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>Matches any character that is <strong>not</strong> in the given Unicode general category.</p>
+<p>This is the negated form of <span class="esc-expression">\p{</span><em class="esc-parameter">category</em><span class="esc-expression">}</span>.</p>
+</section>
+<section id="supported-unicode-categories">
+<h2>Supported Unicode Categories<a class="headerlink" href="#supported-unicode-categories" title="Link to this heading"></a></h2>
+<table class="expressions docutils align-default" style="width: 100%">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Short Name</p></th>
+<th class="head"><p>Long Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="esc-expression">C</span></p></td>
+<td><p><span class="esc-expression">Other</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">L</span></p></td>
+<td><p><span class="esc-expression">Letter</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">M</span></p></td>
+<td><p><span class="esc-expression">Mark</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">N</span></p></td>
+<td><p><span class="esc-expression">Number</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">P</span></p></td>
+<td><p><span class="esc-expression">Punctuation</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">S</span></p></td>
+<td><p><span class="esc-expression">Symbol</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">Z</span></p></td>
+<td><p><span class="esc-expression">Separator</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">Cc</span></p></td>
+<td><p><span class="esc-expression">Control</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">Cf</span></p></td>
+<td><p><span class="esc-expression">Format</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">Cn</span></p></td>
+<td><p><span class="esc-expression">Unassigned</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">Co</span></p></td>
+<td><p><span class="esc-expression">PrivateUse</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">Cs</span></p></td>
+<td><p><span class="esc-expression">Surrogate</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">Ll</span></p></td>
+<td><p><span class="esc-expression">LowercaseLetter</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">Lm</span></p></td>
+<td><p><span class="esc-expression">ModifierLetter</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">Lo</span></p></td>
+<td><p><span class="esc-expression">OtherLetter</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">Lt</span></p></td>
+<td><p><span class="esc-expression">TitlecaseLetter</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">Lu</span></p></td>
+<td><p><span class="esc-expression">UppercaseLetter</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">Mc</span></p></td>
+<td><p><span class="esc-expression">SpacingMark</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">Me</span></p></td>
+<td><p><span class="esc-expression">EnclosingMark</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">Mn</span></p></td>
+<td><p><span class="esc-expression">NonspacingMark</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">Nd</span></p></td>
+<td><p><span class="esc-expression">DecimalNumber</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">Nl</span></p></td>
+<td><p><span class="esc-expression">LetterNumber</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">No</span></p></td>
+<td><p><span class="esc-expression">OtherNumber</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">Pc</span></p></td>
+<td><p><span class="esc-expression">ConnectorPunctuation</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">Pd</span></p></td>
+<td><p><span class="esc-expression">DashPunctuation</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">Pe</span></p></td>
+<td><p><span class="esc-expression">ClosePunctuation</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">Pf</span></p></td>
+<td><p><span class="esc-expression">FinalPunctuation</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">Pi</span></p></td>
+<td><p><span class="esc-expression">InitialPunctuation</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">Po</span></p></td>
+<td><p><span class="esc-expression">OtherPunctuation</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">Ps</span></p></td>
+<td><p><span class="esc-expression">OpenPunctuation</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">Sc</span></p></td>
+<td><p><span class="esc-expression">CurrencySymbol</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">Sk</span></p></td>
+<td><p><span class="esc-expression">ModifierSymbol</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">Sm</span></p></td>
+<td><p><span class="esc-expression">MathSymbol</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">So</span></p></td>
+<td><p><span class="esc-expression">OtherSymbol</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">Zl</span></p></td>
+<td><p><span class="esc-expression">LineSeparator</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">Zp</span></p></td>
+<td><p><span class="esc-expression">ParagraphSeparator</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">Zs</span></p></td>
+<td><p><span class="esc-expression">SpaceSeparator</span></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="legacy-and-compatibility-expressions">
+<h2>Legacy and Compatibility Expressions<a class="headerlink" href="#legacy-and-compatibility-expressions" title="Link to this heading"></a></h2>
+<p>The following escapes exist for compatibility with other regular expression engines.
+They are supported as legacy syntax and should not be used in new patterns unless
+compatibility is required.</p>
+<p>Prefer using <span class="esc-expression">\s</span> / <span class="esc-expression">\S</span> and explicit Unicode categories via
+<span class="esc-expression">\p{</span><em class="esc-parameter">category</em><span class="esc-expression">}</span> instead.</p>
+<section id="h-h">
+<h3><span class="esc-expression">\h</span> / <span class="esc-expression">\H</span><a class="headerlink" href="#h-h" title="Link to this heading"></a></h3>
+<p>Matches horizontal whitespace (or its negation).</p>
+<p>This escape sequence exists for compatibility and may be disabled via the feature set.</p>
+</section>
+<section id="v-v">
+<h3><span class="esc-expression">\v</span> / <span class="esc-expression">\V</span><a class="headerlink" href="#v-v" title="Link to this heading"></a></h3>
+<p>Matches vertical whitespace (or its negation).</p>
+<p>This escape sequence exists for compatibility and may be disabled via the feature set.</p>
+</section>
+</section>
+<section id="differences-from-common-regex-engines">
+<h2>Differences from Common Regex Engines<a class="headerlink" href="#differences-from-common-regex-engines" title="Link to this heading"></a></h2>
+<p>If you are migrating from commonly used regular expression engines such as PCRE, PCRE2,
+ECMAScript, RE2, or <code class="docutils literal notranslate"><span class="pre">std::regex</span></code>, you may notice a few deliberate differences in how
+character type escapes behave.</p>
+<p>These differences are intentional and aim to make matching semantics <strong>explicit,
+predictable, and independent of context</strong>, even when working with Unicode text.</p>
+<section id="dot-does-not-silently-match-newlines">
+<h3>Dot does not silently match newlines<a class="headerlink" href="#dot-does-not-silently-match-newlines" title="Link to this heading"></a></h3>
+<p>In many engines, the behavior of <span class="esc-expression">.</span> varies subtly depending on configuration,
+or differs between default modes.</p>
+<p>In this engine:</p>
+<ul class="simple">
+<li><p><span class="esc-expression">.</span> <strong>never</strong> matches a line feed by default.</p></li>
+<li><p>Line feed is matched only when
+<a class="reference internal" href="../reference/api/regex.html#_CPPv4N8erbsland2re4Flag6DotAllE" title="erbsland::re::Flag::DotAll"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Flag::DotAll</span></code></a> is explicitly enabled.</p></li>
+</ul>
+<p>This strict separation avoids accidental cross-line matches and makes it immediately clear
+when a pattern is intended to span multiple lines.</p>
+</section>
+<section id="whitespace-handling-is-aligned-with-dotall">
+<h3>Whitespace handling is aligned with DotAll<a class="headerlink" href="#whitespace-handling-is-aligned-with-dotall" title="Link to this heading"></a></h3>
+<p>When <a class="reference internal" href="../reference/api/regex.html#_CPPv4N8erbsland2re4Flag6DotAllE" title="erbsland::re::Flag::DotAll"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Flag::DotAll</span></code></a> is enabled, the definition of
+whitespace matched by <span class="esc-expression">\s</span> is extended to include the line feed character.</p>
+<p>Some engines treat dot and whitespace independently, which can lead to inconsistent behavior
+when switching between <code class="docutils literal notranslate"><span class="pre">.</span></code> and <span class="esc-expression">\s</span>. This engine keeps both in sync to avoid
+surprising differences when refactoring patterns.</p>
+</section>
+<section id="unicode-categories-are-not-affected-by-flags">
+<h3>Unicode categories are not affected by flags<a class="headerlink" href="#unicode-categories-are-not-affected-by-flags" title="Link to this heading"></a></h3>
+<p>Unicode category matching via <span class="esc-expression">\p{</span><em class="esc-parameter">category</em><span class="esc-expression">}</span> and <span class="esc-expression">\P{</span><em class="esc-parameter">category</em><span class="esc-expression">}</span> is
+<strong>completely independent</strong> of matching flags such as:</p>
+<ul class="simple">
+<li><p>case-insensitive matching</p></li>
+<li><p>ASCII mode</p></li>
+<li><p>DotAll mode</p></li>
+</ul>
+<p>For example, even when case-insensitive matching is enabled,
+<span class="esc-expression">\p{UppercaseLetter}</span> still matches <strong>only uppercase letters</strong>.</p>
+<p>In contrast, some engines implicitly fold or reinterpret categories depending on flags,
+which can make patterns harder to reason about. This engine keeps Unicode semantics stable
+and explicit.</p>
+</section>
+<section id="word-characters-are-explicitly-defined">
+<h3>Word characters are explicitly defined<a class="headerlink" href="#word-characters-are-explicitly-defined" title="Link to this heading"></a></h3>
+<p>The definition of word characters used by <span class="esc-expression">\w</span>, <span class="esc-expression">\W</span>, and word-boundary
+anchors is tightly defined:</p>
+<ul class="simple">
+<li><p>In Unicode mode, word characters are Unicode letters and digits plus underscore.</p></li>
+<li><p>In ASCII mode, only ASCII letters, digits, and underscore are included.</p></li>
+</ul>
+<p>Some engines expand word characters to include combining marks or additional categories.
+This engine intentionally keeps the definition conservative to ensure predictable word
+boundary behavior across scripts.</p>
+</section>
+<section id="legacy-escapes-are-opt-in">
+<h3>Legacy escapes are opt-in<a class="headerlink" href="#legacy-escapes-are-opt-in" title="Link to this heading"></a></h3>
+<p>Escapes such as <span class="esc-expression">\h</span>, <span class="esc-expression">\H</span>, <span class="esc-expression">\v</span>, and <span class="esc-expression">\V</span> exist solely
+for compatibility with other engines.</p>
+<p>They are clearly marked as legacy and may be disabled via the feature set. For new patterns,
+prefer <span class="esc-expression">\s</span>, <span class="esc-expression">\S</span>, and explicit Unicode categories for clarity and
+long-term stability.</p>
+</section>
+<section id="summary">
+<h3>Summary<a class="headerlink" href="#summary" title="Link to this heading"></a></h3>
+<p>In short, this engine favors <strong>stable Unicode semantics, explicit intent, and consistent
+behavior across flags</strong>.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="special-characters.html" class="btn btn-neutral float-left" title="Special Characters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="character-classes.html" class="btn btn-neutral float-right" title="Character Classes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Tobias Erbsland - Erbsland DEV.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

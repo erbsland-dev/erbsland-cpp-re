@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="dir_45c05a2c18fd2c41c16586032d22065a" kind="dir">
+    <compoundname>erbsland/re/diagnostics</compoundname>
+    <innerfile refid="diagnostics_2all_8hpp">all.hpp</innerfile>
+    <innerfile refid="_assembler_8hpp">Assembler.hpp</innerfile>
+    <innerfile refid="_disassembler_8hpp">Disassembler.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="erbsland/re/diagnostics/"/>
+  </compounddef>
+</doxygen>

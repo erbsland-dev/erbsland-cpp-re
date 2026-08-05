@@ -1,0 +1,599 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="_reg_ex_8hpp" kind="file" language="C++">
+    <compoundname>RegEx.hpp</compoundname>
+    <includes refid="_flags_8hpp" local="yes">Flags.hpp</includes>
+    <includes refid="_input_8hpp" local="yes">Input.hpp</includes>
+    <includes refid="_input16_8hpp" local="yes">Input16.hpp</includes>
+    <includes refid="_input16_for_view_8hpp" local="yes">Input16ForView.hpp</includes>
+    <includes refid="_input32_8hpp" local="yes">Input32.hpp</includes>
+    <includes refid="_input32_for_view_8hpp" local="yes">Input32ForView.hpp</includes>
+    <includes refid="_match_8hpp" local="yes">Match.hpp</includes>
+    <includes refid="_match16_8hpp" local="yes">Match16.hpp</includes>
+    <includes refid="_match16_view_8hpp" local="yes">Match16View.hpp</includes>
+    <includes refid="_match32_8hpp" local="yes">Match32.hpp</includes>
+    <includes refid="_match32_view_8hpp" local="yes">Match32View.hpp</includes>
+    <includes refid="_match_view_8hpp" local="yes">MatchView.hpp</includes>
+    <includes refid="_settings_8hpp" local="yes">Settings.hpp</includes>
+    <includes local="yes">impl/Definitions.hpp</includes>
+    <includes local="yes">impl/engine/Engine.hpp</includes>
+    <includes local="no">memory</includes>
+    <includedby refid="all_8hpp" local="yes">erbsland/re/all.hpp</includedby>
+    <includedby refid="_assembler_8hpp" local="yes">erbsland/re/diagnostics/Assembler.hpp</includedby>
+    <includedby refid="_disassembler_8hpp" local="yes">erbsland/re/diagnostics/Disassembler.hpp</includedby>
+    <incdepgraph>
+      <node id="20">
+        <label>CaptureGroup.hpp</label>
+        <link refid="_capture_group_8hpp_source"/>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+      </node>
+      <node id="21">
+        <label>CaptureGroupIndex.hpp</label>
+        <link refid="_capture_group_index_8hpp_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>CaptureRange.hpp</label>
+        <link refid="_capture_range_8hpp_source"/>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="40">
+        <label>Feature.hpp</label>
+        <link refid="_feature_8hpp_source"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="39">
+        <label>Features.hpp</label>
+        <link refid="_features_8hpp_source"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Flag.hpp</label>
+        <link refid="_flag_8hpp_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Flags.hpp</label>
+        <link refid="_flags_8hpp_source"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>Input.hpp</label>
+        <link refid="_input_8hpp_source"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="28">
+        <label>Input16.hpp</label>
+        <link refid="_input16_8hpp_source"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="31">
+        <label>Input16ForView.hpp</label>
+        <link refid="_input16_for_view_8hpp_source"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="33">
+        <label>Input32.hpp</label>
+        <link refid="_input32_8hpp_source"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="35">
+        <label>Input32ForView.hpp</label>
+        <link refid="_input32_for_view_8hpp_source"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>InputBase.hpp</label>
+        <link refid="_input_base_8hpp_source"/>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>InputPosition.hpp</label>
+        <link refid="_input_position_8hpp_source"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="18">
+        <label>Match.hpp</label>
+        <link refid="_match_8hpp_source"/>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+      </node>
+      <node id="29">
+        <label>Match16.hpp</label>
+        <link refid="_match16_8hpp_source"/>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+      </node>
+      <node id="32">
+        <label>Match16View.hpp</label>
+        <link refid="_match16_view_8hpp_source"/>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+      </node>
+      <node id="34">
+        <label>Match32.hpp</label>
+        <link refid="_match32_8hpp_source"/>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+      </node>
+      <node id="36">
+        <label>Match32View.hpp</label>
+        <link refid="_match32_view_8hpp_source"/>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>MatchBase.hpp</label>
+        <link refid="_match_base_8hpp_source"/>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+      </node>
+      <node id="37">
+        <label>MatchView.hpp</label>
+        <link refid="_match_view_8hpp_source"/>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>erbsland/re/RegEx.hpp</label>
+        <link refid="_reg_ex_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="37" relation="include">
+        </childnode>
+        <childnode refid="38" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="44" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="38">
+        <label>Settings.hpp</label>
+        <link refid="_settings_8hpp_source"/>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="41" relation="include">
+        </childnode>
+        <childnode refid="42" relation="include">
+        </childnode>
+        <childnode refid="43" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="42">
+        <label>algorithm</label>
+      </node>
+      <node id="8">
+        <label>array</label>
+      </node>
+      <node id="43">
+        <label>chrono</label>
+      </node>
+      <node id="15">
+        <label>cstddef</label>
+      </node>
+      <node id="4">
+        <label>cstdint</label>
+      </node>
+      <node id="5">
+        <label>format</label>
+      </node>
+      <node id="14">
+        <label>impl/Definitions.hpp</label>
+      </node>
+      <node id="41">
+        <label>impl/Limits.hpp</label>
+      </node>
+      <node id="44">
+        <label>impl/engine/Engine.hpp</label>
+      </node>
+      <node id="16">
+        <label>impl/text/Char.hpp</label>
+      </node>
+      <node id="24">
+        <label>impl/utilities/CaseFoldedMap.hpp</label>
+      </node>
+      <node id="7">
+        <label>impl/utilities/EnumFlags.hpp</label>
+      </node>
+      <node id="27">
+        <label>impl/utilities/Generator.hpp</label>
+      </node>
+      <node id="17">
+        <label>memory</label>
+      </node>
+      <node id="25">
+        <label>mutex</label>
+      </node>
+      <node id="26">
+        <label>optional</label>
+      </node>
+      <node id="9">
+        <label>span</label>
+      </node>
+      <node id="30">
+        <label>string</label>
+      </node>
+      <node id="6">
+        <label>string_view</label>
+      </node>
+      <node id="10">
+        <label>type_traits</label>
+      </node>
+      <node id="23">
+        <label>vector</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="1">
+        <label>erbsland/re/RegEx.hpp</label>
+        <link refid="_reg_ex_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>erbsland/re/all.hpp</label>
+        <link refid="all_8hpp_source"/>
+      </node>
+      <node id="3">
+        <label>erbsland/re/diagnostics/Assembler.hpp</label>
+        <link refid="_assembler_8hpp_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>erbsland/re/diagnostics/Disassembler.hpp</label>
+        <link refid="_disassembler_8hpp_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>erbsland/re/diagnostics/all.hpp</label>
+        <link refid="diagnostics_2all_8hpp_source"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="classerbsland_1_1re_1_1_reg_ex" prot="public">erbsland::re::RegEx</innerclass>
+    <innerclass refid="structerbsland_1_1re_1_1_reg_ex_1_1_private_tag" prot="private">erbsland::re::RegEx::PrivateTag</innerclass>
+    <innernamespace refid="namespaceerbsland">erbsland</innernamespace>
+    <innernamespace refid="namespaceerbsland_1_1re">erbsland::re</innernamespace>
+    <innernamespace refid="namespaceerbsland_1_1re_1_1diagnostics">erbsland::re::diagnostics</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//<sp/>Copyright<sp/>(c)<sp/>2025-2026<sp/>Tobias<sp/>Erbsland<sp/>-<sp/>https://erbsland.dev</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="comment">//<sp/>SPDX-License-Identifier:<sp/>Apache-2.0</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;Flags.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;Input.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;Input16.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;Input16ForView.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;Input32.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;Input32ForView.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;Match.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;Match16.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;Match16View.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;Match32.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;Match32View.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;MatchView.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;Settings.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;impl/Definitions.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;impl/engine/Engine.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;memory&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">erbsland::re<sp/>{</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">RegEx;</highlight></codeline>
+<codeline lineno="28"><highlight class="keyword">using<sp/></highlight><highlight class="normal">RegExPtr<sp/>=<sp/>std::shared_ptr&lt;RegEx&gt;;</highlight></codeline>
+<codeline lineno="30"><highlight class="keyword">using<sp/></highlight><highlight class="normal">ConstRegExPtr<sp/>=<sp/>std::shared_ptr&lt;const<sp/>RegEx&gt;;</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">diagnostics<sp/>{</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">Assembler;</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">Disassembler;</highlight></codeline>
+<codeline lineno="34"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight></codeline>
+<codeline lineno="37" refid="classerbsland_1_1re_1_1_reg_ex" refkind="compound"><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classerbsland_1_1re_1_1_reg_ex" kindref="compound">RegEx</ref><sp/>final<sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>std::enable_shared_from_this&lt;RegEx&gt;<sp/>{</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">friend</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classerbsland_1_1re_1_1diagnostics_1_1_disassembler" kindref="compound">diagnostics::Disassembler</ref>;</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">friend</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classerbsland_1_1re_1_1diagnostics_1_1_assembler" kindref="compound">diagnostics::Assembler</ref>;</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">ReplaceFn<sp/>=<sp/>std::function&lt;String(MatchViewPtr)&gt;;</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"></highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="59" refid="classerbsland_1_1re_1_1_reg_ex_1ace4b7b4145d3b8affeebb5b5079e35b6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>RegExPtr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1ace4b7b4145d3b8affeebb5b5079e35b6" kindref="member">compile</ref>(StringView<sp/>pattern,<sp/><ref refid="classerbsland_1_1re_1_1_flags" kindref="compound">Flags</ref><sp/>flags<sp/>=<sp/>{},<sp/><ref refid="classerbsland_1_1re_1_1_settings" kindref="compound">Settings</ref><sp/>settings<sp/>=<sp/>{})<sp/>;</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>defaults</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/>~RegEx()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/>RegEx(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>RegEx<sp/>&amp;)<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/>RegEx(RegEx<sp/>&amp;&amp;)<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/>RegEx<sp/>&amp;<sp/>operator=(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>RegEx<sp/>&amp;)<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/>RegEx<sp/>&amp;<sp/>operator=(RegEx<sp/>&amp;&amp;)<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"></highlight></codeline>
+<codeline lineno="68"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="77" refid="classerbsland_1_1re_1_1_reg_ex_1a5f8e37e6aee3344e59d1d107131b8879" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>MatchViewPtr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1a5f8e37e6aee3344e59d1d107131b8879" kindref="member">matchView</ref>(StringView<sp/>view)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight></codeline>
+<codeline lineno="80" refid="classerbsland_1_1re_1_1_reg_ex_1ac1e72ec91e33fa63cc7ee6b8ca614a58" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match16ViewPtr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1ac1e72ec91e33fa63cc7ee6b8ca614a58" kindref="member">matchView</ref>(std::u16string_view<sp/>view)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"></highlight></codeline>
+<codeline lineno="83" refid="classerbsland_1_1re_1_1_reg_ex_1a43a1be60026b45eca468f93dfc8eaf8a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match32ViewPtr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1a43a1be60026b45eca468f93dfc8eaf8a" kindref="member">matchView</ref>(std::u32string_view<sp/>view)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"></highlight></codeline>
+<codeline lineno="92" refid="classerbsland_1_1re_1_1_reg_ex_1a07c62c969a30c0285e17fa76c6e300a6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>MatchPtr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1a07c62c969a30c0285e17fa76c6e300a6" kindref="member">match</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>String<sp/>&amp;str)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"></highlight></codeline>
+<codeline lineno="95" refid="classerbsland_1_1re_1_1_reg_ex_1ab06ea10ffb4b63a6759872388ee3d05d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match16Ptr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1ab06ea10ffb4b63a6759872388ee3d05d" kindref="member">match</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::u16string<sp/>&amp;str)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"></highlight></codeline>
+<codeline lineno="98" refid="classerbsland_1_1re_1_1_reg_ex_1afca4d70fa2d8ed923a3e5417da761bdc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match32Ptr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1afca4d70fa2d8ed923a3e5417da761bdc" kindref="member">match</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::u32string<sp/>&amp;str)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"></highlight></codeline>
+<codeline lineno="104" refid="classerbsland_1_1re_1_1_reg_ex_1a89fbc8ced0ea51e1cf5daa171685859c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>MatchPtr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1a89fbc8ced0ea51e1cf5daa171685859c" kindref="member">match</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>InputPtr<sp/>&amp;input)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"></highlight></codeline>
+<codeline lineno="107" refid="classerbsland_1_1re_1_1_reg_ex_1a1cea56e570c2ccb21d9ee26a98e6625f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match16Ptr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1a1cea56e570c2ccb21d9ee26a98e6625f" kindref="member">match</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Input16Ptr<sp/>&amp;input)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"></highlight></codeline>
+<codeline lineno="110" refid="classerbsland_1_1re_1_1_reg_ex_1a09e7268dc4f2f0804ff97f5112a0798f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match32Ptr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1a09e7268dc4f2f0804ff97f5112a0798f" kindref="member">match</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Input32Ptr<sp/>&amp;input)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"></highlight></codeline>
+<codeline lineno="120" refid="classerbsland_1_1re_1_1_reg_ex_1afda15ce7310b0eb5de54920df2a0597c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>MatchViewPtr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1afda15ce7310b0eb5de54920df2a0597c" kindref="member">fullMatchView</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>StringView<sp/>&amp;str)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"></highlight></codeline>
+<codeline lineno="123" refid="classerbsland_1_1re_1_1_reg_ex_1a9ef3d14aa6a84b05200ac86f20364f23" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match16ViewPtr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1a9ef3d14aa6a84b05200ac86f20364f23" kindref="member">fullMatchView</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::u16string_view<sp/>&amp;str)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"></highlight></codeline>
+<codeline lineno="126" refid="classerbsland_1_1re_1_1_reg_ex_1a2cbd8ddf6d072ed22266886bd4edbbfa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match32ViewPtr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1a2cbd8ddf6d072ed22266886bd4edbbfa" kindref="member">fullMatchView</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::u32string_view<sp/>&amp;str)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"></highlight></codeline>
+<codeline lineno="135" refid="classerbsland_1_1re_1_1_reg_ex_1af975dbcc8951e7d2e604429edda77ce3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>MatchPtr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1af975dbcc8951e7d2e604429edda77ce3" kindref="member">fullMatch</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>String<sp/>&amp;str)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"></highlight></codeline>
+<codeline lineno="138" refid="classerbsland_1_1re_1_1_reg_ex_1af4fba1899a4eb24cc0d173df592d145e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match16Ptr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1af4fba1899a4eb24cc0d173df592d145e" kindref="member">fullMatch</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::u16string<sp/>&amp;str)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"></highlight></codeline>
+<codeline lineno="141" refid="classerbsland_1_1re_1_1_reg_ex_1ae1979bf8b80f5dcd058738cca9413c0b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match32Ptr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1ae1979bf8b80f5dcd058738cca9413c0b" kindref="member">fullMatch</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::u32string<sp/>&amp;str)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"></highlight></codeline>
+<codeline lineno="149" refid="classerbsland_1_1re_1_1_reg_ex_1adc8fb410c8a4a94f14746717dec4ee99" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>MatchPtr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1adc8fb410c8a4a94f14746717dec4ee99" kindref="member">fullMatch</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>InputPtr<sp/>&amp;input)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"></highlight></codeline>
+<codeline lineno="152" refid="classerbsland_1_1re_1_1_reg_ex_1a205d1bf913d9e381652f296d9d46a9a9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match16Ptr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1a205d1bf913d9e381652f296d9d46a9a9" kindref="member">fullMatch</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Input16Ptr<sp/>&amp;input)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"></highlight></codeline>
+<codeline lineno="155" refid="classerbsland_1_1re_1_1_reg_ex_1ab412b76edbedc914a762b5f988a6975d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match32Ptr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1ab412b76edbedc914a762b5f988a6975d" kindref="member">fullMatch</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Input32Ptr<sp/>&amp;input)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"></highlight></codeline>
+<codeline lineno="165" refid="classerbsland_1_1re_1_1_reg_ex_1ab1cffc7fe9d53adb4ead73371811a611" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>MatchViewPtr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1ab1cffc7fe9d53adb4ead73371811a611" kindref="member">findFirstView</ref>(StringView<sp/>view)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"></highlight></codeline>
+<codeline lineno="168" refid="classerbsland_1_1re_1_1_reg_ex_1ac94c4ea363f9d7a3edbf991edcd0742f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match16ViewPtr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1ac94c4ea363f9d7a3edbf991edcd0742f" kindref="member">findFirstView</ref>(std::u16string_view<sp/>view)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"></highlight></codeline>
+<codeline lineno="171" refid="classerbsland_1_1re_1_1_reg_ex_1a27e93af270d0c8cbc13c46e31ca3bae5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match32ViewPtr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1a27e93af270d0c8cbc13c46e31ca3bae5" kindref="member">findFirstView</ref>(std::u32string_view<sp/>view)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"></highlight></codeline>
+<codeline lineno="180" refid="classerbsland_1_1re_1_1_reg_ex_1a758a16702728d2c5bfda4366bc4d3ae0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>MatchPtr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1a758a16702728d2c5bfda4366bc4d3ae0" kindref="member">findFirst</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>String<sp/>&amp;str)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="181"><highlight class="normal"></highlight></codeline>
+<codeline lineno="183" refid="classerbsland_1_1re_1_1_reg_ex_1ab7544448822872dcb75e6ab4ba9a386b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match16Ptr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1ab7544448822872dcb75e6ab4ba9a386b" kindref="member">findFirst</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::u16string<sp/>&amp;str)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"></highlight></codeline>
+<codeline lineno="186" refid="classerbsland_1_1re_1_1_reg_ex_1a5cadcf0628fd0908098aa699059d7f0a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match32Ptr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1a5cadcf0628fd0908098aa699059d7f0a" kindref="member">findFirst</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::u32string<sp/>&amp;str)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"></highlight></codeline>
+<codeline lineno="192" refid="classerbsland_1_1re_1_1_reg_ex_1a3d46b2bd09bbf98a9a5e003965dc6c6a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>MatchPtr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1a3d46b2bd09bbf98a9a5e003965dc6c6a" kindref="member">findFirst</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>InputPtr<sp/>&amp;input)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="193"><highlight class="normal"></highlight></codeline>
+<codeline lineno="195" refid="classerbsland_1_1re_1_1_reg_ex_1a8d3d1b7580e3d383a915911c44574e2a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match16Ptr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1a8d3d1b7580e3d383a915911c44574e2a" kindref="member">findFirst</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Input16Ptr<sp/>&amp;input)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="196"><highlight class="normal"></highlight></codeline>
+<codeline lineno="198" refid="classerbsland_1_1re_1_1_reg_ex_1a95e54e7bfc4e97da354a447d86bbb4ff" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match32Ptr<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1a95e54e7bfc4e97da354a447d86bbb4ff" kindref="member">findFirst</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Input32Ptr<sp/>&amp;input)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"></highlight></codeline>
+<codeline lineno="208" refid="classerbsland_1_1re_1_1_reg_ex_1a664a31040d8fe59569cf7309aadaced6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>MatchViewGenerator<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1a664a31040d8fe59569cf7309aadaced6" kindref="member">findAllView</ref>(StringView<sp/>view)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"></highlight></codeline>
+<codeline lineno="211" refid="classerbsland_1_1re_1_1_reg_ex_1afdf358c8b0eb319524a569a1d869cead" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match16ViewGenerator<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1afdf358c8b0eb319524a569a1d869cead" kindref="member">findAllView</ref>(std::u16string_view<sp/>view)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="212"><highlight class="normal"></highlight></codeline>
+<codeline lineno="214" refid="classerbsland_1_1re_1_1_reg_ex_1a837fa51daf35559fc4a9c791f37827f0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match32ViewGenerator<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1a837fa51daf35559fc4a9c791f37827f0" kindref="member">findAllView</ref>(std::u32string_view<sp/>view)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="215"><highlight class="normal"></highlight></codeline>
+<codeline lineno="223" refid="classerbsland_1_1re_1_1_reg_ex_1aa44ff2444126ddb1a444fc737825ba5f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>MatchGenerator<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1aa44ff2444126ddb1a444fc737825ba5f" kindref="member">findAll</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>String<sp/>&amp;str)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="224"><highlight class="normal"></highlight></codeline>
+<codeline lineno="226" refid="classerbsland_1_1re_1_1_reg_ex_1a78cffcee658a5f2dafdd2b7cacfa04c6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match16Generator<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1a78cffcee658a5f2dafdd2b7cacfa04c6" kindref="member">findAll</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::u16string<sp/>&amp;str)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="227"><highlight class="normal"></highlight></codeline>
+<codeline lineno="229" refid="classerbsland_1_1re_1_1_reg_ex_1abafdaa12956ad72aa4b295ef94a9ed64" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match32Generator<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1abafdaa12956ad72aa4b295ef94a9ed64" kindref="member">findAll</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::u32string<sp/>&amp;str)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="230"><highlight class="normal"></highlight></codeline>
+<codeline lineno="235" refid="classerbsland_1_1re_1_1_reg_ex_1a536423248ac44ecec7084ae3d1e63a69" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>MatchGenerator<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1a536423248ac44ecec7084ae3d1e63a69" kindref="member">findAll</ref>(InputPtr<sp/>input)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="236"><highlight class="normal"></highlight></codeline>
+<codeline lineno="238" refid="classerbsland_1_1re_1_1_reg_ex_1a735adb497ab151bc4f4927e564d4a47a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match16Generator<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1a735adb497ab151bc4f4927e564d4a47a" kindref="member">findAll</ref>(Input16Ptr<sp/>input)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="239"><highlight class="normal"></highlight></codeline>
+<codeline lineno="241" refid="classerbsland_1_1re_1_1_reg_ex_1a64f4fdbea9d85210185b4b17a31d8d04" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match32Generator<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1a64f4fdbea9d85210185b4b17a31d8d04" kindref="member">findAll</ref>(Input32Ptr<sp/>input)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"></highlight></codeline>
+<codeline lineno="251" refid="classerbsland_1_1re_1_1_reg_ex_1a39d345930fa4338c637d00fb40a0e240" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>MatchViewList<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1a39d345930fa4338c637d00fb40a0e240" kindref="member">collectAllView</ref>(StringView<sp/>view)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="252"><highlight class="normal"></highlight></codeline>
+<codeline lineno="254" refid="classerbsland_1_1re_1_1_reg_ex_1a799c4da831907bd425b0dffd64ca7f91" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match16ViewList<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1a799c4da831907bd425b0dffd64ca7f91" kindref="member">collectAllView</ref>(std::u16string_view<sp/>view)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="255"><highlight class="normal"></highlight></codeline>
+<codeline lineno="257" refid="classerbsland_1_1re_1_1_reg_ex_1a8da56c72f09e5103b16d170654afff18" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match32ViewList<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1a8da56c72f09e5103b16d170654afff18" kindref="member">collectAllView</ref>(std::u32string_view<sp/>view)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="258"><highlight class="normal"></highlight></codeline>
+<codeline lineno="266" refid="classerbsland_1_1re_1_1_reg_ex_1a42c6c28441c2a5c3c4542dfaf122752b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>MatchList<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1a42c6c28441c2a5c3c4542dfaf122752b" kindref="member">collectAll</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>String<sp/>&amp;str)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="267"><highlight class="normal"></highlight></codeline>
+<codeline lineno="269" refid="classerbsland_1_1re_1_1_reg_ex_1ae182f808b5974114bb0c50fd29917841" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match16List<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1ae182f808b5974114bb0c50fd29917841" kindref="member">collectAll</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::u16string<sp/>&amp;str)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="270"><highlight class="normal"></highlight></codeline>
+<codeline lineno="272" refid="classerbsland_1_1re_1_1_reg_ex_1af5fc39eb7a9699fca070c29db874540e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match32List<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1af5fc39eb7a9699fca070c29db874540e" kindref="member">collectAll</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::u32string<sp/>&amp;str)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="273"><highlight class="normal"></highlight></codeline>
+<codeline lineno="278" refid="classerbsland_1_1re_1_1_reg_ex_1a1cc4fd7ece01b649b3d8af279a5947e5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>MatchList<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1a1cc4fd7ece01b649b3d8af279a5947e5" kindref="member">collectAll</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>InputPtr<sp/>&amp;input)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="279"><highlight class="normal"></highlight></codeline>
+<codeline lineno="281" refid="classerbsland_1_1re_1_1_reg_ex_1aa22da3cbaf392554aaa49249c43caac8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match16List<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1aa22da3cbaf392554aaa49249c43caac8" kindref="member">collectAll</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Input16Ptr<sp/>&amp;input)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="282"><highlight class="normal"></highlight></codeline>
+<codeline lineno="284" refid="classerbsland_1_1re_1_1_reg_ex_1ae378f54a179bfa597ebbfb3fdd072de7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>Match32List<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1ae378f54a179bfa597ebbfb3fdd072de7" kindref="member">collectAll</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Input32Ptr<sp/>&amp;input)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="285"><highlight class="normal"></highlight></codeline>
+<codeline lineno="297" refid="classerbsland_1_1re_1_1_reg_ex_1acdfeecfacc29787e9373eb95929d20fc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>String<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1acdfeecfacc29787e9373eb95929d20fc" kindref="member">replaceAll</ref>(StringView<sp/>view,<sp/>StringView<sp/>replacementExpression)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="298"><highlight class="normal"></highlight></codeline>
+<codeline lineno="306" refid="classerbsland_1_1re_1_1_reg_ex_1ab1a7b0dfd62fba8334664247e296822d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>String<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1ab1a7b0dfd62fba8334664247e296822d" kindref="member">replaceAll</ref>(StringView<sp/>view,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>ReplaceFn<sp/>&amp;replaceFn)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>;</highlight></codeline>
+<codeline lineno="307"><highlight class="normal"></highlight></codeline>
+<codeline lineno="311" refid="classerbsland_1_1re_1_1_reg_ex_1a96ea8828123af23af8d3aa788cc6ea47" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>String<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex_1a96ea8828123af23af8d3aa788cc6ea47" kindref="member">escapeText</ref>(StringView<sp/>text)<sp/>noexcept<sp/>;</highlight></codeline>
+<codeline lineno="312"><highlight class="normal"></highlight></codeline>
+<codeline lineno="313"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:<sp/></highlight><highlight class="comment">//<sp/>internal<sp/>API</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="314"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">PrivateTag<sp/>{};</highlight></codeline>
+<codeline lineno="315"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>impl::ConstEnginePtr<sp/>&amp;<sp/>engine()<sp/>const<sp/>noexcept<sp/>;</highlight></codeline>
+<codeline lineno="316"><highlight class="normal"></highlight></codeline>
+<codeline lineno="317"><highlight class="normal">public:</highlight></codeline>
+<codeline lineno="320"><highlight class="normal"><sp/><sp/><sp/><sp/>explicit<sp/><ref refid="classerbsland_1_1re_1_1_reg_ex" kindref="compound">RegEx</ref>(impl::ConstEnginePtr<sp/>engine,<sp/>PrivateTag)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="321"><highlight class="normal"></highlight></codeline>
+<codeline lineno="322"><highlight class="normal">private:</highlight></codeline>
+<codeline lineno="323"><highlight class="normal"><sp/><sp/><sp/><sp/>impl::ConstEnginePtr<sp/>_engine;<sp/></highlight></codeline>
+<codeline lineno="324"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="325"><highlight class="normal"></highlight></codeline>
+<codeline lineno="326"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="erbsland/re/RegEx.hpp"/>
+  </compounddef>
+</doxygen>

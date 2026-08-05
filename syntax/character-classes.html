@@ -1,0 +1,368 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Character Classes &mdash; Erbsland Regular Expression Library 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=b36a4cad" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="https://erbsland.dev/ext/fa7/js/all.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Quantifiers" href="quantifiers.html" />
+    <link rel="prev" title="Character Types" href="character-types.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+ 
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Erbsland Regular Expression Library
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../usage/index.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get-started/index.html">Getting Started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Pattern Syntax</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="overview.html">Syntax Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quoting.html">Quoting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="special-characters.html">Special Characters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-types.html">Character Types</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Character Classes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1"><span class="esc-expression">[…]</span></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#rules-and-special-cases">Rules and special cases</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id2"><span class="esc-expression">[^…]</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#legacy-and-compatibility-features">Legacy and Compatibility Features</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#q-e"><span class="esc-expression">[\Q…\E]</span></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#name"><span class="esc-expression">[[:</span><em class="esc-parameter">name</em><span class="esc-expression">:]]</span></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3"><span class="esc-expression">[[:^</span><em class="esc-parameter">name</em><span class="esc-expression">:]]</span></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4"><span class="esc-expression">[[:…:][:…:]]</span></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#differences-from-common-regex-engines">Differences from Common Regex Engines</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#no-empty-character-classes">No empty character classes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#strict-range-validation">Strict range validation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#no-anchors-inside-character-classes">No anchors inside character classes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#no-negated-escapes-inside-classes">No negated escapes inside classes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#case-folding-is-explicit-and-conservative">Case folding is explicit and conservative</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#posix-classes-are-unicode-aware">POSIX classes are Unicode-aware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#legacy-features-are-explicit">Legacy features are explicit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#summary">Summary</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="quantifiers.html">Quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="anchors.html">Anchors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alternatives.html">Alternatives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="groups.html">Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modes-and-flags.html">Modes and Flags</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unsupported-expressions.html">Unsupported Expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api/index.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/assembler/index.html">Assembler, Usage and Syntax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contribute/index.html">Contributing Guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../goals.html">Goals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Erbsland Regular Expression Library</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Pattern Syntax</a></li>
+      <li class="breadcrumb-item active">Character Classes</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/syntax/character-classes.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="character-classes">
+<span id="index-0"></span><h1>Character Classes<a class="headerlink" href="#character-classes" title="Link to this heading"></a></h1>
+<p>Character classes define a <strong>set of characters</strong> that are allowed (or disallowed) at a single
+position in the input. They always match <strong>exactly one character</strong> and never more.</p>
+<p>Use character classes when you want to express <em>“any one of these characters”</em> concisely and
+efficiently.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you are migrating from another regular expression engine, be aware that this library
+intentionally differs in a few areas. See
+<a class="reference internal" href="#differences-from-common-regex-engines">Differences from Common Regex Engines</a> at the end of this page.</p>
+</div>
+<section id="id1">
+<h2><span class="esc-expression">[…]</span><a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>Matches a single character from a set.</p>
+<p>A character class may contain a combination of:</p>
+<ul class="simple">
+<li><p>Literal characters (for example <span class="esc-expression">[abc]</span>)</p></li>
+<li><p>Ranges using <span class="esc-expression">-</span> (for example <span class="esc-expression">[a-z]</span>)</p></li>
+<li><p>Character type escapes such as <span class="esc-expression">\d</span>, <span class="esc-expression">\s</span>, <span class="esc-expression">\w</span>,
+<span class="esc-expression">\p{</span><em class="esc-parameter">category</em><span class="esc-expression">}</span>, <span class="esc-expression">\h</span>, and <span class="esc-expression">\v</span></p></li>
+</ul>
+<p>Character classes are evaluated atomically: exactly one character must match the class for the
+pattern to continue.</p>
+<section id="rules-and-special-cases">
+<h3>Rules and special cases<a class="headerlink" href="#rules-and-special-cases" title="Link to this heading"></a></h3>
+<p>The following rules are enforced by the parser. Many of them differ from permissive regex
+engines and are explained in more detail at the end of this page.</p>
+<ul class="simple">
+<li><p>Empty classes are not allowed. <span class="esc-expression">[]</span> always raises a parse error.</p></li>
+<li><p>The closing bracket <span class="esc-expression">]</span> must be escaped to be used literally:
+<span class="esc-expression">[\]]</span>.</p></li>
+<li><p>The opening bracket <span class="esc-expression">[</span> must always be escaped:
+<span class="esc-expression">[\[]</span>.</p></li>
+<li><p>The caret <span class="esc-expression">^</span> is only allowed as the <em>first</em> character to negate the class.
+To match a literal caret, use <span class="esc-expression">[\^]</span>.</p></li>
+<li><p>The dash <span class="esc-expression">-</span> introduces a range only when it follows a literal character.
+To match a literal dash, use <span class="esc-expression">[-a]</span> or <span class="esc-expression">[\-]</span>.
+A trailing dash such as <span class="esc-expression">[a-]</span> is a parse error.</p></li>
+<li><p>Ranges must be literal-to-literal. A range cannot end in a character class or category.
+For example, <span class="esc-expression">[a-\d]</span> is invalid.</p></li>
+<li><p>In case-insensitive mode, literals and range endpoints are case-folded.
+If only one endpoint changes under case folding (for example <span class="esc-expression">[A-z]</span>),
+the range is rejected.</p></li>
+<li><p>Negated character type escapes such as <span class="esc-expression">\D</span>, <span class="esc-expression">\S</span>, <span class="esc-expression">\W</span>,
+<span class="esc-expression">\H</span>, <span class="esc-expression">\V</span>, and <span class="esc-expression">\P{…}</span> are not allowed inside character
+classes.</p></li>
+<li><p>Anchors such as <span class="esc-expression">\b</span>, <span class="esc-expression">\A</span>, or <span class="esc-expression">\Z</span> are not allowed inside
+character classes.</p></li>
+</ul>
+<p>The exact meaning of character type escapes depends on the active ASCII or Unicode mode.
+See <a class="reference internal" href="character-types.html"><span class="doc">Character Types</span></a> for details.</p>
+</section>
+</section>
+<section id="id2">
+<h2><span class="esc-expression">[^…]</span><a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>Negates the character class. It matches any single character <strong>not</strong> listed in the class.</p>
+<p>The caret must appear immediately after the opening bracket. A caret in any other position is a
+parse error and must be escaped as <span class="esc-expression">[\^]</span> if used literally.</p>
+<p>Negation always applies to the <em>entire</em> class, not to individual elements within it.</p>
+</section>
+<section id="legacy-and-compatibility-features">
+<h2>Legacy and Compatibility Features<a class="headerlink" href="#legacy-and-compatibility-features" title="Link to this heading"></a></h2>
+<p>The following constructs exist for compatibility with other regular expression engines.
+They are clearly marked as legacy to discourage their use in new patterns unless compatibility
+is required.</p>
+<section id="q-e">
+<h3><span class="esc-expression">[\Q…\E]</span><a class="headerlink" href="#q-e" title="Link to this heading"></a></h3>
+<p>Legacy quoted-literal mode inside a character class. Everything between <span class="esc-expression">\Q</span> and
+<span class="esc-expression">\E</span> is treated as literal text, including characters that would normally terminate
+the class, such as <span class="esc-expression">]</span>.</p>
+<p>The quoted block must be properly terminated. A missing <span class="esc-expression">\E</span> always results in a
+parse error.</p>
+</section>
+<section id="name">
+<h3><span class="esc-expression">[[:</span><em class="esc-parameter">name</em><span class="esc-expression">:]]</span><a class="headerlink" href="#name" title="Link to this heading"></a></h3>
+<p>POSIX-style character classes. These are supported for compatibility and are only available when
+the <a class="reference internal" href="../reference/api/settings.html#_CPPv4N8erbsland2re7Feature12PosixClassesE" title="erbsland::re::Feature::PosixClasses"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Feature::PosixClasses</span></code></a> option is enabled
+(enabled by default).</p>
+<p>The supported class names are:</p>
+<ul class="simple">
+<li><p><span class="esc-expression">alnum</span></p></li>
+<li><p><span class="esc-expression">alpha</span></p></li>
+<li><p><span class="esc-expression">ascii</span></p></li>
+<li><p><span class="esc-expression">blank</span></p></li>
+<li><p><span class="esc-expression">cntrl</span></p></li>
+<li><p><span class="esc-expression">digit</span></p></li>
+<li><p><span class="esc-expression">graph</span></p></li>
+<li><p><span class="esc-expression">lower</span></p></li>
+<li><p><span class="esc-expression">print</span></p></li>
+<li><p><span class="esc-expression">punct</span></p></li>
+<li><p><span class="esc-expression">space</span></p></li>
+<li><p><span class="esc-expression">upper</span></p></li>
+<li><p><span class="esc-expression">word</span> (PCRE-style extension)</p></li>
+<li><p><span class="esc-expression">xdigit</span></p></li>
+</ul>
+<p>The exact set of characters depends on the active ASCII or Unicode mode and may therefore differ
+from engines that always interpret POSIX classes as ASCII-only. See <a class="reference internal" href="modes-and-flags.html"><span class="doc">Modes and Flags</span></a>
+for details.</p>
+<p>POSIX classes cannot be mixed with literals or ranges inside the same character class. For example,
+<span class="esc-expression">[[:digit:]x]</span> is a parse error. Use alternation instead:</p>
+<p><span class="esc-expression">(?:[[:digit:]]|x)</span></p>
+</section>
+<section id="id3">
+<h3><span class="esc-expression">[[:^</span><em class="esc-parameter">name</em><span class="esc-expression">:]]</span><a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>Negated POSIX class. This negates the <strong>entire</strong> class.</p>
+<p>This form cannot be combined with other POSIX classes and cannot be used together with the
+leading <span class="esc-expression">^</span> negation syntax.</p>
+<p>Use <span class="esc-expression">[[:^digit:]]</span> instead of <span class="esc-expression">[^[:digit:]]</span>.</p>
+</section>
+<section id="id4">
+<h3><span class="esc-expression">[[:…:][:…:]]</span><a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>Multiple POSIX classes may be combined by concatenation, for example:</p>
+<ul class="simple">
+<li><p><span class="esc-expression">[[:alpha:][:digit:]]</span></p></li>
+</ul>
+<p>This syntax is limited strictly to POSIX classes. It cannot include literal characters or ranges.
+If you need a mix, use alternation instead.</p>
+</section>
+</section>
+<section id="differences-from-common-regex-engines">
+<h2>Differences from Common Regex Engines<a class="headerlink" href="#differences-from-common-regex-engines" title="Link to this heading"></a></h2>
+<p>If you are migrating from widely used regular expression engines such as PCRE, PCRE2,
+ECMAScript, RE2, or <code class="docutils literal notranslate"><span class="pre">std::regex</span></code>, you may notice a few deliberate differences in how
+character classes behave.</p>
+<p>These differences are designed to make patterns <strong>more explicit, less ambiguous, and safer
+to refactor</strong>, even if that means rejecting some constructs that other engines accept.</p>
+<section id="no-empty-character-classes">
+<h3>No empty character classes<a class="headerlink" href="#no-empty-character-classes" title="Link to this heading"></a></h3>
+<p>Empty character classes are rejected unconditionally:</p>
+<ul class="simple">
+<li><p><span class="esc-expression">[]</span> is always a parse error.</p></li>
+</ul>
+<p>Some engines treat empty classes as undefined behavior or allow them in edge cases.
+This engine forbids them outright, because an empty class can never match and almost
+always indicates a mistake.</p>
+</section>
+<section id="strict-range-validation">
+<h3>Strict range validation<a class="headerlink" href="#strict-range-validation" title="Link to this heading"></a></h3>
+<p>Ranges must always be <strong>literal-to-literal</strong> and well-defined:</p>
+<ul class="simple">
+<li><p><span class="esc-expression">[a-z]</span> is valid</p></li>
+<li><p><span class="esc-expression">[a-\d]</span> is invalid</p></li>
+<li><p><span class="esc-expression">[A-z]</span> is rejected in case-insensitive mode</p></li>
+</ul>
+<p>In many engines, ranges like <span class="esc-expression">[A-z]</span> are accepted but include unintended
+characters such as <code class="docutils literal notranslate"><span class="pre">[</span></code>, <code class="docutils literal notranslate"><span class="pre">\\</span></code>, <code class="docutils literal notranslate"><span class="pre">]</span></code>, <code class="docutils literal notranslate"><span class="pre">^</span></code>, <code class="docutils literal notranslate"><span class="pre">_</span></code>, and <code class="docutils literal notranslate"><span class="pre">`</span></code> due to ASCII ordering.
+This engine rejects such ranges to prevent subtle bugs and portability issues.</p>
+</section>
+<section id="no-anchors-inside-character-classes">
+<h3>No anchors inside character classes<a class="headerlink" href="#no-anchors-inside-character-classes" title="Link to this heading"></a></h3>
+<p>Anchors such as <span class="esc-expression">\b</span>, <span class="esc-expression">\B</span>, <span class="esc-expression">\A</span>, or <span class="esc-expression">\Z</span>
+are not allowed inside character classes.</p>
+<p>Other engines may silently reinterpret these constructs or assign them special meanings
+(e.g. backspace vs. word boundary). This engine enforces a clear separation:</p>
+<ul class="simple">
+<li><p>Character classes match <strong>characters</strong></p></li>
+<li><p>Anchors match <strong>positions</strong></p></li>
+</ul>
+<p>If you need positional logic, use grouping and alternation instead.</p>
+</section>
+<section id="no-negated-escapes-inside-classes">
+<h3>No negated escapes inside classes<a class="headerlink" href="#no-negated-escapes-inside-classes" title="Link to this heading"></a></h3>
+<p>Negated character type escapes like <span class="esc-expression">\D</span>, <span class="esc-expression">\S</span>, or <span class="esc-expression">\W</span> are not
+allowed inside character classes.</p>
+<p>While some engines allow constructs such as <span class="esc-expression">[\D_]</span>, this engine requires you
+to express negation explicitly:</p>
+<ul class="simple">
+<li><p>Use class negation: <span class="esc-expression">[^\d_]</span></p></li>
+<li><p>Or alternation when appropriate</p></li>
+</ul>
+<p>This avoids double-negation constructs that are difficult to reason about and easy to misread.</p>
+</section>
+<section id="case-folding-is-explicit-and-conservative">
+<h3>Case folding is explicit and conservative<a class="headerlink" href="#case-folding-is-explicit-and-conservative" title="Link to this heading"></a></h3>
+<p>In case-insensitive mode, both literals and range endpoints are case-folded.</p>
+<p>If case folding would change only one endpoint of a range, the range is rejected instead of
+being silently widened or altered. This prevents patterns whose meaning changes depending on
+locale, Unicode version, or implementation details.</p>
+</section>
+<section id="posix-classes-are-unicode-aware">
+<h3>POSIX classes are Unicode-aware<a class="headerlink" href="#posix-classes-are-unicode-aware" title="Link to this heading"></a></h3>
+<p>Unlike some engines that always interpret POSIX classes as ASCII-only, POSIX classes in this
+engine respect the active ASCII or Unicode mode.</p>
+<p>As a result, the set of matched characters may differ from engines that hard-code POSIX
+behavior to ASCII. This design keeps character classes consistent with the rest of the
+matching engine.</p>
+</section>
+<section id="legacy-features-are-explicit">
+<h3>Legacy features are explicit<a class="headerlink" href="#legacy-features-are-explicit" title="Link to this heading"></a></h3>
+<p>Features such as quoted literals (<span class="esc-expression">[\Q…\E]</span>) and POSIX classes exist purely
+for compatibility. They are clearly marked as legacy and can be disabled via feature flags.</p>
+<p>For new patterns, prefer modern character escapes and explicit alternation for clarity and
+long-term maintainability.</p>
+</section>
+<section id="summary">
+<h3>Summary<a class="headerlink" href="#summary" title="Link to this heading"></a></h3>
+<p>In short, this engine favors <strong>explicit intent, predictable behavior, and early error
+detection</strong> over permissive syntax. Patterns that compile successfully are easier to read,
+easier to maintain, and less likely to change meaning during refactoring.</p>
+<p>If a construct is rejected, the parser error usually points to a clearer and more explicit
+alternative.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="character-types.html" class="btn btn-neutral float-left" title="Character Types" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="quantifiers.html" class="btn btn-neutral float-right" title="Quantifiers" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Tobias Erbsland - Erbsland DEV.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,201 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="_input_base_8hpp" kind="file" language="C++">
+    <compoundname>InputBase.hpp</compoundname>
+    <includes refid="_input_position_8hpp" local="yes">InputPosition.hpp</includes>
+    <includes local="yes">impl/text/Char.hpp</includes>
+    <includes local="no">memory</includes>
+    <includedby refid="_input_8hpp" local="yes">erbsland/re/Input.hpp</includedby>
+    <includedby refid="_input16_8hpp" local="yes">erbsland/re/Input16.hpp</includedby>
+    <includedby refid="_input16_for_view_8hpp" local="yes">erbsland/re/Input16ForView.hpp</includedby>
+    <includedby refid="_input32_8hpp" local="yes">erbsland/re/Input32.hpp</includedby>
+    <includedby refid="_input32_for_view_8hpp" local="yes">erbsland/re/Input32ForView.hpp</includedby>
+    <includedby refid="_input_for_view_8hpp" local="yes">erbsland/re/InputForView.hpp</includedby>
+    <includedby refid="all_8hpp" local="yes">erbsland/re/all.hpp</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>erbsland/re/InputBase.hpp</label>
+        <link refid="_input_base_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>InputPosition.hpp</label>
+        <link refid="_input_position_8hpp_source"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>cstddef</label>
+      </node>
+      <node id="3">
+        <label>impl/Definitions.hpp</label>
+      </node>
+      <node id="5">
+        <label>impl/text/Char.hpp</label>
+      </node>
+      <node id="6">
+        <label>memory</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="2">
+        <label>erbsland/re/Input.hpp</label>
+        <link refid="_input_8hpp_source"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>erbsland/re/Input16.hpp</label>
+        <link refid="_input16_8hpp_source"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>erbsland/re/Input16ForView.hpp</label>
+        <link refid="_input16_for_view_8hpp_source"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>erbsland/re/Input32.hpp</label>
+        <link refid="_input32_8hpp_source"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>erbsland/re/Input32ForView.hpp</label>
+        <link refid="_input32_for_view_8hpp_source"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>erbsland/re/InputBase.hpp</label>
+        <link refid="_input_base_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>erbsland/re/InputForView.hpp</label>
+        <link refid="_input_for_view_8hpp_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>erbsland/re/RegEx.hpp</label>
+        <link refid="_reg_ex_8hpp_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>erbsland/re/all.hpp</label>
+        <link refid="all_8hpp_source"/>
+      </node>
+      <node id="5">
+        <label>erbsland/re/diagnostics/Assembler.hpp</label>
+        <link refid="_assembler_8hpp_source"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>erbsland/re/diagnostics/Disassembler.hpp</label>
+        <link refid="_disassembler_8hpp_source"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>erbsland/re/diagnostics/all.hpp</label>
+        <link refid="diagnostics_2all_8hpp_source"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structerbsland_1_1re_1_1_char_and_position" prot="public">erbsland::re::CharAndPosition</innerclass>
+    <innerclass refid="classerbsland_1_1re_1_1_input_base" prot="public">erbsland::re::InputBase</innerclass>
+    <innernamespace refid="namespaceerbsland">erbsland</innernamespace>
+    <innernamespace refid="namespaceerbsland_1_1re">erbsland::re</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//<sp/>Copyright<sp/>(c)<sp/>2025-2026<sp/>Tobias<sp/>Erbsland<sp/>-<sp/>https://erbsland.dev</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="comment">//<sp/>SPDX-License-Identifier:<sp/>Apache-2.0</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;InputPosition.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;impl/text/Char.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;memory&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">erbsland::re<sp/>{</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">InputBase;</highlight></codeline>
+<codeline lineno="15"><highlight class="keyword">using<sp/></highlight><highlight class="normal">InputBasePtr<sp/>=<sp/>std::shared_ptr&lt;InputBase&gt;;</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18" refid="structerbsland_1_1re_1_1_char_and_position" refkind="compound"><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structerbsland_1_1re_1_1_char_and_position" kindref="compound">CharAndPosition</ref><sp/>{</highlight></codeline>
+<codeline lineno="19" refid="structerbsland_1_1re_1_1_char_and_position_1ab53b157a4dc5c5235ae2c2b671997807" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">char32_t</highlight><highlight class="normal"><sp/><ref refid="structerbsland_1_1re_1_1_char_and_position_1ab53b157a4dc5c5235ae2c2b671997807" kindref="member">character</ref>;<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="20" refid="structerbsland_1_1re_1_1_char_and_position_1a3087b41d11079ec45eeb7f16a164ec3d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>InputPosition<sp/><ref refid="structerbsland_1_1re_1_1_char_and_position_1a3087b41d11079ec45eeb7f16a164ec3d" kindref="member">position</ref>;<sp/></highlight></codeline>
+<codeline lineno="21"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24" refid="classerbsland_1_1re_1_1_input_base" refkind="compound"><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classerbsland_1_1re_1_1_input_base" kindref="compound">InputBase</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>std::enable_shared_from_this&lt;InputBase&gt;<sp/>{</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classerbsland_1_1re_1_1_input_base" kindref="compound">InputBase</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="classerbsland_1_1re_1_1_input_base" kindref="compound">~InputBase</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classerbsland_1_1re_1_1_input_base" kindref="compound">InputBase</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classerbsland_1_1re_1_1_input_base" kindref="compound">InputBase</ref><sp/>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classerbsland_1_1re_1_1_input_base" kindref="compound">InputBase</ref><sp/>&amp;<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal"><sp/>operator=(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classerbsland_1_1re_1_1_input_base" kindref="compound">InputBase</ref><sp/>&amp;)<sp/>;</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classerbsland_1_1re_1_1_input_base" kindref="compound">InputBase</ref>(<ref refid="classerbsland_1_1re_1_1_input_base" kindref="compound">InputBase</ref><sp/>&amp;&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classerbsland_1_1re_1_1_input_base" kindref="compound">InputBase</ref><sp/>&amp;<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal"><sp/>operator=(<ref refid="classerbsland_1_1re_1_1_input_base" kindref="compound">InputBase</ref><sp/>&amp;&amp;)<sp/>;</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="37" refid="classerbsland_1_1re_1_1_input_base_1adfb22440d9fce9fda5069500d41d327d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="structerbsland_1_1re_1_1_char_and_position" kindref="compound">CharAndPosition</ref><sp/><ref refid="classerbsland_1_1re_1_1_input_base_1adfb22440d9fce9fda5069500d41d327d" kindref="member">read</ref>()<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="41" refid="classerbsland_1_1re_1_1_input_base_1a5ecfced59331c01e4b4135778d32112d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="structerbsland_1_1re_1_1_char_and_position" kindref="compound">CharAndPosition</ref><sp/><ref refid="classerbsland_1_1re_1_1_input_base_1a5ecfced59331c01e4b4135778d32112d" kindref="member">peek</ref>()<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="43" refid="classerbsland_1_1re_1_1_input_base_1a289ba5ab3d5f9eaa5375b228984d6220" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classerbsland_1_1re_1_1_input_base_1a289ba5ab3d5f9eaa5375b228984d6220" kindref="member">skip</ref>(std::size_t<sp/>characterCount)<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:<sp/></highlight><highlight class="comment">//<sp/>helper<sp/>methods.</highlight></codeline>
+<codeline lineno="48" refid="classerbsland_1_1re_1_1_input_base_1a9faf053e4da97bdbcf34dea75d1e65a4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>std::pair&lt;impl::Char,<sp/>InputPosition&gt;<sp/><ref refid="classerbsland_1_1re_1_1_input_base_1a9faf053e4da97bdbcf34dea75d1e65a4" kindref="member">readChar</ref>()<sp/>{</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>[character,<sp/>position]<sp/>=<sp/><ref refid="classerbsland_1_1re_1_1_input_base_1adfb22440d9fce9fda5069500d41d327d" kindref="member">read</ref>();</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{impl::Char{character},<sp/>position};</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="54" refid="classerbsland_1_1re_1_1_input_base_1afdd18a119fb065bca6c306068d2e621b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>std::pair&lt;impl::Char,<sp/>InputPosition&gt;<sp/><ref refid="classerbsland_1_1re_1_1_input_base_1afdd18a119fb065bca6c306068d2e621b" kindref="member">peekChar</ref>()<sp/>{</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>[character,<sp/>position]<sp/>=<sp/><ref refid="classerbsland_1_1re_1_1_input_base_1a5ecfced59331c01e4b4135778d32112d" kindref="member">peek</ref>();</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{impl::Char{character},<sp/>position};</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="58"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="erbsland/re/InputBase.hpp"/>
+  </compounddef>
+</doxygen>

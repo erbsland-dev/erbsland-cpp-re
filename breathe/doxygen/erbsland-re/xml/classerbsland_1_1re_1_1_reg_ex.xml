@@ -1,0 +1,1546 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classerbsland_1_1re_1_1_reg_ex" kind="class" language="C++" prot="public" final="yes">
+    <compoundname>erbsland::re::RegEx</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">std::enable_shared_from_this&lt; RegEx &gt;</basecompoundref>
+    <includes refid="_reg_ex_8hpp" local="no">erbsland/re/RegEx.hpp</includes>
+    <innerclass refid="structerbsland_1_1re_1_1_reg_ex_1_1_private_tag" prot="private">erbsland::re::RegEx::PrivateTag</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classerbsland_1_1re_1_1_reg_ex_1ae825026ded96b6ea1d11b7ce86a30147" prot="public" static="no">
+        <type>std::function&lt; String(MatchViewPtr)&gt;</type>
+        <definition>using erbsland::re::RegEx::ReplaceFn =  std::function&lt;String(MatchViewPtr)&gt;</definition>
+        <argsstring></argsstring>
+        <name>ReplaceFn</name>
+        <qualifiedname>erbsland::re::RegEx::ReplaceFn</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="42" column="5" bodyfile="erbsland/re/RegEx.hpp" bodystart="42" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classerbsland_1_1re_1_1_reg_ex_1af58ff900c1cfc2ddd1013b95f11f56ea" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class diagnostics::Disassembler</definition>
+        <argsstring></argsstring>
+        <name>diagnostics::Disassembler</name>
+        <qualifiedname>erbsland::re::RegEx::Disassembler</qualifiedname>
+        <param>
+          <type><ref refid="classerbsland_1_1re_1_1diagnostics_1_1_disassembler" kindref="compound">diagnostics::Disassembler</ref></type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="38" column="18" bodyfile="erbsland/re/RegEx.hpp" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="friend" id="classerbsland_1_1re_1_1_reg_ex_1add3e336115640d8e6029c9bfc0dacded" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class diagnostics::Assembler</definition>
+        <argsstring></argsstring>
+        <name>diagnostics::Assembler</name>
+        <qualifiedname>erbsland::re::RegEx::Assembler</qualifiedname>
+        <param>
+          <type><ref refid="classerbsland_1_1re_1_1diagnostics_1_1_assembler" kindref="compound">diagnostics::Assembler</ref></type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="39" column="18" bodyfile="erbsland/re/RegEx.hpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classerbsland_1_1re_1_1_reg_ex_1aae943c14332c152fedbd2179b0c20c72" prot="private" static="no" mutable="no">
+        <type>impl::ConstEnginePtr</type>
+        <definition>impl::ConstEnginePtr erbsland::re::RegEx::_engine</definition>
+        <argsstring></argsstring>
+        <name>_engine</name>
+        <qualifiedname>erbsland::re::RegEx::_engine</qualifiedname>
+        <briefdescription>
+<para>The compiled regular expression engine. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="323" column="26" bodyfile="erbsland/re/RegEx.hpp" bodystart="323" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1ace4b7b4145d3b8affeebb5b5079e35b6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>RegExPtr</type>
+        <definition>static RegExPtr erbsland::re::RegEx::compile</definition>
+        <argsstring>(StringView pattern, Flags flags={}, Settings settings={})</argsstring>
+        <name>compile</name>
+        <qualifiedname>erbsland::re::RegEx::compile</qualifiedname>
+        <param>
+          <type>StringView</type>
+          <declname>pattern</declname>
+        </param>
+        <param>
+          <type><ref refid="classerbsland_1_1re_1_1_flags" kindref="compound">Flags</ref></type>
+          <declname>flags</declname>
+          <defval>{}</defval>
+        </param>
+        <param>
+          <type><ref refid="classerbsland_1_1re_1_1_settings" kindref="compound">Settings</ref></type>
+          <declname>settings</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Compile a regular expression.</para>
+<para>The default behavior is:<itemizedlist>
+<listitem><para><computeroutput>^</computeroutput> and <computeroutput>$</computeroutput> only match at the beginning and end of the text. Change it with <computeroutput>Flag::Multiline</computeroutput>.</para>
+</listitem><listitem><para>The text is matches case-sensitive. Change it with <computeroutput>Flag::IgnoreCase</computeroutput>.</para>
+</listitem><listitem><para><computeroutput>\\d</computeroutput>, <computeroutput>\\w</computeroutput> and <computeroutput>\\s</computeroutput> match the full Unicode ranges. Change it with <computeroutput>Flag::Ascii</computeroutput>.</para>
+</listitem><listitem><para><computeroutput>.</computeroutput> does not match line-break characters. Change it with <computeroutput>Flag::DotAll</computeroutput>.</para>
+</listitem></itemizedlist>
+</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pattern</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The regular expression pattern. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>flags</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The initial flags for the regular expression. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>settings</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The settings for compiling the regular expression and for the resulting engine. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A shared pointer to the compiled regular expression. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="classerbsland_1_1re_1_1_error" kindref="compound">Error</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If the pattern is invalid. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="59" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a96ea8828123af23af8d3aa788cc6ea47" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>String</type>
+        <definition>static String erbsland::re::RegEx::escapeText</definition>
+        <argsstring>(StringView text) noexcept</argsstring>
+        <name>escapeText</name>
+        <qualifiedname>erbsland::re::RegEx::escapeText</qualifiedname>
+        <param>
+          <type>StringView</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Escape text to use it as literal text in a regular expression. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The text to escape. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The escaped text. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="311" column="20"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1adccf45808c4c56a3b06fb4c1720c6fbb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>erbsland::re::RegEx::~RegEx</definition>
+        <argsstring>()=default</argsstring>
+        <name>~RegEx</name>
+        <qualifiedname>erbsland::re::RegEx::~RegEx</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="62" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1af9751a7950143b7fca5bcdcfa96339b9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>erbsland::re::RegEx::RegEx</definition>
+        <argsstring>(const RegEx &amp;)=default</argsstring>
+        <name>RegEx</name>
+        <qualifiedname>erbsland::re::RegEx::RegEx</qualifiedname>
+        <param>
+          <type>const <ref refid="classerbsland_1_1re_1_1_reg_ex" kindref="compound">RegEx</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="63" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1ac8fdd42b642fe6c57760d7401d902e63" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>erbsland::re::RegEx::RegEx</definition>
+        <argsstring>(RegEx &amp;&amp;)=default</argsstring>
+        <name>RegEx</name>
+        <qualifiedname>erbsland::re::RegEx::RegEx</qualifiedname>
+        <param>
+          <type><ref refid="classerbsland_1_1re_1_1_reg_ex" kindref="compound">RegEx</ref> &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="64" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a3f0b955681ee94ff03d1bb4195ae9c87" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classerbsland_1_1re_1_1_reg_ex" kindref="compound">RegEx</ref> &amp;</type>
+        <definition>RegEx &amp; erbsland::re::RegEx::operator=</definition>
+        <argsstring>(const RegEx &amp;)=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>erbsland::re::RegEx::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classerbsland_1_1re_1_1_reg_ex" kindref="compound">RegEx</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="65" column="12"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a5b1a8c061066323711c69d159087a417" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classerbsland_1_1re_1_1_reg_ex" kindref="compound">RegEx</ref> &amp;</type>
+        <definition>RegEx &amp; erbsland::re::RegEx::operator=</definition>
+        <argsstring>(RegEx &amp;&amp;)=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>erbsland::re::RegEx::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classerbsland_1_1re_1_1_reg_ex" kindref="compound">RegEx</ref> &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="66" column="12"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a5f8e37e6aee3344e59d1d107131b8879" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>MatchViewPtr</type>
+        <definition>MatchViewPtr erbsland::re::RegEx::matchView</definition>
+        <argsstring>(StringView view) const</argsstring>
+        <name>matchView</name>
+        <qualifiedname>erbsland::re::RegEx::matchView</qualifiedname>
+        <param>
+          <type>StringView</type>
+          <declname>view</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Try to match this regular expression at the start of the given string view.</para>
+<para><simplesect kind="warning"><para>If you like to access the content of the capture groups, the underlying string <emphasis>must</emphasis> be valid for the duration of the match <emphasis>and</emphasis> while reading the contents of the capture groups. Use <computeroutput>match</computeroutput> if you like to keep copies of the result in the match.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>view</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The string view to match against. Must be valid for the duration of the match. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A match result or nullptr if there was no match. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="77" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1ac1e72ec91e33fa63cc7ee6b8ca614a58" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match16ViewPtr</type>
+        <definition>Match16ViewPtr erbsland::re::RegEx::matchView</definition>
+        <argsstring>(std::u16string_view view) const</argsstring>
+        <name>matchView</name>
+        <qualifiedname>erbsland::re::RegEx::matchView</qualifiedname>
+        <param>
+          <type>std::u16string_view</type>
+          <declname>view</declname>
+        </param>
+        <briefdescription>
+<para>Try to match this regular expression at the start of the given UTF-16 string view. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="80" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a43a1be60026b45eca468f93dfc8eaf8a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match32ViewPtr</type>
+        <definition>Match32ViewPtr erbsland::re::RegEx::matchView</definition>
+        <argsstring>(std::u32string_view view) const</argsstring>
+        <name>matchView</name>
+        <qualifiedname>erbsland::re::RegEx::matchView</qualifiedname>
+        <param>
+          <type>std::u32string_view</type>
+          <declname>view</declname>
+        </param>
+        <briefdescription>
+<para>Try to match this regular expression at the start of the given UTF-32 string view. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="83" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a07c62c969a30c0285e17fa76c6e300a6" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>MatchPtr</type>
+        <definition>MatchPtr erbsland::re::RegEx::match</definition>
+        <argsstring>(const String &amp;str) const</argsstring>
+        <name>match</name>
+        <qualifiedname>erbsland::re::RegEx::match</qualifiedname>
+        <param>
+          <type>const String &amp;</type>
+          <declname>str</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Try to match this regular expression at the start of the given string.</para>
+<para><simplesect kind="note"><para>This method creates a copy of the captured matching string. Use <computeroutput>matchView</computeroutput> for a more memory-efficient variant that only stores references to the original string.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>str</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The string to match against. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A match result or nullptr if there was no match. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="92" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1ab06ea10ffb4b63a6759872388ee3d05d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match16Ptr</type>
+        <definition>Match16Ptr erbsland::re::RegEx::match</definition>
+        <argsstring>(const std::u16string &amp;str) const</argsstring>
+        <name>match</name>
+        <qualifiedname>erbsland::re::RegEx::match</qualifiedname>
+        <param>
+          <type>const std::u16string &amp;</type>
+          <declname>str</declname>
+        </param>
+        <briefdescription>
+<para>Try to match this regular expression at the start of the given UTF-16 string. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="95" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1afca4d70fa2d8ed923a3e5417da761bdc" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match32Ptr</type>
+        <definition>Match32Ptr erbsland::re::RegEx::match</definition>
+        <argsstring>(const std::u32string &amp;str) const</argsstring>
+        <name>match</name>
+        <qualifiedname>erbsland::re::RegEx::match</qualifiedname>
+        <param>
+          <type>const std::u32string &amp;</type>
+          <declname>str</declname>
+        </param>
+        <briefdescription>
+<para>Try to match this regular expression at the start of the given UTF-32 string. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="98" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a89fbc8ced0ea51e1cf5daa171685859c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>MatchPtr</type>
+        <definition>MatchPtr erbsland::re::RegEx::match</definition>
+        <argsstring>(const InputPtr &amp;input) const</argsstring>
+        <name>match</name>
+        <qualifiedname>erbsland::re::RegEx::match</qualifiedname>
+        <param>
+          <type>const InputPtr &amp;</type>
+          <declname>input</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Try to match this regular expression at the start of the given input.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>input</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Your custom input object. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A match result or nullptr if there was no match. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="104" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a1cea56e570c2ccb21d9ee26a98e6625f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match16Ptr</type>
+        <definition>Match16Ptr erbsland::re::RegEx::match</definition>
+        <argsstring>(const Input16Ptr &amp;input) const</argsstring>
+        <name>match</name>
+        <qualifiedname>erbsland::re::RegEx::match</qualifiedname>
+        <param>
+          <type>const Input16Ptr &amp;</type>
+          <declname>input</declname>
+        </param>
+        <briefdescription>
+<para>Try to match this regular expression at the start of the given UTF-16 input. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="107" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a09e7268dc4f2f0804ff97f5112a0798f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match32Ptr</type>
+        <definition>Match32Ptr erbsland::re::RegEx::match</definition>
+        <argsstring>(const Input32Ptr &amp;input) const</argsstring>
+        <name>match</name>
+        <qualifiedname>erbsland::re::RegEx::match</qualifiedname>
+        <param>
+          <type>const Input32Ptr &amp;</type>
+          <declname>input</declname>
+        </param>
+        <briefdescription>
+<para>Try to match this regular expression at the start of the given UTF-32 input. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="110" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1afda15ce7310b0eb5de54920df2a0597c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>MatchViewPtr</type>
+        <definition>MatchViewPtr erbsland::re::RegEx::fullMatchView</definition>
+        <argsstring>(const StringView &amp;str) const</argsstring>
+        <name>fullMatchView</name>
+        <qualifiedname>erbsland::re::RegEx::fullMatchView</qualifiedname>
+        <param>
+          <type>const StringView &amp;</type>
+          <declname>str</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Try to match this regular expression for the full given string view.</para>
+<para><simplesect kind="warning"><para>If you like to access the content of the capture groups, the underlying string <emphasis>must</emphasis> be valid for the duration of the match <emphasis>and</emphasis> while reading the contents of the capture groups. Use <computeroutput>fullMatch</computeroutput> if you like to keep copies of the result in the match.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>str</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The string view to match against. Must be valid for the duration of the match. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A match result or nullptr if there was no match. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="120" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a9ef3d14aa6a84b05200ac86f20364f23" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match16ViewPtr</type>
+        <definition>Match16ViewPtr erbsland::re::RegEx::fullMatchView</definition>
+        <argsstring>(const std::u16string_view &amp;str) const</argsstring>
+        <name>fullMatchView</name>
+        <qualifiedname>erbsland::re::RegEx::fullMatchView</qualifiedname>
+        <param>
+          <type>const std::u16string_view &amp;</type>
+          <declname>str</declname>
+        </param>
+        <briefdescription>
+<para>Try to match this regular expression for the full given UTF-16 string view. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="123" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a2cbd8ddf6d072ed22266886bd4edbbfa" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match32ViewPtr</type>
+        <definition>Match32ViewPtr erbsland::re::RegEx::fullMatchView</definition>
+        <argsstring>(const std::u32string_view &amp;str) const</argsstring>
+        <name>fullMatchView</name>
+        <qualifiedname>erbsland::re::RegEx::fullMatchView</qualifiedname>
+        <param>
+          <type>const std::u32string_view &amp;</type>
+          <declname>str</declname>
+        </param>
+        <briefdescription>
+<para>Try to match this regular expression for the full given UTF-32 string view. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="126" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1af975dbcc8951e7d2e604429edda77ce3" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>MatchPtr</type>
+        <definition>MatchPtr erbsland::re::RegEx::fullMatch</definition>
+        <argsstring>(const String &amp;str) const</argsstring>
+        <name>fullMatch</name>
+        <qualifiedname>erbsland::re::RegEx::fullMatch</qualifiedname>
+        <param>
+          <type>const String &amp;</type>
+          <declname>str</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Try to match this regular expression for the full given string.</para>
+<para><simplesect kind="note"><para>This method creates a copy of the captured matching string. Use <computeroutput>matchView</computeroutput> for a more memory-efficient variant that only stores references to the original string.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>str</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The string to match against. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A match result or nullptr if there was no match. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="135" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1af4fba1899a4eb24cc0d173df592d145e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match16Ptr</type>
+        <definition>Match16Ptr erbsland::re::RegEx::fullMatch</definition>
+        <argsstring>(const std::u16string &amp;str) const</argsstring>
+        <name>fullMatch</name>
+        <qualifiedname>erbsland::re::RegEx::fullMatch</qualifiedname>
+        <param>
+          <type>const std::u16string &amp;</type>
+          <declname>str</declname>
+        </param>
+        <briefdescription>
+<para>Try to match this regular expression for the full given UTF-16 string. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="138" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1ae1979bf8b80f5dcd058738cca9413c0b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match32Ptr</type>
+        <definition>Match32Ptr erbsland::re::RegEx::fullMatch</definition>
+        <argsstring>(const std::u32string &amp;str) const</argsstring>
+        <name>fullMatch</name>
+        <qualifiedname>erbsland::re::RegEx::fullMatch</qualifiedname>
+        <param>
+          <type>const std::u32string &amp;</type>
+          <declname>str</declname>
+        </param>
+        <briefdescription>
+<para>Try to match this regular expression for the full given UTF-32 string. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="141" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1adc8fb410c8a4a94f14746717dec4ee99" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>MatchPtr</type>
+        <definition>MatchPtr erbsland::re::RegEx::fullMatch</definition>
+        <argsstring>(const InputPtr &amp;input) const</argsstring>
+        <name>fullMatch</name>
+        <qualifiedname>erbsland::re::RegEx::fullMatch</qualifiedname>
+        <param>
+          <type>const InputPtr &amp;</type>
+          <declname>input</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Try to match this regular expression for the full input.</para>
+<para>The regular expression must match the full input from start to end to be successful.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>input</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Your custom input object. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A match result or nullptr if there was no match. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="149" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a205d1bf913d9e381652f296d9d46a9a9" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match16Ptr</type>
+        <definition>Match16Ptr erbsland::re::RegEx::fullMatch</definition>
+        <argsstring>(const Input16Ptr &amp;input) const</argsstring>
+        <name>fullMatch</name>
+        <qualifiedname>erbsland::re::RegEx::fullMatch</qualifiedname>
+        <param>
+          <type>const Input16Ptr &amp;</type>
+          <declname>input</declname>
+        </param>
+        <briefdescription>
+<para>Try to match this regular expression for the full given UTF-16 input. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="152" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1ab412b76edbedc914a762b5f988a6975d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match32Ptr</type>
+        <definition>Match32Ptr erbsland::re::RegEx::fullMatch</definition>
+        <argsstring>(const Input32Ptr &amp;input) const</argsstring>
+        <name>fullMatch</name>
+        <qualifiedname>erbsland::re::RegEx::fullMatch</qualifiedname>
+        <param>
+          <type>const Input32Ptr &amp;</type>
+          <declname>input</declname>
+        </param>
+        <briefdescription>
+<para>Try to match this regular expression for the full given UTF-32 input. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="155" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1ab1cffc7fe9d53adb4ead73371811a611" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>MatchViewPtr</type>
+        <definition>MatchViewPtr erbsland::re::RegEx::findFirstView</definition>
+        <argsstring>(StringView view) const</argsstring>
+        <name>findFirstView</name>
+        <qualifiedname>erbsland::re::RegEx::findFirstView</qualifiedname>
+        <param>
+          <type>StringView</type>
+          <declname>view</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Find the first match of this regular expression in the given string view.</para>
+<para><simplesect kind="warning"><para>If you like to access the content of the capture groups, the underlying string <emphasis>must</emphasis> be valid for the duration of the match <emphasis>and</emphasis> while reading the contents of the capture groups. Use <computeroutput>findFirst</computeroutput> if you like to keep copies of the result in the match.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>view</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The string view to search. Must be valid for the duration of the match. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A match result or nullptr if there was no match. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="165" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1ac94c4ea363f9d7a3edbf991edcd0742f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match16ViewPtr</type>
+        <definition>Match16ViewPtr erbsland::re::RegEx::findFirstView</definition>
+        <argsstring>(std::u16string_view view) const</argsstring>
+        <name>findFirstView</name>
+        <qualifiedname>erbsland::re::RegEx::findFirstView</qualifiedname>
+        <param>
+          <type>std::u16string_view</type>
+          <declname>view</declname>
+        </param>
+        <briefdescription>
+<para>Find the first match of this regular expression in the given UTF-16 string view. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="168" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a27e93af270d0c8cbc13c46e31ca3bae5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match32ViewPtr</type>
+        <definition>Match32ViewPtr erbsland::re::RegEx::findFirstView</definition>
+        <argsstring>(std::u32string_view view) const</argsstring>
+        <name>findFirstView</name>
+        <qualifiedname>erbsland::re::RegEx::findFirstView</qualifiedname>
+        <param>
+          <type>std::u32string_view</type>
+          <declname>view</declname>
+        </param>
+        <briefdescription>
+<para>Find the first match of this regular expression in the given UTF-32 string view. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="171" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a758a16702728d2c5bfda4366bc4d3ae0" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>MatchPtr</type>
+        <definition>MatchPtr erbsland::re::RegEx::findFirst</definition>
+        <argsstring>(const String &amp;str) const</argsstring>
+        <name>findFirst</name>
+        <qualifiedname>erbsland::re::RegEx::findFirst</qualifiedname>
+        <param>
+          <type>const String &amp;</type>
+          <declname>str</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Find the first match of this regular expression in the given string.</para>
+<para><simplesect kind="note"><para>This method creates a copy of the captured matching string. Use <computeroutput>findFirstInView</computeroutput> for a more memory-efficient variant that only stores references to the original string.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>str</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The string to search. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A match result or nullptr if there was no match. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="180" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1ab7544448822872dcb75e6ab4ba9a386b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match16Ptr</type>
+        <definition>Match16Ptr erbsland::re::RegEx::findFirst</definition>
+        <argsstring>(const std::u16string &amp;str) const</argsstring>
+        <name>findFirst</name>
+        <qualifiedname>erbsland::re::RegEx::findFirst</qualifiedname>
+        <param>
+          <type>const std::u16string &amp;</type>
+          <declname>str</declname>
+        </param>
+        <briefdescription>
+<para>Find the first match of this regular expression in the given UTF-16 string. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="183" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a5cadcf0628fd0908098aa699059d7f0a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match32Ptr</type>
+        <definition>Match32Ptr erbsland::re::RegEx::findFirst</definition>
+        <argsstring>(const std::u32string &amp;str) const</argsstring>
+        <name>findFirst</name>
+        <qualifiedname>erbsland::re::RegEx::findFirst</qualifiedname>
+        <param>
+          <type>const std::u32string &amp;</type>
+          <declname>str</declname>
+        </param>
+        <briefdescription>
+<para>Find the first match of this regular expression in the given UTF-32 string. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="186" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a3d46b2bd09bbf98a9a5e003965dc6c6a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>MatchPtr</type>
+        <definition>MatchPtr erbsland::re::RegEx::findFirst</definition>
+        <argsstring>(const InputPtr &amp;input) const</argsstring>
+        <name>findFirst</name>
+        <qualifiedname>erbsland::re::RegEx::findFirst</qualifiedname>
+        <param>
+          <type>const InputPtr &amp;</type>
+          <declname>input</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Find the first match of this regular expression in the given input.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>input</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Your custom input object. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A match result or nullptr if there was no match. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="192" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a8d3d1b7580e3d383a915911c44574e2a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match16Ptr</type>
+        <definition>Match16Ptr erbsland::re::RegEx::findFirst</definition>
+        <argsstring>(const Input16Ptr &amp;input) const</argsstring>
+        <name>findFirst</name>
+        <qualifiedname>erbsland::re::RegEx::findFirst</qualifiedname>
+        <param>
+          <type>const Input16Ptr &amp;</type>
+          <declname>input</declname>
+        </param>
+        <briefdescription>
+<para>Find the first match of this regular expression in the given UTF-16 input. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="195" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a95e54e7bfc4e97da354a447d86bbb4ff" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match32Ptr</type>
+        <definition>Match32Ptr erbsland::re::RegEx::findFirst</definition>
+        <argsstring>(const Input32Ptr &amp;input) const</argsstring>
+        <name>findFirst</name>
+        <qualifiedname>erbsland::re::RegEx::findFirst</qualifiedname>
+        <param>
+          <type>const Input32Ptr &amp;</type>
+          <declname>input</declname>
+        </param>
+        <briefdescription>
+<para>Find the first match of this regular expression in the given UTF-32 input. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="198" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a664a31040d8fe59569cf7309aadaced6" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>MatchViewGenerator</type>
+        <definition>MatchViewGenerator erbsland::re::RegEx::findAllView</definition>
+        <argsstring>(StringView view) const</argsstring>
+        <name>findAllView</name>
+        <qualifiedname>erbsland::re::RegEx::findAllView</qualifiedname>
+        <param>
+          <type>StringView</type>
+          <declname>view</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Find all matches of this regular expression in the given string view.</para>
+<para><simplesect kind="warning"><para>If you like to access the content of the capture groups, the underlying string <emphasis>must</emphasis> be valid for the duration of the match <emphasis>and</emphasis> while reading the contents of the capture groups. Use <computeroutput>findAll</computeroutput> if you like to keep copies of the result in the match.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>view</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The string view to search. Must be valid for the duration of the match. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A generator that yields all matches. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="208" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1afdf358c8b0eb319524a569a1d869cead" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match16ViewGenerator</type>
+        <definition>Match16ViewGenerator erbsland::re::RegEx::findAllView</definition>
+        <argsstring>(std::u16string_view view) const</argsstring>
+        <name>findAllView</name>
+        <qualifiedname>erbsland::re::RegEx::findAllView</qualifiedname>
+        <param>
+          <type>std::u16string_view</type>
+          <declname>view</declname>
+        </param>
+        <briefdescription>
+<para>Find all matches of this regular expression in the given UTF-16 string view. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="211" column="27"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a837fa51daf35559fc4a9c791f37827f0" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match32ViewGenerator</type>
+        <definition>Match32ViewGenerator erbsland::re::RegEx::findAllView</definition>
+        <argsstring>(std::u32string_view view) const</argsstring>
+        <name>findAllView</name>
+        <qualifiedname>erbsland::re::RegEx::findAllView</qualifiedname>
+        <param>
+          <type>std::u32string_view</type>
+          <declname>view</declname>
+        </param>
+        <briefdescription>
+<para>Find all matches of this regular expression in the given UTF-32 string view. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="214" column="27"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1aa44ff2444126ddb1a444fc737825ba5f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>MatchGenerator</type>
+        <definition>MatchGenerator erbsland::re::RegEx::findAll</definition>
+        <argsstring>(const String &amp;str) const</argsstring>
+        <name>findAll</name>
+        <qualifiedname>erbsland::re::RegEx::findAll</qualifiedname>
+        <param>
+          <type>const String &amp;</type>
+          <declname>str</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Find all matches of this regular expression in the given string.</para>
+<para><simplesect kind="note"><para>This method creates a copy of the captured matching string. Use <computeroutput>findAllInView</computeroutput> for a more memory-efficient variant that only stores references to the original string.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>str</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The string to search. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A generator that yields all matches. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="223" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a78cffcee658a5f2dafdd2b7cacfa04c6" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match16Generator</type>
+        <definition>Match16Generator erbsland::re::RegEx::findAll</definition>
+        <argsstring>(const std::u16string &amp;str) const</argsstring>
+        <name>findAll</name>
+        <qualifiedname>erbsland::re::RegEx::findAll</qualifiedname>
+        <param>
+          <type>const std::u16string &amp;</type>
+          <declname>str</declname>
+        </param>
+        <briefdescription>
+<para>Find all matches of this regular expression in the given UTF-16 string. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="226" column="23"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1abafdaa12956ad72aa4b295ef94a9ed64" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match32Generator</type>
+        <definition>Match32Generator erbsland::re::RegEx::findAll</definition>
+        <argsstring>(const std::u32string &amp;str) const</argsstring>
+        <name>findAll</name>
+        <qualifiedname>erbsland::re::RegEx::findAll</qualifiedname>
+        <param>
+          <type>const std::u32string &amp;</type>
+          <declname>str</declname>
+        </param>
+        <briefdescription>
+<para>Find all matches of this regular expression in the given UTF-32 string. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="229" column="23"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a536423248ac44ecec7084ae3d1e63a69" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>MatchGenerator</type>
+        <definition>MatchGenerator erbsland::re::RegEx::findAll</definition>
+        <argsstring>(InputPtr input) const</argsstring>
+        <name>findAll</name>
+        <qualifiedname>erbsland::re::RegEx::findAll</qualifiedname>
+        <param>
+          <type>InputPtr</type>
+          <declname>input</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Find all matches of this regular expression in the given input.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>input</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Your custom input object. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A generator that yields all matches. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="235" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a735adb497ab151bc4f4927e564d4a47a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match16Generator</type>
+        <definition>Match16Generator erbsland::re::RegEx::findAll</definition>
+        <argsstring>(Input16Ptr input) const</argsstring>
+        <name>findAll</name>
+        <qualifiedname>erbsland::re::RegEx::findAll</qualifiedname>
+        <param>
+          <type>Input16Ptr</type>
+          <declname>input</declname>
+        </param>
+        <briefdescription>
+<para>Find all matches of this regular expression in the given UTF-16 input. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="238" column="23"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a64f4fdbea9d85210185b4b17a31d8d04" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match32Generator</type>
+        <definition>Match32Generator erbsland::re::RegEx::findAll</definition>
+        <argsstring>(Input32Ptr input) const</argsstring>
+        <name>findAll</name>
+        <qualifiedname>erbsland::re::RegEx::findAll</qualifiedname>
+        <param>
+          <type>Input32Ptr</type>
+          <declname>input</declname>
+        </param>
+        <briefdescription>
+<para>Find all matches of this regular expression in the given UTF-32 input. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="241" column="23"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a39d345930fa4338c637d00fb40a0e240" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>MatchViewList</type>
+        <definition>MatchViewList erbsland::re::RegEx::collectAllView</definition>
+        <argsstring>(StringView view) const</argsstring>
+        <name>collectAllView</name>
+        <qualifiedname>erbsland::re::RegEx::collectAllView</qualifiedname>
+        <param>
+          <type>StringView</type>
+          <declname>view</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Collect all matches of this regular expression in the given string view into a vector.</para>
+<para><simplesect kind="warning"><para>If you like to access the content of the capture groups, the underlying string <emphasis>must</emphasis> be valid for the duration of the match <emphasis>and</emphasis> while reading the contents of the capture groups. Use <computeroutput>collectAll</computeroutput> if you like to keep copies of the result in the match.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>view</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The string view to search. Must be valid for the duration of the match. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A vector containing all matches. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="251" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a799c4da831907bd425b0dffd64ca7f91" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match16ViewList</type>
+        <definition>Match16ViewList erbsland::re::RegEx::collectAllView</definition>
+        <argsstring>(std::u16string_view view) const</argsstring>
+        <name>collectAllView</name>
+        <qualifiedname>erbsland::re::RegEx::collectAllView</qualifiedname>
+        <param>
+          <type>std::u16string_view</type>
+          <declname>view</declname>
+        </param>
+        <briefdescription>
+<para>Collect all matches of this regular expression in the given UTF-16 string view into a vector. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="254" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a8da56c72f09e5103b16d170654afff18" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match32ViewList</type>
+        <definition>Match32ViewList erbsland::re::RegEx::collectAllView</definition>
+        <argsstring>(std::u32string_view view) const</argsstring>
+        <name>collectAllView</name>
+        <qualifiedname>erbsland::re::RegEx::collectAllView</qualifiedname>
+        <param>
+          <type>std::u32string_view</type>
+          <declname>view</declname>
+        </param>
+        <briefdescription>
+<para>Collect all matches of this regular expression in the given UTF-32 string view into a vector. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="257" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a42c6c28441c2a5c3c4542dfaf122752b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>MatchList</type>
+        <definition>MatchList erbsland::re::RegEx::collectAll</definition>
+        <argsstring>(const String &amp;str) const</argsstring>
+        <name>collectAll</name>
+        <qualifiedname>erbsland::re::RegEx::collectAll</qualifiedname>
+        <param>
+          <type>const String &amp;</type>
+          <declname>str</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Collect all matches of this regular expression in the given string into a vector.</para>
+<para><simplesect kind="note"><para>This method creates a copy of the captured matching string. Use <computeroutput>collectAllInView</computeroutput> for a more memory-efficient variant that only stores references to the original string.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>str</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The string to search. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A vector containing all matches. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="266" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1ae182f808b5974114bb0c50fd29917841" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match16List</type>
+        <definition>Match16List erbsland::re::RegEx::collectAll</definition>
+        <argsstring>(const std::u16string &amp;str) const</argsstring>
+        <name>collectAll</name>
+        <qualifiedname>erbsland::re::RegEx::collectAll</qualifiedname>
+        <param>
+          <type>const std::u16string &amp;</type>
+          <declname>str</declname>
+        </param>
+        <briefdescription>
+<para>Collect all matches of this regular expression in the given UTF-16 string into a vector. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="269" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1af5fc39eb7a9699fca070c29db874540e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match32List</type>
+        <definition>Match32List erbsland::re::RegEx::collectAll</definition>
+        <argsstring>(const std::u32string &amp;str) const</argsstring>
+        <name>collectAll</name>
+        <qualifiedname>erbsland::re::RegEx::collectAll</qualifiedname>
+        <param>
+          <type>const std::u32string &amp;</type>
+          <declname>str</declname>
+        </param>
+        <briefdescription>
+<para>Collect all matches of this regular expression in the given UTF-32 string into a vector. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="272" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a1cc4fd7ece01b649b3d8af279a5947e5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>MatchList</type>
+        <definition>MatchList erbsland::re::RegEx::collectAll</definition>
+        <argsstring>(const InputPtr &amp;input) const</argsstring>
+        <name>collectAll</name>
+        <qualifiedname>erbsland::re::RegEx::collectAll</qualifiedname>
+        <param>
+          <type>const InputPtr &amp;</type>
+          <declname>input</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Collect all matches of this regular expression in the given input into a vector.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>input</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Your custom input object. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A vector containing all matches. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="278" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1aa22da3cbaf392554aaa49249c43caac8" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match16List</type>
+        <definition>Match16List erbsland::re::RegEx::collectAll</definition>
+        <argsstring>(const Input16Ptr &amp;input) const</argsstring>
+        <name>collectAll</name>
+        <qualifiedname>erbsland::re::RegEx::collectAll</qualifiedname>
+        <param>
+          <type>const Input16Ptr &amp;</type>
+          <declname>input</declname>
+        </param>
+        <briefdescription>
+<para>Collect all matches of this regular expression in the given UTF-16 input into a vector. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="281" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1ae378f54a179bfa597ebbfb3fdd072de7" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Match32List</type>
+        <definition>Match32List erbsland::re::RegEx::collectAll</definition>
+        <argsstring>(const Input32Ptr &amp;input) const</argsstring>
+        <name>collectAll</name>
+        <qualifiedname>erbsland::re::RegEx::collectAll</qualifiedname>
+        <param>
+          <type>const Input32Ptr &amp;</type>
+          <declname>input</declname>
+        </param>
+        <briefdescription>
+<para>Collect all matches of this regular expression in the given UTF-32 input into a vector. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="284" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1acdfeecfacc29787e9373eb95929d20fc" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>String</type>
+        <definition>String erbsland::re::RegEx::replaceAll</definition>
+        <argsstring>(StringView view, StringView replacementExpression) const</argsstring>
+        <name>replaceAll</name>
+        <qualifiedname>erbsland::re::RegEx::replaceAll</qualifiedname>
+        <param>
+          <type>StringView</type>
+          <declname>view</declname>
+        </param>
+        <param>
+          <type>StringView</type>
+          <declname>replacementExpression</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Replace all matches of this regular expression in the given string view with the replacement string.</para>
+<para>Use <computeroutput>{n}</computeroutput> to refer to captured group contents in the replacement string, where <computeroutput>n</computeroutput> stands for a decimal number referring to the captured group. Use <computeroutput>{0}</computeroutput> to refer to the entire match. Use <computeroutput>{name}</computeroutput> to refer to captured group contents by name in the replacement string. To use <computeroutput>{</computeroutput> or <computeroutput>}</computeroutput> in the replacement text, escape them by doubling them <computeroutput>{{</computeroutput> and <computeroutput>}}</computeroutput>.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>view</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The string view to search and replace in. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>replacementExpression</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The replacement expression. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A new string with all matches replaced. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="classerbsland_1_1re_1_1_error" kindref="compound">Error</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the replacement string contains invalid group references. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="297" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1ab1a7b0dfd62fba8334664247e296822d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>String</type>
+        <definition>String erbsland::re::RegEx::replaceAll</definition>
+        <argsstring>(StringView view, const ReplaceFn &amp;replaceFn) const</argsstring>
+        <name>replaceAll</name>
+        <qualifiedname>erbsland::re::RegEx::replaceAll</qualifiedname>
+        <param>
+          <type>StringView</type>
+          <declname>view</declname>
+        </param>
+        <param>
+          <type>const ReplaceFn &amp;</type>
+          <declname>replaceFn</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Replace all matches of this regular expression with the result of the given replacement function.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>view</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The string view to search and replace in. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>replaceFn</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The replacement function. It must take one parameter with the match (never nullptr) and return the replacement string. Throwing an exception is this function is fine, it will safely terminate the replacement process and pass the exception to the caller. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A new string with all matches replaced. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="306" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1adbb2cf79909105cbe6fbd880ee4d109c" prot="public" static="no" const="no" explicit="yes" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>erbsland::re::RegEx::RegEx</definition>
+        <argsstring>(impl::ConstEnginePtr engine, PrivateTag) noexcept</argsstring>
+        <name>RegEx</name>
+        <qualifiedname>erbsland::re::RegEx::RegEx</qualifiedname>
+        <param>
+          <type>impl::ConstEnginePtr</type>
+          <declname>engine</declname>
+        </param>
+        <param>
+          <type>PrivateTag</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="320" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_reg_ex_1a74a37dc5a71e82d62c3d1f6e5d4043fc" prot="private" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>const impl::ConstEnginePtr &amp;</type>
+        <definition>const impl::ConstEnginePtr &amp; erbsland::re::RegEx::engine</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>engine</name>
+        <qualifiedname>erbsland::re::RegEx::engine</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/RegEx.hpp" line="315" column="34"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A regular expression. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>erbsland::re::RegEx</label>
+        <link refid="classerbsland_1_1re_1_1_reg_ex"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>std::enable_shared_from_this&lt; RegEx &gt;</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>erbsland::re::RegEx</label>
+        <link refid="classerbsland_1_1re_1_1_reg_ex"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>std::enable_shared_from_this&lt; RegEx &gt;</label>
+      </node>
+    </collaborationgraph>
+    <location file="erbsland/re/RegEx.hpp" line="37" column="1" bodyfile="erbsland/re/RegEx.hpp" bodystart="37" bodyend="324"/>
+    <listofallmembers>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1aae943c14332c152fedbd2179b0c20c72" prot="private" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>_engine</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a42c6c28441c2a5c3c4542dfaf122752b" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>collectAll</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1ae182f808b5974114bb0c50fd29917841" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>collectAll</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1af5fc39eb7a9699fca070c29db874540e" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>collectAll</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a1cc4fd7ece01b649b3d8af279a5947e5" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>collectAll</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1aa22da3cbaf392554aaa49249c43caac8" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>collectAll</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1ae378f54a179bfa597ebbfb3fdd072de7" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>collectAll</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a39d345930fa4338c637d00fb40a0e240" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>collectAllView</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a799c4da831907bd425b0dffd64ca7f91" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>collectAllView</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a8da56c72f09e5103b16d170654afff18" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>collectAllView</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1ace4b7b4145d3b8affeebb5b5079e35b6" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>compile</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1add3e336115640d8e6029c9bfc0dacded" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>diagnostics::Assembler</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1af58ff900c1cfc2ddd1013b95f11f56ea" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>diagnostics::Disassembler</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a74a37dc5a71e82d62c3d1f6e5d4043fc" prot="private" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>engine</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a96ea8828123af23af8d3aa788cc6ea47" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>escapeText</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1aa44ff2444126ddb1a444fc737825ba5f" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>findAll</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a78cffcee658a5f2dafdd2b7cacfa04c6" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>findAll</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1abafdaa12956ad72aa4b295ef94a9ed64" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>findAll</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a536423248ac44ecec7084ae3d1e63a69" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>findAll</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a735adb497ab151bc4f4927e564d4a47a" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>findAll</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a64f4fdbea9d85210185b4b17a31d8d04" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>findAll</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a664a31040d8fe59569cf7309aadaced6" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>findAllView</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1afdf358c8b0eb319524a569a1d869cead" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>findAllView</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a837fa51daf35559fc4a9c791f37827f0" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>findAllView</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a758a16702728d2c5bfda4366bc4d3ae0" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>findFirst</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1ab7544448822872dcb75e6ab4ba9a386b" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>findFirst</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a5cadcf0628fd0908098aa699059d7f0a" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>findFirst</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a3d46b2bd09bbf98a9a5e003965dc6c6a" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>findFirst</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a8d3d1b7580e3d383a915911c44574e2a" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>findFirst</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a95e54e7bfc4e97da354a447d86bbb4ff" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>findFirst</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1ab1cffc7fe9d53adb4ead73371811a611" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>findFirstView</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1ac94c4ea363f9d7a3edbf991edcd0742f" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>findFirstView</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a27e93af270d0c8cbc13c46e31ca3bae5" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>findFirstView</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1af975dbcc8951e7d2e604429edda77ce3" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>fullMatch</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1af4fba1899a4eb24cc0d173df592d145e" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>fullMatch</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1ae1979bf8b80f5dcd058738cca9413c0b" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>fullMatch</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1adc8fb410c8a4a94f14746717dec4ee99" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>fullMatch</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a205d1bf913d9e381652f296d9d46a9a9" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>fullMatch</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1ab412b76edbedc914a762b5f988a6975d" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>fullMatch</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1afda15ce7310b0eb5de54920df2a0597c" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>fullMatchView</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a9ef3d14aa6a84b05200ac86f20364f23" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>fullMatchView</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a2cbd8ddf6d072ed22266886bd4edbbfa" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>fullMatchView</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a07c62c969a30c0285e17fa76c6e300a6" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>match</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1ab06ea10ffb4b63a6759872388ee3d05d" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>match</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1afca4d70fa2d8ed923a3e5417da761bdc" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>match</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a89fbc8ced0ea51e1cf5daa171685859c" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>match</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a1cea56e570c2ccb21d9ee26a98e6625f" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>match</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a09e7268dc4f2f0804ff97f5112a0798f" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>match</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a5f8e37e6aee3344e59d1d107131b8879" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>matchView</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1ac1e72ec91e33fa63cc7ee6b8ca614a58" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>matchView</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a43a1be60026b45eca468f93dfc8eaf8a" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>matchView</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a3f0b955681ee94ff03d1bb4195ae9c87" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>operator=</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1a5b1a8c061066323711c69d159087a417" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>operator=</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1af9751a7950143b7fca5bcdcfa96339b9" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>RegEx</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1ac8fdd42b642fe6c57760d7401d902e63" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>RegEx</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1adbb2cf79909105cbe6fbd880ee4d109c" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>RegEx</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1acdfeecfacc29787e9373eb95929d20fc" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>replaceAll</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1ab1a7b0dfd62fba8334664247e296822d" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>replaceAll</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1ae825026ded96b6ea1d11b7ce86a30147" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>ReplaceFn</name></member>
+      <member refid="classerbsland_1_1re_1_1_reg_ex_1adccf45808c4c56a3b06fb4c1720c6fbb" prot="public" virt="non-virtual"><scope>erbsland::re::RegEx</scope><name>~RegEx</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

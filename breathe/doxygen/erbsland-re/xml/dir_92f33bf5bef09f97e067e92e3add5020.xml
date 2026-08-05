@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="dir_92f33bf5bef09f97e067e92e3add5020" kind="dir">
+    <compoundname>erbsland/re</compoundname>
+    <innerdir refid="dir_45c05a2c18fd2c41c16586032d22065a">erbsland/re/diagnostics</innerdir>
+    <innerfile refid="all_8hpp">all.hpp</innerfile>
+    <innerfile refid="_capture_group_8hpp">CaptureGroup.hpp</innerfile>
+    <innerfile refid="_capture_group_index_8hpp">CaptureGroupIndex.hpp</innerfile>
+    <innerfile refid="_capture_range_8hpp">CaptureRange.hpp</innerfile>
+    <innerfile refid="_error_8hpp">Error.hpp</innerfile>
+    <innerfile refid="_error_category_8hpp">ErrorCategory.hpp</innerfile>
+    <innerfile refid="_feature_8hpp">Feature.hpp</innerfile>
+    <innerfile refid="_features_8hpp">Features.hpp</innerfile>
+    <innerfile refid="_flag_8hpp">Flag.hpp</innerfile>
+    <innerfile refid="_flags_8hpp">Flags.hpp</innerfile>
+    <innerfile refid="_input_8hpp">Input.hpp</innerfile>
+    <innerfile refid="_input16_8hpp">Input16.hpp</innerfile>
+    <innerfile refid="_input16_for_view_8hpp">Input16ForView.hpp</innerfile>
+    <innerfile refid="_input32_8hpp">Input32.hpp</innerfile>
+    <innerfile refid="_input32_for_view_8hpp">Input32ForView.hpp</innerfile>
+    <innerfile refid="_input_base_8hpp">InputBase.hpp</innerfile>
+    <innerfile refid="_input_for_view_8hpp">InputForView.hpp</innerfile>
+    <innerfile refid="_input_position_8hpp">InputPosition.hpp</innerfile>
+    <innerfile refid="_match_8hpp">Match.hpp</innerfile>
+    <innerfile refid="_match16_8hpp">Match16.hpp</innerfile>
+    <innerfile refid="_match16_view_8hpp">Match16View.hpp</innerfile>
+    <innerfile refid="_match32_8hpp">Match32.hpp</innerfile>
+    <innerfile refid="_match32_view_8hpp">Match32View.hpp</innerfile>
+    <innerfile refid="_match_base_8hpp">MatchBase.hpp</innerfile>
+    <innerfile refid="_match_view_8hpp">MatchView.hpp</innerfile>
+    <innerfile refid="_reg_ex_8hpp">RegEx.hpp</innerfile>
+    <innerfile refid="_settings_8hpp">Settings.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="erbsland/re/"/>
+  </compounddef>
+</doxygen>

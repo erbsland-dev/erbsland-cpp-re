@@ -1,0 +1,514 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings &mdash; Erbsland Regular Expression Library 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=b36a4cad" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="https://erbsland.dev/ext/fa7/js/all.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="The Input Interface" href="input.html" />
+    <link rel="prev" title="The Match Interface" href="match.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+ 
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Erbsland Regular Expression Library
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../usage/index.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../get-started/index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/index.html">Pattern Syntax</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="regex.html">The Regular Expression Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="match.html">The Match Interface</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Settings</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#limiting-the-run-time">Limiting the Run-Time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#setting-pattern-complexity-limits">Setting Pattern Complexity Limits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#enabling-or-disabling-features">Enabling or Disabling Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#choosing-the-right-settings">Choosing the Right Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#interfaces-and-types">Interfaces and Types</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N8erbsland2re8SettingsE"><code class="docutils literal notranslate"><span class="pre">erbsland::re::Settings</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N8erbsland2re7FeatureE"><code class="docutils literal notranslate"><span class="pre">Feature</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N8erbsland2re8FeaturesE"><code class="docutils literal notranslate"><span class="pre">erbsland::re::Features</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="input.html">The Input Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="error.html">Errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diagnostics.html">Diagnostics</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../assembler/index.html">Assembler, Usage and Syntax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/index.html">Contributing Guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../goals.html">Goals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../license.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Erbsland Regular Expression Library</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">API Reference</a></li>
+      <li class="breadcrumb-item active">Settings</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/reference/api/settings.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="settings">
+<h1>Settings<a class="headerlink" href="#settings" title="Link to this heading"></a></h1>
+<p>The <a class="reference internal" href="#_CPPv4N8erbsland2re8SettingsE" title="erbsland::re::Settings"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Settings</span></code></a> class allows you to control
+which features are accepted and which limits apply when compiling and executing
+regular expressions.</p>
+<p>Settings are applied during compilation and define the behaviour of the
+resulting <a class="reference internal" href="regex.html#_CPPv4N8erbsland2re5RegExE" title="erbsland::re::RegEx"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">RegEx</span></code></a> instance. They are especially
+important when your application processes patterns from external or untrusted
+sources, such as user configuration files or plug-in systems.</p>
+<section id="limiting-the-run-time">
+<h2>Limiting the Run-Time<a class="headerlink" href="#limiting-the-run-time" title="Link to this heading"></a></h2>
+<p>When working with externally provided patterns, it is strongly recommended to
+limit the maximum run-time of matching operations.</p>
+<p>Using <a class="reference internal" href="#_CPPv4N8erbsland2re8Settings10setTimeoutEKNSt6chrono12millisecondsE" title="erbsland::re::Settings::setTimeout"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">setTimeout</span></code></a>, you can define
+a per-call time limit for all matching operations performed by a
+<a class="reference internal" href="regex.html#_CPPv4N8erbsland2re5RegExE" title="erbsland::re::RegEx"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">RegEx</span></code></a> instance.</p>
+<p>If a matching operation exceeds the configured timeout, it is aborted and an
+<a class="reference internal" href="error.html#_CPPv4N8erbsland2re5ErrorE" title="erbsland::re::Error"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Error</span></code></a> exception with the error category
+<a class="reference internal" href="error.html#_CPPv4N8erbsland2re13ErrorCategory7TimeoutE" title="erbsland::re::ErrorCategory::Timeout"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Timeout</span></code></a> is thrown.</p>
+<p>This mechanism protects your application against excessively complex patterns
+or pathological input that would otherwise lead to long or unbounded execution
+times.</p>
+</section>
+<section id="setting-pattern-complexity-limits">
+<h2>Setting Pattern Complexity Limits<a class="headerlink" href="#setting-pattern-complexity-limits" title="Link to this heading"></a></h2>
+<p>In addition to time limits, the library provides a set of limits that restrict
+individual aspects of pattern complexity, such as nesting depth, repetition
+counts, or internal resource usage.</p>
+<p>These limits can only be <em>tightened</em>, never extended. The library ships with a
+carefully chosen set of safe default limits that work well for most use cases.</p>
+<p>Reducing these limits is useful when you want to:</p>
+<ul class="simple">
+<li><p>Prevent excessive memory consumption</p></li>
+<li><p>Guard against denial-of-service scenarios</p></li>
+<li><p>Enforce predictable performance characteristics</p></li>
+</ul>
+<p>All limits are checked during compilation or execution and result in a
+well-defined error if exceeded.</p>
+</section>
+<section id="enabling-or-disabling-features">
+<h2>Enabling or Disabling Features<a class="headerlink" href="#enabling-or-disabling-features" title="Link to this heading"></a></h2>
+<p>By default, the Erbsland Regular Expression library enables a number of
+compatibility features to ease migration from existing regular expression
+engines.</p>
+<p>While convenient, some of these features come with ambiguities, surprising edge
+cases, or performance costs. For applications that accept patterns from external
+sources, it is often desirable to restrict the accepted syntax more strictly.</p>
+<p>The feature flags in <a class="reference internal" href="#_CPPv4N8erbsland2re8SettingsE" title="erbsland::re::Settings"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Settings</span></code></a> allow you to
+explicitly control which parts of the pattern syntax are enabled.</p>
+<p>A sensible starting point for untrusted patterns is disabling
+<a class="reference internal" href="#_CPPv4N8erbsland2re7Feature16AllCompatibilityE" title="erbsland::re::Feature::AllCompatibility"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">AllCompatibility</span></code></a>, thereby
+accepting only the core, well-defined syntax.</p>
+<p>Certain particularly problematic features are disabled by default:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#_CPPv4N8erbsland2re7Feature17EmptyAlternativesE" title="erbsland::re::Feature::EmptyAlternatives"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">EmptyAlternatives</span></code></a></p></li>
+<li><p><a class="reference internal" href="#_CPPv4N8erbsland2re7Feature11EmptyGroupsE" title="erbsland::re::Feature::EmptyGroups"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">EmptyGroups</span></code></a></p></li>
+</ul>
+<p>Both can lead to unintuitive matches and make patterns harder to reason about.
+If you enable them, you should do so consciously and only when their behaviour
+is clearly understood and required.</p>
+</section>
+<section id="choosing-the-right-settings">
+<h2>Choosing the Right Settings<a class="headerlink" href="#choosing-the-right-settings" title="Link to this heading"></a></h2>
+<p>For internal, fully controlled patterns, the default settings are usually
+sufficient and provide maximum convenience.</p>
+<p>For externally supplied patterns, we recommend:</p>
+<ul class="simple">
+<li><p>Enabling a strict timeout</p></li>
+<li><p>Tightening complexity limits where possible</p></li>
+<li><p>Disabling compatibility features that are not explicitly required</p></li>
+</ul>
+<p>This layered approach keeps your application robust while still allowing
+powerful and expressive regular expressions.</p>
+<p class="sd-text-center"><span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-success sd-fs-5 sd-font-weight-bold sd-p-2 sd-my-4 reference internal" href="input.html"><span class="doc">The Input Interface →</span></a></span></p>
+</section>
+<section id="interfaces-and-types">
+<h2>Interfaces and Types<a class="headerlink" href="#interfaces-and-types" title="Link to this heading"></a></h2>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re8SettingsE">
+<span id="_CPPv3N8erbsland2re8SettingsE"></span><span id="_CPPv2N8erbsland2re8SettingsE"></span><span id="erbsland::re::Settings"></span><span class="target" id="classerbsland_1_1re_1_1_settings"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Settings</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re8SettingsE" title="Link to this definition"></a><br /></dt>
+<dd><p><a class="reference internal" href="#classerbsland_1_1re_1_1_settings"><span class="std std-ref">Settings</span></a> for compiling regular expression patterns. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re8Settings20maximumPatternLengthEv">
+<span id="_CPPv3NK8erbsland2re8Settings20maximumPatternLengthEv"></span><span id="_CPPv2NK8erbsland2re8Settings20maximumPatternLengthEv"></span><span id="erbsland::re::Settings::maximumPatternLengthC"></span><span class="target" id="classerbsland_1_1re_1_1_settings_1a2273fb3a86fa3682d059cebde498f81d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">maximumPatternLength</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re8Settings20maximumPatternLengthEv" title="Link to this definition"></a><br /></dt>
+<dd><p>The maximum pattern length in characters. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re8Settings23setMaximumPatternLengthENSt6size_tE">
+<span id="_CPPv3N8erbsland2re8Settings23setMaximumPatternLengthENSt6size_tE"></span><span id="_CPPv2N8erbsland2re8Settings23setMaximumPatternLengthENSt6size_tE"></span><span id="erbsland::re::Settings::setMaximumPatternLength__std::s"></span><span class="target" id="classerbsland_1_1re_1_1_settings_1a9cea4b12e8e7d8a4aa31fc2bbe580fbb"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setMaximumPatternLength</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">length</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re8Settings23setMaximumPatternLengthENSt6size_tE" title="Link to this definition"></a><br /></dt>
+<dd><p>Set the maximum pattern length. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>length</strong> – A length in characters, or zero to reset back to default. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re8Settings24maximumGroupNestingDepthEv">
+<span id="_CPPv3NK8erbsland2re8Settings24maximumGroupNestingDepthEv"></span><span id="_CPPv2NK8erbsland2re8Settings24maximumGroupNestingDepthEv"></span><span id="erbsland::re::Settings::maximumGroupNestingDepthC"></span><span class="target" id="classerbsland_1_1re_1_1_settings_1a76deb3e1322f50ad1ba8464207f0d67c"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">maximumGroupNestingDepth</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re8Settings24maximumGroupNestingDepthEv" title="Link to this definition"></a><br /></dt>
+<dd><p>The maximum group nesting depth. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re8Settings27setMaximumGroupNestingDepthENSt6size_tE">
+<span id="_CPPv3N8erbsland2re8Settings27setMaximumGroupNestingDepthENSt6size_tE"></span><span id="_CPPv2N8erbsland2re8Settings27setMaximumGroupNestingDepthENSt6size_tE"></span><span id="erbsland::re::Settings::setMaximumGroupNestingDepth__std::s"></span><span class="target" id="classerbsland_1_1re_1_1_settings_1a1436be98c5d2a496da4f32d426df54f1"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setMaximumGroupNestingDepth</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">depth</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re8Settings27setMaximumGroupNestingDepthENSt6size_tE" title="Link to this definition"></a><br /></dt>
+<dd><p>Set the maximum group nesting depth. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>depth</strong> – A depth in levels, or zero to reset back to default. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re8Settings24maximumCaptureGroupCountEv">
+<span id="_CPPv3NK8erbsland2re8Settings24maximumCaptureGroupCountEv"></span><span id="_CPPv2NK8erbsland2re8Settings24maximumCaptureGroupCountEv"></span><span id="erbsland::re::Settings::maximumCaptureGroupCountC"></span><span class="target" id="classerbsland_1_1re_1_1_settings_1a638a31bde9b3026b4587ac95d4ce235e"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">maximumCaptureGroupCount</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re8Settings24maximumCaptureGroupCountEv" title="Link to this definition"></a><br /></dt>
+<dd><p>The maximum capture group count. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re8Settings27setMaximumCaptureGroupCountENSt6size_tE">
+<span id="_CPPv3N8erbsland2re8Settings27setMaximumCaptureGroupCountENSt6size_tE"></span><span id="_CPPv2N8erbsland2re8Settings27setMaximumCaptureGroupCountENSt6size_tE"></span><span id="erbsland::re::Settings::setMaximumCaptureGroupCount__std::s"></span><span class="target" id="classerbsland_1_1re_1_1_settings_1a34c7f09677611c8659309e9052cd8ad6"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setMaximumCaptureGroupCount</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">count</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re8Settings27setMaximumCaptureGroupCountENSt6size_tE" title="Link to this definition"></a><br /></dt>
+<dd><p>Set the maximum capture group count. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>count</strong> – The maximum capture group count or zero to reset back to default. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re8Settings21maximumSequenceLengthEv">
+<span id="_CPPv3NK8erbsland2re8Settings21maximumSequenceLengthEv"></span><span id="_CPPv2NK8erbsland2re8Settings21maximumSequenceLengthEv"></span><span id="erbsland::re::Settings::maximumSequenceLengthC"></span><span class="target" id="classerbsland_1_1re_1_1_settings_1a4851eff13932a4535cde0d53856a798a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">maximumSequenceLength</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re8Settings21maximumSequenceLengthEv" title="Link to this definition"></a><br /></dt>
+<dd><p>The maximum sequence length. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re8Settings24setMaximumSequenceLengthENSt6size_tE">
+<span id="_CPPv3N8erbsland2re8Settings24setMaximumSequenceLengthENSt6size_tE"></span><span id="_CPPv2N8erbsland2re8Settings24setMaximumSequenceLengthENSt6size_tE"></span><span id="erbsland::re::Settings::setMaximumSequenceLength__std::s"></span><span class="target" id="classerbsland_1_1re_1_1_settings_1a907a4e3843dcf7fe867643fd1523cef7"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setMaximumSequenceLength</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">length</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re8Settings24setMaximumSequenceLengthENSt6size_tE" title="Link to this definition"></a><br /></dt>
+<dd><p>Set the maximum sequence length. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>length</strong> – A length in characters, or zero to reset back to default. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re8Settings23maximumAlternativeCountEv">
+<span id="_CPPv3NK8erbsland2re8Settings23maximumAlternativeCountEv"></span><span id="_CPPv2NK8erbsland2re8Settings23maximumAlternativeCountEv"></span><span id="erbsland::re::Settings::maximumAlternativeCountC"></span><span class="target" id="classerbsland_1_1re_1_1_settings_1a6886343c5db6355240fde63fcce397bf"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">maximumAlternativeCount</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re8Settings23maximumAlternativeCountEv" title="Link to this definition"></a><br /></dt>
+<dd><p>The maximum alternative count. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re8Settings26setMaximumAlternativeCountENSt6size_tE">
+<span id="_CPPv3N8erbsland2re8Settings26setMaximumAlternativeCountENSt6size_tE"></span><span id="_CPPv2N8erbsland2re8Settings26setMaximumAlternativeCountENSt6size_tE"></span><span id="erbsland::re::Settings::setMaximumAlternativeCount__std::s"></span><span class="target" id="classerbsland_1_1re_1_1_settings_1a9111aa3d9dc90b963b750260b031c988"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setMaximumAlternativeCount</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">count</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re8Settings26setMaximumAlternativeCountENSt6size_tE" title="Link to this definition"></a><br /></dt>
+<dd><p>Set the maximum alternative count. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>count</strong> – A count of alternatives, or zero to reset back to default. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re8Settings22maximumQuantifierCountEv">
+<span id="_CPPv3NK8erbsland2re8Settings22maximumQuantifierCountEv"></span><span id="_CPPv2NK8erbsland2re8Settings22maximumQuantifierCountEv"></span><span id="erbsland::re::Settings::maximumQuantifierCountC"></span><span class="target" id="classerbsland_1_1re_1_1_settings_1acd939c05a018c9d17157862324feb77c"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">maximumQuantifierCount</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re8Settings22maximumQuantifierCountEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the maximum quantifier count. This is the maximum for quantifier expressions like <code class="docutils literal notranslate"><span class="pre">{n,m}</span></code></p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re8Settings25setMaximumQuantifierCountENSt6size_tE">
+<span id="_CPPv3N8erbsland2re8Settings25setMaximumQuantifierCountENSt6size_tE"></span><span id="_CPPv2N8erbsland2re8Settings25setMaximumQuantifierCountENSt6size_tE"></span><span id="erbsland::re::Settings::setMaximumQuantifierCount__std::s"></span><span class="target" id="classerbsland_1_1re_1_1_settings_1a88b6574cd306a596ee823e1bdaf6e2ed"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setMaximumQuantifierCount</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">count</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re8Settings25setMaximumQuantifierCountENSt6size_tE" title="Link to this definition"></a><br /></dt>
+<dd><p>Set the maximum quantifier count. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>count</strong> – The maximum quantifier count, or zero to reset back to default. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re8Settings7timeoutEv">
+<span id="_CPPv3NK8erbsland2re8Settings7timeoutEv"></span><span id="_CPPv2NK8erbsland2re8Settings7timeoutEv"></span><span id="erbsland::re::Settings::timeoutC"></span><span class="target" id="classerbsland_1_1re_1_1_settings_1a7f31b7720514fd70c3325d7b3c70abfa"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">chrono</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">milliseconds</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timeout</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re8Settings7timeoutEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Access the current timeout. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The current timeout. Zero means no timeout. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re8Settings10setTimeoutEKNSt6chrono12millisecondsE">
+<span id="_CPPv3N8erbsland2re8Settings10setTimeoutEKNSt6chrono12millisecondsE"></span><span id="_CPPv2N8erbsland2re8Settings10setTimeoutEKNSt6chrono12millisecondsE"></span><span id="erbsland::re::Settings::setTimeout__std::chrono::millisecondsC"></span><span class="target" id="classerbsland_1_1re_1_1_settings_1a7642667464816621bf13794302cbc122"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setTimeout</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">chrono</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">milliseconds</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timeout</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re8Settings10setTimeoutEKNSt6chrono12millisecondsE" title="Link to this definition"></a><br /></dt>
+<dd><p>Set a timeout for all calls. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>timeout</strong> – The timeout to set, or zero to disable timeout. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re8Settings10hasFeatureEK7Feature">
+<span id="_CPPv3NK8erbsland2re8Settings10hasFeatureEK7Feature"></span><span id="_CPPv2NK8erbsland2re8Settings10hasFeatureEK7Feature"></span><span id="erbsland::re::Settings::hasFeature__FeatureCC"></span><span class="target" id="classerbsland_1_1re_1_1_settings_1a9af4ac1bcef80e163b4eea480fd93457"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hasFeature</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N8erbsland2re7FeatureE" title="erbsland::re::Feature"><span class="n"><span class="pre">Feature</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">feature</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re8Settings10hasFeatureEK7Feature" title="Link to this definition"></a><br /></dt>
+<dd><p>Test if a feature is enabled. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>feature</strong> – The feature to test. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re8Settings14disableFeatureEK7Feature">
+<span id="_CPPv3N8erbsland2re8Settings14disableFeatureEK7Feature"></span><span id="_CPPv2N8erbsland2re8Settings14disableFeatureEK7Feature"></span><span id="erbsland::re::Settings::disableFeature__FeatureC"></span><span class="target" id="classerbsland_1_1re_1_1_settings_1a13112b5916bc0687f04426c5b6356bf8"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">disableFeature</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N8erbsland2re7FeatureE" title="erbsland::re::Feature"><span class="n"><span class="pre">Feature</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">feature</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re8Settings14disableFeatureEK7Feature" title="Link to this definition"></a><br /></dt>
+<dd><p>Disable a feature. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>feature</strong> – The feature to disable. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re8Settings13enableFeatureEK7Feature">
+<span id="_CPPv3N8erbsland2re8Settings13enableFeatureEK7Feature"></span><span id="_CPPv2N8erbsland2re8Settings13enableFeatureEK7Feature"></span><span id="erbsland::re::Settings::enableFeature__FeatureC"></span><span class="target" id="classerbsland_1_1re_1_1_settings_1afc17ad381e2de624d01fd6517658a5b1"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">enableFeature</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N8erbsland2re7FeatureE" title="erbsland::re::Feature"><span class="n"><span class="pre">Feature</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">feature</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re8Settings13enableFeatureEK7Feature" title="Link to this definition"></a><br /></dt>
+<dd><p>Enable a feature </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>feature</strong> – The feature to enable. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re8Settings8toStringEv">
+<span id="_CPPv3NK8erbsland2re8Settings8toStringEv"></span><span id="_CPPv2NK8erbsland2re8Settings8toStringEv"></span><span id="erbsland::re::Settings::toStringC"></span><span class="target" id="classerbsland_1_1re_1_1_settings_1a55c99cfee624dda0a56148d27b73d8f3"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">toString</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re8Settings8toStringEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Create a string representation for this settings object. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re7FeatureE">
+<span id="_CPPv3N8erbsland2re7FeatureE"></span><span id="_CPPv2N8erbsland2re7FeatureE"></span><span class="target" id="_feature_8hpp_1aed89468c1f251d402337188cfacf101a"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">erbsland</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">re</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">Feature</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">uint16_t</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re7FeatureE" title="Link to this definition"></a><br /></dt>
+<dd><p>A feature of the regular expression syntax or engine. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re7Feature14QuotedLiteralsE">
+<span id="_CPPv3N8erbsland2re7Feature14QuotedLiteralsE"></span><span id="_CPPv2N8erbsland2re7Feature14QuotedLiteralsE"></span><span class="target" id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aa1708c360910622e200098387a82c003f"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QuotedLiterals</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re7Feature14QuotedLiteralsE" title="Link to this definition"></a><br /></dt>
+<dd><p>Using quotes <code class="docutils literal notranslate"><span class="pre">\\Q...\\E</span></code>. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re7Feature10EscapeBellE">
+<span id="_CPPv3N8erbsland2re7Feature10EscapeBellE"></span><span id="_CPPv2N8erbsland2re7Feature10EscapeBellE"></span><span class="target" id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aaf602229a913986085d7d9c65c28e18ca"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EscapeBell</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re7Feature10EscapeBellE" title="Link to this definition"></a><br /></dt>
+<dd><p>The escape sequence <code class="docutils literal notranslate"><span class="pre">\\a</span></code> for bell character. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re7Feature13EscapeControlE">
+<span id="_CPPv3N8erbsland2re7Feature13EscapeControlE"></span><span id="_CPPv2N8erbsland2re7Feature13EscapeControlE"></span><span class="target" id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aaf6dd2175939028d13195f511c259d1c0"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EscapeControl</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re7Feature13EscapeControlE" title="Link to this definition"></a><br /></dt>
+<dd><p>The escape sequence <code class="docutils literal notranslate"><span class="pre">\\cX</span></code> for control character. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re7Feature12EscapeEscapeE">
+<span id="_CPPv3N8erbsland2re7Feature12EscapeEscapeE"></span><span id="_CPPv2N8erbsland2re7Feature12EscapeEscapeE"></span><span class="target" id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aaa01f53f95b4b05f2c5713afb71b947ba"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EscapeEscape</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re7Feature12EscapeEscapeE" title="Link to this definition"></a><br /></dt>
+<dd><p>The escape sequence <code class="docutils literal notranslate"><span class="pre">\\e</span></code> for the escape character. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re7Feature14EscapeFormFeedE">
+<span id="_CPPv3N8erbsland2re7Feature14EscapeFormFeedE"></span><span id="_CPPv2N8erbsland2re7Feature14EscapeFormFeedE"></span><span class="target" id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aa25ef65d34f9e620f4eb5ab5eb9ee4bd7"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EscapeFormFeed</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re7Feature14EscapeFormFeedE" title="Link to this definition"></a><br /></dt>
+<dd><p>The escape sequence <code class="docutils literal notranslate"><span class="pre">\\f</span></code> for form feed character. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re7Feature11EscapeOctalE">
+<span id="_CPPv3N8erbsland2re7Feature11EscapeOctalE"></span><span id="_CPPv2N8erbsland2re7Feature11EscapeOctalE"></span><span class="target" id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aa5dca3f8dd33e942606cf6af50307a26b"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EscapeOctal</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re7Feature11EscapeOctalE" title="Link to this definition"></a><br /></dt>
+<dd><p>The escape sequence <code class="docutils literal notranslate"><span class="pre">\\o{nnn}</span></code> for octal character. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re7Feature9EscapeHexE">
+<span id="_CPPv3N8erbsland2re7Feature9EscapeHexE"></span><span id="_CPPv2N8erbsland2re7Feature9EscapeHexE"></span><span class="target" id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aae75a518363f94ca993093c7d086df079"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EscapeHex</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re7Feature9EscapeHexE" title="Link to this definition"></a><br /></dt>
+<dd><p>The escape sequence <code class="docutils literal notranslate"><span class="pre">\\xnn</span></code> and <code class="docutils literal notranslate"><span class="pre">\\x{nnnn}</span></code> for hexadecimal character. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re7Feature17EscapeLongUnicodeE">
+<span id="_CPPv3N8erbsland2re7Feature17EscapeLongUnicodeE"></span><span id="_CPPv2N8erbsland2re7Feature17EscapeLongUnicodeE"></span><span class="target" id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aad295c5b3baa61e65f073753dbb2328aa"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EscapeLongUnicode</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re7Feature17EscapeLongUnicodeE" title="Link to this definition"></a><br /></dt>
+<dd><p>The escape sequence <code class="docutils literal notranslate"><span class="pre">\\Unnnnnnnn</span></code> for 32-bit Unicode character. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re7Feature21EscapeHorizontalSpaceE">
+<span id="_CPPv3N8erbsland2re7Feature21EscapeHorizontalSpaceE"></span><span id="_CPPv2N8erbsland2re7Feature21EscapeHorizontalSpaceE"></span><span class="target" id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aaa565515535a1bbfce47dfb889596fcb8"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EscapeHorizontalSpace</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re7Feature21EscapeHorizontalSpaceE" title="Link to this definition"></a><br /></dt>
+<dd><p>The escape sequence <code class="docutils literal notranslate"><span class="pre">\\h</span></code> for horizontal space character. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re7Feature19EscapeVerticalSpaceE">
+<span id="_CPPv3N8erbsland2re7Feature19EscapeVerticalSpaceE"></span><span id="_CPPv2N8erbsland2re7Feature19EscapeVerticalSpaceE"></span><span class="target" id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aaed633c5d613d2430f70bd9da507b463d"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EscapeVerticalSpace</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re7Feature19EscapeVerticalSpaceE" title="Link to this definition"></a><br /></dt>
+<dd><p>The escape sequence <code class="docutils literal notranslate"><span class="pre">\\v</span></code> for vertical space character. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re7Feature12PosixClassesE">
+<span id="_CPPv3N8erbsland2re7Feature12PosixClassesE"></span><span id="_CPPv2N8erbsland2re7Feature12PosixClassesE"></span><span class="target" id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aaf27fe6a482050b5ddb17dbec50433f95"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PosixClasses</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re7Feature12PosixClassesE" title="Link to this definition"></a><br /></dt>
+<dd><p>Using POSIX character classes like <code class="docutils literal notranslate"><span class="pre">[:digit:]</span></code></p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re7Feature16AnchorLowercaseZE">
+<span id="_CPPv3N8erbsland2re7Feature16AnchorLowercaseZE"></span><span id="_CPPv2N8erbsland2re7Feature16AnchorLowercaseZE"></span><span class="target" id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aaaed7dc74b64351ec2babcc578f9fd472"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">AnchorLowercaseZ</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re7Feature16AnchorLowercaseZE" title="Link to this definition"></a><br /></dt>
+<dd><p>Using the anchor <code class="docutils literal notranslate"><span class="pre">\\z</span></code> for the end of the string. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re7Feature17EmptyAlternativesE">
+<span id="_CPPv3N8erbsland2re7Feature17EmptyAlternativesE"></span><span id="_CPPv2N8erbsland2re7Feature17EmptyAlternativesE"></span><span class="target" id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aa2eef322034785d0861c6576710f652b2"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EmptyAlternatives</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re7Feature17EmptyAlternativesE" title="Link to this definition"></a><br /></dt>
+<dd><p>Allow empty alternatives, like <code class="docutils literal notranslate"><span class="pre">(?:a|b|)</span></code></p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re7Feature11EmptyGroupsE">
+<span id="_CPPv3N8erbsland2re7Feature11EmptyGroupsE"></span><span id="_CPPv2N8erbsland2re7Feature11EmptyGroupsE"></span><span class="target" id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aa714eafc106b4f856d7029fe0cb0e5348"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EmptyGroups</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re7Feature11EmptyGroupsE" title="Link to this definition"></a><br /></dt>
+<dd><p>Allow empty groups, like <code class="docutils literal notranslate"><span class="pre">()</span></code></p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re7Feature16AllCompatibilityE">
+<span id="_CPPv3N8erbsland2re7Feature16AllCompatibilityE"></span><span id="_CPPv2N8erbsland2re7Feature16AllCompatibilityE"></span><span class="target" id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aa9adcd4c5b5716849dfee24db6239b7ba"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">AllCompatibility</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re7Feature16AllCompatibilityE" title="Link to this definition"></a><br /></dt>
+<dd><p>All compatibility options. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re7Feature7DefaultE">
+<span id="_CPPv3N8erbsland2re7Feature7DefaultE"></span><span id="_CPPv2N8erbsland2re7Feature7DefaultE"></span><span class="target" id="_feature_8hpp_1aed89468c1f251d402337188cfacf101aa7a1920d61156abc05a60135aefe8bc67"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Default</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re7Feature7DefaultE" title="Link to this definition"></a><br /></dt>
+<dd><p>The default value (enable all compatibility features by default) </p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re8FeaturesE">
+<span id="_CPPv3N8erbsland2re8FeaturesE"></span><span id="_CPPv2N8erbsland2re8FeaturesE"></span><span id="erbsland::re::Features"></span><span class="target" id="classerbsland_1_1re_1_1_features"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Features</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">impl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">EnumFlags</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N8erbsland2re8FeaturesE" title="erbsland::re::Features"><span class="n"><span class="pre">Features</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N8erbsland2re7FeatureE" title="erbsland::re::Feature"><span class="n"><span class="pre">Feature</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re8FeaturesE" title="Link to this definition"></a><br /></dt>
+<dd><p><a class="reference internal" href="#classerbsland_1_1re_1_1_features"><span class="std std-ref">Features</span></a> for compiling regular expressions. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re8Features8toStringEv">
+<span id="_CPPv3NK8erbsland2re8Features8toStringEv"></span><span id="_CPPv2NK8erbsland2re8Features8toStringEv"></span><span id="erbsland::re::Features::toStringC"></span><span class="target" id="classerbsland_1_1re_1_1_features_1afc646dc0f9795cc1e08420a1d7193c93"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">toString</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re8Features8toStringEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Create a diagnostic string for the enabled features. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="match.html" class="btn btn-neutral float-left" title="The Match Interface" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="input.html" class="btn btn-neutral float-right" title="The Input Interface" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Tobias Erbsland - Erbsland DEV.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

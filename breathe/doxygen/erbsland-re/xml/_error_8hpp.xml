@@ -1,0 +1,156 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="_error_8hpp" kind="file" language="C++">
+    <compoundname>Error.hpp</compoundname>
+    <includes refid="_error_category_8hpp" local="yes">ErrorCategory.hpp</includes>
+    <includes local="no">format</includes>
+    <includes local="no">limits</includes>
+    <includes local="no">stdexcept</includes>
+    <includes local="no">type_traits</includes>
+    <includedby refid="all_8hpp" local="yes">erbsland/re/all.hpp</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>erbsland/re/Error.hpp</label>
+        <link refid="_error_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>ErrorCategory.hpp</label>
+        <link refid="_error_category_8hpp_source"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>cstdint</label>
+      </node>
+      <node id="5">
+        <label>format</label>
+      </node>
+      <node id="3">
+        <label>impl/Definitions.hpp</label>
+      </node>
+      <node id="8">
+        <label>limits</label>
+      </node>
+      <node id="9">
+        <label>stdexcept</label>
+      </node>
+      <node id="6">
+        <label>string</label>
+      </node>
+      <node id="7">
+        <label>string_view</label>
+      </node>
+      <node id="10">
+        <label>type_traits</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="1">
+        <label>erbsland/re/Error.hpp</label>
+        <link refid="_error_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>erbsland/re/all.hpp</label>
+        <link refid="all_8hpp_source"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structerbsland_1_1re_1_1_error_supplements" prot="public">erbsland::re::ErrorSupplements</innerclass>
+    <innerclass refid="classerbsland_1_1re_1_1_error" prot="public">erbsland::re::Error</innerclass>
+    <innernamespace refid="namespaceerbsland">erbsland</innernamespace>
+    <innernamespace refid="namespaceerbsland_1_1re">erbsland::re</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//<sp/>Copyright<sp/>(c)<sp/>2025-2026<sp/>Tobias<sp/>Erbsland<sp/>-<sp/>https://erbsland.dev</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="comment">//<sp/>SPDX-License-Identifier:<sp/>Apache-2.0</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;ErrorCategory.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;format&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;limits&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdexcept&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;type_traits&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">erbsland::re<sp/>{</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15" refid="structerbsland_1_1re_1_1_error_supplements" refkind="compound"><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structerbsland_1_1re_1_1_error_supplements" kindref="compound">ErrorSupplements</ref><sp/>{</highlight></codeline>
+<codeline lineno="17" refid="structerbsland_1_1re_1_1_error_supplements_1a8ab690cafe01a045a8299662e089c92c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="structerbsland_1_1re_1_1_error_supplements_1a8ab690cafe01a045a8299662e089c92c" kindref="member">cNoValue</ref><sp/>=<sp/>std::numeric_limits&lt;std::size_t&gt;::max();</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="20" refid="structerbsland_1_1re_1_1_error_supplements_1a94235bdbd3fc4d640c7937d7c299749b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structerbsland_1_1re_1_1_error_supplements_1a94235bdbd3fc4d640c7937d7c299749b" kindref="member">index</ref>{<ref refid="structerbsland_1_1re_1_1_error_supplements_1a8ab690cafe01a045a8299662e089c92c" kindref="member">cNoValue</ref>};</highlight></codeline>
+<codeline lineno="22" refid="structerbsland_1_1re_1_1_error_supplements_1af32b2ddbfbf47d5f7aa8de9409c3cb49" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structerbsland_1_1re_1_1_error_supplements_1af32b2ddbfbf47d5f7aa8de9409c3cb49" kindref="member">line</ref>{<ref refid="structerbsland_1_1re_1_1_error_supplements_1a8ab690cafe01a045a8299662e089c92c" kindref="member">cNoValue</ref>};</highlight></codeline>
+<codeline lineno="24" refid="structerbsland_1_1re_1_1_error_supplements_1a80576348e395cb978cb6d653cafca082" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/><ref refid="structerbsland_1_1re_1_1_error_supplements_1a80576348e395cb978cb6d653cafca082" kindref="member">column</ref>{<ref refid="structerbsland_1_1re_1_1_error_supplements_1a8ab690cafe01a045a8299662e089c92c" kindref="member">cNoValue</ref>};</highlight></codeline>
+<codeline lineno="25"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28" refid="classerbsland_1_1re_1_1_error" refkind="compound"><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classerbsland_1_1re_1_1_error" kindref="compound">Error</ref><sp/>final<sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>std::runtime_error<sp/>{</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>MsgFwd&gt;</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">requires</highlight><highlight class="normal"><sp/>std::is_constructible_v&lt;std::string,<sp/>MsgFwd&gt;</highlight></codeline>
+<codeline lineno="36" refid="classerbsland_1_1re_1_1_error_1a74c72bbfe4912e37d716ea0c061daaa6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classerbsland_1_1re_1_1_error_1a74c72bbfe4912e37d716ea0c061daaa6" kindref="member">Error</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>ErrorCategory<sp/>errorCategory,<sp/>MsgFwd<sp/>&amp;&amp;msg,<sp/><ref refid="structerbsland_1_1re_1_1_error_supplements" kindref="compound">ErrorSupplements</ref><sp/>supplements<sp/>=<sp/>{})<sp/>:</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::runtime_error(stringFromMessage(errorCategory,<sp/>msg,<sp/>supplements)),</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>_category{errorCategory},</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>_message{std::forward&lt;MsgFwd&gt;(msg)},</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>_supplements{supplements}<sp/>{}</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/>~Error()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal"><sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="45" refid="classerbsland_1_1re_1_1_error_1a0c9dce31480a5b9abcfcaf503d4153eb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>ErrorCategory<sp/><ref refid="classerbsland_1_1re_1_1_error_1a0c9dce31480a5b9abcfcaf503d4153eb" kindref="member">category</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>_category;<sp/>}</highlight></codeline>
+<codeline lineno="47" refid="classerbsland_1_1re_1_1_error_1ab0d8fb1ea7507d84a11530d294910444" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string<sp/>&amp;<sp/><ref refid="classerbsland_1_1re_1_1_error_1ab0d8fb1ea7507d84a11530d294910444" kindref="member">message</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>_message;<sp/>}</highlight></codeline>
+<codeline lineno="49" refid="classerbsland_1_1re_1_1_error_1a247b9e4e2af4b169aa6b8c1472dbc5fe" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>std::size_t<sp/><ref refid="classerbsland_1_1re_1_1_error_1a247b9e4e2af4b169aa6b8c1472dbc5fe" kindref="member">index</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>_supplements.<ref refid="structerbsland_1_1re_1_1_error_supplements_1a94235bdbd3fc4d640c7937d7c299749b" kindref="member">index</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="51" refid="classerbsland_1_1re_1_1_error_1acfbe8286e9ca1996758e52efa30a01b6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>std::size_t<sp/><ref refid="classerbsland_1_1re_1_1_error_1acfbe8286e9ca1996758e52efa30a01b6" kindref="member">line</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>_supplements.<ref refid="structerbsland_1_1re_1_1_error_supplements_1af32b2ddbfbf47d5f7aa8de9409c3cb49" kindref="member">line</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="53" refid="classerbsland_1_1re_1_1_error_1af72b67d2cc3cda5ff250aa29c63cd575" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>std::size_t<sp/><ref refid="classerbsland_1_1re_1_1_error_1af72b67d2cc3cda5ff250aa29c63cd575" kindref="member">column</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>_supplements.<ref refid="structerbsland_1_1re_1_1_error_supplements_1a80576348e395cb978cb6d653cafca082" kindref="member">column</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight></codeline>
+<codeline lineno="55"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>stringFromMessage(</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>ErrorCategory<sp/>errorCategory,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string_view<sp/><ref refid="classerbsland_1_1re_1_1_error_1ab0d8fb1ea7507d84a11530d294910444" kindref="member">message</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structerbsland_1_1re_1_1_error_supplements" kindref="compound">ErrorSupplements</ref><sp/>&amp;supplements)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>-&gt;<sp/>std::string<sp/>{</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>result<sp/>=<sp/>std::string(re::toString(errorCategory));</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>result<sp/>+=<sp/></highlight><highlight class="stringliteral">&quot;:<sp/>&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>result<sp/>+=<sp/><ref refid="classerbsland_1_1re_1_1_error_1ab0d8fb1ea7507d84a11530d294910444" kindref="member">message</ref>;</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(supplements.index<sp/>!=<sp/><ref refid="structerbsland_1_1re_1_1_error_supplements_1a8ab690cafe01a045a8299662e089c92c" kindref="member">ErrorSupplements::cNoValue</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>result<sp/>+=<sp/>std::format(</highlight><highlight class="stringliteral">&quot;<sp/>at<sp/>index<sp/>{}&quot;</highlight><highlight class="normal">,<sp/>supplements.index);</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(supplements.line<sp/>!=<sp/><ref refid="structerbsland_1_1re_1_1_error_supplements_1a8ab690cafe01a045a8299662e089c92c" kindref="member">ErrorSupplements::cNoValue</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>result<sp/>+=<sp/>std::format(</highlight><highlight class="stringliteral">&quot;<sp/>at<sp/>line<sp/>{}&quot;</highlight><highlight class="normal">,<sp/>supplements.line);</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(supplements.column<sp/>!=<sp/><ref refid="structerbsland_1_1re_1_1_error_supplements_1a8ab690cafe01a045a8299662e089c92c" kindref="member">ErrorSupplements::cNoValue</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>result<sp/>+=<sp/>std::format(</highlight><highlight class="stringliteral">&quot;<sp/>at<sp/>column<sp/>{}&quot;</highlight><highlight class="normal">,<sp/>supplements.column);</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>result;</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight></codeline>
+<codeline lineno="75"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/>ErrorCategory<sp/>_category{ErrorCategory::Internal};</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/>_message;</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/>ErrorSupplements<sp/>_supplements;</highlight></codeline>
+<codeline lineno="79"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"></highlight></codeline>
+<codeline lineno="81"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="erbsland/re/Error.hpp"/>
+  </compounddef>
+</doxygen>

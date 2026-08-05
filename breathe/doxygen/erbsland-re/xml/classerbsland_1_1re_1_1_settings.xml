@@ -1,0 +1,669 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classerbsland_1_1re_1_1_settings" kind="class" language="C++" prot="public">
+    <compoundname>erbsland::re::Settings</compoundname>
+    <includes refid="_settings_8hpp" local="no">erbsland/re/Settings.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classerbsland_1_1re_1_1_settings_1a9599655900a70b933e5d950eceea7a6f" prot="private" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t erbsland::re::Settings::_maximumPatternLength</definition>
+        <argsstring></argsstring>
+        <name>_maximumPatternLength</name>
+        <qualifiedname>erbsland::re::Settings::_maximumPatternLength</qualifiedname>
+        <initializer>= impl::limits::maximumPatternLength</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="151" column="17" bodyfile="erbsland/re/Settings.hpp" bodystart="151" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classerbsland_1_1re_1_1_settings_1a45f720fdbd800cb63d7a4961c8cd21a6" prot="private" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t erbsland::re::Settings::_maximumGroupNestingDepth</definition>
+        <argsstring></argsstring>
+        <name>_maximumGroupNestingDepth</name>
+        <qualifiedname>erbsland::re::Settings::_maximumGroupNestingDepth</qualifiedname>
+        <initializer>= impl::limits::maximumGroupNestingDepth</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="152" column="17" bodyfile="erbsland/re/Settings.hpp" bodystart="152" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classerbsland_1_1re_1_1_settings_1acd841d5740e1d96b07ef9352875135a1" prot="private" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t erbsland::re::Settings::_maximumCaptureGroupCount</definition>
+        <argsstring></argsstring>
+        <name>_maximumCaptureGroupCount</name>
+        <qualifiedname>erbsland::re::Settings::_maximumCaptureGroupCount</qualifiedname>
+        <initializer>= impl::limits::maximumCaptureGroupCount</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="153" column="17" bodyfile="erbsland/re/Settings.hpp" bodystart="153" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classerbsland_1_1re_1_1_settings_1a0e9e682930466ca26ff00e7c6f397408" prot="private" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t erbsland::re::Settings::_maximumSequenceLength</definition>
+        <argsstring></argsstring>
+        <name>_maximumSequenceLength</name>
+        <qualifiedname>erbsland::re::Settings::_maximumSequenceLength</qualifiedname>
+        <initializer>= impl::limits::maximumSequenceLength</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="154" column="17" bodyfile="erbsland/re/Settings.hpp" bodystart="154" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classerbsland_1_1re_1_1_settings_1a7a2997f2eec8f8ab04397486cf4cb3b4" prot="private" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t erbsland::re::Settings::_maximumAlternativeCount</definition>
+        <argsstring></argsstring>
+        <name>_maximumAlternativeCount</name>
+        <qualifiedname>erbsland::re::Settings::_maximumAlternativeCount</qualifiedname>
+        <initializer>= impl::limits::maximumAlternativeCount</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="155" column="17" bodyfile="erbsland/re/Settings.hpp" bodystart="155" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classerbsland_1_1re_1_1_settings_1a08ca2b0319e14b4490129bd55d9d7b19" prot="private" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t erbsland::re::Settings::_maximumQuantifierCount</definition>
+        <argsstring></argsstring>
+        <name>_maximumQuantifierCount</name>
+        <qualifiedname>erbsland::re::Settings::_maximumQuantifierCount</qualifiedname>
+        <initializer>= impl::limits::maximumQuantifierCount</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="156" column="17" bodyfile="erbsland/re/Settings.hpp" bodystart="156" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classerbsland_1_1re_1_1_settings_1abb7231cd59c5840668a492dbdbeb351b" prot="private" static="no" mutable="no">
+        <type>std::chrono::milliseconds</type>
+        <definition>std::chrono::milliseconds erbsland::re::Settings::_timeout</definition>
+        <argsstring></argsstring>
+        <name>_timeout</name>
+        <qualifiedname>erbsland::re::Settings::_timeout</qualifiedname>
+        <initializer>= std::chrono::milliseconds::zero()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="157" column="31" bodyfile="erbsland/re/Settings.hpp" bodystart="157" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classerbsland_1_1re_1_1_settings_1a9c7aef82702fcca4affeb02a57351d0f" prot="private" static="no" mutable="no">
+        <type><ref refid="classerbsland_1_1re_1_1_features" kindref="compound">Features</ref></type>
+        <definition>Features erbsland::re::Settings::_features</definition>
+        <argsstring></argsstring>
+        <name>_features</name>
+        <qualifiedname>erbsland::re::Settings::_features</qualifiedname>
+        <initializer>= <ref refid="classerbsland_1_1re_1_1_features" kindref="compound">Features</ref>{Feature::Default}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="158" column="14" bodyfile="erbsland/re/Settings.hpp" bodystart="158" bodyend="158"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_settings_1a253a59f9be9f46f5e26266f588d0c0d1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>erbsland::re::Settings::Settings</definition>
+        <argsstring>()=default</argsstring>
+        <name>Settings</name>
+        <qualifiedname>erbsland::re::Settings::Settings</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="19" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_settings_1accee746d4f84e6b5d9feb894b520a575" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>erbsland::re::Settings::~Settings</definition>
+        <argsstring>()=default</argsstring>
+        <name>~Settings</name>
+        <qualifiedname>erbsland::re::Settings::~Settings</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="20" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_settings_1a72ce05d24850833f25cedfaf89f4af6e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classerbsland_1_1re_1_1_settings" kindref="compound">Settings</ref> &amp;</type>
+        <definition>Settings &amp; erbsland::re::Settings::operator=</definition>
+        <argsstring>(const Settings &amp;)=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>erbsland::re::Settings::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classerbsland_1_1re_1_1_settings" kindref="compound">Settings</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="21" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_settings_1a94552ffafc3f2c5d4b881257f93e5409" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classerbsland_1_1re_1_1_settings" kindref="compound">Settings</ref> &amp;</type>
+        <definition>Settings &amp; erbsland::re::Settings::operator=</definition>
+        <argsstring>(Settings &amp;&amp;)=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>erbsland::re::Settings::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classerbsland_1_1re_1_1_settings" kindref="compound">Settings</ref> &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="22" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_settings_1a2a1175ba1a9dbb25257e887d5097723b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>erbsland::re::Settings::Settings</definition>
+        <argsstring>(const Settings &amp;)=default</argsstring>
+        <name>Settings</name>
+        <qualifiedname>erbsland::re::Settings::Settings</qualifiedname>
+        <param>
+          <type>const <ref refid="classerbsland_1_1re_1_1_settings" kindref="compound">Settings</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="23" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_settings_1a7dcb6a4473607f6a9326a8d843728a36" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>erbsland::re::Settings::Settings</definition>
+        <argsstring>(Settings &amp;&amp;)=default</argsstring>
+        <name>Settings</name>
+        <qualifiedname>erbsland::re::Settings::Settings</qualifiedname>
+        <param>
+          <type><ref refid="classerbsland_1_1re_1_1_settings" kindref="compound">Settings</ref> &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="24" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_settings_1a2273fb3a86fa3682d059cebde498f81d" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t erbsland::re::Settings::maximumPatternLength</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>maximumPatternLength</name>
+        <qualifiedname>erbsland::re::Settings::maximumPatternLength</qualifiedname>
+        <briefdescription>
+<para>The maximum pattern length in characters. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="28" column="18" bodyfile="erbsland/re/Settings.hpp" bodystart="28" bodyend="30"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_settings_1a9cea4b12e8e7d8a4aa31fc2bbe580fbb" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void erbsland::re::Settings::setMaximumPatternLength</definition>
+        <argsstring>(std::size_t length) noexcept</argsstring>
+        <name>setMaximumPatternLength</name>
+        <qualifiedname>erbsland::re::Settings::setMaximumPatternLength</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>length</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Set the maximum pattern length. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>length</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A length in characters, or zero to reset back to default. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="34" column="10" bodyfile="erbsland/re/Settings.hpp" bodystart="34" bodyend="39"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_settings_1a76deb3e1322f50ad1ba8464207f0d67c" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t erbsland::re::Settings::maximumGroupNestingDepth</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>maximumGroupNestingDepth</name>
+        <qualifiedname>erbsland::re::Settings::maximumGroupNestingDepth</qualifiedname>
+        <briefdescription>
+<para>The maximum group nesting depth. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="42" column="18" bodyfile="erbsland/re/Settings.hpp" bodystart="42" bodyend="44"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_settings_1a1436be98c5d2a496da4f32d426df54f1" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void erbsland::re::Settings::setMaximumGroupNestingDepth</definition>
+        <argsstring>(std::size_t depth) noexcept</argsstring>
+        <name>setMaximumGroupNestingDepth</name>
+        <qualifiedname>erbsland::re::Settings::setMaximumGroupNestingDepth</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>depth</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Set the maximum group nesting depth. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>depth</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A depth in levels, or zero to reset back to default. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="48" column="10" bodyfile="erbsland/re/Settings.hpp" bodystart="48" bodyend="53"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_settings_1a638a31bde9b3026b4587ac95d4ce235e" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t erbsland::re::Settings::maximumCaptureGroupCount</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>maximumCaptureGroupCount</name>
+        <qualifiedname>erbsland::re::Settings::maximumCaptureGroupCount</qualifiedname>
+        <briefdescription>
+<para>The maximum capture group count. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="56" column="18" bodyfile="erbsland/re/Settings.hpp" bodystart="56" bodyend="58"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_settings_1a34c7f09677611c8659309e9052cd8ad6" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void erbsland::re::Settings::setMaximumCaptureGroupCount</definition>
+        <argsstring>(std::size_t count) noexcept</argsstring>
+        <name>setMaximumCaptureGroupCount</name>
+        <qualifiedname>erbsland::re::Settings::setMaximumCaptureGroupCount</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Set the maximum capture group count. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The maximum capture group count or zero to reset back to default. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="62" column="10" bodyfile="erbsland/re/Settings.hpp" bodystart="62" bodyend="67"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_settings_1a4851eff13932a4535cde0d53856a798a" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t erbsland::re::Settings::maximumSequenceLength</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>maximumSequenceLength</name>
+        <qualifiedname>erbsland::re::Settings::maximumSequenceLength</qualifiedname>
+        <briefdescription>
+<para>The maximum sequence length. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="70" column="18" bodyfile="erbsland/re/Settings.hpp" bodystart="70" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_settings_1a907a4e3843dcf7fe867643fd1523cef7" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void erbsland::re::Settings::setMaximumSequenceLength</definition>
+        <argsstring>(std::size_t length) noexcept</argsstring>
+        <name>setMaximumSequenceLength</name>
+        <qualifiedname>erbsland::re::Settings::setMaximumSequenceLength</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>length</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Set the maximum sequence length. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>length</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A length in characters, or zero to reset back to default. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="76" column="10" bodyfile="erbsland/re/Settings.hpp" bodystart="76" bodyend="81"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_settings_1a6886343c5db6355240fde63fcce397bf" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t erbsland::re::Settings::maximumAlternativeCount</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>maximumAlternativeCount</name>
+        <qualifiedname>erbsland::re::Settings::maximumAlternativeCount</qualifiedname>
+        <briefdescription>
+<para>The maximum alternative count. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="84" column="18" bodyfile="erbsland/re/Settings.hpp" bodystart="84" bodyend="86"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_settings_1a9111aa3d9dc90b963b750260b031c988" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void erbsland::re::Settings::setMaximumAlternativeCount</definition>
+        <argsstring>(std::size_t count) noexcept</argsstring>
+        <name>setMaximumAlternativeCount</name>
+        <qualifiedname>erbsland::re::Settings::setMaximumAlternativeCount</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Set the maximum alternative count. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A count of alternatives, or zero to reset back to default. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="90" column="10" bodyfile="erbsland/re/Settings.hpp" bodystart="90" bodyend="95"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_settings_1acd939c05a018c9d17157862324feb77c" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t erbsland::re::Settings::maximumQuantifierCount</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>maximumQuantifierCount</name>
+        <qualifiedname>erbsland::re::Settings::maximumQuantifierCount</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Get the maximum quantifier count. This is the maximum for quantifier expressions like <computeroutput>{n,m}</computeroutput> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="99" column="18" bodyfile="erbsland/re/Settings.hpp" bodystart="99" bodyend="101"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_settings_1a88b6574cd306a596ee823e1bdaf6e2ed" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void erbsland::re::Settings::setMaximumQuantifierCount</definition>
+        <argsstring>(std::size_t count) noexcept</argsstring>
+        <name>setMaximumQuantifierCount</name>
+        <qualifiedname>erbsland::re::Settings::setMaximumQuantifierCount</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Set the maximum quantifier count. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The maximum quantifier count, or zero to reset back to default. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="105" column="10" bodyfile="erbsland/re/Settings.hpp" bodystart="105" bodyend="110"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_settings_1a7f31b7720514fd70c3325d7b3c70abfa" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>std::chrono::milliseconds</type>
+        <definition>std::chrono::milliseconds erbsland::re::Settings::timeout</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>timeout</name>
+        <qualifiedname>erbsland::re::Settings::timeout</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Access the current timeout. <simplesect kind="return"><para>The current timeout. Zero means no timeout. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="115" column="32" bodyfile="erbsland/re/Settings.hpp" bodystart="115" bodyend="115"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_settings_1a7642667464816621bf13794302cbc122" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void erbsland::re::Settings::setTimeout</definition>
+        <argsstring>(const std::chrono::milliseconds timeout) noexcept</argsstring>
+        <name>setTimeout</name>
+        <qualifiedname>erbsland::re::Settings::setTimeout</qualifiedname>
+        <param>
+          <type>const std::chrono::milliseconds</type>
+          <declname>timeout</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Set a timeout for all calls. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>timeout</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The timeout to set, or zero to disable timeout. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="119" column="10" bodyfile="erbsland/re/Settings.hpp" bodystart="119" bodyend="119"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_settings_1a9af4ac1bcef80e163b4eea480fd93457" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool erbsland::re::Settings::hasFeature</definition>
+        <argsstring>(const Feature feature) const noexcept</argsstring>
+        <name>hasFeature</name>
+        <qualifiedname>erbsland::re::Settings::hasFeature</qualifiedname>
+        <param>
+          <type>const Feature</type>
+          <declname>feature</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Test if a feature is enabled. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>feature</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The feature to test. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="124" column="11" bodyfile="erbsland/re/Settings.hpp" bodystart="124" bodyend="124"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_settings_1a13112b5916bc0687f04426c5b6356bf8" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void erbsland::re::Settings::disableFeature</definition>
+        <argsstring>(const Feature feature) noexcept</argsstring>
+        <name>disableFeature</name>
+        <qualifiedname>erbsland::re::Settings::disableFeature</qualifiedname>
+        <param>
+          <type>const Feature</type>
+          <declname>feature</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Disable a feature. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>feature</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The feature to disable. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="128" column="10" bodyfile="erbsland/re/Settings.hpp" bodystart="128" bodyend="128"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_settings_1afc17ad381e2de624d01fd6517658a5b1" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void erbsland::re::Settings::enableFeature</definition>
+        <argsstring>(const Feature feature) noexcept</argsstring>
+        <name>enableFeature</name>
+        <qualifiedname>erbsland::re::Settings::enableFeature</qualifiedname>
+        <param>
+          <type>const Feature</type>
+          <declname>feature</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Enable a feature <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>feature</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The feature to enable. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="132" column="10" bodyfile="erbsland/re/Settings.hpp" bodystart="132" bodyend="132"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_settings_1a55c99cfee624dda0a56148d27b73d8f3" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string erbsland::re::Settings::toString</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>toString</name>
+        <qualifiedname>erbsland::re::Settings::toString</qualifiedname>
+        <briefdescription>
+<para>Create a string representation for this settings object. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Settings.hpp" line="136" column="18" bodyfile="erbsland/re/Settings.hpp" bodystart="136" bodyend="148"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="classerbsland_1_1re_1_1_settings" kindref="compound">Settings</ref> for compiling regular expression patterns. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="erbsland/re/Settings.hpp" line="16" column="1" bodyfile="erbsland/re/Settings.hpp" bodystart="16" bodyend="159"/>
+    <listofallmembers>
+      <member refid="classerbsland_1_1re_1_1_settings_1a9c7aef82702fcca4affeb02a57351d0f" prot="private" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>_features</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1a7a2997f2eec8f8ab04397486cf4cb3b4" prot="private" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>_maximumAlternativeCount</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1acd841d5740e1d96b07ef9352875135a1" prot="private" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>_maximumCaptureGroupCount</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1a45f720fdbd800cb63d7a4961c8cd21a6" prot="private" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>_maximumGroupNestingDepth</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1a9599655900a70b933e5d950eceea7a6f" prot="private" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>_maximumPatternLength</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1a08ca2b0319e14b4490129bd55d9d7b19" prot="private" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>_maximumQuantifierCount</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1a0e9e682930466ca26ff00e7c6f397408" prot="private" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>_maximumSequenceLength</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1abb7231cd59c5840668a492dbdbeb351b" prot="private" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>_timeout</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1a13112b5916bc0687f04426c5b6356bf8" prot="public" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>disableFeature</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1afc17ad381e2de624d01fd6517658a5b1" prot="public" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>enableFeature</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1a9af4ac1bcef80e163b4eea480fd93457" prot="public" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>hasFeature</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1a6886343c5db6355240fde63fcce397bf" prot="public" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>maximumAlternativeCount</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1a638a31bde9b3026b4587ac95d4ce235e" prot="public" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>maximumCaptureGroupCount</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1a76deb3e1322f50ad1ba8464207f0d67c" prot="public" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>maximumGroupNestingDepth</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1a2273fb3a86fa3682d059cebde498f81d" prot="public" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>maximumPatternLength</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1acd939c05a018c9d17157862324feb77c" prot="public" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>maximumQuantifierCount</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1a4851eff13932a4535cde0d53856a798a" prot="public" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>maximumSequenceLength</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1a72ce05d24850833f25cedfaf89f4af6e" prot="public" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>operator=</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1a94552ffafc3f2c5d4b881257f93e5409" prot="public" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>operator=</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1a9111aa3d9dc90b963b750260b031c988" prot="public" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>setMaximumAlternativeCount</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1a34c7f09677611c8659309e9052cd8ad6" prot="public" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>setMaximumCaptureGroupCount</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1a1436be98c5d2a496da4f32d426df54f1" prot="public" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>setMaximumGroupNestingDepth</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1a9cea4b12e8e7d8a4aa31fc2bbe580fbb" prot="public" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>setMaximumPatternLength</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1a88b6574cd306a596ee823e1bdaf6e2ed" prot="public" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>setMaximumQuantifierCount</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1a907a4e3843dcf7fe867643fd1523cef7" prot="public" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>setMaximumSequenceLength</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1a7642667464816621bf13794302cbc122" prot="public" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>setTimeout</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1a253a59f9be9f46f5e26266f588d0c0d1" prot="public" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>Settings</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1a2a1175ba1a9dbb25257e887d5097723b" prot="public" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>Settings</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1a7dcb6a4473607f6a9326a8d843728a36" prot="public" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>Settings</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1a7f31b7720514fd70c3325d7b3c70abfa" prot="public" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>timeout</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1a55c99cfee624dda0a56148d27b73d8f3" prot="public" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>toString</name></member>
+      <member refid="classerbsland_1_1re_1_1_settings_1accee746d4f84e6b5d9feb894b520a575" prot="public" virt="non-virtual"><scope>erbsland::re::Settings</scope><name>~Settings</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

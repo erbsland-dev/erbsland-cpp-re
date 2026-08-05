@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classerbsland_1_1re_1_1diagnostics_1_1_assembler" kind="class" language="C++" prot="public">
+    <compoundname>erbsland::re::diagnostics::Assembler</compoundname>
+    <includes refid="_assembler_8hpp" local="no">erbsland/re/diagnostics/Assembler.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classerbsland_1_1re_1_1diagnostics_1_1_assembler_1ab5f243601b5f55e55a903a0b337dc354" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>erbsland::re::diagnostics::Assembler::Assembler</definition>
+        <argsstring>()=default</argsstring>
+        <name>Assembler</name>
+        <qualifiedname>erbsland::re::diagnostics::Assembler::Assembler</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/diagnostics/Assembler.hpp" line="16" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1diagnostics_1_1_assembler_1ad7dc25c2ad2ea098866e32c2ac6019c3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>erbsland::re::diagnostics::Assembler::~Assembler</definition>
+        <argsstring>()=default</argsstring>
+        <name>~Assembler</name>
+        <qualifiedname>erbsland::re::diagnostics::Assembler::~Assembler</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/diagnostics/Assembler.hpp" line="17" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1diagnostics_1_1_assembler_1a1e14093f7381a86959b87490064eabfb" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>RegExPtr</type>
+        <definition>RegExPtr erbsland::re::diagnostics::Assembler::compile</definition>
+        <argsstring>(const std::vector&lt; std::string_view &gt; &amp;lines) const</argsstring>
+        <name>compile</name>
+        <qualifiedname>erbsland::re::diagnostics::Assembler::compile</qualifiedname>
+        <param>
+          <type>const std::vector&lt; std::string_view &gt; &amp;</type>
+          <declname>lines</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Compile the given assembler program into a regular expression object. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>lines</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The lines of the assembler code to compile. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The compiled regular expression object. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="classerbsland_1_1re_1_1_error" kindref="compound">Error</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>on any compilation error. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/diagnostics/Assembler.hpp" line="24" column="15"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>An assembler for diagnostics, unit test, and experiments. Please read the documentation for the full syntax of the assembler language. </para>
+    </detaileddescription>
+    <location file="erbsland/re/diagnostics/Assembler.hpp" line="14" column="1" bodyfile="erbsland/re/diagnostics/Assembler.hpp" bodystart="14" bodyend="25"/>
+    <listofallmembers>
+      <member refid="classerbsland_1_1re_1_1diagnostics_1_1_assembler_1ab5f243601b5f55e55a903a0b337dc354" prot="public" virt="non-virtual"><scope>erbsland::re::diagnostics::Assembler</scope><name>Assembler</name></member>
+      <member refid="classerbsland_1_1re_1_1diagnostics_1_1_assembler_1a1e14093f7381a86959b87490064eabfb" prot="public" virt="non-virtual"><scope>erbsland::re::diagnostics::Assembler</scope><name>compile</name></member>
+      <member refid="classerbsland_1_1re_1_1diagnostics_1_1_assembler_1ad7dc25c2ad2ea098866e32c2ac6019c3" prot="public" virt="non-virtual"><scope>erbsland::re::diagnostics::Assembler</scope><name>~Assembler</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

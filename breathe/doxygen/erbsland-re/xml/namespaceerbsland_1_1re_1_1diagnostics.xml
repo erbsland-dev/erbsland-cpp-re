@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="namespaceerbsland_1_1re_1_1diagnostics" kind="namespace" language="C++">
+    <compoundname>erbsland::re::diagnostics</compoundname>
+    <innerclass refid="classerbsland_1_1re_1_1diagnostics_1_1_assembler" prot="public">erbsland::re::diagnostics::Assembler</innerclass>
+    <innerclass refid="classerbsland_1_1re_1_1diagnostics_1_1_disassembler" prot="public">erbsland::re::diagnostics::Disassembler</innerclass>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="erbsland/re/RegEx.hpp" line="31" column="1"/>
+  </compounddef>
+</doxygen>

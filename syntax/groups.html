@@ -1,0 +1,323 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Groups &mdash; Erbsland Regular Expression Library 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=b36a4cad" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="https://erbsland.dev/ext/fa7/js/all.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Modes and Flags" href="modes-and-flags.html" />
+    <link rel="prev" title="Alternatives" href="alternatives.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+ 
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Erbsland Regular Expression Library
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../usage/index.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get-started/index.html">Getting Started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Pattern Syntax</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="overview.html">Syntax Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quoting.html">Quoting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="special-characters.html">Special Characters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-types.html">Character Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-classes.html">Character Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantifiers.html">Quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="anchors.html">Anchors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alternatives.html">Alternatives</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Groups</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1"><span class="esc-expression">(…)</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#name"><span class="esc-expression">(?&lt;</span><em class="esc-parameter">name</em><span class="esc-expression">&gt;…)</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2"><span class="esc-expression">(?:…)</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3"><span class="esc-expression">(?&gt;…)</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#legacy-and-compatibility-syntax">Legacy and Compatibility Syntax</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id4"><span class="esc-expression">(?’</span><em class="esc-parameter">name</em><span class="esc-expression">’…)</span></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#p-name"><span class="esc-expression">(?P&lt;</span><em class="esc-parameter">name</em><span class="esc-expression">&gt;…)</span></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id5"><span class="esc-expression">(?#…)</span></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#differences-from-common-regex-engines">Differences from Common Regex Engines</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#no-backreferences-or-recursive-groups">No backreferences or recursive groups</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#named-group-rules-are-stricter">Named group rules are stricter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#atomic-groups-are-the-primary-backtracking-control">Atomic groups are the primary backtracking control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#group-limits-are-enforced">Group limits are enforced</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#legacy-syntaxes-are-accepted-but-discouraged">Legacy syntaxes are accepted but discouraged</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#summary">Summary</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="modes-and-flags.html">Modes and Flags</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unsupported-expressions.html">Unsupported Expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api/index.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/assembler/index.html">Assembler, Usage and Syntax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contribute/index.html">Contributing Guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../goals.html">Goals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Erbsland Regular Expression Library</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Pattern Syntax</a></li>
+      <li class="breadcrumb-item active">Groups</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/syntax/groups.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="groups">
+<span id="index-0"></span><h1>Groups<a class="headerlink" href="#groups" title="Link to this heading"></a></h1>
+<p>Groups provide structure to a pattern, control operator precedence, and optionally capture
+matched substrings for later use.</p>
+<p>Use groups whenever you need to scope alternatives, apply quantifiers to a sub-expression,
+or extract parts of a match.</p>
+<section id="id1">
+<h2><span class="esc-expression">(…)</span><a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>Capturing groups collect the substring matched by the enclosed pattern and assign it a
+<strong>group index</strong>.</p>
+<p>Group indices are assigned by the order of opening parentheses from left to right:</p>
+<ul class="simple">
+<li><p>Group <code class="docutils literal notranslate"><span class="pre">0</span></code> always refers to the entire match.</p></li>
+<li><p>The first capturing group has index <code class="docutils literal notranslate"><span class="pre">1</span></code>, the next index <code class="docutils literal notranslate"><span class="pre">2</span></code>, and so on.</p></li>
+</ul>
+<p>Use capturing groups when you need to retrieve submatches from the result or reference them
+in replacement expressions.</p>
+<p>To keep patterns predictable and resource usage bounded, this engine enforces configurable
+limits on both the <strong>number of capturing groups</strong> and the <strong>maximum nesting depth</strong>. See
+<a class="reference internal" href="../reference/api/settings.html#_CPPv4N8erbsland2re8SettingsE" title="erbsland::re::Settings"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">erbsland::re::Settings</span></code></a> for details.</p>
+</section>
+<section id="name">
+<h2><span class="esc-expression">(?&lt;</span><em class="esc-parameter">name</em><span class="esc-expression">&gt;…)</span><a class="headerlink" href="#name" title="Link to this heading"></a></h2>
+<p>Named capturing groups behave like numbered capturing groups but also associate the captured
+substring with a <strong>name</strong>.</p>
+<p>Named groups can be accessed by name in replacement expressions and in match result APIs,
+while still receiving a numeric group index.</p>
+<p>Group names must follow these rules:</p>
+<ul class="simple">
+<li><p>Allowed characters are ASCII letters, digits, and underscores.</p></li>
+<li><p>The name <em>must not</em> start with a digit.</p></li>
+<li><p>Names are case-insensitive.</p></li>
+<li><p>Names must be unique within the pattern.</p></li>
+<li><p>The maximum name length is 100 characters.</p></li>
+</ul>
+</section>
+<section id="id2">
+<h2><span class="esc-expression">(?:…)</span><a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>Non-capturing groups provide grouping and precedence without creating a capture group.</p>
+<p>They are commonly used to:</p>
+<ul class="simple">
+<li><p>scope alternatives</p></li>
+<li><p>apply quantifiers to a sub-pattern</p></li>
+<li><p>limit the reach of inline flags</p></li>
+</ul>
+<p>Non-capturing groups are also the container for inline flags, for example
+<span class="esc-expression">(?i:…)</span>.</p>
+<p>A flag-only group such as <span class="esc-expression">(?i)</span> is only allowed at the <strong>very start</strong> of the
+pattern. Elsewhere, the parser requires the scoped form <span class="esc-expression">(?i:…)</span> to make the
+flag’s effect explicit.</p>
+</section>
+<section id="id3">
+<h2><span class="esc-expression">(?&gt;…)</span><a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>Atomic groups match their content <strong>without allowing backtracking</strong> once a match has been
+found inside the group.</p>
+<p>If the remainder of the pattern fails, the engine will <em>not</em> retry alternative matches
+within the atomic group. This can significantly improve performance and helps prevent
+catastrophic backtracking in ambiguous patterns.</p>
+<p>While the syntax is similar to PCRE and Python <code class="docutils literal notranslate"><span class="pre">re</span></code>, this engine does not support
+lookarounds or backreferences. As a result, atomic groups are often the primary tool for
+controlling backtracking behavior.</p>
+</section>
+<section id="legacy-and-compatibility-syntax">
+<h2>Legacy and Compatibility Syntax<a class="headerlink" href="#legacy-and-compatibility-syntax" title="Link to this heading"></a></h2>
+<p>The following group syntaxes exist for compatibility with other regular expression engines.
+They are accepted for legacy patterns but are not recommended for new ones.</p>
+<section id="id4">
+<h3><span class="esc-expression">(?’</span><em class="esc-parameter">name</em><span class="esc-expression">’…)</span><a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>Alternative named capturing group syntax using single quotes.</p>
+<p>It behaves exactly like <span class="esc-expression">(?</span><em class="esc-parameter">name</em><span class="esc-expression">…)</span>.</p>
+</section>
+<section id="p-name">
+<h3><span class="esc-expression">(?P&lt;</span><em class="esc-parameter">name</em><span class="esc-expression">&gt;…)</span><a class="headerlink" href="#p-name" title="Link to this heading"></a></h3>
+<p>Python-style named capturing group syntax.</p>
+<p>Only the form <span class="esc-expression">(?P&lt;</span><em class="esc-parameter">name</em><span class="esc-expression">&gt;…)</span> is accepted. Backreference syntax such as
+<span class="esc-expression">(?P=name)</span> is rejected because backreferences are not supported.</p>
+</section>
+<section id="id5">
+<h3><span class="esc-expression">(?#…)</span><a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>Inline comment. The content is ignored until the next closing parenthesis.</p>
+<p>Use <span class="esc-expression">\)</span> to include a literal closing parenthesis inside the comment.</p>
+<p>Unlike PCRE or Python <code class="docutils literal notranslate"><span class="pre">re</span></code>, inline comments:</p>
+<ul class="simple">
+<li><p>cannot span beyond the next <code class="docutils literal notranslate"><span class="pre">)</span></code></p></li>
+<li><p>do not support nesting</p></li>
+</ul>
+<p>These restrictions keep comments simple and prevent ambiguity during parsing.</p>
+</section>
+</section>
+<section id="differences-from-common-regex-engines">
+<h2>Differences from Common Regex Engines<a class="headerlink" href="#differences-from-common-regex-engines" title="Link to this heading"></a></h2>
+<p>If you are migrating from commonly used regular expression engines such as PCRE, PCRE2,
+ECMAScript, RE2, or Python’s <code class="docutils literal notranslate"><span class="pre">re</span></code> module, you may encounter a few deliberate differences
+in how groups behave.</p>
+<p>These differences are intentional and focus on <strong>clarity, predictability, and controlled
+resource usage</strong>, even when that means rejecting features that other engines provide.</p>
+<section id="no-backreferences-or-recursive-groups">
+<h3>No backreferences or recursive groups<a class="headerlink" href="#no-backreferences-or-recursive-groups" title="Link to this heading"></a></h3>
+<p>This engine does <strong>not</strong> support:</p>
+<ul class="simple">
+<li><p>backreferences (for example <code class="docutils literal notranslate"><span class="pre">\1</span></code> or <code class="docutils literal notranslate"><span class="pre">(?P=name)</span></code>)</p></li>
+<li><p>subpattern calls</p></li>
+<li><p>recursive group constructs</p></li>
+</ul>
+<p>While these features are powerful, they can easily introduce exponential backtracking
+and make both performance characteristics and matching behavior difficult to reason about.</p>
+<p>By omitting them entirely, this engine guarantees more predictable execution and avoids
+entire classes of pathological patterns.</p>
+</section>
+<section id="named-group-rules-are-stricter">
+<h3>Named group rules are stricter<a class="headerlink" href="#named-group-rules-are-stricter" title="Link to this heading"></a></h3>
+<p>Named capturing groups follow a stricter and more uniform naming scheme:</p>
+<ul class="simple">
+<li><p>Group names must not start with a digit.</p></li>
+<li><p>Names are case-insensitive.</p></li>
+<li><p>Names must be unique within the pattern.</p></li>
+</ul>
+<p>Some engines allow case-sensitive names or permit names that start with digits. This
+engine enforces a single, unambiguous naming model to avoid subtle portability issues and
+to simplify match result handling across APIs.</p>
+</section>
+<section id="atomic-groups-are-the-primary-backtracking-control">
+<h3>Atomic groups are the primary backtracking control<a class="headerlink" href="#atomic-groups-are-the-primary-backtracking-control" title="Link to this heading"></a></h3>
+<p>While the syntax for atomic groups <span class="esc-expression">(?&gt;…)</span> is similar to PCRE, their role is
+more central in this engine.</p>
+<p>Because lookarounds and backreferences are not supported, atomic groups are the primary
+mechanism for:</p>
+<ul class="simple">
+<li><p>preventing unwanted backtracking</p></li>
+<li><p>improving performance in ambiguous patterns</p></li>
+<li><p>expressing “commit points” in a match</p></li>
+</ul>
+<p>This encourages a more explicit and intentional approach to controlling pattern behavior.</p>
+</section>
+<section id="group-limits-are-enforced">
+<h3>Group limits are enforced<a class="headerlink" href="#group-limits-are-enforced" title="Link to this heading"></a></h3>
+<p>Unlike many engines that allow patterns to grow without practical limits, this engine
+enforces configurable bounds on:</p>
+<ul class="simple">
+<li><p>the total number of capturing groups</p></li>
+<li><p>the maximum nesting depth of groups</p></li>
+</ul>
+<p>These limits help prevent accidental denial-of-service patterns and make memory usage
+more predictable. See <a class="reference internal" href="../reference/api/settings.html#_CPPv4N8erbsland2re8SettingsE" title="erbsland::re::Settings"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">erbsland::re::Settings</span></code></a> for configuration details.</p>
+</section>
+<section id="legacy-syntaxes-are-accepted-but-discouraged">
+<h3>Legacy syntaxes are accepted but discouraged<a class="headerlink" href="#legacy-syntaxes-are-accepted-but-discouraged" title="Link to this heading"></a></h3>
+<p>Alternative group syntaxes such as:</p>
+<ul class="simple">
+<li><p><span class="esc-expression">(?’</span><em class="esc-parameter">name</em><span class="esc-expression">’…)</span></p></li>
+<li><p><span class="esc-expression">(?P</span><em class="esc-parameter">name</em><span class="esc-expression">…)</span></p></li>
+</ul>
+<p>exist purely for compatibility with other engines.</p>
+<p>They behave exactly like the preferred modern syntax but are clearly marked as legacy to
+discourage their use in new patterns. This keeps the recommended syntax surface small and
+consistent.</p>
+</section>
+<section id="summary">
+<h3>Summary<a class="headerlink" href="#summary" title="Link to this heading"></a></h3>
+<p>In short, grouping in this engine prioritizes <strong>explicit structure, bounded complexity,
+and maintainable patterns</strong> over maximum expressiveness.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="alternatives.html" class="btn btn-neutral float-left" title="Alternatives" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="modes-and-flags.html" class="btn btn-neutral float-right" title="Modes and Flags" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Tobias Erbsland - Erbsland DEV.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

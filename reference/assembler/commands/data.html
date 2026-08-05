@@ -1,0 +1,217 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data &mdash; Erbsland Regular Expression Library 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=b36a4cad" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="https://erbsland.dev/ext/fa7/js/all.min.js"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Class" href="class.html" />
+    <link rel="prev" title="Groups" href="group.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+ 
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Erbsland Regular Expression Library
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../usage/index.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../get-started/index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/index.html">Pattern Syntax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">API Reference</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Assembler, Usage and Syntax</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../usage.html">How to use the Assembler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../syntax.html">Fundamental Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../registers.html">Registers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../operations/index.html">Operations</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Commands</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="section.html">Section</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group.html">Groups</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Data</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#syntax">Syntax</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#arguments">Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#notes">Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#examples">Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="class.html">Class</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contribute/index.html">Contributing Guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../goals.html">Goals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../license.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Erbsland Regular Expression Library</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Assembler, Usage and Syntax</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Commands</a></li>
+      <li class="breadcrumb-item active">Data</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/reference/assembler/commands/data.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="data">
+<h1>Data<a class="headerlink" href="#data" title="Link to this heading"></a></h1>
+<p>The <code class="docutils literal notranslate"><span class="pre">.data</span></code> command writes data into the current <em>data section</em>.</p>
+<ul class="simple">
+<li><p>In the <em>sequence</em> section, it appends characters to the current character sequence.</p></li>
+<li><p>In the <em>class</em> section, it appends character ranges to the currently open character class.</p></li>
+</ul>
+<section id="syntax">
+<h2>Syntax<a class="headerlink" href="#syntax" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt><span class="esc-expression">.data “text”</span></dt><dd><p>Append all characters from the given text.</p>
+</dd>
+<dt><span class="esc-expression">.data ‘c’</span></dt><dd><p>Append a single character.</p>
+</dd>
+<dt><span class="esc-expression">.data 123</span></dt><dd><p>Append a character with the given decimal Unicode code-point.</p>
+</dd>
+<dt><span class="esc-expression">.data $01a2bf</span></dt><dd><p>Append a character with the given hexadecimal Unicode code-point.</p>
+</dd>
+</dl>
+<p>In a class section, you can also specify ranges:</p>
+<dl class="simple">
+<dt><span class="esc-expression">.data ‘a’ - ‘z’</span></dt><dd><p>Append the range from <code class="docutils literal notranslate"><span class="pre">'a'</span></code> to <code class="docutils literal notranslate"><span class="pre">'z'</span></code>.</p>
+</dd>
+<dt><span class="esc-expression">.data 65 - 90</span></dt><dd><p>Append the range from <code class="docutils literal notranslate"><span class="pre">65</span></code> to <code class="docutils literal notranslate"><span class="pre">90</span></code>.</p>
+</dd>
+</dl>
+</section>
+<section id="arguments">
+<h2>Arguments<a class="headerlink" href="#arguments" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">.data</span></code> command expects exactly one value in the sequence section.</p>
+<p>In the class section, it also allows a range of characters written as <code class="docutils literal notranslate"><span class="pre">value</span> <span class="pre">-</span> <span class="pre">value</span></code>.</p>
+<p>Valid value types are:</p>
+<ul class="simple">
+<li><p>text (<code class="docutils literal notranslate"><span class="pre">&quot;...&quot;</span></code>)</p></li>
+<li><p>character (<code class="docutils literal notranslate"><span class="pre">'...'</span></code>)</p></li>
+<li><p>decimal code-point (<code class="docutils literal notranslate"><span class="pre">123</span></code>)</p></li>
+<li><p>hexadecimal code-point (<code class="docutils literal notranslate"><span class="pre">$1072</span></code>)</p></li>
+</ul>
+</section>
+<section id="notes">
+<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">.data</span></code> can only be used in the <code class="docutils literal notranslate"><span class="pre">&amp;sequence</span></code> and <code class="docutils literal notranslate"><span class="pre">&amp;class</span></code> sections.</p></li>
+<li><p>Only one value (or one range) is allowed per <code class="docutils literal notranslate"><span class="pre">.data</span></code> line.</p></li>
+<li><p>In the sequence section, text is decoded as UTF-8 and each decoded Unicode code-point is appended.</p></li>
+<li><p>In the class section:</p>
+<ul>
+<li><p>Text adds each decoded character as a <em>single</em> range (start == end).</p></li>
+<li><p>For non-text values, you can optionally use <code class="docutils literal notranslate"><span class="pre">-</span></code> to specify a range.</p></li>
+<li><p>Ranges are collected for the <em>currently open</em> class (see <a class="reference internal" href="class.html"><span class="doc">Class</span></a>).</p></li>
+</ul>
+</li>
+<li><p>The maximum length of a character sequence is <code class="docutils literal notranslate"><span class="pre">65534</span></code> code-points.</p></li>
+</ul>
+</section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading"></a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>.section &amp;sequence
+seq_hello:  .data &quot;hello&quot;
+            .data &#39; &#39;
+            .data &quot;world&quot;
+
+.section &amp;class
+myClass:    .class
+            .data &quot;():,&quot;
+            .data &#39;a&#39; - &#39;z&#39;
+            .data &#39;A&#39; - &#39;Z&#39;
+            .data &#39;0&#39; - &#39;9&#39;
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="group.html" class="btn btn-neutral float-left" title="Groups" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="class.html" class="btn btn-neutral float-right" title="Class" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Tobias Erbsland - Erbsland DEV.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

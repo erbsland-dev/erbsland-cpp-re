@@ -1,0 +1,892 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syntax Overview &mdash; Erbsland Regular Expression Library 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=b36a4cad" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="https://erbsland.dev/ext/fa7/js/all.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Quoting" href="quoting.html" />
+    <link rel="prev" title="Pattern Syntax" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+ 
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Erbsland Regular Expression Library
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../usage/index.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get-started/index.html">Getting Started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Pattern Syntax</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Syntax Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#quoting">Quoting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#special-characters">Special Characters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#character-types">Character Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#character-classes">Character Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#quantifiers">Quantifiers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#anchors">Anchors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#alternatives">Alternatives</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#groups">Groups</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#modes-and-flags">Modes and Flags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unsupported-expressions">Unsupported Expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="quoting.html">Quoting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="special-characters.html">Special Characters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-types.html">Character Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-classes.html">Character Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantifiers.html">Quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="anchors.html">Anchors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alternatives.html">Alternatives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="groups.html">Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modes-and-flags.html">Modes and Flags</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unsupported-expressions.html">Unsupported Expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api/index.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/assembler/index.html">Assembler, Usage and Syntax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contribute/index.html">Contributing Guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../goals.html">Goals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Erbsland Regular Expression Library</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Pattern Syntax</a></li>
+      <li class="breadcrumb-item active">Syntax Overview</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/syntax/overview.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="syntax-overview">
+<span id="index-0"></span><h1>Syntax Overview<a class="headerlink" href="#syntax-overview" title="Link to this heading"></a></h1>
+<p>This chapter gives you a focused overview of the regular expression syntax supported by this library.
+Whenever you want to dive deeper, each item links to the relevant detail sections so you can explore the
+topics at your own pace.</p>
+<p>You will notice that this syntax is intentionally strict: only explicitly supported escape sequences
+are accepted. Unknown sequences produce parser errors, which helps you spot mistakes early and keeps
+your patterns predictable and safe.</p>
+<section id="quoting">
+<h2>Quoting<a class="headerlink" href="#quoting" title="Link to this heading"></a></h2>
+<p>The following escape sequences let you insert literal characters that would otherwise have a special
+meaning in pattern syntax. Use them whenever you want the regex engine to treat these characters
+exactly as written.</p>
+<table class="expressions docutils align-default" style="width: 100%">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><div class="sd-container-fluid sd-sphinx-override sd-m-0 docutils">
+<div class="sd-row sd-row-cols-3 sd-row-cols-xs-3 sd-row-cols-sm-3 sd-row-cols-md-3 sd-row-cols-lg-3 docutils">
+<div class="sd-col sd-d-flex-column docutils">
+<p><span class="esc-expression">\\</span></p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p><span class="esc-expression">\.</span></p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p><span class="esc-expression">\&quot;</span></p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p><span class="esc-expression">\'</span></p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p><span class="esc-expression">\#</span></p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p><span class="esc-expression">\</span><em class="esc-parameter"> </em></p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p><span class="esc-expression">\+</span></p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p><span class="esc-expression">\*</span></p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p><span class="esc-expression">\?</span></p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p><span class="esc-expression">\{</span></p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p><span class="esc-expression">\}</span></p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p><span class="esc-expression">\$</span></p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p><span class="esc-expression">\^</span></p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p><span class="esc-expression">\(</span></p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p><span class="esc-expression">\|</span></p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p><span class="esc-expression">\)</span></p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p><span class="esc-expression">\[</span></p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p><span class="esc-expression">\]</span></p>
+</div>
+</div>
+</div>
+</td>
+<td><p>These escape sequences produce the corresponding literal character <a class="footnote-reference brackets" href="#q1" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Legacy and Compatibility Expressions</p>
+<p>The following constructs are accepted for compatibility with older syntaxes.
+For new code, prefer the recommended approach to keep your patterns clean and explicit.</p>
+<table class="expressions docutils align-default" style="width: 100%">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 60.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Expression</p></th>
+<th class="head"><p>Details</p></th>
+<th class="head"><p>Please Use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="esc-expression">\Q</span>…<span class="esc-expression">\E</span></p></td>
+<td><p>Treats all characters inside the <code class="docutils literal notranslate"><span class="pre">Q…E</span></code> block as literal.
+Even backslashes lose their special meaning until <code class="docutils literal notranslate"><span class="pre">E</span></code> is encountered.</p></td>
+<td><p>Escaping via API</p></td>
+</tr>
+</tbody>
+</table>
+<p><span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-outline-primary sd-fs-6 sd-font-weight-bold sd-p-2 sd-mb-4 reference internal" href="quoting.html"><span class="doc">See chapter “Quoting” for all details →</span></a></span></p>
+</section>
+<section id="special-characters">
+<h2>Special Characters<a class="headerlink" href="#special-characters" title="Link to this heading"></a></h2>
+<p>The escape sequences below let you insert common control characters and Unicode code points directly
+into your patterns. Using them keeps your regular expressions both readable and intentional, especially
+when working with non-printable or invisible characters.</p>
+<table class="expressions docutils align-default" style="width: 100%">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><span class="esc-expression">\n</span></p></td>
+<td><p>Newline character <span class="unicode-codepoint">U+000A</span>.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">\r</span></p></td>
+<td><p>Carriage return character <span class="unicode-codepoint">U+000D</span>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">\t</span></p></td>
+<td><p>Horizontal tab character <span class="unicode-codepoint">U+0009</span>.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">\u</span><em class="esc-parameter">hhhh</em></p></td>
+<td><p>Unicode code point given as a <em>four-digit</em> hexadecimal value <code class="docutils literal notranslate"><span class="pre">hhhh</span></code> <a class="footnote-reference brackets" href="#u1" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">\u{</span><em class="esc-parameter">hh…</em><span class="esc-expression">}</span></p></td>
+<td><p>Unicode code point given as a hexadecimal value of one to eight digits <code class="docutils literal notranslate"><span class="pre">hh…</span></code> <a class="footnote-reference brackets" href="#u1" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Legacy and Compatibility Expressions</p>
+<p>These expressions are supported for compatibility with older regex syntaxes.
+For clarity and consistency, you should prefer the recommended forms whenever possible.</p>
+<table class="expressions docutils align-default" style="width: 100%">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 60.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Expression</p></th>
+<th class="head"><p>Details</p></th>
+<th class="head"><p>Please Use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="esc-expression">\a</span></p></td>
+<td><p>Alarm (BEL) character <span class="unicode-codepoint">U+0007</span>.</p></td>
+<td><p><span class="esc-expression">\u{7}</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">\c</span><em class="esc-parameter">X</em></p></td>
+<td><p>ASCII control character from <span class="unicode-codepoint">U+0001</span> to <span class="unicode-codepoint">U+001F</span>.
+<code class="docutils literal notranslate"><span class="pre">X</span></code> must be a single ASCII letter and is interpreted case-insensitively.</p></td>
+<td><p><span class="esc-expression">\u{</span><em class="esc-parameter">hh</em><span class="esc-expression">}</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">\e</span></p></td>
+<td><p>Escape character <span class="unicode-codepoint">U+001B</span>.</p></td>
+<td><p><span class="esc-expression">\u{1b}</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">\f</span></p></td>
+<td><p>Form feed character <span class="unicode-codepoint">U+000C</span>.</p></td>
+<td><p><span class="esc-expression">\u{c}</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">\N</span></p></td>
+<td><p>Matches any character <em>except</em> the newline.
+Useful in legacy patterns but directly equivalent to a simple negated class.</p></td>
+<td><p><span class="esc-expression">[^\n]</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">\o{</span><em class="esc-parameter">ddd…</em><span class="esc-expression">}</span></p></td>
+<td><p>Character with an octal code <code class="docutils literal notranslate"><span class="pre">ddd…</span></code> <a class="footnote-reference brackets" href="#o1" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>.
+Octal escape sequences are still parsed but can be confusing in modern Unicode patterns.</p></td>
+<td><p><span class="esc-expression">\u{</span><em class="esc-parameter">hh…</em><span class="esc-expression">}</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">\x</span><em class="esc-parameter">hh</em></p></td>
+<td><p>Character with a two-digit hexadecimal code <code class="docutils literal notranslate"><span class="pre">hh</span></code> <a class="footnote-reference brackets" href="#x1" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>.
+This form cannot express code points above <code class="docutils literal notranslate"><span class="pre">FF</span></code>.</p></td>
+<td><p><span class="esc-expression">\u{</span><em class="esc-parameter">hh…</em><span class="esc-expression">}</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">\x{</span><em class="esc-parameter">hh…</em><span class="esc-expression">}</span></p></td>
+<td><p>Character with a hexadecimal code <code class="docutils literal notranslate"><span class="pre">hh…</span></code> <a class="footnote-reference brackets" href="#x1" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>.
+Supports more digits than the compact <code class="docutils literal notranslate"><span class="pre">x&lt;hh&gt;</span></code> form, but still superseded by <code class="docutils literal notranslate"><span class="pre">u{}</span></code>.</p></td>
+<td><p><span class="esc-expression">\u{</span><em class="esc-parameter">hh…</em><span class="esc-expression">}</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">\U</span><em class="esc-parameter">hhhhhhhh</em></p></td>
+<td><p>Unicode code point given as an <em>eight-digit</em> hexadecimal number <code class="docutils literal notranslate"><span class="pre">hhhhhhhh</span></code> <a class="footnote-reference brackets" href="#u1" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>.
+Works, but is unnecessarily rigid.</p></td>
+<td><p><span class="esc-expression">\u{</span><em class="esc-parameter">hh…</em><span class="esc-expression">}</span></p></td>
+</tr>
+</tbody>
+</table>
+<p><span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-outline-primary sd-fs-6 sd-font-weight-bold sd-p-2 sd-mb-4 reference internal" href="special-characters.html"><span class="doc">See chapter “Special Characters” for all details →</span></a></span></p>
+</section>
+<section id="character-types">
+<h2>Character Types<a class="headerlink" href="#character-types" title="Link to this heading"></a></h2>
+<p>Character type escapes let you quickly match common categories of characters without writing long
+character classes. They are especially helpful when working with Unicode text, where “letters” and
+“digits” extend far beyond the ASCII ranges.</p>
+<table class="expressions docutils align-default" style="width: 100%">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><span class="esc-expression">.</span></p></td>
+<td><p>Matches any character <em>except</em> the newline (<span class="unicode-codepoint">U+000A</span>) <a class="footnote-reference brackets" href="#d1" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>.
+This is your general-purpose wildcard.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">\d</span></p></td>
+<td><p>Matches any Unicode digit character <a class="footnote-reference brackets" href="#d2" id="id9" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a>.
+Equivalent to <span class="esc-expression">\p{Nd}</span>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">\D</span></p></td>
+<td><p>Matches anything <em>except</em> Unicode digit characters <a class="footnote-reference brackets" href="#d2" id="id10" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a>.
+Equivalent to <span class="esc-expression">\P{Nd}</span>.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">\s</span></p></td>
+<td><p>Matches any Unicode space separator character <a class="footnote-reference brackets" href="#s1" id="id11" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a>.
+Equivalent to <span class="esc-expression">\p{Zs}</span>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">\S</span></p></td>
+<td><p>Matches anything <em>except</em> Unicode space characters <a class="footnote-reference brackets" href="#s1" id="id12" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a>.
+Equivalent to <span class="esc-expression">\P{Zs}</span>.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">\w</span></p></td>
+<td><p>Matches any “word” character: all Unicode letters, all Unicode digits, and the underscore <a class="footnote-reference brackets" href="#w1" id="id13" role="doc-noteref"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></a>.
+Equivalent to <span class="esc-expression">[\p{Nd}\p{L}_]</span>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">\W</span></p></td>
+<td><p>Matches anything <em>except</em> “word” characters <a class="footnote-reference brackets" href="#w1" id="id14" role="doc-noteref"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></a>.
+Equivalent to <span class="esc-expression">[^\p{Nd}\p{L}_]</span>.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">\p{</span><em class="esc-parameter">category</em><span class="esc-expression">}</span></p></td>
+<td><p>Matches all characters belonging to a specific Unicode category.
+This is ideal when you want precision and full Unicode awareness.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">\P{</span><em class="esc-parameter">category</em><span class="esc-expression">}</span></p></td>
+<td><p>Matches all characters <em>not</em> belonging to the given Unicode category.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Legacy and Compatibility Expressions</p>
+<p>These escape sequences stem from older regex engines such as PCRE.
+They are still recognized, but they represent fixed, narrow character sets and should not be used in
+modern Unicode-aware patterns.</p>
+<table class="expressions docutils align-default" style="width: 100%">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 60.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Expression</p></th>
+<th class="head"><p>Details</p></th>
+<th class="head"><p>Please Use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="esc-expression">\h</span> <span class="esc-expression">\H</span></p></td>
+<td><p>Matches a small, predefined set of “horizontal whitespace” characters from PCRE.
+These sets are not Unicode-complete.</p></td>
+<td><p><span class="esc-expression">[…]</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">\v</span> <span class="esc-expression">\V</span></p></td>
+<td><p>Matches a small, predefined set of “vertical whitespace” characters from PCRE.
+Also not Unicode-complete and best avoided in new patterns.</p></td>
+<td><p><span class="esc-expression">[…]</span></p></td>
+</tr>
+</tbody>
+</table>
+<p><span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-outline-primary sd-fs-6 sd-font-weight-bold sd-p-2 sd-mb-4 reference internal" href="character-types.html"><span class="doc">See chapter “Character Types” for all details →</span></a></span></p>
+</section>
+<section id="character-classes">
+<h2>Character Classes<a class="headerlink" href="#character-classes" title="Link to this heading"></a></h2>
+<p>Character classes give you fine-grained control over which characters your pattern should match.
+They are one of the most powerful building blocks of regular expressions, especially when you want
+to define your own sets rather than rely on predefined categories.</p>
+<table class="expressions docutils align-default" style="width: 100%">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><span class="esc-expression">[…]</span></p></td>
+<td><p>A <em>positive</em> character class.
+It matches <strong>any</strong> character listed inside the brackets.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">[^…]</span></p></td>
+<td><p>A <em>negative</em> character class.
+It matches <strong>any</strong> character <em>not</em> listed inside the brackets.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Legacy and Compatibility Expressions</p>
+<p>These constructs are recognized for compatibility with older regex syntaxes.
+While they may look familiar if you have used POSIX or PCRE in the past, the modern Unicode-aware
+forms are more expressive and easier to read.</p>
+<table class="expressions docutils align-default" style="width: 100%">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 60.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Expression</p></th>
+<th class="head"><p>Details</p></th>
+<th class="head"><p>Please Use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="esc-expression">[\Q…\E]</span></p></td>
+<td><p>A quoted literal inside a character class.
+This often obscures intent and is unnecessary in Unicode-aware patterns.</p></td>
+<td><p>Avoid this.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">[[:</span><em class="esc-parameter">name</em><span class="esc-expression">:]]</span></p></td>
+<td><p>POSITIVE POSIX named set (e.g. <code class="docutils literal notranslate"><span class="pre">alpha</span></code>, <code class="docutils literal notranslate"><span class="pre">digit</span></code>).
+Works, but comes from a legacy alphabetic system that predates modern Unicode categories.</p></td>
+<td><p><span class="esc-expression">\p{</span><em class="esc-parameter">name</em><span class="esc-expression">}</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">[[:^</span><em class="esc-parameter">name</em><span class="esc-expression">:]]</span></p></td>
+<td><p>NEGATIVE POSIX named set.
+Matches everything <em>not</em> in the POSIX set.</p></td>
+<td><p><span class="esc-expression">\P{</span><em class="esc-parameter">name</em><span class="esc-expression">}</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">[[:…:][:…:]]</span></p></td>
+<td><p>Union of two or more POSIX named sets.
+While functional, it is harder to maintain and less explicit than Unicode category classes.</p></td>
+<td><p><span class="esc-expression">[\p{…}\p{…}]</span></p></td>
+</tr>
+</tbody>
+</table>
+<p><span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-outline-primary sd-fs-6 sd-font-weight-bold sd-p-2 sd-mb-4 reference internal" href="character-classes.html"><span class="doc">See chapter “Character Classes” for all details →</span></a></span></p>
+</section>
+<section id="quantifiers">
+<h2>Quantifiers<a class="headerlink" href="#quantifiers" title="Link to this heading"></a></h2>
+<p>Quantifiers let you control <strong>how many times</strong> a preceding element may occur.
+Each quantifier comes in three variants:</p>
+<ul class="simple">
+<li><p><strong>Greedy</strong> – tries to match as much as possible.</p></li>
+<li><p><strong>Lazy</strong> – tries to match as little as possible.</p></li>
+<li><p><strong>Possessive</strong> – matches as much as possible and never backtracks.</p></li>
+</ul>
+<p>Use these intentionally to make your patterns both fast and predictable.</p>
+<table class="expressions docutils align-default" style="width: 100%">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><span class="esc-expression">?</span></p></td>
+<td><p>Match 0 or 1 occurrence (greedy).</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">?+</span></p></td>
+<td><p>Match 0 or 1 occurrence (possessive).</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">??</span></p></td>
+<td><p>Match 0 or 1 occurrence (lazy).</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">*</span></p></td>
+<td><p>Match 0 or more occurrences (greedy).</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">*+</span></p></td>
+<td><p>Match 0 or more occurrences (possessive).</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">*?</span></p></td>
+<td><p>Match 0 or more occurrences (lazy).</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">+</span></p></td>
+<td><p>Match 1 or more occurrences (greedy).</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">++</span></p></td>
+<td><p>Match 1 or more occurrences (possessive).</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">+?</span></p></td>
+<td><p>Match 1 or more occurrences (lazy).</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">{</span><em class="esc-parameter">n</em><span class="esc-expression">}</span></p></td>
+<td><p>Match exactly <em>n</em> occurrences.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">{</span><em class="esc-parameter">n</em><span class="esc-expression">,</span><em class="esc-parameter">m</em><span class="esc-expression">}</span></p></td>
+<td><p>Match at least <em>n</em> and at most <em>m</em> occurrences (greedy).</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">{</span><em class="esc-parameter">n</em><span class="esc-expression">,</span><em class="esc-parameter">m</em><span class="esc-expression">}+</span></p></td>
+<td><p>Match at least <em>n</em> and at most <em>m</em> occurrences (possessive).</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">{</span><em class="esc-parameter">n</em><span class="esc-expression">,</span><em class="esc-parameter">m</em><span class="esc-expression">}?</span></p></td>
+<td><p>Match at least <em>n</em> and at most <em>m</em> occurrences (lazy).</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">{</span><em class="esc-parameter">n</em><span class="esc-expression">,}</span></p></td>
+<td><p>Match at least <em>n</em> occurrences (greedy).</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">{</span><em class="esc-parameter">n</em><span class="esc-expression">,}+</span></p></td>
+<td><p>Match at least <em>n</em> occurrences (possessive).</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">{</span><em class="esc-parameter">n</em><span class="esc-expression">,}?</span></p></td>
+<td><p>Match at least <em>n</em> occurrences (lazy).</p></td>
+</tr>
+</tbody>
+</table>
+<p><span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-outline-primary sd-fs-6 sd-font-weight-bold sd-p-2 sd-mb-4 reference internal" href="quantifiers.html"><span class="doc">See chapter “Quantifiers” for all details →</span></a></span></p>
+</section>
+<section id="anchors">
+<h2>Anchors<a class="headerlink" href="#anchors" title="Link to this heading"></a></h2>
+<p>Anchors match <strong>positions</strong> in the text rather than actual characters.
+Use them to precisely define where a match may occur.</p>
+<table class="expressions docutils align-default" style="width: 100%">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><span class="esc-expression">\A</span></p></td>
+<td><p>Match only at the start of the entire text.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">\b</span></p></td>
+<td><p>Match at a word boundary (between a word and a non-word character).</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">\B</span></p></td>
+<td><p>Match anywhere <em>except</em> at a word boundary.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">\Z</span></p></td>
+<td><p>Match at the end of the text <a class="footnote-reference brackets" href="#z1" id="id15" role="doc-noteref"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></a>.
+Note that this does <em>not</em> match before a trailing newline.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">^</span></p></td>
+<td><p>Match at the start of the text, or after a newline when multi-line mode is active.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">$</span></p></td>
+<td><p>Match at the end of the text, or before a newline when multi-line mode is active.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Legacy and Compatibility Expressions</p>
+<p>The following anchor is kept for compatibility, but its behavior duplicates <span class="esc-expression">\Z</span>.</p>
+<table class="expressions docutils align-default" style="width: 100%">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 60.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Expression</p></th>
+<th class="head"><p>Details</p></th>
+<th class="head"><p>Please Use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="esc-expression">\z</span></p></td>
+<td><p>Behaves the same as <span class="esc-expression">\Z</span> and also does <em>not</em> match before the final newline.</p></td>
+<td><p><span class="esc-expression">\Z</span></p></td>
+</tr>
+</tbody>
+</table>
+<p><span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-outline-primary sd-fs-6 sd-font-weight-bold sd-p-2 sd-mb-4 reference internal" href="anchors.html"><span class="doc">See chapter “Anchors” for all details →</span></a></span></p>
+</section>
+<section id="alternatives">
+<h2>Alternatives<a class="headerlink" href="#alternatives" title="Link to this heading"></a></h2>
+<p>Alternatives allow you to express “match one of several options” directly inside your pattern.
+They are particularly useful when several text variants should be treated equally.</p>
+<table class="expressions docutils align-default" style="width: 100%">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><span class="esc-expression">A|B|C</span></p></td>
+<td><p>Match any of the alternatives <code class="docutils literal notranslate"><span class="pre">A</span></code>, <code class="docutils literal notranslate"><span class="pre">B</span></code> or <code class="docutils literal notranslate"><span class="pre">C</span></code>.
+This form creates a capturing group unless you wrap it in a non-capturing group.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">(?:A|B|C)</span></p></td>
+<td><p>Match any of the given alternatives without creating a capturing group.
+Prefer this form when you do not need to extract the matched part.</p></td>
+</tr>
+</tbody>
+</table>
+<p><span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-outline-primary sd-fs-6 sd-font-weight-bold sd-p-2 sd-mb-4 reference internal" href="alternatives.html"><span class="doc">See chapter “Alternatives” for all details →</span></a></span></p>
+</section>
+<section id="groups">
+<h2>Groups<a class="headerlink" href="#groups" title="Link to this heading"></a></h2>
+<p>Groups give structure to your regular expressions.
+They help you control scope, apply quantifiers to sequences, extract matched parts, or influence how
+the regex engine performs backtracking.</p>
+<table class="expressions docutils align-default" style="width: 100%">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><span class="esc-expression">(…)</span></p></td>
+<td><p>A capturing group.
+Use this when you want to extract or refer to the matched content.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">(?&lt;</span><em class="esc-parameter">name</em><span class="esc-expression">&gt;…)</span></p></td>
+<td><p>A named capturing group.
+This makes your patterns more readable and avoids relying on numeric group indices.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">(?:…)</span></p></td>
+<td><p>A non-capturing group.
+Ideal when grouping is needed only for precedence or quantifiers.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">(?&gt;…)</span></p></td>
+<td><p>An atomic group.
+The content is matched without backtracking, which can significantly improve performance
+in specific situations and prevents ambiguous matches.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Legacy and Compatibility Expressions</p>
+<p>The following group syntaxes exist for compatibility with older regex engines.
+Prefer the modern, <span class="esc-expression">(?&lt;</span><em class="esc-parameter">name</em><span class="esc-expression">&gt;…)</span> and verbose-mode comments whenever possible.</p>
+<table class="expressions docutils align-default" style="width: 100%">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 60.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Expression</p></th>
+<th class="head"><p>Details</p></th>
+<th class="head"><p>Please Use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="esc-expression">(?’</span><em class="esc-parameter">name</em><span class="esc-expression">’…)</span></p></td>
+<td><p>A legacy form of named capturing group.</p></td>
+<td><p><span class="esc-expression">(?&lt;</span><em class="esc-parameter">name</em><span class="esc-expression">&gt;…)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">(?P&lt;</span><em class="esc-parameter">name</em><span class="esc-expression">&gt;…)</span></p></td>
+<td><p>Another legacy syntax for named capturing groups.</p></td>
+<td><p><span class="esc-expression">(?&lt;</span><em class="esc-parameter">name</em><span class="esc-expression">&gt;…)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">(?#…)</span></p></td>
+<td><p>An inline comment.
+It cannot be nested, but literal <span class="esc-expression">\)</span> is allowed inside.
+Prefer verbose mode for more readable, maintainable patterns.</p></td>
+<td><p>Verbose Mode</p></td>
+</tr>
+</tbody>
+</table>
+<p><span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-outline-primary sd-fs-6 sd-font-weight-bold sd-p-2 sd-mb-4 reference internal" href="groups.html"><span class="doc">See chapter “Groups” for all details →</span></a></span></p>
+</section>
+<section id="modes-and-flags">
+<h2>Modes and Flags<a class="headerlink" href="#modes-and-flags" title="Link to this heading"></a></h2>
+<p>Flags let you change how the regular expression engine behaves.
+You can enable or disable them <strong>globally</strong> (only allowed at the very start of the pattern <a class="footnote-reference brackets" href="#f1" id="id16" role="doc-noteref"><span class="fn-bracket">[</span>10<span class="fn-bracket">]</span></a>) or
+<strong>locally</strong> for a specific group. Local flags apply only inside that group and restore the previous
+settings afterward.</p>
+<table class="expressions docutils align-default" style="width: 100%">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><span class="esc-expression">(?i)</span></p></td>
+<td><p>Enable case-insensitive matching (global only).</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">(?m)</span></p></td>
+<td><p>Enable multi-line mode (<code class="docutils literal notranslate"><span class="pre">^</span></code> and <code class="docutils literal notranslate"><span class="pre">$</span></code> match at line boundaries; global only).</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">(?s)</span></p></td>
+<td><p>Enable dot-all mode (<code class="docutils literal notranslate"><span class="pre">.</span></code> also matches newlines; global only).</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">(?x)</span></p></td>
+<td><p>Enable verbose mode (whitespace and comments ignored; global only).</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">(?a)</span></p></td>
+<td><p>Enable ASCII mode (character escapes follow ASCII semantics; global only).</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">(?u)</span></p></td>
+<td><p>Enable Unicode mode and disable ASCII mode (global only).</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">(?</span><em class="esc-parameter">flags</em><span class="esc-expression">)</span></p></td>
+<td><p>Enable multiple flags at once (global only).
+Example: <code class="docutils literal notranslate"><span class="pre">(?ims)</span></code> activates <code class="docutils literal notranslate"><span class="pre">i</span></code>, <code class="docutils literal notranslate"><span class="pre">m</span></code> and <code class="docutils literal notranslate"><span class="pre">s</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">(?-</span><em class="esc-parameter">flags</em><span class="esc-expression">)</span></p></td>
+<td><p>Disable the listed flags (<code class="docutils literal notranslate"><span class="pre">i</span></code>, <code class="docutils literal notranslate"><span class="pre">m</span></code>, <code class="docutils literal notranslate"><span class="pre">s</span></code> or <code class="docutils literal notranslate"><span class="pre">x</span></code>) globally.
+Example: <code class="docutils literal notranslate"><span class="pre">(?-i)</span></code> turns off case-insensitive matching.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">(?</span><em class="esc-parameter">flags</em><span class="esc-expression">:…)</span></p></td>
+<td><p>Apply or remove flags <em>only inside this group</em>.
+Example: <code class="docutils literal notranslate"><span class="pre">(?i:abc)</span></code> matches <code class="docutils literal notranslate"><span class="pre">abc</span></code> case-insensitively, but the rest of the pattern
+is unaffected.
+Flags can also be mixed: <code class="docutils literal notranslate"><span class="pre">(?im-s:...)</span></code> enables <code class="docutils literal notranslate"><span class="pre">i</span></code> and <code class="docutils literal notranslate"><span class="pre">m</span></code> and disables <code class="docutils literal notranslate"><span class="pre">s</span></code> for
+the enclosed group.</p></td>
+</tr>
+</tbody>
+</table>
+<p><span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-outline-primary sd-fs-6 sd-font-weight-bold sd-p-2 sd-mb-4 reference internal" href="modes-and-flags.html"><span class="doc">See chapter “Modes and Flags” for all details →</span></a></span></p>
+</section>
+<section id="unsupported-expressions">
+<h2>Unsupported Expressions<a class="headerlink" href="#unsupported-expressions" title="Link to this heading"></a></h2>
+<p>The expressions listed below are <em>intentionally not supported</em> by this library.
+Most of them introduce ambiguity, reduce safety, or add complexity that conflicts with the design
+goals of a predictable and Unicode-aware regex engine. When encountering one of these constructs,
+the parser will raise an error.</p>
+<table class="expressions docutils align-default" style="width: 100%">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Expression</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="esc-expression">\0</span><em class="esc-parameter">dd</em></p></td>
+<td><p>Zero-prefixed octal escapes conflict with backreferences and replacement patterns.
+Using <span class="esc-expression">\0</span> produces a parser error.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">\</span><em class="esc-parameter">ddd</em></p></td>
+<td><p>Ambiguous octal syntax that conflicts with backreferences and replacement patterns.
+Using <span class="esc-expression">\</span><em class="esc-parameter">ddd</em> produces a parser error.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">\C</span></p></td>
+<td><p>Unsafe: would break proper UTF-8 parsing and could lead to invalid byte sequences.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">\R</span></p></td>
+<td><p>Redundant. Because the engine can normalize CRLF to LF automatically, <span class="esc-expression">\R</span>
+would collapse to <span class="esc-expression">\n</span>. To avoid surprising behavior, it is disabled.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">\X</span></p></td>
+<td><p>Too similar to <span class="esc-expression">\x</span> and easily confused with it.
+Unicode category unions are already supported via character classes like
+<span class="esc-expression">[\p{L}\p{N}]</span>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">\</span><em class="esc-parameter">n</em> <span class="esc-expression">\g</span><em class="esc-parameter">n</em> <span class="esc-expression">\g{</span><em class="esc-parameter">n</em><span class="esc-expression">}</span> <span class="esc-expression">\g{-</span><em class="esc-parameter">n</em><span class="esc-expression">}</span> <span class="esc-expression">\k&lt;</span><em class="esc-parameter">name</em><span class="esc-expression">&gt;</span>
+<span class="esc-expression">\k’</span><em class="esc-parameter">name</em><span class="esc-expression">’</span> <span class="esc-expression">\g{</span><em class="esc-parameter">name</em><span class="esc-expression">}</span> <span class="esc-expression">\k{</span><em class="esc-parameter">name</em><span class="esc-expression">}</span> <span class="esc-expression">(?P=</span><em class="esc-parameter">name</em><span class="esc-expression">)</span></p></td>
+<td><p>Backreferences are not supported in this version of the library.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">[[:^…:][:^…:]]</span></p></td>
+<td><p>Combining multiple negative POSIX sets, or mixing negative and positive sets, adds
+unnecessary complexity to this compatibility feature.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">\G</span></p></td>
+<td><p>Not meaningful for this implementation; omitted for clarity.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">\K</span></p></td>
+<td><p>Extremely rare in practice and not worth the added complexity.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">(?|…)</span></p></td>
+<td><p>Introduces unnecessary complexity; can be replaced with straightforward program logic.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">(?C)</span> <span class="esc-expression">(?C</span><em class="esc-parameter">n</em><span class="esc-expression">)</span></p></td>
+<td><p>These debugging constructs are not needed; the library exposes clearer ways to inspect its behavior.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">(?J)</span></p></td>
+<td><p>Allows duplicate group names. This breaks clarity and maintainability.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">(?U)</span></p></td>
+<td><p>Adds unnecessary mode complexity and easily confused with <span class="esc-expression">(?u)</span>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">(*…)</span></p></td>
+<td><p>Parser tuning directives are provided via the API, not as inline syntax.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">(?=…)</span> <span class="esc-expression">(?!…)</span> <span class="esc-expression">(?&lt;=…)</span> <span class="esc-expression">(?&lt;!…)</span></p></td>
+<td><p>Lookahead and lookbehind assertions are not supported in this version.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="esc-expression">(?R)</span> <span class="esc-expression">(?</span><em class="esc-parameter">n</em><span class="esc-expression">)</span> <span class="esc-expression">(?+</span><em class="esc-parameter">n</em><span class="esc-expression">)</span> <span class="esc-expression">(?-</span><em class="esc-parameter">n</em><span class="esc-expression">)</span>
+<span class="esc-expression">(?&amp;</span><em class="esc-parameter">name</em><span class="esc-expression">)</span> <span class="esc-expression">(?P&gt;</span><em class="esc-parameter">name</em><span class="esc-expression">)</span> <span class="esc-expression">\g&lt;</span><em class="esc-parameter">name</em><span class="esc-expression">&gt;</span>
+<span class="esc-expression">\g’</span><em class="esc-parameter">name</em><span class="esc-expression">’</span> <span class="esc-expression">\g</span><em class="esc-parameter">n</em> <span class="esc-expression">\g’n’</span></p></td>
+<td><p>These recursion and subroutine constructs cannot be implemented safely.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="esc-expression">(?(</span><em class="esc-parameter">cond</em><span class="esc-expression">)</span><em class="esc-parameter">yes</em><span class="esc-expression">)</span> <span class="esc-expression">(?(</span><em class="esc-parameter">cond</em><span class="esc-expression">)</span><em class="esc-parameter">yes</em><span class="esc-expression">|</span><em class="esc-parameter">no</em><span class="esc-expression">)</span></p></td>
+<td><p>Conditional patterns are not supported in this version of the library.</p></td>
+</tr>
+</tbody>
+</table>
+<p><span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-outline-primary sd-fs-6 sd-font-weight-bold sd-p-2 sd-mb-4 reference internal" href="unsupported-expressions.html"><span class="doc">See chapter “Unsupported Expressions” for all details →</span></a></span></p>
+<p class="rubric">Footnotes</p>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="q1" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>The Erbsland regular expression syntax accepts only <em>documented escape sequences</em>.
+Any escape sequence not listed as supported will result in a parser error.</p>
+</aside>
+<aside class="footnote brackets" id="u1" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id2">1</a>,<a role="doc-backlink" href="#id3">2</a>,<a role="doc-backlink" href="#id7">3</a>)</span>
+<p>Hexadecimal letters are case-insensitive.
+For the dynamic form <span class="esc-expression">\u{</span><em class="esc-parameter">hh…</em><span class="esc-expression">}</span>, up to eight hexadecimal digits are allowed.
+Invalid Unicode code points and <span class="unicode-codepoint">U+0000</span> produce a parser error.</p>
+</aside>
+<aside class="footnote brackets" id="o1" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">3</a><span class="fn-bracket">]</span></span>
+<p>Octal escapes may contain up to 11 digits.
+Invalid Unicode code points and <span class="unicode-codepoint">U+0000</span> produce a parser error.</p>
+</aside>
+<aside class="footnote brackets" id="x1" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id5">1</a>,<a role="doc-backlink" href="#id6">2</a>)</span>
+<p>Hexadecimal letters are case-insensitive.
+For the extended form <span class="esc-expression">\x{</span><em class="esc-parameter">hh…</em><span class="esc-expression">}</span>, up to eight hexadecimal digits are allowed.
+Invalid Unicode code points and <span class="unicode-codepoint">U+0000</span> produce a parser error.</p>
+</aside>
+<aside class="footnote brackets" id="d1" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id8">5</a><span class="fn-bracket">]</span></span>
+<p>In dot-all mode (enabled via the <code class="docutils literal notranslate"><span class="pre">s</span></code> flag or <code class="docutils literal notranslate"><span class="pre">Flag::DotAll</span></code>),
+<span class="esc-expression">.</span> matches <em>all</em> Unicode characters, including line breaks.</p>
+</aside>
+<aside class="footnote brackets" id="d2" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id9">1</a>,<a role="doc-backlink" href="#id10">2</a>)</span>
+<p>In ASCII mode (enabled via the <code class="docutils literal notranslate"><span class="pre">a</span></code> flag or <code class="docutils literal notranslate"><span class="pre">Flag::Ascii</span></code>),
+<span class="esc-expression">\d</span> and <span class="esc-expression">\D</span> are limited to the ASCII digits <code class="docutils literal notranslate"><span class="pre">0–9</span></code>.</p>
+</aside>
+<aside class="footnote brackets" id="s1" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id11">1</a>,<a role="doc-backlink" href="#id12">2</a>)</span>
+<p>In dot-all mode (<code class="docutils literal notranslate"><span class="pre">s</span></code> flag or <code class="docutils literal notranslate"><span class="pre">Flag::DotAll</span></code>),
+<span class="esc-expression">\s</span> and <span class="esc-expression">\S</span> also include or ignore line-break characters.
+In ASCII mode (<code class="docutils literal notranslate"><span class="pre">a</span></code> flag or <code class="docutils literal notranslate"><span class="pre">Flag::Ascii</span></code>), these escapes are restricted to
+<span class="unicode-codepoint">U+0009</span>, <span class="unicode-codepoint">U+000B</span>, <span class="unicode-codepoint">U+000C</span>, <span class="unicode-codepoint">U+000D</span> and <span class="unicode-codepoint">U+0020</span>.
+With dot-all mode active, they additionally include <span class="unicode-codepoint">U+000A</span>.
+The tab character (<span class="unicode-codepoint">U+0009</span>) is included in all space variants. This behaviour
+is different from other implementation that do not include it in its Unicode variants.</p>
+</aside>
+<aside class="footnote brackets" id="w1" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id13">1</a>,<a role="doc-backlink" href="#id14">2</a>)</span>
+<p>In ASCII mode (<code class="docutils literal notranslate"><span class="pre">a</span></code> flag or <code class="docutils literal notranslate"><span class="pre">Flag::Ascii</span></code>),
+<span class="esc-expression">\w</span> and <span class="esc-expression">\W</span> are limited to the ASCII characters
+<code class="docutils literal notranslate"><span class="pre">A–Z</span></code>, <code class="docutils literal notranslate"><span class="pre">a–z</span></code>, <code class="docutils literal notranslate"><span class="pre">0–9</span></code> and <code class="docutils literal notranslate"><span class="pre">_</span></code>.</p>
+</aside>
+<aside class="footnote brackets" id="z1" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id15">9</a><span class="fn-bracket">]</span></span>
+<p>The <span class="esc-expression">\Z</span> anchor does <em>not</em> match just before a trailing newline at the end of the text.</p>
+</aside>
+<aside class="footnote brackets" id="f1" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id16">10</a><span class="fn-bracket">]</span></span>
+<p>Mode-changing expressions such as <span class="esc-expression">(?i)</span> or <span class="esc-expression">(?msx)</span>
+are only valid at the very beginning of a regular expression.</p>
+</aside>
+</aside>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Pattern Syntax" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="quoting.html" class="btn btn-neutral float-right" title="Quoting" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Tobias Erbsland - Erbsland DEV.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

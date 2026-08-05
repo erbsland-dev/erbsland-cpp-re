@@ -1,0 +1,254 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alternatives &mdash; Erbsland Regular Expression Library 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=b36a4cad" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="https://erbsland.dev/ext/fa7/js/all.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Groups" href="groups.html" />
+    <link rel="prev" title="Anchors" href="anchors.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+ 
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Erbsland Regular Expression Library
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../usage/index.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get-started/index.html">Getting Started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Pattern Syntax</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="overview.html">Syntax Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quoting.html">Quoting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="special-characters.html">Special Characters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-types.html">Character Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-classes.html">Character Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantifiers.html">Quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="anchors.html">Anchors</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Alternatives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#a-b-c"><span class="esc-expression">A|B|C</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id1"><span class="esc-expression">(?:A|B|C)</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#empty-alternatives-and-empty-groups">Empty alternatives and empty groups</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#why-empty-alternatives-are-forbidden">Why empty alternatives are forbidden</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#why-empty-groups-are-forbidden">Why empty groups are forbidden</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#enabling-empty-alternatives-and-groups-explicitly">Enabling empty alternatives and groups explicitly</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="groups.html">Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modes-and-flags.html">Modes and Flags</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unsupported-expressions.html">Unsupported Expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api/index.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/assembler/index.html">Assembler, Usage and Syntax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contribute/index.html">Contributing Guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../goals.html">Goals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Erbsland Regular Expression Library</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Pattern Syntax</a></li>
+      <li class="breadcrumb-item active">Alternatives</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/syntax/alternatives.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="alternatives">
+<span id="index-0"></span><h1>Alternatives<a class="headerlink" href="#alternatives" title="Link to this heading"></a></h1>
+<p>Alternatives allow you to express <em>“match one of several options”</em> within a single pattern.
+You define alternatives with the <span class="esc-expression">|</span> operator, which splits the <em>current group</em>
+into multiple branches that are tried from left to right.</p>
+<p>The <span class="esc-expression">|</span> operator has the <strong>lowest precedence</strong> in the syntax. This means it always
+applies to the entire <em>current group</em> unless you explicitly introduce grouping. Keeping this
+rule in mind is essential for writing correct and readable patterns.</p>
+<section id="a-b-c">
+<h2><span class="esc-expression">A|B|C</span><a class="headerlink" href="#a-b-c" title="Link to this heading"></a></h2>
+<p>Use the <span class="esc-expression">|</span> operator to separate alternatives that should be matched in order.
+For example, <span class="esc-expression">cat|dog</span> matches either “cat” or “dog”.</p>
+<p>Alternatives are scoped to the <em>current group</em>. If you do not define a group explicitly, the
+entire pattern becomes the scope. As a result, <span class="esc-expression">A|BC</span> is interpreted as
+“match <code class="docutils literal notranslate"><span class="pre">A</span></code> <strong>or</strong> <code class="docutils literal notranslate"><span class="pre">BC</span></code>”.</p>
+<p>If your intent is to match “<code class="docutils literal notranslate"><span class="pre">AB</span></code> or <code class="docutils literal notranslate"><span class="pre">C</span></code>”, you must introduce grouping explicitly:</p>
+<p><span class="esc-expression">(?:AB|C)</span></p>
+<p>Being explicit about grouping avoids subtle precedence errors and makes your patterns easier
+to understand when revisiting them later.</p>
+<p>The number of alternatives per group is limited by the parser settings. By default, a group
+may contain up to <strong>1000 alternatives</strong>. Exceeding this limit results in a parsing error.</p>
+<p>If you need to match a literal <span class="esc-expression">|</span> character, escape it as <span class="esc-expression">\|</span>
+or place it inside a character class, for example <span class="esc-expression">[|]</span>.</p>
+</section>
+<section id="id1">
+<h2><span class="esc-expression">(?:A|B|C)</span><a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>Use a <em>non-capturing group</em> to scope alternatives without creating a capture group. This is
+essential whenever alternatives are part of a larger expression.</p>
+<p>For example:</p>
+<ul class="simple">
+<li><p><span class="esc-expression">(?:A|B)C</span> matches “AC” or “BC”</p></li>
+<li><p><span class="esc-expression">A|BC</span> matches “A” or “BC”</p></li>
+</ul>
+<p>Non-capturing groups are also particularly useful when you apply quantifiers to an entire
+set of alternatives. For instance, <span class="esc-expression">(?:cat|dog)s?</span> matches:</p>
+<ul class="simple">
+<li><p>“cat”</p></li>
+<li><p>“cats”</p></li>
+<li><p>“dog”</p></li>
+<li><p>“dogs”</p></li>
+</ul>
+<p>Using non-capturing groups in these cases keeps your patterns precise and avoids unnecessary
+captures, which simplifies both matching logic and long-term maintenance.</p>
+</section>
+<section id="empty-alternatives-and-empty-groups">
+<h2>Empty alternatives and empty groups<a class="headerlink" href="#empty-alternatives-and-empty-groups" title="Link to this heading"></a></h2>
+<p>Unlike many regular expression libraries, empty alternatives and empty groups are
+<em>forbidden by default</em>.</p>
+<p>This means patterns such as:</p>
+<ul class="simple">
+<li><p><span class="esc-expression">A|</span></p></li>
+<li><p><span class="esc-expression">|A</span></p></li>
+<li><p><span class="esc-expression">A||B</span></p></li>
+<li><p><span class="esc-expression">()</span></p></li>
+<li><p><span class="esc-expression">(?:A|)</span></p></li>
+</ul>
+<p>will result in a <strong>parser error</strong> unless explicitly enabled via feature flags.</p>
+<section id="why-empty-alternatives-are-forbidden">
+<h3>Why empty alternatives are forbidden<a class="headerlink" href="#why-empty-alternatives-are-forbidden" title="Link to this heading"></a></h3>
+<p>Empty alternatives often look convenient, but in practice they tend to obscure intent and
+introduce ambiguity. For example:</p>
+<p><span class="esc-expression">(?:a|b|)</span></p>
+<p>At first glance, this might look like a compact way to express “<code class="docutils literal notranslate"><span class="pre">a</span></code> or <code class="docutils literal notranslate"><span class="pre">b</span></code> or nothing”.
+However, it actually mixes two different concepts:</p>
+<ul class="simple">
+<li><p>choosing between alternatives</p></li>
+<li><p>making a sub-expression optional</p></li>
+</ul>
+<p>In this library, these concepts are intentionally kept <strong>separate and explicit</strong>. The
+recommended and clearer form is:</p>
+<p><span class="esc-expression">(?:a|b)?</span></p>
+<p>This version makes the optional nature of the expression obvious at a glance and avoids
+hidden empty branches that can complicate reasoning about the pattern.</p>
+<p>Another common pitfall is accidental emptiness caused by refactoring. Removing or commenting
+out a branch in a large alternative list can silently introduce an empty alternative in other
+regex engines, changing the meaning of the pattern without any immediate warning. By
+forbidding empty alternatives, the parser turns such cases into explicit errors.</p>
+</section>
+<section id="why-empty-groups-are-forbidden">
+<h3>Why empty groups are forbidden<a class="headerlink" href="#why-empty-groups-are-forbidden" title="Link to this heading"></a></h3>
+<p>Empty groups, such as <span class="esc-expression">()</span>, rarely convey useful intent on their own. In most
+cases, they are either:</p>
+<ul class="simple">
+<li><p>a mistake</p></li>
+<li><p>a leftover from an earlier refactoring step</p></li>
+<li><p>an attempt to create optional structure without a clear semantic meaning</p></li>
+</ul>
+<p>Disallowing empty groups by default helps keep patterns intentional and self-explanatory,
+and prevents constructs that match the empty string without making this behavior explicit.</p>
+</section>
+<section id="enabling-empty-alternatives-and-groups-explicitly">
+<h3>Enabling empty alternatives and groups explicitly<a class="headerlink" href="#enabling-empty-alternatives-and-groups-explicitly" title="Link to this heading"></a></h3>
+<p>If your use case genuinely requires empty alternatives or empty groups, you can enable them
+programmatically:</p>
+<ul class="simple">
+<li><p>Empty alternatives can be enabled with
+<a class="reference internal" href="../reference/api/settings.html#_CPPv4N8erbsland2re7Feature17EmptyAlternativesE" title="erbsland::re::Feature::EmptyAlternatives"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Feature::EmptyAlternatives</span></code></a></p></li>
+<li><p>Empty groups can be enabled with <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Feature::EmptyGroups</span></code></p></li>
+</ul>
+<p>These feature flags make the decision explicit in code, ensuring that anyone reading or
+maintaining the pattern understands that empty constructs are intentional and not accidental.</p>
+<p>In short, the default behavior favors <strong>clarity, explicit intent, and safer refactoring</strong>,
+while still allowing advanced users to opt into more permissive syntax when needed.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="anchors.html" class="btn btn-neutral float-left" title="Anchors" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="groups.html" class="btn btn-neutral float-right" title="Groups" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Tobias Erbsland - Erbsland DEV.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

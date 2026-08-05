@@ -1,0 +1,242 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classerbsland_1_1re_1_1_input_base" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>erbsland::re::InputBase</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">std::enable_shared_from_this&lt; InputBase &gt;</basecompoundref>
+    <derivedcompoundref refid="classerbsland_1_1re_1_1_input" prot="public" virt="non-virtual">erbsland::re::Input</derivedcompoundref>
+    <derivedcompoundref refid="classerbsland_1_1re_1_1_input16" prot="public" virt="non-virtual">erbsland::re::Input16</derivedcompoundref>
+    <derivedcompoundref refid="classerbsland_1_1re_1_1_input16_for_view" prot="public" virt="non-virtual">erbsland::re::Input16ForView</derivedcompoundref>
+    <derivedcompoundref refid="classerbsland_1_1re_1_1_input32" prot="public" virt="non-virtual">erbsland::re::Input32</derivedcompoundref>
+    <derivedcompoundref refid="classerbsland_1_1re_1_1_input32_for_view" prot="public" virt="non-virtual">erbsland::re::Input32ForView</derivedcompoundref>
+    <derivedcompoundref refid="classerbsland_1_1re_1_1_input_for_view" prot="public" virt="non-virtual">erbsland::re::InputForView</derivedcompoundref>
+    <includes refid="_input_base_8hpp" local="no">erbsland/re/InputBase.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_input_base_1a175d4449a045a7a217a673596bdbb6bc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>erbsland::re::InputBase::InputBase</definition>
+        <argsstring>()=default</argsstring>
+        <name>InputBase</name>
+        <qualifiedname>erbsland::re::InputBase::InputBase</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/InputBase.hpp" line="26" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_input_base_1aa9b089f86e0c4e88f691fb707dab0531" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual erbsland::re::InputBase::~InputBase</definition>
+        <argsstring>()=default</argsstring>
+        <name>~InputBase</name>
+        <qualifiedname>erbsland::re::InputBase::~InputBase</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/InputBase.hpp" line="27" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_input_base_1ae672c4d4622d0acc08c615148622f450" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>erbsland::re::InputBase::InputBase</definition>
+        <argsstring>(const InputBase &amp;)=delete</argsstring>
+        <name>InputBase</name>
+        <qualifiedname>erbsland::re::InputBase::InputBase</qualifiedname>
+        <param>
+          <type>const <ref refid="classerbsland_1_1re_1_1_input_base" kindref="compound">InputBase</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/InputBase.hpp" line="28" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_input_base_1a186be2c7669553b5ab1eab06e7d82649" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classerbsland_1_1re_1_1_input_base" kindref="compound">InputBase</ref> &amp;</type>
+        <definition>InputBase &amp; erbsland::re::InputBase::InputBase</definition>
+        <argsstring>(InputBase &amp;&amp;)=delete</argsstring>
+        <name>InputBase</name>
+        <qualifiedname>erbsland::re::InputBase::InputBase</qualifiedname>
+        <param>
+          <type><ref refid="classerbsland_1_1re_1_1_input_base" kindref="compound">InputBase</ref> &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/InputBase.hpp" line="30" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_input_base_1adfb22440d9fce9fda5069500d41d327d" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="structerbsland_1_1re_1_1_char_and_position" kindref="compound">CharAndPosition</ref></type>
+        <definition>virtual CharAndPosition erbsland::re::InputBase::read</definition>
+        <argsstring>()=0</argsstring>
+        <name>read</name>
+        <qualifiedname>erbsland::re::InputBase::read</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Read the next character from the input and advance the position. <simplesect kind="return"><para>1. The next character from the input, or an end-of-input character at the end of the stream.<orderedlist>
+<listitem><para>The start position of the read character (the position of the first byte of the read character). </para>
+</listitem></orderedlist>
+</para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/InputBase.hpp" line="37" column="30"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_input_base_1a5ecfced59331c01e4b4135778d32112d" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="structerbsland_1_1re_1_1_char_and_position" kindref="compound">CharAndPosition</ref></type>
+        <definition>virtual CharAndPosition erbsland::re::InputBase::peek</definition>
+        <argsstring>()=0</argsstring>
+        <name>peek</name>
+        <qualifiedname>erbsland::re::InputBase::peek</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Peek at the next character from the input, do <emphasis>not</emphasis> advance the position. <simplesect kind="return"><para>1. The next character from the input, or an end-of-input character at the end of the stream.<orderedlist>
+<listitem><para>The start position of the read character (the position of the first byte of the read character). </para>
+</listitem></orderedlist>
+</para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/InputBase.hpp" line="41" column="30"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_input_base_1a289ba5ab3d5f9eaa5375b228984d6220" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void erbsland::re::InputBase::skip</definition>
+        <argsstring>(std::size_t characterCount)=0</argsstring>
+        <name>skip</name>
+        <qualifiedname>erbsland::re::InputBase::skip</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>characterCount</declname>
+        </param>
+        <briefdescription>
+<para>Skip a number of characters. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/InputBase.hpp" line="43" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_input_base_1a9faf053e4da97bdbcf34dea75d1e65a4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::pair&lt; impl::Char, InputPosition &gt;</type>
+        <definition>std::pair&lt; impl::Char, InputPosition &gt; erbsland::re::InputBase::readChar</definition>
+        <argsstring>()</argsstring>
+        <name>readChar</name>
+        <qualifiedname>erbsland::re::InputBase::readChar</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Read the next character from the input and advance the position. Helper to return a <computeroutput>Char</computeroutput> instance instead of <computeroutput>char32_t</computeroutput>. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/InputBase.hpp" line="48" column="16" bodyfile="erbsland/re/InputBase.hpp" bodystart="48" bodyend="51"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_input_base_1afdd18a119fb065bca6c306068d2e621b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::pair&lt; impl::Char, InputPosition &gt;</type>
+        <definition>std::pair&lt; impl::Char, InputPosition &gt; erbsland::re::InputBase::peekChar</definition>
+        <argsstring>()</argsstring>
+        <name>peekChar</name>
+        <qualifiedname>erbsland::re::InputBase::peekChar</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Peek at the next character from the input, do <emphasis>not</emphasis> advance the position. Helper to return a <computeroutput>Char</computeroutput> instance instead of <computeroutput>char32_t</computeroutput>. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/InputBase.hpp" line="54" column="16" bodyfile="erbsland/re/InputBase.hpp" bodystart="54" bodyend="57"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The abstract base class for inputs for regular expression matching. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="3">
+        <label>erbsland::re::Input</label>
+        <link refid="classerbsland_1_1re_1_1_input"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>erbsland::re::Input16</label>
+        <link refid="classerbsland_1_1re_1_1_input16"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>erbsland::re::Input16ForView</label>
+        <link refid="classerbsland_1_1re_1_1_input16_for_view"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>erbsland::re::Input32</label>
+        <link refid="classerbsland_1_1re_1_1_input32"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>erbsland::re::Input32ForView</label>
+        <link refid="classerbsland_1_1re_1_1_input32_for_view"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>erbsland::re::InputBase</label>
+        <link refid="classerbsland_1_1re_1_1_input_base"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>erbsland::re::InputForView</label>
+        <link refid="classerbsland_1_1re_1_1_input_for_view"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>std::enable_shared_from_this&lt; InputBase &gt;</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>erbsland::re::InputBase</label>
+        <link refid="classerbsland_1_1re_1_1_input_base"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>std::enable_shared_from_this&lt; InputBase &gt;</label>
+      </node>
+    </collaborationgraph>
+    <location file="erbsland/re/InputBase.hpp" line="24" column="1" bodyfile="erbsland/re/InputBase.hpp" bodystart="24" bodyend="58"/>
+    <listofallmembers>
+      <member refid="classerbsland_1_1re_1_1_input_base_1a175d4449a045a7a217a673596bdbb6bc" prot="public" virt="non-virtual"><scope>erbsland::re::InputBase</scope><name>InputBase</name></member>
+      <member refid="classerbsland_1_1re_1_1_input_base_1ae672c4d4622d0acc08c615148622f450" prot="public" virt="non-virtual"><scope>erbsland::re::InputBase</scope><name>InputBase</name></member>
+      <member refid="classerbsland_1_1re_1_1_input_base_1a186be2c7669553b5ab1eab06e7d82649" prot="public" virt="non-virtual"><scope>erbsland::re::InputBase</scope><name>InputBase</name></member>
+      <member refid="classerbsland_1_1re_1_1_input_base_1a5ecfced59331c01e4b4135778d32112d" prot="public" virt="pure-virtual"><scope>erbsland::re::InputBase</scope><name>peek</name></member>
+      <member refid="classerbsland_1_1re_1_1_input_base_1afdd18a119fb065bca6c306068d2e621b" prot="public" virt="non-virtual"><scope>erbsland::re::InputBase</scope><name>peekChar</name></member>
+      <member refid="classerbsland_1_1re_1_1_input_base_1adfb22440d9fce9fda5069500d41d327d" prot="public" virt="pure-virtual"><scope>erbsland::re::InputBase</scope><name>read</name></member>
+      <member refid="classerbsland_1_1re_1_1_input_base_1a9faf053e4da97bdbcf34dea75d1e65a4" prot="public" virt="non-virtual"><scope>erbsland::re::InputBase</scope><name>readChar</name></member>
+      <member refid="classerbsland_1_1re_1_1_input_base_1a289ba5ab3d5f9eaa5375b228984d6220" prot="public" virt="pure-virtual"><scope>erbsland::re::InputBase</scope><name>skip</name></member>
+      <member refid="classerbsland_1_1re_1_1_input_base_1aa9b089f86e0c4e88f691fb707dab0531" prot="public" virt="virtual"><scope>erbsland::re::InputBase</scope><name>~InputBase</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

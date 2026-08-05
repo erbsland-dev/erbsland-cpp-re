@@ -1,0 +1,212 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compile and Run the Application &mdash; Erbsland Regular Expression Library 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=b36a4cad" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="https://erbsland.dev/ext/fa7/js/all.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Pattern Syntax" href="../syntax/index.html" />
+    <link rel="prev" title="Write the Main Functionality" href="03-write-the-main.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+ 
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Erbsland Regular Expression Library
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../usage/index.html">Usage</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Getting Started</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-project-structure.html">The Project Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-cmake-configuration.html">The CMake Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-write-the-main.html">Write the Main Functionality</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Compile and Run the Application</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#building-the-project">Building the Project</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#retrieving-an-html-file">Retrieving an HTML File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#run-the-application-with-the-html-file">Run the Application with the HTML File</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../syntax/index.html">Pattern Syntax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api/index.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/assembler/index.html">Assembler, Usage and Syntax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contribute/index.html">Contributing Guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../goals.html">Goals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Erbsland Regular Expression Library</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Getting Started</a></li>
+      <li class="breadcrumb-item active">Compile and Run the Application</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/get-started/04-compile-and-run.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="compile-and-run-the-application">
+<h1>Compile and Run the Application<a class="headerlink" href="#compile-and-run-the-application" title="Link to this heading"></a></h1>
+<p>Now that the application is fully implemented, it’s time to build and run it to verify that everything works as expected.</p>
+<p>We’ll create a dedicated <code class="docutils literal notranslate"><span class="pre">cmake-build</span></code> directory inside the project root. This is a common and recommended CMake practice: it keeps generated build files separate from your source code and makes the command-line workflow clean and predictable.</p>
+<section id="building-the-project">
+<h2>Building the Project<a class="headerlink" href="#building-the-project" title="Link to this heading"></a></h2>
+<ol class="arabic">
+<li><p>Create the build directory and initialize the CMake build system:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mkdir<span class="w"> </span>cmake-build
+<span class="gp">$ </span>cmake<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>cmake-build
+<span class="go">...</span>
+<span class="go">-- Build files have been written to: ~/htmlstats/cmake-build</span>
+</pre></div>
+</div>
+<p>CMake configures the project, detects your compiler, and generates all required build files inside <code class="docutils literal notranslate"><span class="pre">cmake-build</span></code>.</p>
+</li>
+<li><p>Build the application:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>cmake<span class="w"> </span>--build<span class="w"> </span>cmake-build
+<span class="go">[  1%] Building CXX object RegEx.cpp.o</span>
+<span class="go">[  3%] Building CXX object Compiler.cpp.o</span>
+<span class="go">...</span>
+<span class="go">[100%] Linking CXX executable htmlstats</span>
+<span class="go">[100%] Built target htmlstats</span>
+</pre></div>
+</div>
+<p>Once this step completes without errors, the executable is ready to run.</p>
+</li>
+<li><p>Run the application without arguments:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>./cmake-build/htmlstats/htmlstats
+<span class="go">Usage: ./cmake-build/htmlstats/htmlstats &lt;html-file&gt;</span>
+</pre></div>
+</div>
+</li>
+</ol>
+<p>You should see a usage message, confirming that the application starts correctly and expects an HTML file as input.</p>
+</section>
+<section id="retrieving-an-html-file">
+<h2>Retrieving an HTML File<a class="headerlink" href="#retrieving-an-html-file" title="Link to this heading"></a></h2>
+<p>To test the application, you’ll need an HTML file. You can create a small one yourself, but for a quick test it’s easiest to download an existing page using <code class="docutils literal notranslate"><span class="pre">curl</span></code> or <code class="docutils literal notranslate"><span class="pre">wget</span></code>.</p>
+<ol class="arabic">
+<li><p>Download an HTML file:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>curl<span class="w"> </span>https://erbsland.dev<span class="w"> </span>&gt;<span class="w"> </span>page.html
+<span class="go">... or ...</span>
+<span class="gp">$ </span>wget<span class="w"> </span>https://erbsland.dev<span class="w"> </span>-O<span class="w"> </span>page.html
+</pre></div>
+</div>
+</li>
+</ol>
+<p>Either command will save the downloaded page as <code class="docutils literal notranslate"><span class="pre">page.html</span></code> in your current directory.</p>
+</section>
+<section id="run-the-application-with-the-html-file">
+<h2>Run the Application with the HTML File<a class="headerlink" href="#run-the-application-with-the-html-file" title="Link to this heading"></a></h2>
+<p>Now run the application again, this time passing the HTML file as a command-line argument:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>./cmake-build/htmlstats/htmlstats<span class="w"> </span>page.html
+<span class="go">Scanning file</span>
+<span class="go">Tag Statistics:</span>
+<span class="go">59         div</span>
+<span class="go">38         span</span>
+<span class="go">29         a</span>
+<span class="go">15         meta</span>
+<span class="gp gp-VirtualEnv">(...)</span>
+<span class="go">Attribute Statistics:</span>
+<span class="go">134        class</span>
+<span class="go">17         href</span>
+<span class="go">10         rel</span>
+<span class="go">7          content</span>
+<span class="gp gp-VirtualEnv">(...)</span>
+</pre></div>
+</div>
+<p>Success! 🎉
+The application scanned the HTML file, counted tags and attributes using the <em>Erbsland Regular Expression Library</em>, and printed the statistics to the console.</p>
+<p>From here, you can experiment with different HTML files, adjust the regular expressions, or extend the program with additional analysis logic.</p>
+<p class="sd-text-center"><span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-success sd-fs-5 sd-font-weight-bold sd-p-2 sd-mt-4 reference internal" href="../reference/api/index.html"><span class="doc">API Reference</span></a></span></p>
+<p class="sd-text-center"><span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-success sd-fs-5 sd-font-weight-bold sd-p-2 sd-mb-4 reference internal" href="../usage/index.html"><span class="doc">Usage</span></a></span></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="03-write-the-main.html" class="btn btn-neutral float-left" title="Write the Main Functionality" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../syntax/index.html" class="btn btn-neutral float-right" title="Pattern Syntax" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Tobias Erbsland - Erbsland DEV.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

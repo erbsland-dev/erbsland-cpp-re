@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classerbsland_1_1re_1_1_flags" kind="class" language="C++" prot="public">
+    <compoundname>erbsland::re::Flags</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">impl::EnumFlags&lt; Flags, Flag &gt;</basecompoundref>
+    <includes refid="_flags_8hpp" local="no">erbsland/re/Flags.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_flags_1af3e342911f1edb422aff825dfbec2d71" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>erbsland::re::Flags::ERBSLAND_RE_ENUM_FLAGS_CTOR</definition>
+        <argsstring>(Flags)</argsstring>
+        <name>ERBSLAND_RE_ENUM_FLAGS_CTOR</name>
+        <qualifiedname>erbsland::re::Flags::ERBSLAND_RE_ENUM_FLAGS_CTOR</qualifiedname>
+        <param>
+          <type><ref refid="classerbsland_1_1re_1_1_flags" kindref="compound">Flags</ref></type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Flags.hpp" line="19" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_flags_1a1661aeb578e2f84496925c0a71adce04" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool erbsland::re::Flags::isNone</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>isNone</name>
+        <qualifiedname>erbsland::re::Flags::isNone</qualifiedname>
+        <briefdescription>
+<para>Test if no flags are set. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Flags.hpp" line="23" column="11" bodyfile="erbsland/re/Flags.hpp" bodystart="23" bodyend="23"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_flags_1acafbbb84a967d1edcb10772fd6382e6a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string erbsland::re::Flags::toString</definition>
+        <argsstring>() const</argsstring>
+        <name>toString</name>
+        <qualifiedname>erbsland::re::Flags::toString</qualifiedname>
+        <briefdescription>
+<para>Create a diagnostic string for the flags. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Flags.hpp" line="27" column="18" bodyfile="erbsland/re/Flags.hpp" bodystart="27" bodyend="38"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_flags_1a6698ca6c7db2941a4739861cdebd891e" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr std::array&lt; Flag, 6 &gt;</type>
+        <definition>static constexpr std::array&lt; Flag, 6 &gt; erbsland::re::Flags::all</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>all</name>
+        <qualifiedname>erbsland::re::Flags::all</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Flags.hpp" line="41" column="34" bodyfile="erbsland/re/Flags.hpp" bodystart="41" bodyend="44"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="classerbsland_1_1re_1_1_flags" kindref="compound">Flags</ref> for constructing a regular expression object. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>erbsland::re::Flags</label>
+        <link refid="classerbsland_1_1re_1_1_flags"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>impl::EnumFlags&lt; Flags, Flag &gt;</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>erbsland::re::Flags</label>
+        <link refid="classerbsland_1_1re_1_1_flags"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>impl::EnumFlags&lt; Flags, Flag &gt;</label>
+      </node>
+    </collaborationgraph>
+    <location file="erbsland/re/Flags.hpp" line="17" column="1" bodyfile="erbsland/re/Flags.hpp" bodystart="17" bodyend="45"/>
+    <listofallmembers>
+      <member refid="classerbsland_1_1re_1_1_flags_1a6698ca6c7db2941a4739861cdebd891e" prot="public" virt="non-virtual"><scope>erbsland::re::Flags</scope><name>all</name></member>
+      <member refid="classerbsland_1_1re_1_1_flags_1af3e342911f1edb422aff825dfbec2d71" prot="public" virt="non-virtual"><scope>erbsland::re::Flags</scope><name>ERBSLAND_RE_ENUM_FLAGS_CTOR</name></member>
+      <member refid="classerbsland_1_1re_1_1_flags_1a1661aeb578e2f84496925c0a71adce04" prot="public" virt="non-virtual"><scope>erbsland::re::Flags</scope><name>isNone</name></member>
+      <member refid="classerbsland_1_1re_1_1_flags_1acafbbb84a967d1edcb10772fd6382e6a" prot="public" virt="non-virtual"><scope>erbsland::re::Flags</scope><name>toString</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

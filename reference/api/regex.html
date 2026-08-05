@@ -1,0 +1,976 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Regular Expression Interface &mdash; Erbsland Regular Expression Library 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=b36a4cad" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="https://erbsland.dev/ext/fa7/js/all.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="The Match Interface" href="match.html" />
+    <link rel="prev" title="API Reference" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+ 
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Erbsland Regular Expression Library
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../usage/index.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../get-started/index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/index.html">Pattern Syntax</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">The Regular Expression Interface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#creating-new-instances">Creating New Instances</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#standard-flags">Standard Flags</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#enable-line-break-folding">Enable Line-Break Folding</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#settings">Settings</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#using-a-regular-expression-instance">Using a Regular Expression Instance</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#return-values">Return Values</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#the-view-variants">The <code class="docutils literal notranslate"><span class="pre">...View</span></code> Variants</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#replacement-patterns">Replacement Patterns</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#error-handling">Error Handling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#utf-16-and-utf-32-strings">UTF-16 and UTF-32 Strings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#interfaces-and-types">Interfaces and Types</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N8erbsland2re5RegExE"><code class="docutils literal notranslate"><span class="pre">erbsland::re::RegEx</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N8erbsland2re4FlagE"><code class="docutils literal notranslate"><span class="pre">Flag</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N8erbsland2re5FlagsE"><code class="docutils literal notranslate"><span class="pre">erbsland::re::Flags</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="match.html">The Match Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="settings.html">Settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input.html">The Input Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="error.html">Errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diagnostics.html">Diagnostics</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../assembler/index.html">Assembler, Usage and Syntax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/index.html">Contributing Guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../goals.html">Goals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../license.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Erbsland Regular Expression Library</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">API Reference</a></li>
+      <li class="breadcrumb-item active">The Regular Expression Interface</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/reference/api/regex.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="the-regular-expression-interface">
+<span id="index-0"></span><h1>The Regular Expression Interface<a class="headerlink" href="#the-regular-expression-interface" title="Link to this heading"></a></h1>
+<section id="creating-new-instances">
+<h2>Creating New Instances<a class="headerlink" href="#creating-new-instances" title="Link to this heading"></a></h2>
+<p>Your main entry point into the Erbsland Regular Expression library is the
+<a class="reference internal" href="#_CPPv4N8erbsland2re5RegExE" title="erbsland::re::RegEx"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">RegEx</span></code></a> class. The very first step is always to
+compile a regular expression pattern into a <a class="reference internal" href="#_CPPv4N8erbsland2re5RegExE" title="erbsland::re::RegEx"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">RegEx</span></code></a>
+instance.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="n">reEmail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RegEx</span><span class="o">::</span><span class="n">compile</span><span class="p">(</span>
+<span class="w">    </span><span class="sa">R</span><span class="s">&quot;</span><span class="dl">(</span><span class="s">([a-zA-Z0-9\._%\+\-]+)@([a-zA-Z0-9\.\-]+\.[a-zA-Z]{2,})</span><span class="dl">)</span><span class="s">&quot;</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>If the <a class="reference internal" href="../../syntax/overview.html"><span class="doc">pattern</span></a> contains an error, an
+<a class="reference internal" href="error.html#_CPPv4N8erbsland2re5ErrorE" title="erbsland::re::Error"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Error</span></code></a> exception is thrown with detailed
+information about the problem.</p>
+<p>When you work with static or hard-coded expressions, it is usually best <em>not</em>
+to catch this exception and let the application fail fast. This makes it easy
+to locate faulty patterns during development using a debugger and avoids
+silently shipping broken expressions.</p>
+<p>The instance created by the
+<a class="reference internal" href="#_CPPv4N8erbsland2re5RegEx7compileE10StringView5Flags8Settings" title="erbsland::re::RegEx::compile"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">compile</span></code></a> function stores the compiled
+program of your expression, including all data required for efficient matching.
+A <a class="reference internal" href="#_CPPv4N8erbsland2re5RegExE" title="erbsland::re::RegEx"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">RegEx</span></code></a> instance is <strong>thread-safe</strong>, which
+means you can safely call all of its methods from multiple threads in parallel.</p>
+<section id="standard-flags">
+<h3>Standard Flags<a class="headerlink" href="#standard-flags" title="Link to this heading"></a></h3>
+<p>The <a class="reference internal" href="#_CPPv4N8erbsland2re5RegEx7compileE10StringView5Flags8Settings" title="erbsland::re::RegEx::compile"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">compile</span></code></a> function accepts an
+optional parameter for <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">flags</span></code>. These flags
+mirror common inline modifiers from the regular expression syntax:</p>
+<ul class="simple">
+<li><p><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">IgnoreCase</span></code>
+Ignores character case during matching. This is equivalent to placing
+<span class="esc-expression">(?i)</span> at the beginning of a pattern.</p></li>
+<li><p><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Multiline</span></code>
+Allows <span class="esc-expression">^</span> and <span class="esc-expression">$</span> to match at the beginning and end
+of individual lines. This corresponds to <span class="esc-expression">(?m)</span>.</p></li>
+<li><p><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">DotAll</span></code>
+Makes <span class="esc-expression">.</span> and <span class="esc-expression">\s</span> match line-break characters as well.
+This equals <span class="esc-expression">(?s)</span>.</p></li>
+<li><p><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Ascii</span></code>
+Restricts certain character classes to the ASCII range only. This matches
+the behaviour of <span class="esc-expression">(?a)</span>.</p></li>
+<li><p><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Verbose</span></code>
+Enables whitespace, line breaks and comments inside the pattern for better
+readability. This corresponds to <span class="esc-expression">(?x)</span>.</p></li>
+</ul>
+<p>All of these flags can be specified either directly in the pattern or via the
+compile-time flags parameter.</p>
+</section>
+<section id="enable-line-break-folding">
+<h3>Enable Line-Break Folding<a class="headerlink" href="#enable-line-break-folding" title="Link to this heading"></a></h3>
+<p>The flag <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">CRLF</span></code> can only be set at
+compile time and enables line-break folding.</p>
+<p>When this feature is active, the library treats any sequence of
+<span class="unicode-codepoint">U+000D</span> followed by <span class="unicode-codepoint">U+000A</span> (CRLF) as a single logical new-line
+character. As a result, a pattern that matches <span class="esc-expression">n</span> will
+automatically match both <code class="docutils literal notranslate"><span class="pre">LF</span></code> <em>and</em> <code class="docutils literal notranslate"><span class="pre">CRLF</span></code>.</p>
+<p>Although a <code class="docutils literal notranslate"><span class="pre">CRLF</span></code> sequence behaves like a single line break during matching,
+its original representation is preserved internally. If you capture the
+sequence, the result will either contain a single line-feed character or two
+characters (carriage return and line feed), depending on the original input.</p>
+</section>
+<section id="settings">
+<h3>Settings<a class="headerlink" href="#settings" title="Link to this heading"></a></h3>
+<p>You can further customize the behaviour of the regular expression parser and
+engine using a <a class="reference internal" href="settings.html#_CPPv4N8erbsland2re8SettingsE" title="erbsland::re::Settings"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Settings</span></code></a> instance.</p>
+<p>This allows you to:</p>
+<ul class="simple">
+<li><p>Enable or disable specific syntax features</p></li>
+<li><p>Tighten internal limits</p></li>
+<li><p>Configure timeouts for matching operations</p></li>
+</ul>
+<p>These settings are especially useful when your application accepts patterns
+from untrusted or external sources, such as user-provided configuration files.</p>
+</section>
+</section>
+<section id="using-a-regular-expression-instance">
+<h2>Using a Regular Expression Instance<a class="headerlink" href="#using-a-regular-expression-instance" title="Link to this heading"></a></h2>
+<p>A <a class="reference internal" href="#_CPPv4N8erbsland2re5RegExE" title="erbsland::re::RegEx"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">RegEx</span></code></a> instance provides several groups of
+matching and transformation functions:</p>
+<ul class="simple">
+<li><p><strong>match</strong>
+Matches the pattern at the beginning of a given text.</p></li>
+<li><p><strong>fullMatch</strong>
+Matches the pattern against the entire text and only succeeds if the whole
+input matches.</p></li>
+<li><p><strong>findFirst</strong>
+Searches for the first location in the text where the pattern matches.</p></li>
+<li><p><strong>findAll</strong>
+Finds all matching locations in the text. These functions return a
+coroutine-based generator, allowing you to stop iteration early.</p></li>
+<li><p><strong>collectAll</strong>
+Similar to <strong>findAll</strong>, but eagerly collects all matches into a
+<code class="docutils literal notranslate"><span class="pre">std::vector</span></code>.</p></li>
+<li><p><strong>replaceAll</strong>
+Replaces all matches in a text using either a replacement pattern or a
+custom replacement function.</p></li>
+</ul>
+<section id="return-values">
+<h3>Return Values<a class="headerlink" href="#return-values" title="Link to this heading"></a></h3>
+<p>All matching methods return one or more instances of a match type wrapped in a
+shared pointer:</p>
+<ul class="simple">
+<li><p>Non-view methods return <a class="reference internal" href="match.html#_CPPv4N8erbsland2re5MatchE" title="erbsland::re::Match"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Match</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">...View</span></code> methods return <a class="reference internal" href="match.html#_CPPv4N8erbsland2re9MatchViewE" title="erbsland::re::MatchView"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">MatchView</span></code></a></p></li>
+</ul>
+<p>For <strong>match</strong>, <strong>fullMatch</strong> and <strong>findFirst</strong>, a return value of <code class="docutils literal notranslate"><span class="pre">nullptr</span></code>
+indicates that no match was found.</p>
+<p>The <strong>findAll</strong>, <strong>collectAll</strong> and <strong>replaceAll</strong> methods never use
+<code class="docutils literal notranslate"><span class="pre">nullptr</span></code> to represent matches. If no matches are found, they instead return
+an empty result (for example, an empty generator or an empty <code class="docutils literal notranslate"><span class="pre">std::vector</span></code>).</p>
+<p>This design allows you to distinguish cleanly between <em>no match</em> and <em>an
+exceptional condition</em> without additional state checks.</p>
+</section>
+<section id="the-view-variants">
+<h3>The <code class="docutils literal notranslate"><span class="pre">...View</span></code> Variants<a class="headerlink" href="#the-view-variants" title="Link to this heading"></a></h3>
+<p>Many functions also provide a <code class="docutils literal notranslate"><span class="pre">...View</span></code> variant. For example,
+<a class="reference internal" href="#_CPPv4NK8erbsland2re5RegEx5matchERK6String" title="erbsland::re::RegEx::match"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">match</span></code></a> has a corresponding
+<a class="reference internal" href="#_CPPv4NK8erbsland2re5RegEx9matchViewE10StringView" title="erbsland::re::RegEx::matchView"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">matchView</span></code></a> method.</p>
+<p>These variants operate exclusively on views of the input text and return views
+into the original string for all match results. This approach avoids allocations
+and string copies, making it the most efficient option.</p>
+<p>However, you are responsible for ensuring that the original text remains alive
+for as long as the match object is in use.</p>
+<p class="rubric">Pros:</p>
+<ul class="simple">
+<li><p>No unnecessary allocations or string copies</p></li>
+<li><p>Ideal for nested matching scenarios (e.g. matching inside a captured group)</p></li>
+</ul>
+<p class="rubric">Cons:</p>
+<ul class="simple">
+<li><p>You must ensure that the original text outlives all match results</p></li>
+</ul>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">(</span><span class="s">&quot;...&quot;</span><span class="p">);</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">reHeader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">el</span><span class="o">::</span><span class="n">re</span><span class="o">::</span><span class="n">RegEx</span><span class="o">::</span><span class="n">compile</span><span class="p">(</span><span class="sa">R</span><span class="s">&quot;</span><span class="dl">(</span><span class="s">(?i)&lt;h1[^&gt;]*&gt;(.*?)&lt;/h1&gt;</span><span class="dl">)</span><span class="s">&quot;</span><span class="p">);</span>
+
+<span class="k">auto</span><span class="w"> </span><span class="n">match</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">reHeader</span><span class="o">-&gt;</span><span class="n">findFirstView</span><span class="p">(</span><span class="n">text</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">match</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">(</span><span class="n">match</span><span class="o">-&gt;</span><span class="n">contentView</span><span class="p">(</span><span class="mi">1</span><span class="p">));</span>
+<span class="w">    </span><span class="c1">// ...</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// !!! BAD EXAMPLE !!!</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">match</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">reHeader</span><span class="o">-&gt;</span><span class="n">findFirstView</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">(</span><span class="s">&quot;...&quot;</span><span class="p">));</span>
+<span class="c1">// The matched text no longer exists.</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">(</span><span class="n">match</span><span class="o">-&gt;</span><span class="n">contentView</span><span class="p">(</span><span class="mi">1</span><span class="p">));</span><span class="w"> </span><span class="c1">// undefined behavior!</span>
+</pre></div>
+</div>
+<p>If you work with temporary strings or if match results need to outlive the
+original text, use the non-view variants. These methods create internal copies
+of the matched text and are safe in such scenarios.</p>
+</section>
+<section id="replacement-patterns">
+<h3>Replacement Patterns<a class="headerlink" href="#replacement-patterns" title="Link to this heading"></a></h3>
+<p>Replacement patterns may contain placeholders of the form <code class="docutils literal notranslate"><span class="pre">{&lt;n&gt;}</span></code> or
+<code class="docutils literal notranslate"><span class="pre">{&lt;name&gt;}</span></code>, which reference numeric or named capture groups.</p>
+<p>To insert literal <code class="docutils literal notranslate"><span class="pre">{</span></code> or <code class="docutils literal notranslate"><span class="pre">}</span></code> characters, escape them by doubling:
+use <code class="docutils literal notranslate"><span class="pre">{{</span></code> or <code class="docutils literal notranslate"><span class="pre">}}</span></code>.</p>
+</section>
+</section>
+<section id="error-handling">
+<h2>Error Handling<a class="headerlink" href="#error-handling" title="Link to this heading"></a></h2>
+<p>Errors can occur not only while compiling a pattern, but also during the
+matching process itself:</p>
+<ul class="simple">
+<li><p>If the matched text contains invalid UTF-8 sequences, an
+<a class="reference internal" href="error.html#_CPPv4N8erbsland2re13ErrorCategory8EncodingE" title="erbsland::re::ErrorCategory::Encoding"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Encoding</span></code></a> error is thrown.</p></li>
+<li><p>If a built-in or manually configured resource or time limit is exceeded, a
+<a class="reference internal" href="error.html#_CPPv4N8erbsland2re13ErrorCategory7TimeoutE" title="erbsland::re::ErrorCategory::Timeout"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Timeout</span></code></a> or
+<a class="reference internal" href="error.html#_CPPv4N8erbsland2re13ErrorCategory5LimitE" title="erbsland::re::ErrorCategory::Limit"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Limit</span></code></a> error is thrown.</p></li>
+</ul>
+<p>For this reason, we recommend enclosing your matching code in a
+<code class="docutils literal notranslate"><span class="pre">try</span> <span class="pre">{</span> <span class="pre">...</span> <span class="pre">}</span> <span class="pre">catch</span> <span class="pre">(...)</span> <span class="pre">{}</span></code> block at the earliest convenient location where
+you can properly handle these errors.</p>
+<p>Parser errors during compilation usually indicate programming mistakes and
+should typically <em>not</em> be caught. Letting the application fail fast makes such
+issues easier to detect during development.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">(</span><span class="s">&quot;...&quot;</span><span class="p">);</span>
+
+<span class="c1">// Do not catch parser errors here – let the application fail fast.</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">reHeader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">el</span><span class="o">::</span><span class="n">re</span><span class="o">::</span><span class="n">RegEx</span><span class="o">::</span><span class="n">compile</span><span class="p">(</span><span class="sa">R</span><span class="s">&quot;</span><span class="dl">(</span><span class="s">(?i)&lt;h1[^&gt;]*&gt;(.*?)&lt;/h1&gt;</span><span class="dl">)</span><span class="s">&quot;</span><span class="p">);</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">title</span><span class="p">;</span>
+
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">match</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">reHeader</span><span class="o">-&gt;</span><span class="n">findFirstView</span><span class="p">(</span><span class="n">text</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">match</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">(</span><span class="n">match</span><span class="o">-&gt;</span><span class="n">contentView</span><span class="p">(</span><span class="mi">1</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">el</span><span class="o">::</span><span class="n">re</span><span class="o">::</span><span class="n">Error</span><span class="w"> </span><span class="o">&amp;</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">format</span><span class="p">(</span><span class="s">&quot;&lt;error: {}&gt;&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">error</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// Process the matching result.</span>
+</pre></div>
+</div>
+</section>
+<section id="utf-16-and-utf-32-strings">
+<h2>UTF-16 and UTF-32 Strings<a class="headerlink" href="#utf-16-and-utf-32-strings" title="Link to this heading"></a></h2>
+<p>Most matching functions in the <a class="reference internal" href="#_CPPv4N8erbsland2re5RegExE" title="erbsland::re::RegEx"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">RegEx</span></code></a> API
+provide overloads for UTF-16 and UTF-32 encoded strings.</p>
+<p>These overloads behave exactly like their UTF-8 counterparts in terms of
+matching semantics, flags, and error handling. The only difference is the type
+of match object they return, which corresponds to the underlying string type.</p>
+<p>Depending on the input, the methods return:</p>
+<ul class="simple">
+<li><p>UTF-8 strings → <a class="reference internal" href="match.html#_CPPv4N8erbsland2re5MatchE" title="erbsland::re::Match"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Match</span></code></a> or
+<a class="reference internal" href="match.html#_CPPv4N8erbsland2re9MatchViewE" title="erbsland::re::MatchView"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">MatchView</span></code></a></p></li>
+<li><p>UTF-16 strings → <a class="reference internal" href="match.html#_CPPv4N8erbsland2re7Match16E" title="erbsland::re::Match16"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Match16</span></code></a> or
+<a class="reference internal" href="match.html#_CPPv4N8erbsland2re11Match16ViewE" title="erbsland::re::Match16View"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Match16View</span></code></a></p></li>
+<li><p>UTF-32 strings → <a class="reference internal" href="match.html#_CPPv4N8erbsland2re7Match32E" title="erbsland::re::Match32"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Match32</span></code></a> or
+<a class="reference internal" href="match.html#_CPPv4N8erbsland2re11Match32ViewE" title="erbsland::re::Match32View"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Match32View</span></code></a></p></li>
+</ul>
+<p>This ensures that positional information and content access are always
+expressed in units appropriate for the input string, while keeping the overall
+API consistent across all supported encodings.</p>
+<p class="sd-text-center"><span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-success sd-fs-5 sd-font-weight-bold sd-p-2 sd-my-4 reference internal" href="match.html"><span class="doc">The Match Interface →</span></a></span></p>
+</section>
+<section id="interfaces-and-types">
+<h2>Interfaces and Types<a class="headerlink" href="#interfaces-and-types" title="Link to this heading"></a></h2>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re5RegExE">
+<span id="_CPPv3N8erbsland2re5RegExE"></span><span id="_CPPv2N8erbsland2re5RegExE"></span><span id="erbsland::re::RegEx"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">RegEx</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">enable_shared_from_this</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N8erbsland2re5RegExE" title="erbsland::re::RegEx"><span class="n"><span class="pre">RegEx</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re5RegExE" title="Link to this definition"></a><br /></dt>
+<dd><p>A regular expression. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx9matchViewE10StringView">
+<span id="_CPPv3NK8erbsland2re5RegEx9matchViewE10StringView"></span><span id="_CPPv2NK8erbsland2re5RegEx9matchViewE10StringView"></span><span id="erbsland::re::RegEx::matchView__StringViewC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1a5f8e37e6aee3344e59d1d107131b8879"></span><a class="reference internal" href="match.html#_CPPv4N8erbsland2re12MatchViewPtrE" title="erbsland::re::MatchViewPtr"><span class="n"><span class="pre">MatchViewPtr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">matchView</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">view</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx9matchViewE10StringView" title="Link to this definition"></a><br /></dt>
+<dd><p>Try to match this regular expression at the start of the given string view.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If you like to access the content of the capture groups, the underlying string <em>must</em> be valid for the duration of the match <em>and</em> while reading the contents of the capture groups. Use <code class="docutils literal notranslate"><span class="pre">match</span></code> if you like to keep copies of the result in the match.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>view</strong> – The string view to match against. Must be valid for the duration of the match. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A match result or nullptr if there was no match. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx9matchViewENSt14u16string_viewE">
+<span id="_CPPv3NK8erbsland2re5RegEx9matchViewENSt14u16string_viewE"></span><span id="_CPPv2NK8erbsland2re5RegEx9matchViewENSt14u16string_viewE"></span><span id="erbsland::re::RegEx::matchView__std::u16string_viewC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1ac1e72ec91e33fa63cc7ee6b8ca614a58"></span><a class="reference internal" href="match.html#_CPPv4N8erbsland2re14Match16ViewPtrE" title="erbsland::re::Match16ViewPtr"><span class="n"><span class="pre">Match16ViewPtr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">matchView</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u16string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">view</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx9matchViewENSt14u16string_viewE" title="Link to this definition"></a><br /></dt>
+<dd><p>Try to match this regular expression at the start of the given UTF-16 string view. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx9matchViewENSt14u32string_viewE">
+<span id="_CPPv3NK8erbsland2re5RegEx9matchViewENSt14u32string_viewE"></span><span id="_CPPv2NK8erbsland2re5RegEx9matchViewENSt14u32string_viewE"></span><span id="erbsland::re::RegEx::matchView__std::u32string_viewC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1a43a1be60026b45eca468f93dfc8eaf8a"></span><a class="reference internal" href="match.html#_CPPv4N8erbsland2re14Match32ViewPtrE" title="erbsland::re::Match32ViewPtr"><span class="n"><span class="pre">Match32ViewPtr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">matchView</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u32string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">view</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx9matchViewENSt14u32string_viewE" title="Link to this definition"></a><br /></dt>
+<dd><p>Try to match this regular expression at the start of the given UTF-32 string view. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx5matchERK6String">
+<span id="_CPPv3NK8erbsland2re5RegEx5matchERK6String"></span><span id="_CPPv2NK8erbsland2re5RegEx5matchERK6String"></span><span id="erbsland::re::RegEx::match__StringCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1a07c62c969a30c0285e17fa76c6e300a6"></span><a class="reference internal" href="match.html#_CPPv4N8erbsland2re8MatchPtrE" title="erbsland::re::MatchPtr"><span class="n"><span class="pre">MatchPtr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">match</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">String</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">str</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx5matchERK6String" title="Link to this definition"></a><br /></dt>
+<dd><p>Try to match this regular expression at the start of the given string.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This method creates a copy of the captured matching string. Use <code class="docutils literal notranslate"><span class="pre">matchView</span></code> for a more memory-efficient variant that only stores references to the original string.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>str</strong> – The string to match against. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A match result or nullptr if there was no match. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx5matchERKNSt9u16stringE">
+<span id="_CPPv3NK8erbsland2re5RegEx5matchERKNSt9u16stringE"></span><span id="_CPPv2NK8erbsland2re5RegEx5matchERKNSt9u16stringE"></span><span id="erbsland::re::RegEx::match__std::u16stringCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1ab06ea10ffb4b63a6759872388ee3d05d"></span><a class="reference internal" href="match.html#_CPPv4N8erbsland2re10Match16PtrE" title="erbsland::re::Match16Ptr"><span class="n"><span class="pre">Match16Ptr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">match</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u16string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">str</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx5matchERKNSt9u16stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Try to match this regular expression at the start of the given UTF-16 string. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx5matchERKNSt9u32stringE">
+<span id="_CPPv3NK8erbsland2re5RegEx5matchERKNSt9u32stringE"></span><span id="_CPPv2NK8erbsland2re5RegEx5matchERKNSt9u32stringE"></span><span id="erbsland::re::RegEx::match__std::u32stringCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1afca4d70fa2d8ed923a3e5417da761bdc"></span><a class="reference internal" href="match.html#_CPPv4N8erbsland2re10Match32PtrE" title="erbsland::re::Match32Ptr"><span class="n"><span class="pre">Match32Ptr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">match</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u32string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">str</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx5matchERKNSt9u32stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Try to match this regular expression at the start of the given UTF-32 string. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx5matchERK8InputPtr">
+<span id="_CPPv3NK8erbsland2re5RegEx5matchERK8InputPtr"></span><span id="_CPPv2NK8erbsland2re5RegEx5matchERK8InputPtr"></span><span id="erbsland::re::RegEx::match__InputPtrCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1a89fbc8ced0ea51e1cf5daa171685859c"></span><a class="reference internal" href="match.html#_CPPv4N8erbsland2re8MatchPtrE" title="erbsland::re::MatchPtr"><span class="n"><span class="pre">MatchPtr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">match</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">InputPtr</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">input</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx5matchERK8InputPtr" title="Link to this definition"></a><br /></dt>
+<dd><p>Try to match this regular expression at the start of the given input.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>input</strong> – Your custom input object. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A match result or nullptr if there was no match. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx5matchERK10Input16Ptr">
+<span id="_CPPv3NK8erbsland2re5RegEx5matchERK10Input16Ptr"></span><span id="_CPPv2NK8erbsland2re5RegEx5matchERK10Input16Ptr"></span><span id="erbsland::re::RegEx::match__Input16PtrCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1a1cea56e570c2ccb21d9ee26a98e6625f"></span><a class="reference internal" href="match.html#_CPPv4N8erbsland2re10Match16PtrE" title="erbsland::re::Match16Ptr"><span class="n"><span class="pre">Match16Ptr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">match</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">Input16Ptr</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">input</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx5matchERK10Input16Ptr" title="Link to this definition"></a><br /></dt>
+<dd><p>Try to match this regular expression at the start of the given UTF-16 input. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx5matchERK10Input32Ptr">
+<span id="_CPPv3NK8erbsland2re5RegEx5matchERK10Input32Ptr"></span><span id="_CPPv2NK8erbsland2re5RegEx5matchERK10Input32Ptr"></span><span id="erbsland::re::RegEx::match__Input32PtrCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1a09e7268dc4f2f0804ff97f5112a0798f"></span><a class="reference internal" href="match.html#_CPPv4N8erbsland2re10Match32PtrE" title="erbsland::re::Match32Ptr"><span class="n"><span class="pre">Match32Ptr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">match</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">Input32Ptr</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">input</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx5matchERK10Input32Ptr" title="Link to this definition"></a><br /></dt>
+<dd><p>Try to match this regular expression at the start of the given UTF-32 input. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx13fullMatchViewERK10StringView">
+<span id="_CPPv3NK8erbsland2re5RegEx13fullMatchViewERK10StringView"></span><span id="_CPPv2NK8erbsland2re5RegEx13fullMatchViewERK10StringView"></span><span id="erbsland::re::RegEx::fullMatchView__StringViewCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1afda15ce7310b0eb5de54920df2a0597c"></span><a class="reference internal" href="match.html#_CPPv4N8erbsland2re12MatchViewPtrE" title="erbsland::re::MatchViewPtr"><span class="n"><span class="pre">MatchViewPtr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fullMatchView</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">str</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx13fullMatchViewERK10StringView" title="Link to this definition"></a><br /></dt>
+<dd><p>Try to match this regular expression for the full given string view.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If you like to access the content of the capture groups, the underlying string <em>must</em> be valid for the duration of the match <em>and</em> while reading the contents of the capture groups. Use <code class="docutils literal notranslate"><span class="pre">fullMatch</span></code> if you like to keep copies of the result in the match.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>str</strong> – The string view to match against. Must be valid for the duration of the match. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A match result or nullptr if there was no match. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx13fullMatchViewERKNSt14u16string_viewE">
+<span id="_CPPv3NK8erbsland2re5RegEx13fullMatchViewERKNSt14u16string_viewE"></span><span id="_CPPv2NK8erbsland2re5RegEx13fullMatchViewERKNSt14u16string_viewE"></span><span id="erbsland::re::RegEx::fullMatchView__std::u16string_viewCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1a9ef3d14aa6a84b05200ac86f20364f23"></span><a class="reference internal" href="match.html#_CPPv4N8erbsland2re14Match16ViewPtrE" title="erbsland::re::Match16ViewPtr"><span class="n"><span class="pre">Match16ViewPtr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fullMatchView</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u16string_view</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">str</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx13fullMatchViewERKNSt14u16string_viewE" title="Link to this definition"></a><br /></dt>
+<dd><p>Try to match this regular expression for the full given UTF-16 string view. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx13fullMatchViewERKNSt14u32string_viewE">
+<span id="_CPPv3NK8erbsland2re5RegEx13fullMatchViewERKNSt14u32string_viewE"></span><span id="_CPPv2NK8erbsland2re5RegEx13fullMatchViewERKNSt14u32string_viewE"></span><span id="erbsland::re::RegEx::fullMatchView__std::u32string_viewCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1a2cbd8ddf6d072ed22266886bd4edbbfa"></span><a class="reference internal" href="match.html#_CPPv4N8erbsland2re14Match32ViewPtrE" title="erbsland::re::Match32ViewPtr"><span class="n"><span class="pre">Match32ViewPtr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fullMatchView</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u32string_view</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">str</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx13fullMatchViewERKNSt14u32string_viewE" title="Link to this definition"></a><br /></dt>
+<dd><p>Try to match this regular expression for the full given UTF-32 string view. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx9fullMatchERK6String">
+<span id="_CPPv3NK8erbsland2re5RegEx9fullMatchERK6String"></span><span id="_CPPv2NK8erbsland2re5RegEx9fullMatchERK6String"></span><span id="erbsland::re::RegEx::fullMatch__StringCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1af975dbcc8951e7d2e604429edda77ce3"></span><a class="reference internal" href="match.html#_CPPv4N8erbsland2re8MatchPtrE" title="erbsland::re::MatchPtr"><span class="n"><span class="pre">MatchPtr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fullMatch</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">String</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">str</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx9fullMatchERK6String" title="Link to this definition"></a><br /></dt>
+<dd><p>Try to match this regular expression for the full given string.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This method creates a copy of the captured matching string. Use <code class="docutils literal notranslate"><span class="pre">matchView</span></code> for a more memory-efficient variant that only stores references to the original string.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>str</strong> – The string to match against. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A match result or nullptr if there was no match. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx9fullMatchERKNSt9u16stringE">
+<span id="_CPPv3NK8erbsland2re5RegEx9fullMatchERKNSt9u16stringE"></span><span id="_CPPv2NK8erbsland2re5RegEx9fullMatchERKNSt9u16stringE"></span><span id="erbsland::re::RegEx::fullMatch__std::u16stringCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1af4fba1899a4eb24cc0d173df592d145e"></span><a class="reference internal" href="match.html#_CPPv4N8erbsland2re10Match16PtrE" title="erbsland::re::Match16Ptr"><span class="n"><span class="pre">Match16Ptr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fullMatch</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u16string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">str</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx9fullMatchERKNSt9u16stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Try to match this regular expression for the full given UTF-16 string. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx9fullMatchERKNSt9u32stringE">
+<span id="_CPPv3NK8erbsland2re5RegEx9fullMatchERKNSt9u32stringE"></span><span id="_CPPv2NK8erbsland2re5RegEx9fullMatchERKNSt9u32stringE"></span><span id="erbsland::re::RegEx::fullMatch__std::u32stringCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1ae1979bf8b80f5dcd058738cca9413c0b"></span><a class="reference internal" href="match.html#_CPPv4N8erbsland2re10Match32PtrE" title="erbsland::re::Match32Ptr"><span class="n"><span class="pre">Match32Ptr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fullMatch</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u32string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">str</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx9fullMatchERKNSt9u32stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Try to match this regular expression for the full given UTF-32 string. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx9fullMatchERK8InputPtr">
+<span id="_CPPv3NK8erbsland2re5RegEx9fullMatchERK8InputPtr"></span><span id="_CPPv2NK8erbsland2re5RegEx9fullMatchERK8InputPtr"></span><span id="erbsland::re::RegEx::fullMatch__InputPtrCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1adc8fb410c8a4a94f14746717dec4ee99"></span><a class="reference internal" href="match.html#_CPPv4N8erbsland2re8MatchPtrE" title="erbsland::re::MatchPtr"><span class="n"><span class="pre">MatchPtr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fullMatch</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">InputPtr</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">input</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx9fullMatchERK8InputPtr" title="Link to this definition"></a><br /></dt>
+<dd><p>Try to match this regular expression for the full input.</p>
+<p>The regular expression must match the full input from start to end to be successful.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>input</strong> – Your custom input object. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A match result or nullptr if there was no match. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx9fullMatchERK10Input16Ptr">
+<span id="_CPPv3NK8erbsland2re5RegEx9fullMatchERK10Input16Ptr"></span><span id="_CPPv2NK8erbsland2re5RegEx9fullMatchERK10Input16Ptr"></span><span id="erbsland::re::RegEx::fullMatch__Input16PtrCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1a205d1bf913d9e381652f296d9d46a9a9"></span><a class="reference internal" href="match.html#_CPPv4N8erbsland2re10Match16PtrE" title="erbsland::re::Match16Ptr"><span class="n"><span class="pre">Match16Ptr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fullMatch</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">Input16Ptr</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">input</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx9fullMatchERK10Input16Ptr" title="Link to this definition"></a><br /></dt>
+<dd><p>Try to match this regular expression for the full given UTF-16 input. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx9fullMatchERK10Input32Ptr">
+<span id="_CPPv3NK8erbsland2re5RegEx9fullMatchERK10Input32Ptr"></span><span id="_CPPv2NK8erbsland2re5RegEx9fullMatchERK10Input32Ptr"></span><span id="erbsland::re::RegEx::fullMatch__Input32PtrCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1ab412b76edbedc914a762b5f988a6975d"></span><a class="reference internal" href="match.html#_CPPv4N8erbsland2re10Match32PtrE" title="erbsland::re::Match32Ptr"><span class="n"><span class="pre">Match32Ptr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fullMatch</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">Input32Ptr</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">input</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx9fullMatchERK10Input32Ptr" title="Link to this definition"></a><br /></dt>
+<dd><p>Try to match this regular expression for the full given UTF-32 input. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx13findFirstViewE10StringView">
+<span id="_CPPv3NK8erbsland2re5RegEx13findFirstViewE10StringView"></span><span id="_CPPv2NK8erbsland2re5RegEx13findFirstViewE10StringView"></span><span id="erbsland::re::RegEx::findFirstView__StringViewC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1ab1cffc7fe9d53adb4ead73371811a611"></span><a class="reference internal" href="match.html#_CPPv4N8erbsland2re12MatchViewPtrE" title="erbsland::re::MatchViewPtr"><span class="n"><span class="pre">MatchViewPtr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">findFirstView</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">view</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx13findFirstViewE10StringView" title="Link to this definition"></a><br /></dt>
+<dd><p>Find the first match of this regular expression in the given string view.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If you like to access the content of the capture groups, the underlying string <em>must</em> be valid for the duration of the match <em>and</em> while reading the contents of the capture groups. Use <code class="docutils literal notranslate"><span class="pre">findFirst</span></code> if you like to keep copies of the result in the match.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>view</strong> – The string view to search. Must be valid for the duration of the match. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A match result or nullptr if there was no match. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx13findFirstViewENSt14u16string_viewE">
+<span id="_CPPv3NK8erbsland2re5RegEx13findFirstViewENSt14u16string_viewE"></span><span id="_CPPv2NK8erbsland2re5RegEx13findFirstViewENSt14u16string_viewE"></span><span id="erbsland::re::RegEx::findFirstView__std::u16string_viewC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1ac94c4ea363f9d7a3edbf991edcd0742f"></span><a class="reference internal" href="match.html#_CPPv4N8erbsland2re14Match16ViewPtrE" title="erbsland::re::Match16ViewPtr"><span class="n"><span class="pre">Match16ViewPtr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">findFirstView</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u16string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">view</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx13findFirstViewENSt14u16string_viewE" title="Link to this definition"></a><br /></dt>
+<dd><p>Find the first match of this regular expression in the given UTF-16 string view. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx13findFirstViewENSt14u32string_viewE">
+<span id="_CPPv3NK8erbsland2re5RegEx13findFirstViewENSt14u32string_viewE"></span><span id="_CPPv2NK8erbsland2re5RegEx13findFirstViewENSt14u32string_viewE"></span><span id="erbsland::re::RegEx::findFirstView__std::u32string_viewC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1a27e93af270d0c8cbc13c46e31ca3bae5"></span><a class="reference internal" href="match.html#_CPPv4N8erbsland2re14Match32ViewPtrE" title="erbsland::re::Match32ViewPtr"><span class="n"><span class="pre">Match32ViewPtr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">findFirstView</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u32string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">view</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx13findFirstViewENSt14u32string_viewE" title="Link to this definition"></a><br /></dt>
+<dd><p>Find the first match of this regular expression in the given UTF-32 string view. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx9findFirstERK6String">
+<span id="_CPPv3NK8erbsland2re5RegEx9findFirstERK6String"></span><span id="_CPPv2NK8erbsland2re5RegEx9findFirstERK6String"></span><span id="erbsland::re::RegEx::findFirst__StringCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1a758a16702728d2c5bfda4366bc4d3ae0"></span><a class="reference internal" href="match.html#_CPPv4N8erbsland2re8MatchPtrE" title="erbsland::re::MatchPtr"><span class="n"><span class="pre">MatchPtr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">findFirst</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">String</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">str</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx9findFirstERK6String" title="Link to this definition"></a><br /></dt>
+<dd><p>Find the first match of this regular expression in the given string.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This method creates a copy of the captured matching string. Use <code class="docutils literal notranslate"><span class="pre">findFirstInView</span></code> for a more memory-efficient variant that only stores references to the original string.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>str</strong> – The string to search. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A match result or nullptr if there was no match. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx9findFirstERKNSt9u16stringE">
+<span id="_CPPv3NK8erbsland2re5RegEx9findFirstERKNSt9u16stringE"></span><span id="_CPPv2NK8erbsland2re5RegEx9findFirstERKNSt9u16stringE"></span><span id="erbsland::re::RegEx::findFirst__std::u16stringCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1ab7544448822872dcb75e6ab4ba9a386b"></span><a class="reference internal" href="match.html#_CPPv4N8erbsland2re10Match16PtrE" title="erbsland::re::Match16Ptr"><span class="n"><span class="pre">Match16Ptr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">findFirst</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u16string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">str</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx9findFirstERKNSt9u16stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Find the first match of this regular expression in the given UTF-16 string. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx9findFirstERKNSt9u32stringE">
+<span id="_CPPv3NK8erbsland2re5RegEx9findFirstERKNSt9u32stringE"></span><span id="_CPPv2NK8erbsland2re5RegEx9findFirstERKNSt9u32stringE"></span><span id="erbsland::re::RegEx::findFirst__std::u32stringCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1a5cadcf0628fd0908098aa699059d7f0a"></span><a class="reference internal" href="match.html#_CPPv4N8erbsland2re10Match32PtrE" title="erbsland::re::Match32Ptr"><span class="n"><span class="pre">Match32Ptr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">findFirst</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u32string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">str</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx9findFirstERKNSt9u32stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Find the first match of this regular expression in the given UTF-32 string. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx9findFirstERK8InputPtr">
+<span id="_CPPv3NK8erbsland2re5RegEx9findFirstERK8InputPtr"></span><span id="_CPPv2NK8erbsland2re5RegEx9findFirstERK8InputPtr"></span><span id="erbsland::re::RegEx::findFirst__InputPtrCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1a3d46b2bd09bbf98a9a5e003965dc6c6a"></span><a class="reference internal" href="match.html#_CPPv4N8erbsland2re8MatchPtrE" title="erbsland::re::MatchPtr"><span class="n"><span class="pre">MatchPtr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">findFirst</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">InputPtr</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">input</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx9findFirstERK8InputPtr" title="Link to this definition"></a><br /></dt>
+<dd><p>Find the first match of this regular expression in the given input.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>input</strong> – Your custom input object. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A match result or nullptr if there was no match. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx9findFirstERK10Input16Ptr">
+<span id="_CPPv3NK8erbsland2re5RegEx9findFirstERK10Input16Ptr"></span><span id="_CPPv2NK8erbsland2re5RegEx9findFirstERK10Input16Ptr"></span><span id="erbsland::re::RegEx::findFirst__Input16PtrCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1a8d3d1b7580e3d383a915911c44574e2a"></span><a class="reference internal" href="match.html#_CPPv4N8erbsland2re10Match16PtrE" title="erbsland::re::Match16Ptr"><span class="n"><span class="pre">Match16Ptr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">findFirst</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">Input16Ptr</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">input</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx9findFirstERK10Input16Ptr" title="Link to this definition"></a><br /></dt>
+<dd><p>Find the first match of this regular expression in the given UTF-16 input. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx9findFirstERK10Input32Ptr">
+<span id="_CPPv3NK8erbsland2re5RegEx9findFirstERK10Input32Ptr"></span><span id="_CPPv2NK8erbsland2re5RegEx9findFirstERK10Input32Ptr"></span><span id="erbsland::re::RegEx::findFirst__Input32PtrCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1a95e54e7bfc4e97da354a447d86bbb4ff"></span><a class="reference internal" href="match.html#_CPPv4N8erbsland2re10Match32PtrE" title="erbsland::re::Match32Ptr"><span class="n"><span class="pre">Match32Ptr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">findFirst</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">Input32Ptr</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">input</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx9findFirstERK10Input32Ptr" title="Link to this definition"></a><br /></dt>
+<dd><p>Find the first match of this regular expression in the given UTF-32 input. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx11findAllViewE10StringView">
+<span id="_CPPv3NK8erbsland2re5RegEx11findAllViewE10StringView"></span><span id="_CPPv2NK8erbsland2re5RegEx11findAllViewE10StringView"></span><span id="erbsland::re::RegEx::findAllView__StringViewC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1a664a31040d8fe59569cf7309aadaced6"></span><span class="n"><span class="pre">MatchViewGenerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">findAllView</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">view</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx11findAllViewE10StringView" title="Link to this definition"></a><br /></dt>
+<dd><p>Find all matches of this regular expression in the given string view.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If you like to access the content of the capture groups, the underlying string <em>must</em> be valid for the duration of the match <em>and</em> while reading the contents of the capture groups. Use <code class="docutils literal notranslate"><span class="pre">findAll</span></code> if you like to keep copies of the result in the match.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>view</strong> – The string view to search. Must be valid for the duration of the match. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A generator that yields all matches. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx11findAllViewENSt14u16string_viewE">
+<span id="_CPPv3NK8erbsland2re5RegEx11findAllViewENSt14u16string_viewE"></span><span id="_CPPv2NK8erbsland2re5RegEx11findAllViewENSt14u16string_viewE"></span><span id="erbsland::re::RegEx::findAllView__std::u16string_viewC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1afdf358c8b0eb319524a569a1d869cead"></span><span class="n"><span class="pre">Match16ViewGenerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">findAllView</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u16string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">view</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx11findAllViewENSt14u16string_viewE" title="Link to this definition"></a><br /></dt>
+<dd><p>Find all matches of this regular expression in the given UTF-16 string view. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx11findAllViewENSt14u32string_viewE">
+<span id="_CPPv3NK8erbsland2re5RegEx11findAllViewENSt14u32string_viewE"></span><span id="_CPPv2NK8erbsland2re5RegEx11findAllViewENSt14u32string_viewE"></span><span id="erbsland::re::RegEx::findAllView__std::u32string_viewC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1a837fa51daf35559fc4a9c791f37827f0"></span><span class="n"><span class="pre">Match32ViewGenerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">findAllView</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u32string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">view</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx11findAllViewENSt14u32string_viewE" title="Link to this definition"></a><br /></dt>
+<dd><p>Find all matches of this regular expression in the given UTF-32 string view. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx7findAllERK6String">
+<span id="_CPPv3NK8erbsland2re5RegEx7findAllERK6String"></span><span id="_CPPv2NK8erbsland2re5RegEx7findAllERK6String"></span><span id="erbsland::re::RegEx::findAll__StringCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1aa44ff2444126ddb1a444fc737825ba5f"></span><span class="n"><span class="pre">MatchGenerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">findAll</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">String</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">str</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx7findAllERK6String" title="Link to this definition"></a><br /></dt>
+<dd><p>Find all matches of this regular expression in the given string.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This method creates a copy of the captured matching string. Use <code class="docutils literal notranslate"><span class="pre">findAllInView</span></code> for a more memory-efficient variant that only stores references to the original string.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>str</strong> – The string to search. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A generator that yields all matches. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx7findAllERKNSt9u16stringE">
+<span id="_CPPv3NK8erbsland2re5RegEx7findAllERKNSt9u16stringE"></span><span id="_CPPv2NK8erbsland2re5RegEx7findAllERKNSt9u16stringE"></span><span id="erbsland::re::RegEx::findAll__std::u16stringCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1a78cffcee658a5f2dafdd2b7cacfa04c6"></span><span class="n"><span class="pre">Match16Generator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">findAll</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u16string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">str</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx7findAllERKNSt9u16stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Find all matches of this regular expression in the given UTF-16 string. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx7findAllERKNSt9u32stringE">
+<span id="_CPPv3NK8erbsland2re5RegEx7findAllERKNSt9u32stringE"></span><span id="_CPPv2NK8erbsland2re5RegEx7findAllERKNSt9u32stringE"></span><span id="erbsland::re::RegEx::findAll__std::u32stringCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1abafdaa12956ad72aa4b295ef94a9ed64"></span><span class="n"><span class="pre">Match32Generator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">findAll</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u32string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">str</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx7findAllERKNSt9u32stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Find all matches of this regular expression in the given UTF-32 string. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx7findAllE8InputPtr">
+<span id="_CPPv3NK8erbsland2re5RegEx7findAllE8InputPtr"></span><span id="_CPPv2NK8erbsland2re5RegEx7findAllE8InputPtr"></span><span id="erbsland::re::RegEx::findAll__InputPtrC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1a536423248ac44ecec7084ae3d1e63a69"></span><span class="n"><span class="pre">MatchGenerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">findAll</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">InputPtr</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">input</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx7findAllE8InputPtr" title="Link to this definition"></a><br /></dt>
+<dd><p>Find all matches of this regular expression in the given input.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>input</strong> – Your custom input object. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A generator that yields all matches. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx7findAllE10Input16Ptr">
+<span id="_CPPv3NK8erbsland2re5RegEx7findAllE10Input16Ptr"></span><span id="_CPPv2NK8erbsland2re5RegEx7findAllE10Input16Ptr"></span><span id="erbsland::re::RegEx::findAll__Input16PtrC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1a735adb497ab151bc4f4927e564d4a47a"></span><span class="n"><span class="pre">Match16Generator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">findAll</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">Input16Ptr</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">input</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx7findAllE10Input16Ptr" title="Link to this definition"></a><br /></dt>
+<dd><p>Find all matches of this regular expression in the given UTF-16 input. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx7findAllE10Input32Ptr">
+<span id="_CPPv3NK8erbsland2re5RegEx7findAllE10Input32Ptr"></span><span id="_CPPv2NK8erbsland2re5RegEx7findAllE10Input32Ptr"></span><span id="erbsland::re::RegEx::findAll__Input32PtrC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1a64f4fdbea9d85210185b4b17a31d8d04"></span><span class="n"><span class="pre">Match32Generator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">findAll</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">Input32Ptr</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">input</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx7findAllE10Input32Ptr" title="Link to this definition"></a><br /></dt>
+<dd><p>Find all matches of this regular expression in the given UTF-32 input. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx14collectAllViewE10StringView">
+<span id="_CPPv3NK8erbsland2re5RegEx14collectAllViewE10StringView"></span><span id="_CPPv2NK8erbsland2re5RegEx14collectAllViewE10StringView"></span><span id="erbsland::re::RegEx::collectAllView__StringViewC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1a39d345930fa4338c637d00fb40a0e240"></span><span class="n"><span class="pre">MatchViewList</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">collectAllView</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">view</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx14collectAllViewE10StringView" title="Link to this definition"></a><br /></dt>
+<dd><p>Collect all matches of this regular expression in the given string view into a vector.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If you like to access the content of the capture groups, the underlying string <em>must</em> be valid for the duration of the match <em>and</em> while reading the contents of the capture groups. Use <code class="docutils literal notranslate"><span class="pre">collectAll</span></code> if you like to keep copies of the result in the match.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>view</strong> – The string view to search. Must be valid for the duration of the match. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A vector containing all matches. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx14collectAllViewENSt14u16string_viewE">
+<span id="_CPPv3NK8erbsland2re5RegEx14collectAllViewENSt14u16string_viewE"></span><span id="_CPPv2NK8erbsland2re5RegEx14collectAllViewENSt14u16string_viewE"></span><span id="erbsland::re::RegEx::collectAllView__std::u16string_viewC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1a799c4da831907bd425b0dffd64ca7f91"></span><span class="n"><span class="pre">Match16ViewList</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">collectAllView</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u16string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">view</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx14collectAllViewENSt14u16string_viewE" title="Link to this definition"></a><br /></dt>
+<dd><p>Collect all matches of this regular expression in the given UTF-16 string view into a vector. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx14collectAllViewENSt14u32string_viewE">
+<span id="_CPPv3NK8erbsland2re5RegEx14collectAllViewENSt14u32string_viewE"></span><span id="_CPPv2NK8erbsland2re5RegEx14collectAllViewENSt14u32string_viewE"></span><span id="erbsland::re::RegEx::collectAllView__std::u32string_viewC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1a8da56c72f09e5103b16d170654afff18"></span><span class="n"><span class="pre">Match32ViewList</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">collectAllView</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u32string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">view</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx14collectAllViewENSt14u32string_viewE" title="Link to this definition"></a><br /></dt>
+<dd><p>Collect all matches of this regular expression in the given UTF-32 string view into a vector. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx10collectAllERK6String">
+<span id="_CPPv3NK8erbsland2re5RegEx10collectAllERK6String"></span><span id="_CPPv2NK8erbsland2re5RegEx10collectAllERK6String"></span><span id="erbsland::re::RegEx::collectAll__StringCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1a42c6c28441c2a5c3c4542dfaf122752b"></span><span class="n"><span class="pre">MatchList</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">collectAll</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">String</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">str</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx10collectAllERK6String" title="Link to this definition"></a><br /></dt>
+<dd><p>Collect all matches of this regular expression in the given string into a vector.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This method creates a copy of the captured matching string. Use <code class="docutils literal notranslate"><span class="pre">collectAllInView</span></code> for a more memory-efficient variant that only stores references to the original string.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>str</strong> – The string to search. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A vector containing all matches. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx10collectAllERKNSt9u16stringE">
+<span id="_CPPv3NK8erbsland2re5RegEx10collectAllERKNSt9u16stringE"></span><span id="_CPPv2NK8erbsland2re5RegEx10collectAllERKNSt9u16stringE"></span><span id="erbsland::re::RegEx::collectAll__std::u16stringCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1ae182f808b5974114bb0c50fd29917841"></span><span class="n"><span class="pre">Match16List</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">collectAll</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u16string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">str</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx10collectAllERKNSt9u16stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Collect all matches of this regular expression in the given UTF-16 string into a vector. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx10collectAllERKNSt9u32stringE">
+<span id="_CPPv3NK8erbsland2re5RegEx10collectAllERKNSt9u32stringE"></span><span id="_CPPv2NK8erbsland2re5RegEx10collectAllERKNSt9u32stringE"></span><span id="erbsland::re::RegEx::collectAll__std::u32stringCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1af5fc39eb7a9699fca070c29db874540e"></span><span class="n"><span class="pre">Match32List</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">collectAll</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u32string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">str</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx10collectAllERKNSt9u32stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Collect all matches of this regular expression in the given UTF-32 string into a vector. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx10collectAllERK8InputPtr">
+<span id="_CPPv3NK8erbsland2re5RegEx10collectAllERK8InputPtr"></span><span id="_CPPv2NK8erbsland2re5RegEx10collectAllERK8InputPtr"></span><span id="erbsland::re::RegEx::collectAll__InputPtrCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1a1cc4fd7ece01b649b3d8af279a5947e5"></span><span class="n"><span class="pre">MatchList</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">collectAll</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">InputPtr</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">input</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx10collectAllERK8InputPtr" title="Link to this definition"></a><br /></dt>
+<dd><p>Collect all matches of this regular expression in the given input into a vector.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>input</strong> – Your custom input object. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A vector containing all matches. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx10collectAllERK10Input16Ptr">
+<span id="_CPPv3NK8erbsland2re5RegEx10collectAllERK10Input16Ptr"></span><span id="_CPPv2NK8erbsland2re5RegEx10collectAllERK10Input16Ptr"></span><span id="erbsland::re::RegEx::collectAll__Input16PtrCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1aa22da3cbaf392554aaa49249c43caac8"></span><span class="n"><span class="pre">Match16List</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">collectAll</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">Input16Ptr</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">input</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx10collectAllERK10Input16Ptr" title="Link to this definition"></a><br /></dt>
+<dd><p>Collect all matches of this regular expression in the given UTF-16 input into a vector. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx10collectAllERK10Input32Ptr">
+<span id="_CPPv3NK8erbsland2re5RegEx10collectAllERK10Input32Ptr"></span><span id="_CPPv2NK8erbsland2re5RegEx10collectAllERK10Input32Ptr"></span><span id="erbsland::re::RegEx::collectAll__Input32PtrCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1ae378f54a179bfa597ebbfb3fdd072de7"></span><span class="n"><span class="pre">Match32List</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">collectAll</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">Input32Ptr</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">input</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx10collectAllERK10Input32Ptr" title="Link to this definition"></a><br /></dt>
+<dd><p>Collect all matches of this regular expression in the given UTF-32 input into a vector. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx10replaceAllE10StringView10StringView">
+<span id="_CPPv3NK8erbsland2re5RegEx10replaceAllE10StringView10StringView"></span><span id="_CPPv2NK8erbsland2re5RegEx10replaceAllE10StringView10StringView"></span><span id="erbsland::re::RegEx::replaceAll__StringView.StringViewC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1acdfeecfacc29787e9373eb95929d20fc"></span><span class="n"><span class="pre">String</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">replaceAll</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">view</span></span>, <span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">replacementExpression</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx10replaceAllE10StringView10StringView" title="Link to this definition"></a><br /></dt>
+<dd><p>Replace all matches of this regular expression in the given string view with the replacement string.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">{n}</span></code> to refer to captured group contents in the replacement string, where <code class="docutils literal notranslate"><span class="pre">n</span></code> stands for a decimal number referring to the captured group. Use <code class="docutils literal notranslate"><span class="pre">{0}</span></code> to refer to the entire match. Use <code class="docutils literal notranslate"><span class="pre">{name}</span></code> to refer to captured group contents by name in the replacement string. To use <code class="docutils literal notranslate"><span class="pre">{</span></code> or <code class="docutils literal notranslate"><span class="pre">}</span></code> in the replacement text, escape them by doubling them <code class="docutils literal notranslate"><span class="pre">{{</span></code> and <code class="docutils literal notranslate"><span class="pre">}}</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>view</strong> – The string view to search and replace in. </p></li>
+<li><p><strong>replacementExpression</strong> – The replacement expression. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><a class="reference internal" href="error.html#_CPPv4N8erbsland2re5ErrorE" title="erbsland::re::Error"><span class="n">Error</span></a></span></span> – if the replacement string contains invalid group references. </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A new string with all matches replaced. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5RegEx10replaceAllE10StringViewRK9ReplaceFn">
+<span id="_CPPv3NK8erbsland2re5RegEx10replaceAllE10StringViewRK9ReplaceFn"></span><span id="_CPPv2NK8erbsland2re5RegEx10replaceAllE10StringViewRK9ReplaceFn"></span><span id="erbsland::re::RegEx::replaceAll__StringView.ReplaceFnCRC"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1ab1a7b0dfd62fba8334664247e296822d"></span><span class="n"><span class="pre">String</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">replaceAll</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">view</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">ReplaceFn</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">replaceFn</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5RegEx10replaceAllE10StringViewRK9ReplaceFn" title="Link to this definition"></a><br /></dt>
+<dd><p>Replace all matches of this regular expression with the result of the given replacement function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>view</strong> – The string view to search and replace in. </p></li>
+<li><p><strong>replaceFn</strong> – The replacement function. It must take one parameter with the match (never nullptr) and return the replacement string. Throwing an exception is this function is fine, it will safely terminate the replacement process and pass the exception to the caller. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A new string with all matches replaced. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re5RegEx7compileE10StringView5Flags8Settings">
+<span id="_CPPv3N8erbsland2re5RegEx7compileE10StringView5Flags8Settings"></span><span id="_CPPv2N8erbsland2re5RegEx7compileE10StringView5Flags8Settings"></span><span id="erbsland::re::RegEx::compile__StringView.Flags.Settings"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1ace4b7b4145d3b8affeebb5b5079e35b6"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">RegExPtr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">compile</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pattern</span></span>, <a class="reference internal" href="#_CPPv4N8erbsland2re5FlagsE" title="erbsland::re::Flags"><span class="n"><span class="pre">Flags</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">flags</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span>, <a class="reference internal" href="settings.html#_CPPv4N8erbsland2re8SettingsE" title="erbsland::re::Settings"><span class="n"><span class="pre">Settings</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">settings</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8erbsland2re5RegEx7compileE10StringView5Flags8Settings" title="Link to this definition"></a><br /></dt>
+<dd><p>Compile a regular expression.</p>
+<p>The default behavior is:<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">^</span></code> and <code class="docutils literal notranslate"><span class="pre">$</span></code> only match at the beginning and end of the text. Change it with <code class="docutils literal notranslate"><span class="pre">Flag::Multiline</span></code>.</p></li>
+<li><p>The text is matches case-sensitive. Change it with <code class="docutils literal notranslate"><span class="pre">Flag::IgnoreCase</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">\\d</span></code>, <code class="docutils literal notranslate"><span class="pre">\\w</span></code> and <code class="docutils literal notranslate"><span class="pre">\\s</span></code> match the full Unicode ranges. Change it with <code class="docutils literal notranslate"><span class="pre">Flag::Ascii</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.</span></code> does not match line-break characters. Change it with <code class="docutils literal notranslate"><span class="pre">Flag::DotAll</span></code>.</p></li>
+</ul>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pattern</strong> – The regular expression pattern. </p></li>
+<li><p><strong>flags</strong> – The initial flags for the regular expression. </p></li>
+<li><p><strong>settings</strong> – The settings for compiling the regular expression and for the resulting engine. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><a class="reference internal" href="error.html#_CPPv4N8erbsland2re5ErrorE" title="erbsland::re::Error"><span class="n">Error</span></a></span></span> – If the pattern is invalid. </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A shared pointer to the compiled regular expression. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re5RegEx10escapeTextE10StringView">
+<span id="_CPPv3N8erbsland2re5RegEx10escapeTextE10StringView"></span><span id="_CPPv2N8erbsland2re5RegEx10escapeTextE10StringView"></span><span id="erbsland::re::RegEx::escapeText__StringView"></span><span class="target" id="classerbsland_1_1re_1_1_reg_ex_1a96ea8828123af23af8d3aa788cc6ea47"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">String</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">escapeText</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">text</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re5RegEx10escapeTextE10StringView" title="Link to this definition"></a><br /></dt>
+<dd><p>Escape text to use it as literal text in a regular expression. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>text</strong> – The text to escape. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The escaped text. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re4FlagE">
+<span id="_CPPv3N8erbsland2re4FlagE"></span><span id="_CPPv2N8erbsland2re4FlagE"></span><span class="target" id="_flag_8hpp_1ad298c58f92bbf5fa50f9004ac076889a"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">erbsland</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">re</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">Flag</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">uint8_t</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re4FlagE" title="Link to this definition"></a><br /></dt>
+<dd><p>A single flag. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re4Flag4NoneE">
+<span id="_CPPv3N8erbsland2re4Flag4NoneE"></span><span id="_CPPv2N8erbsland2re4Flag4NoneE"></span><span class="target" id="_flag_8hpp_1ad298c58f92bbf5fa50f9004ac076889aa6adf97f83acf6453d4a6a4b1070f3754"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">None</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re4Flag4NoneE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re4Flag10IgnoreCaseE">
+<span id="_CPPv3N8erbsland2re4Flag10IgnoreCaseE"></span><span id="_CPPv2N8erbsland2re4Flag10IgnoreCaseE"></span><span class="target" id="_flag_8hpp_1ad298c58f92bbf5fa50f9004ac076889aa37c903d9b43d2f21b2ad8ea520914e7a"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">IgnoreCase</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re4Flag10IgnoreCaseE" title="Link to this definition"></a><br /></dt>
+<dd><p>Ignore case when matching text. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re4Flag9MultilineE">
+<span id="_CPPv3N8erbsland2re4Flag9MultilineE"></span><span id="_CPPv2N8erbsland2re4Flag9MultilineE"></span><span class="target" id="_flag_8hpp_1ad298c58f92bbf5fa50f9004ac076889aa9ef28508538c9b6936b69e7ea8e1a7b7"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Multiline</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re4Flag9MultilineE" title="Link to this definition"></a><br /></dt>
+<dd><p><a class="reference internal" href="match.html#classerbsland_1_1re_1_1_match"><span class="std std-ref">Match</span></a> at the beginning and end of each line. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re4Flag6DotAllE">
+<span id="_CPPv3N8erbsland2re4Flag6DotAllE"></span><span id="_CPPv2N8erbsland2re4Flag6DotAllE"></span><span class="target" id="_flag_8hpp_1ad298c58f92bbf5fa50f9004ac076889aa21ff4ff0bd8e9bb361669d5094f2df74"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DotAll</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re4Flag6DotAllE" title="Link to this definition"></a><br /></dt>
+<dd><p>The dot operator also matches newlines. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re4Flag5AsciiE">
+<span id="_CPPv3N8erbsland2re4Flag5AsciiE"></span><span id="_CPPv2N8erbsland2re4Flag5AsciiE"></span><span class="target" id="_flag_8hpp_1ad298c58f92bbf5fa50f9004ac076889aa76b8d0dcd02ccaf203c167ced6d7ef31"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Ascii</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re4Flag5AsciiE" title="Link to this definition"></a><br /></dt>
+<dd><p>Restrict <code class="docutils literal notranslate"><span class="pre">\\w</span></code>, <code class="docutils literal notranslate"><span class="pre">\\d</span></code>, <code class="docutils literal notranslate"><span class="pre">\\s</span></code> to ASCII only matching. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re4Flag7VerboseE">
+<span id="_CPPv3N8erbsland2re4Flag7VerboseE"></span><span id="_CPPv2N8erbsland2re4Flag7VerboseE"></span><span class="target" id="_flag_8hpp_1ad298c58f92bbf5fa50f9004ac076889aad4a9fa383ab700c5bdd6f31cf7df0faf"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Verbose</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re4Flag7VerboseE" title="Link to this definition"></a><br /></dt>
+<dd><p>Ignore spacing in the regular expression. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re4Flag4CRLFE">
+<span id="_CPPv3N8erbsland2re4Flag4CRLFE"></span><span id="_CPPv2N8erbsland2re4Flag4CRLFE"></span><span class="target" id="_flag_8hpp_1ad298c58f92bbf5fa50f9004ac076889aa50d5a4893c775dd805a095efef17ef3d"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CRLF</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re4Flag4CRLFE" title="Link to this definition"></a><br /></dt>
+<dd><p>Interpret CRLF line endings like a single LF. <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Both characters of such line-endings are preserved when capturing text.
+This works similar to the folding of multi-code point Unicode characters.
+E.g. ``a¨`` is interpreted as ``ä``, but both code-points are preserved in text.
+</pre></div>
+</div>
+</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re5FlagsE">
+<span id="_CPPv3N8erbsland2re5FlagsE"></span><span id="_CPPv2N8erbsland2re5FlagsE"></span><span id="erbsland::re::Flags"></span><span class="target" id="classerbsland_1_1re_1_1_flags"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Flags</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">impl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">EnumFlags</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N8erbsland2re5FlagsE" title="erbsland::re::Flags"><span class="n"><span class="pre">Flags</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N8erbsland2re4FlagE" title="erbsland::re::Flag"><span class="n"><span class="pre">Flag</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re5FlagsE" title="Link to this definition"></a><br /></dt>
+<dd><p><a class="reference internal" href="#classerbsland_1_1re_1_1_flags"><span class="std std-ref">Flags</span></a> for constructing a regular expression object. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5Flags6isNoneEv">
+<span id="_CPPv3NK8erbsland2re5Flags6isNoneEv"></span><span id="_CPPv2NK8erbsland2re5Flags6isNoneEv"></span><span id="erbsland::re::Flags::isNoneC"></span><span class="target" id="classerbsland_1_1re_1_1_flags_1a1661aeb578e2f84496925c0a71adce04"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">isNone</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5Flags6isNoneEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Test if no flags are set. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5Flags8toStringEv">
+<span id="_CPPv3NK8erbsland2re5Flags8toStringEv"></span><span id="_CPPv2NK8erbsland2re5Flags8toStringEv"></span><span id="erbsland::re::Flags::toStringC"></span><span class="target" id="classerbsland_1_1re_1_1_flags_1acafbbb84a967d1edcb10772fd6382e6a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">toString</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5Flags8toStringEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Create a diagnostic string for the flags. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="API Reference" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="match.html" class="btn btn-neutral float-right" title="The Match Interface" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Tobias Erbsland - Erbsland DEV.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,233 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anchors &mdash; Erbsland Regular Expression Library 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=b36a4cad" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="https://erbsland.dev/ext/fa7/js/all.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Alternatives" href="alternatives.html" />
+    <link rel="prev" title="Quantifiers" href="quantifiers.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+ 
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Erbsland Regular Expression Library
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../usage/index.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get-started/index.html">Getting Started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Pattern Syntax</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="overview.html">Syntax Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quoting.html">Quoting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="special-characters.html">Special Characters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-types.html">Character Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-classes.html">Character Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantifiers.html">Quantifiers</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Anchors</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#a"><span class="esc-expression">\A</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#b"><span class="esc-expression">\b</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id1"><span class="esc-expression">\B</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#z"><span class="esc-expression">\Z</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2"><span class="esc-expression">^</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3"><span class="esc-expression">$</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#legacy-and-compatibility-anchors">Legacy and Compatibility Anchors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id4"><span class="esc-expression">\z</span></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#notes-and-compatibility">Notes and Compatibility</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="alternatives.html">Alternatives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="groups.html">Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modes-and-flags.html">Modes and Flags</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unsupported-expressions.html">Unsupported Expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api/index.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/assembler/index.html">Assembler, Usage and Syntax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contribute/index.html">Contributing Guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../goals.html">Goals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Erbsland Regular Expression Library</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Pattern Syntax</a></li>
+      <li class="breadcrumb-item active">Anchors</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/syntax/anchors.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="anchors">
+<span id="index-0"></span><h1>Anchors<a class="headerlink" href="#anchors" title="Link to this heading"></a></h1>
+<p>Anchors match <em>positions</em> in the input rather than characters. They are <strong>zero-width assertions</strong>:
+they check where something is allowed to match, but they never consume input themselves.</p>
+<p>Anchors are essential when you want to control <em>where</em> a pattern may appear, for example at the
+start of the input, at line boundaries, or between word and non-word characters.</p>
+<section id="a">
+<h2><span class="esc-expression">\A</span><a class="headerlink" href="#a" title="Link to this heading"></a></h2>
+<p>Matches only at the <strong>start of the input</strong>.</p>
+<p>This anchor is independent of multiline mode and always refers to the absolute beginning of the
+input. It is equivalent to <span class="esc-expression">^</span> when multiline mode is disabled, but remains unaffected
+when multiline mode is enabled.</p>
+<p>Use this anchor when you need a strict guarantee that matching begins at the very start.</p>
+</section>
+<section id="b">
+<h2><span class="esc-expression">\b</span><a class="headerlink" href="#b" title="Link to this heading"></a></h2>
+<p>Matches a <strong>word boundary</strong>, that is, the position between a word character and a non-word character.</p>
+<p>What counts as a word character depends on the active ASCII or Unicode mode (see <span class="esc-expression">\w</span>).
+The start and end of the input are treated as non-word positions, which means <span class="esc-expression">\b</span>
+can also match at the very beginning or end of the input if the adjacent character is a word
+character.</p>
+<p>This anchor is commonly used to ensure that identifiers, keywords, or tokens are matched as whole
+words rather than as substrings.</p>
+</section>
+<section id="id1">
+<h2><span class="esc-expression">\B</span><a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>Matches a <strong>non-word boundary</strong>, meaning a position between two word characters or between two
+non-word characters.</p>
+<p>The same ASCII or Unicode rules apply as for <span class="esc-expression">\b</span>. This anchor is essentially the
+logical opposite of <span class="esc-expression">\b</span> and is useful when you explicitly want to avoid word
+boundaries.</p>
+</section>
+<section id="z">
+<h2><span class="esc-expression">\Z</span><a class="headerlink" href="#z" title="Link to this heading"></a></h2>
+<p>Matches only at the <strong>end of the input</strong>.</p>
+<p>This anchor does <strong>not</strong> match before a trailing newline. It always refers to the true end of the
+input and is equivalent to <span class="esc-expression">\z</span> and <span class="esc-expression">$</span> when multiline mode is disabled.</p>
+<p>Use this anchor when matching must stop exactly at the input boundary.</p>
+</section>
+<section id="id2">
+<h2><span class="esc-expression">^</span><a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>Matches the start of the input, or the start of a line when multiline mode is enabled.</p>
+<p>You can enable multiline mode either programmatically via
+<a class="reference internal" href="../reference/api/regex.html#_CPPv4N8erbsland2re4Flag9MultilineE" title="erbsland::re::Flag::Multiline"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Flag::Multiline</span></code></a> or inline using <span class="esc-expression">(?m)</span>.
+In multiline mode, <span class="esc-expression">^</span> matches immediately after a line feed (<span class="esc-expression">\n</span>) or at the
+start of the input.</p>
+<p>In single-line mode, <span class="esc-expression">^</span> is equivalent to <span class="esc-expression">\A</span>.</p>
+</section>
+<section id="id3">
+<h2><span class="esc-expression">$</span><a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>Matches the end of the input, or the end of a line when multiline mode is enabled.</p>
+<p>Multiline mode can be enabled via
+<a class="reference internal" href="../reference/api/regex.html#_CPPv4N8erbsland2re4Flag9MultilineE" title="erbsland::re::Flag::Multiline"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Flag::Multiline</span></code></a> or inline using <span class="esc-expression">(?m)</span>.
+In multiline mode, <span class="esc-expression">$</span> matches immediately before a line feed (<span class="esc-expression">\n</span>) or at the
+end of the input.</p>
+<p>In single-line mode, this anchor is equivalent to <span class="esc-expression">\Z</span>.</p>
+</section>
+<section id="legacy-and-compatibility-anchors">
+<h2>Legacy and Compatibility Anchors<a class="headerlink" href="#legacy-and-compatibility-anchors" title="Link to this heading"></a></h2>
+<section id="id4">
+<h3><span class="esc-expression">\z</span><a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>Matches only at the <strong>end of the input</strong> (same behavior as <span class="esc-expression">\Z</span>).</p>
+<p>This anchor exists solely for compatibility with other regular expression engines. It can be
+disabled using
+<a class="reference internal" href="../reference/api/settings.html#_CPPv4N8erbsland2re7Feature16AnchorLowercaseZE" title="erbsland::re::Feature::AnchorLowercaseZ"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Feature::AnchorLowercaseZ</span></code></a>.</p>
+<p>For new patterns, prefer <span class="esc-expression">\Z</span> for clarity and consistency.</p>
+</section>
+</section>
+<section id="notes-and-compatibility">
+<h2>Notes and Compatibility<a class="headerlink" href="#notes-and-compatibility" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Anchors such as <span class="esc-expression">\b</span> and <span class="esc-expression">\B</span> are <strong>not allowed inside character
+classes</strong>. If you need conditional behavior, use grouping instead, for example
+<span class="esc-expression">(?:[…]|\b)</span>.</p></li>
+<li><p>Unlike PCRE, <span class="esc-expression">\Z</span> and <span class="esc-expression">$</span> in single-line mode <strong>do not</strong> match before a
+trailing newline. They only match at the true end of the input.</p></li>
+<li><p><span class="esc-expression">\b</span> is always interpreted as a word-boundary anchor. It is <strong>not</strong> an alias for the
+backspace character inside character classes. If you need a literal backspace, use
+<span class="esc-expression">\x08</span>.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="quantifiers.html" class="btn btn-neutral float-left" title="Quantifiers" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="alternatives.html" class="btn btn-neutral float-right" title="Alternatives" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Tobias Erbsland - Erbsland DEV.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

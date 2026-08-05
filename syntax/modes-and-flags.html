@@ -1,0 +1,349 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modes and Flags &mdash; Erbsland Regular Expression Library 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=b36a4cad" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="https://erbsland.dev/ext/fa7/js/all.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Unsupported Expressions" href="unsupported-expressions.html" />
+    <link rel="prev" title="Groups" href="groups.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+ 
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Erbsland Regular Expression Library
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../usage/index.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get-started/index.html">Getting Started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Pattern Syntax</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="overview.html">Syntax Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quoting.html">Quoting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="special-characters.html">Special Characters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-types.html">Character Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-classes.html">Character Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantifiers.html">Quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="anchors.html">Anchors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alternatives.html">Alternatives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="groups.html">Groups</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Modes and Flags</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#standard-flags">Standard Flags</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#i"><span class="esc-expression">(?i)</span></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#m"><span class="esc-expression">(?m)</span></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#s"><span class="esc-expression">(?s)</span></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#x"><span class="esc-expression">(?x)</span></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#inline-flag-sets">Inline Flag Sets</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#flags"><span class="esc-expression">(?</span><em class="esc-parameter">flags</em><span class="esc-expression">)</span></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#local-flag-overrides">Local Flag Overrides</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1"><span class="esc-expression">(?</span><em class="esc-parameter">flags</em><span class="esc-expression">:…)</span></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#unsupported-standalone-flag-removal">Unsupported Standalone Flag Removal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#legacy-and-compatibility-flags">Legacy and Compatibility Flags</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#ascii-mode">ASCII Mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unicode-mode">Unicode Mode</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#differences-from-other-regex-engines">Differences from Other Regex Engines</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="unsupported-expressions.html">Unsupported Expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api/index.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/assembler/index.html">Assembler, Usage and Syntax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contribute/index.html">Contributing Guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../goals.html">Goals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Erbsland Regular Expression Library</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Pattern Syntax</a></li>
+      <li class="breadcrumb-item active">Modes and Flags</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/syntax/modes-and-flags.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="modes-and-flags">
+<span id="index-0"></span><h1>Modes and Flags<a class="headerlink" href="#modes-and-flags" title="Link to this heading"></a></h1>
+<p>Flags control how the regex engine parses and matches a pattern. You can set flags either
+programmatically via <a class="reference internal" href="../reference/api/regex.html#_CPPv4N8erbsland2re5FlagsE" title="erbsland::re::Flags"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">erbsland::re::Flags</span></code></a> or inline as part of the pattern.</p>
+<p>Inline flags can apply in two different scopes:</p>
+<ul class="simple">
+<li><p><strong>Global flags</strong> apply to the entire pattern and are only accepted at the very start.</p></li>
+<li><p><strong>Local flags</strong> apply only within a specific group and must use group syntax.</p></li>
+</ul>
+<p>This strict separation avoids ambiguous flag lifetime and makes the effective matching
+rules explicit at every position in the pattern.</p>
+<section id="standard-flags">
+<h2>Standard Flags<a class="headerlink" href="#standard-flags" title="Link to this heading"></a></h2>
+<section id="i">
+<h3><span class="esc-expression">(?i)</span><a class="headerlink" href="#i" title="Link to this heading"></a></h3>
+<p>Enables <strong>case-insensitive</strong> matching.</p>
+<ul class="simple">
+<li><p>Applies to literal characters and character classes.</p></li>
+<li><p>Unicode categories such as <span class="esc-expression">\p{Uppercase_Letter}</span> are <strong>not</strong> affected;
+they always keep their literal meaning (see <a class="reference internal" href="character-types.html"><span class="doc">Character Types</span></a>).</p></li>
+</ul>
+<p>This form is accepted <strong>only at the start</strong> of the pattern.</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">Example (global case-insensitive match)</span><a class="headerlink" href="#id2" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(?i)error:\s+file\s+not\s+found
+</pre></div>
+</div>
+</div>
+<p>Use the grouped form <span class="esc-expression">(?i:…)</span> to limit case-insensitive matching to a
+specific part of the pattern.</p>
+</section>
+<section id="m">
+<h3><span class="esc-expression">(?m)</span><a class="headerlink" href="#m" title="Link to this heading"></a></h3>
+<p>Enables <strong>multi-line</strong> mode.</p>
+<ul class="simple">
+<li><p>With this flag, <span class="esc-expression">^</span> and <span class="esc-expression">$</span> match the start and end of
+each line instead of the entire input.</p></li>
+<li><p>Line boundaries are based on line feeds. If you need Windows-style CRLF handling,
+enable <a class="reference internal" href="../reference/api/regex.html#_CPPv4N8erbsland2re4Flag4CRLFE" title="erbsland::re::Flag::CRLF"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Flag::CRLF</span></code></a> programmatically.</p></li>
+</ul>
+<p>This form is accepted <strong>only at the start</strong> of the pattern.</p>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">Example</span><a class="headerlink" href="#id3" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(?m)^ERROR:.*$
+</pre></div>
+</div>
+</div>
+<p>Use <span class="esc-expression">(?m:…)</span> for a local override.</p>
+</section>
+<section id="s">
+<h3><span class="esc-expression">(?s)</span><a class="headerlink" href="#s" title="Link to this heading"></a></h3>
+<p>Enables <strong>dot-all</strong> mode.</p>
+<ul class="simple">
+<li><p><span class="esc-expression">.</span> also matches line feeds (<span class="esc-expression">\n</span>).</p></li>
+<li><p>The whitespace class <span class="esc-expression">\s</span> also includes line feeds in this mode, keeping
+whitespace handling consistent with <span class="esc-expression">.</span>.</p></li>
+</ul>
+<p>This form is accepted <strong>only at the start</strong> of the pattern.</p>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">Example</span><a class="headerlink" href="#id4" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(?s)&lt;tag&gt;.*?&lt;/tag&gt;
+</pre></div>
+</div>
+</div>
+<p>Use <span class="esc-expression">(?s:…)</span> for a local override.</p>
+</section>
+<section id="x">
+<h3><span class="esc-expression">(?x)</span><a class="headerlink" href="#x" title="Link to this heading"></a></h3>
+<p>Enables <strong>verbose</strong> mode.</p>
+<ul class="simple">
+<li><p>Whitespace is ignored while parsing the pattern.</p></li>
+<li><p>A <span class="esc-expression">#</span> character starts a comment that runs until the end of the line.</p></li>
+<li><p>Inside character classes, whitespace and <span class="esc-expression">#</span> retain their literal meaning.</p></li>
+</ul>
+<p>Verbose mode is especially useful for long or complex patterns.</p>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">Example</span><a class="headerlink" href="#id5" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(?x)
+^\s*             # optional leading whitespace
+ERROR            # literal keyword
+\s*:\s*
+(?i:file)        # case-insensitive match for &quot;file&quot;
+\s+not\s+found
+$
+</pre></div>
+</div>
+</div>
+<p>To match literal whitespace in verbose mode, place it inside a character class
+(for example <span class="esc-expression">[ ]</span>) or escape it.</p>
+</section>
+</section>
+<section id="inline-flag-sets">
+<h2>Inline Flag Sets<a class="headerlink" href="#inline-flag-sets" title="Link to this heading"></a></h2>
+<section id="flags">
+<h3><span class="esc-expression">(?</span><em class="esc-parameter">flags</em><span class="esc-expression">)</span><a class="headerlink" href="#flags" title="Link to this heading"></a></h3>
+<p>Enables multiple flags at once (<strong>global only</strong>).</p>
+<ul class="simple">
+<li><p>Allowed flags: <span class="esc-expression">i</span>, <span class="esc-expression">m</span>, <span class="esc-expression">s</span>, <span class="esc-expression">x</span>,
+<span class="esc-expression">a</span>, <span class="esc-expression">u</span>.</p></li>
+<li><p>This form is accepted <strong>only at the very start</strong> of the pattern.</p></li>
+<li><p>A maximum of 10 flag characters is allowed.</p></li>
+</ul>
+<p class="rubric">Examples:</p>
+<ul class="simple">
+<li><p><span class="esc-expression">(?ims)</span> enables case-insensitive, multi-line, and dot-all mode.</p></li>
+<li><p><span class="esc-expression">(?u)</span> explicitly switches back to Unicode mode.</p></li>
+</ul>
+</section>
+</section>
+<section id="local-flag-overrides">
+<h2>Local Flag Overrides<a class="headerlink" href="#local-flag-overrides" title="Link to this heading"></a></h2>
+<section id="id1">
+<h3><span class="esc-expression">(?</span><em class="esc-parameter">flags</em><span class="esc-expression">:…)</span><a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>Applies or removes flags <strong>only within the group</strong>.</p>
+<ul class="simple">
+<li><p>Flags not listed are inherited from the surrounding context.</p></li>
+<li><p>A single minus sign <span class="esc-expression">-</span> switches from enabling to disabling flags.</p></li>
+<li><p>Only <span class="esc-expression">i</span>, <span class="esc-expression">m</span>, <span class="esc-expression">s</span>, and <span class="esc-expression">x</span> may be disabled.</p></li>
+<li><p>ASCII and Unicode mode are switched explicitly using <span class="esc-expression">a</span> and <span class="esc-expression">u</span>.</p></li>
+</ul>
+<p class="rubric">Examples:</p>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">Case-insensitive match with a strict case-sensitive keyword</span><a class="headerlink" href="#id6" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>  (?i:error:\s+(?-i:FILE)\s+not\s+found)
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-text">Enable multiline mode only for a specific group</span><a class="headerlink" href="#id7" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>  header:(?m:^.+$)
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-text">Switch to ASCII semantics locally</span><a class="headerlink" href="#id8" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>  (?a:\w+)
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="unsupported-standalone-flag-removal">
+<h2>Unsupported Standalone Flag Removal<a class="headerlink" href="#unsupported-standalone-flag-removal" title="Link to this heading"></a></h2>
+<p>Standalone flag removal without a group is <strong>not supported</strong>.</p>
+<p>The following form is rejected:</p>
+<ul class="simple">
+<li><p><span class="esc-expression">(?-i)</span></p></li>
+</ul>
+<p>This is intentional. Without a group boundary, it would be unclear where the disabled
+flag should stop applying.</p>
+<p>Always use the grouped form instead:</p>
+<ul class="simple">
+<li><p><span class="esc-expression">(?-i:…)</span> disables a flag <em>only</em> within that group.</p></li>
+</ul>
+<p>This design ensures that every flag change has a clear and explicit scope.</p>
+</section>
+<section id="legacy-and-compatibility-flags">
+<h2>Legacy and Compatibility Flags<a class="headerlink" href="#legacy-and-compatibility-flags" title="Link to this heading"></a></h2>
+<p>These flag toggles exist primarily for compatibility with engines that default to ASCII
+or allow implicit mode switches. This engine is Unicode-first.</p>
+<section id="ascii-mode">
+<h3>ASCII Mode<a class="headerlink" href="#ascii-mode" title="Link to this heading"></a></h3>
+<p><span class="esc-expression">(?a)</span> enables ASCII mode and restricts character escapes such as
+<span class="esc-expression">\d</span>, <span class="esc-expression">\s</span>, and <span class="esc-expression">\w</span> (and their negations) to ASCII semantics.</p>
+<p>See <a class="reference internal" href="character-types.html"><span class="doc">Character Types</span></a> for the exact definitions.</p>
+</section>
+<section id="unicode-mode">
+<h3>Unicode Mode<a class="headerlink" href="#unicode-mode" title="Link to this heading"></a></h3>
+<p><span class="esc-expression">(?u)</span> disables ASCII mode and returns to Unicode semantics.</p>
+<p>This is the <strong>only</strong> supported way to leave ASCII mode. The parser rejects
+<span class="esc-expression">-a</span> and <span class="esc-expression">-u</span> in flag lists to avoid ambiguous transitions.</p>
+</section>
+</section>
+<section id="differences-from-other-regex-engines">
+<h2>Differences from Other Regex Engines<a class="headerlink" href="#differences-from-other-regex-engines" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Global inline flags are only accepted at the <strong>start</strong> of the pattern.
+Many engines allow them anywhere and apply them from that point onward.</p></li>
+<li><p>Flag changes must always be scoped explicitly using groups.
+Standalone removal like <span class="esc-expression">(?-i)</span> is not accepted.</p></li>
+<li><p>ASCII and Unicode mode are switched explicitly using <span class="esc-expression">(?a)</span> and
+<span class="esc-expression">(?u)</span>, rather than implicit negation.</p></li>
+</ul>
+<p>These rules favor <strong>explicit scope, readability, and safe refactoring</strong> over
+implicit or positional flag behavior.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="groups.html" class="btn btn-neutral float-left" title="Groups" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="unsupported-expressions.html" class="btn btn-neutral float-right" title="Unsupported Expressions" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Tobias Erbsland - Erbsland DEV.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

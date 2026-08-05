@@ -1,0 +1,337 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Errors &mdash; Erbsland Regular Expression Library 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=b36a4cad" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="https://erbsland.dev/ext/fa7/js/all.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Diagnostics" href="diagnostics.html" />
+    <link rel="prev" title="The Input Interface" href="input.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+ 
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Erbsland Regular Expression Library
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../usage/index.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../get-started/index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/index.html">Pattern Syntax</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="regex.html">The Regular Expression Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="match.html">The Match Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="settings.html">Settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input.html">The Input Interface</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Errors</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#design-rationale">Design Rationale</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#error-sources">Error Sources</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#character-encoding-errors">Character Encoding Errors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pattern-compilation-errors">Pattern Compilation Errors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#matching-errors">Matching Errors</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#interfaces-and-types">Interfaces and Types</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N8erbsland2re5ErrorE"><code class="docutils literal notranslate"><span class="pre">erbsland::re::Error</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N8erbsland2re13ErrorCategoryE"><code class="docutils literal notranslate"><span class="pre">ErrorCategory</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="diagnostics.html">Diagnostics</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../assembler/index.html">Assembler, Usage and Syntax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/index.html">Contributing Guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../goals.html">Goals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../license.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Erbsland Regular Expression Library</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">API Reference</a></li>
+      <li class="breadcrumb-item active">Errors</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/reference/api/error.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="errors">
+<span id="index-0"></span><h1>Errors<a class="headerlink" href="#errors" title="Link to this heading"></a></h1>
+<p>Error handling in the Erbsland Regular Expression library is intentionally kept
+simple. The entire library uses a single exception type for error reporting:
+<a class="reference internal" href="#_CPPv4N8erbsland2re5ErrorE" title="erbsland::re::Error"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Error</span></code></a>.</p>
+<p>In the simplest case, you can enclose all usage of the library in a single
+<code class="docutils literal notranslate"><span class="pre">try</span> <span class="pre">/</span> <span class="pre">catch</span></code> block:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Use the regular expression library.</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">el</span><span class="o">::</span><span class="n">re</span><span class="o">::</span><span class="n">Error</span><span class="w"> </span><span class="o">&amp;</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Report the error and terminate the application.</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<section id="design-rationale">
+<h2>Design Rationale<a class="headerlink" href="#design-rationale" title="Link to this heading"></a></h2>
+<p>All errors thrown by the Erbsland Regular Expression library represent <em>fatal</em>
+conditions for the current operation.</p>
+<p>An exception is raised when:</p>
+<ul class="simple">
+<li><p>a pattern cannot be compiled,</p></li>
+<li><p>input data is malformed,</p></li>
+<li><p>a configured limit is exceeded, or</p></li>
+<li><p>a matching operation runs longer than allowed.</p></li>
+</ul>
+<p>During normal operation with valid patterns and input, no exceptions are
+thrown.</p>
+<p>Because of this, small tools and utilities can often handle errors at a single,
+central location. In many cases, such an error means the program cannot perform
+its task anyway and should terminate with a clear diagnostic.</p>
+<p>For security-facing or long-running applications, error handling can be more
+fine-grained. The built-in error categories allow you to distinguish between
+invalid patterns, problematic input data, and resource-related failures, making
+it possible to reject individual requests while keeping the application
+running.</p>
+</section>
+<section id="error-sources">
+<h2>Error Sources<a class="headerlink" href="#error-sources" title="Link to this heading"></a></h2>
+<p>Errors can originate from several stages of using the library.</p>
+<section id="character-encoding-errors">
+<h3>Character Encoding Errors<a class="headerlink" href="#character-encoding-errors" title="Link to this heading"></a></h3>
+<p>Character encoding errors may occur during <em>any</em> API call that processes text.
+If invalid encoding is encountered, an
+<a class="reference internal" href="#_CPPv4N8erbsland2re13ErrorCategory8EncodingE" title="erbsland::re::ErrorCategory::Encoding"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Encoding</span></code></a> error is thrown.</p>
+</section>
+<section id="pattern-compilation-errors">
+<h3>Pattern Compilation Errors<a class="headerlink" href="#pattern-compilation-errors" title="Link to this heading"></a></h3>
+<p>While compiling regular expressions, the following error categories may occur:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#_CPPv4N8erbsland2re13ErrorCategory6ParserE" title="erbsland::re::ErrorCategory::Parser"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Parser</span></code></a>
+The pattern contains a syntax error.</p></li>
+<li><p><a class="reference internal" href="#_CPPv4N8erbsland2re13ErrorCategory5LimitE" title="erbsland::re::ErrorCategory::Limit"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Limit</span></code></a>
+A configured or built-in complexity limit was exceeded during compilation.</p></li>
+</ul>
+<p>When working with static or hard-coded patterns, it is usually best <em>not</em> to
+catch these exceptions. A failing compilation typically indicates a programming
+error, and letting the application fail fast allows the debugger to point
+directly to the problematic pattern.</p>
+</section>
+<section id="matching-errors">
+<h3>Matching Errors<a class="headerlink" href="#matching-errors" title="Link to this heading"></a></h3>
+<p>When matching text, the following error categories may occur:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#_CPPv4N8erbsland2re13ErrorCategory6EngineE" title="erbsland::re::ErrorCategory::Engine"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Engine</span></code></a>
+Indicates an internal execution problem.</p></li>
+<li><p><a class="reference internal" href="#_CPPv4N8erbsland2re13ErrorCategory5LimitE" title="erbsland::re::ErrorCategory::Limit"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Limit</span></code></a>
+A resource or complexity limit was exceeded during matching.</p></li>
+<li><p><a class="reference internal" href="#_CPPv4N8erbsland2re13ErrorCategory7TimeoutE" title="erbsland::re::ErrorCategory::Timeout"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Timeout</span></code></a>
+The configured execution time limit was reached.</p></li>
+</ul>
+<p>Engine errors are typically only encountered when using custom-written programs
+or extensions that violate internal assumptions, such as invalid jump targets.
+If you want to be conservative, handling engine errors in the same way as limit
+errors is a reasonable approach.</p>
+<p class="sd-text-center"><span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-success sd-fs-5 sd-font-weight-bold sd-p-2 sd-my-4 reference internal" href="diagnostics.html"><span class="doc">Diagnostics →</span></a></span></p>
+</section>
+</section>
+<section id="interfaces-and-types">
+<h2>Interfaces and Types<a class="headerlink" href="#interfaces-and-types" title="Link to this heading"></a></h2>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re5ErrorE">
+<span id="_CPPv3N8erbsland2re5ErrorE"></span><span id="_CPPv2N8erbsland2re5ErrorE"></span><span id="erbsland::re::Error"></span><span class="target" id="classerbsland_1_1re_1_1_error"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Error</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">runtime_error</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re5ErrorE" title="Link to this definition"></a><br /></dt>
+<dd><p>The error class for all regular expression operations. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN8erbsland2re5Error5ErrorEK13ErrorCategoryRR6MsgFwd16ErrorSupplements">
+<span id="_CPPv3I0EN8erbsland2re5Error5ErrorEK13ErrorCategoryRR6MsgFwd16ErrorSupplements"></span><span id="_CPPv2I0EN8erbsland2re5Error5ErrorEK13ErrorCategoryRR6MsgFwd16ErrorSupplements"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MsgFwd</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classerbsland_1_1re_1_1_error_1a74c72bbfe4912e37d716ea0c061daaa6"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Error</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N8erbsland2re13ErrorCategoryE" title="erbsland::re::ErrorCategory"><span class="n"><span class="pre">ErrorCategory</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">errorCategory</span></span>, <a class="reference internal" href="#_CPPv4I0EN8erbsland2re5Error5ErrorEK13ErrorCategoryRR6MsgFwd16ErrorSupplements" title="erbsland::re::Error::Error::MsgFwd"><span class="n"><span class="pre">MsgFwd</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">msg</span></span>, <span class="n"><span class="pre">ErrorSupplements</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">supplements</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0EN8erbsland2re5Error5ErrorEK13ErrorCategoryRR6MsgFwd16ErrorSupplements" title="Link to this definition"></a><br /></dt>
+<dd><p>Create a new error. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>errorCategory</strong> – The error category. </p></li>
+<li><p><strong>msg</strong> – The error message. </p></li>
+<li><p><strong>supplements</strong> – Optional position information. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5Error8categoryEv">
+<span id="_CPPv3NK8erbsland2re5Error8categoryEv"></span><span id="_CPPv2NK8erbsland2re5Error8categoryEv"></span><span id="erbsland::re::Error::categoryC"></span><span class="target" id="classerbsland_1_1re_1_1_error_1a0c9dce31480a5b9abcfcaf503d4153eb"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N8erbsland2re13ErrorCategoryE" title="erbsland::re::ErrorCategory"><span class="n"><span class="pre">ErrorCategory</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">category</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5Error8categoryEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the error category. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5Error7messageEv">
+<span id="_CPPv3NK8erbsland2re5Error7messageEv"></span><span id="_CPPv2NK8erbsland2re5Error7messageEv"></span><span id="erbsland::re::Error::messageC"></span><span class="target" id="classerbsland_1_1re_1_1_error_1ab0d8fb1ea7507d84a11530d294910444"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">message</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5Error7messageEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the original error message without the automatically formatted category/position prefix. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5Error5indexEv">
+<span id="_CPPv3NK8erbsland2re5Error5indexEv"></span><span id="_CPPv2NK8erbsland2re5Error5indexEv"></span><span id="erbsland::re::Error::indexC"></span><span class="target" id="classerbsland_1_1re_1_1_error_1a247b9e4e2af4b169aa6b8c1472dbc5fe"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">index</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5Error5indexEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the character index associated with the error, or <code class="docutils literal notranslate"><span class="pre">ErrorSupplements::cNoValue</span></code>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5Error4lineEv">
+<span id="_CPPv3NK8erbsland2re5Error4lineEv"></span><span id="_CPPv2NK8erbsland2re5Error4lineEv"></span><span id="erbsland::re::Error::lineC"></span><span class="target" id="classerbsland_1_1re_1_1_error_1acfbe8286e9ca1996758e52efa30a01b6"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">line</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5Error4lineEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the line associated with the error, or <code class="docutils literal notranslate"><span class="pre">ErrorSupplements::cNoValue</span></code>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5Error6columnEv">
+<span id="_CPPv3NK8erbsland2re5Error6columnEv"></span><span id="_CPPv2NK8erbsland2re5Error6columnEv"></span><span id="erbsland::re::Error::columnC"></span><span class="target" id="classerbsland_1_1re_1_1_error_1af72b67d2cc3cda5ff250aa29c63cd575"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">column</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5Error6columnEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the column associated with the error, or <code class="docutils literal notranslate"><span class="pre">ErrorSupplements::cNoValue</span></code>. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re13ErrorCategoryE">
+<span id="_CPPv3N8erbsland2re13ErrorCategoryE"></span><span id="_CPPv2N8erbsland2re13ErrorCategoryE"></span><span class="target" id="_error_category_8hpp_1a07e0f4cab34c9adf1b0a6680a25051be"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">erbsland</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">re</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">ErrorCategory</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">uint8_t</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re13ErrorCategoryE" title="Link to this definition"></a><br /></dt>
+<dd><p>The category of an <code class="docutils literal notranslate"><a class="reference internal" href="#classerbsland_1_1re_1_1_error"><span class="std std-ref"><span class="pre">Error</span></span></a></code>. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re13ErrorCategory8EncodingE">
+<span id="_CPPv3N8erbsland2re13ErrorCategory8EncodingE"></span><span id="_CPPv2N8erbsland2re13ErrorCategory8EncodingE"></span><span class="target" id="_error_category_8hpp_1a07e0f4cab34c9adf1b0a6680a25051bea169a6f6b44766410bffebf76ff3dcf17"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Encoding</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re13ErrorCategory8EncodingE" title="Link to this definition"></a><br /></dt>
+<dd><p>An encoding error. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re13ErrorCategory6ParserE">
+<span id="_CPPv3N8erbsland2re13ErrorCategory6ParserE"></span><span id="_CPPv2N8erbsland2re13ErrorCategory6ParserE"></span><span class="target" id="_error_category_8hpp_1a07e0f4cab34c9adf1b0a6680a25051bea9a83ab0d60fed7c37d928ccb30d1b6ae"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Parser</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re13ErrorCategory6ParserE" title="Link to this definition"></a><br /></dt>
+<dd><p>A parser error. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re13ErrorCategory6FormatE">
+<span id="_CPPv3N8erbsland2re13ErrorCategory6FormatE"></span><span id="_CPPv2N8erbsland2re13ErrorCategory6FormatE"></span><span class="target" id="_error_category_8hpp_1a07e0f4cab34c9adf1b0a6680a25051bea520d0db389f362bf79ef56ca0af3dcab"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Format</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re13ErrorCategory6FormatE" title="Link to this definition"></a><br /></dt>
+<dd><p>A format error in a replacement string. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re13ErrorCategory9AssemblerE">
+<span id="_CPPv3N8erbsland2re13ErrorCategory9AssemblerE"></span><span id="_CPPv2N8erbsland2re13ErrorCategory9AssemblerE"></span><span class="target" id="_error_category_8hpp_1a07e0f4cab34c9adf1b0a6680a25051bea17890d645ed41b2a5b1166f427d0e31c"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Assembler</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re13ErrorCategory9AssemblerE" title="Link to this definition"></a><br /></dt>
+<dd><p>An assembler error. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re13ErrorCategory6EngineE">
+<span id="_CPPv3N8erbsland2re13ErrorCategory6EngineE"></span><span id="_CPPv2N8erbsland2re13ErrorCategory6EngineE"></span><span class="target" id="_error_category_8hpp_1a07e0f4cab34c9adf1b0a6680a25051bea7bfa30721c5e726ff17e3f972237a82c"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Engine</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re13ErrorCategory6EngineE" title="Link to this definition"></a><br /></dt>
+<dd><p>An engine error. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re13ErrorCategory7TimeoutE">
+<span id="_CPPv3N8erbsland2re13ErrorCategory7TimeoutE"></span><span id="_CPPv2N8erbsland2re13ErrorCategory7TimeoutE"></span><span class="target" id="_error_category_8hpp_1a07e0f4cab34c9adf1b0a6680a25051beac85a251cc457840f1e032f1b733e9398"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Timeout</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re13ErrorCategory7TimeoutE" title="Link to this definition"></a><br /></dt>
+<dd><p>A timeout error. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re13ErrorCategory5LimitE">
+<span id="_CPPv3N8erbsland2re13ErrorCategory5LimitE"></span><span id="_CPPv2N8erbsland2re13ErrorCategory5LimitE"></span><span class="target" id="_error_category_8hpp_1a07e0f4cab34c9adf1b0a6680a25051bea80d2677cf518f4d04320042f4ea6c146"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Limit</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re13ErrorCategory5LimitE" title="Link to this definition"></a><br /></dt>
+<dd><p>A limit error. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re13ErrorCategory8InternalE">
+<span id="_CPPv3N8erbsland2re13ErrorCategory8InternalE"></span><span id="_CPPv2N8erbsland2re13ErrorCategory8InternalE"></span><span class="target" id="_error_category_8hpp_1a07e0f4cab34c9adf1b0a6680a25051beaafbf0897a5a83fdd873dfb032ec695d3"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Internal</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re13ErrorCategory8InternalE" title="Link to this definition"></a><br /></dt>
+<dd><p>An internal error. </p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="input.html" class="btn btn-neutral float-left" title="The Input Interface" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="diagnostics.html" class="btn btn-neutral float-right" title="Diagnostics" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Tobias Erbsland - Erbsland DEV.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

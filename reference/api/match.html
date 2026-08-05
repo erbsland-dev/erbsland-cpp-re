@@ -1,0 +1,999 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Match Interface &mdash; Erbsland Regular Expression Library 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=b36a4cad" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="https://erbsland.dev/ext/fa7/js/all.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Settings" href="settings.html" />
+    <link rel="prev" title="The Regular Expression Interface" href="regex.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+ 
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Erbsland Regular Expression Library
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../usage/index.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../get-started/index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/index.html">Pattern Syntax</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="regex.html">The Regular Expression Interface</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">The Match Interface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#obtaining-a-match">Obtaining a Match</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#match-lifetime-and-ownership">Match Lifetime and Ownership</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#accessing-the-match-data">Accessing the Match Data</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#parameters">Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#begin-end-and-range">Begin, End and Range</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#accessing-the-content">Accessing the Content</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#thread-safety">Thread Safety</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#utf-16-and-utf-32-strings">UTF-16 and UTF-32 Strings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#interfaces-and-types">Interfaces and Types</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N8erbsland2re9MatchBaseE"><code class="docutils literal notranslate"><span class="pre">erbsland::re::MatchBase</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N8erbsland2re5MatchE"><code class="docutils literal notranslate"><span class="pre">erbsland::re::Match</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N8erbsland2re9MatchViewE"><code class="docutils literal notranslate"><span class="pre">erbsland::re::MatchView</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N8erbsland2re7Match16E"><code class="docutils literal notranslate"><span class="pre">erbsland::re::Match16</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N8erbsland2re11Match16ViewE"><code class="docutils literal notranslate"><span class="pre">erbsland::re::Match16View</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N8erbsland2re7Match32E"><code class="docutils literal notranslate"><span class="pre">erbsland::re::Match32</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N8erbsland2re11Match32ViewE"><code class="docutils literal notranslate"><span class="pre">erbsland::re::Match32View</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N8erbsland2re12CaptureRangeE"><code class="docutils literal notranslate"><span class="pre">erbsland::re::CaptureRange</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N8erbsland2re12CaptureGroupE"><code class="docutils literal notranslate"><span class="pre">erbsland::re::CaptureGroup</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N8erbsland2re8MatchPtrE"><code class="docutils literal notranslate"><span class="pre">MatchPtr</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N8erbsland2re12MatchViewPtrE"><code class="docutils literal notranslate"><span class="pre">MatchViewPtr</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N8erbsland2re10Match16PtrE"><code class="docutils literal notranslate"><span class="pre">Match16Ptr</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N8erbsland2re14Match16ViewPtrE"><code class="docutils literal notranslate"><span class="pre">Match16ViewPtr</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N8erbsland2re10Match32PtrE"><code class="docutils literal notranslate"><span class="pre">Match32Ptr</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N8erbsland2re14Match32ViewPtrE"><code class="docutils literal notranslate"><span class="pre">Match32ViewPtr</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="settings.html">Settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input.html">The Input Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="error.html">Errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diagnostics.html">Diagnostics</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../assembler/index.html">Assembler, Usage and Syntax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/index.html">Contributing Guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../goals.html">Goals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../license.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Erbsland Regular Expression Library</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">API Reference</a></li>
+      <li class="breadcrumb-item active">The Match Interface</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/reference/api/match.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="the-match-interface">
+<span id="index-0"></span><h1>The Match Interface<a class="headerlink" href="#the-match-interface" title="Link to this heading"></a></h1>
+<p>A successful regular expression match is represented by a <em>match object</em>.</p>
+<p>To make match handling explicit and safe, the library intentionally splits match
+results into two dedicated interfaces:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#_CPPv4N8erbsland2re5MatchE" title="erbsland::re::Match"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Match</span></code></a>
+An <strong>owning</strong> match. All captured text is owned by the match object and
+remains valid for its entire lifetime.</p></li>
+<li><p><a class="reference internal" href="#_CPPv4N8erbsland2re9MatchViewE" title="erbsland::re::MatchView"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">MatchView</span></code></a>
+A <strong>view-based</strong> match. All captured text is only <em>referenced</em> and depends on
+the lifetime of the original input string.</p></li>
+</ul>
+<p>Both interfaces share the same positional and group-based API via the common base
+interface <a class="reference internal" href="#_CPPv4N8erbsland2re9MatchBaseE" title="erbsland::re::MatchBase"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">MatchBase</span></code></a>, but they differ
+intentionally in how match content can be accessed.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#_CPPv4N8erbsland2re5MatchE" title="erbsland::re::Match"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Match</span></code></a> provides
+<a class="reference internal" href="#_CPPv4NK8erbsland2re5Match7contentEv" title="erbsland::re::Match::content"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">content</span></code></a> methods.</p></li>
+<li><p><a class="reference internal" href="#_CPPv4N8erbsland2re9MatchViewE" title="erbsland::re::MatchView"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">MatchView</span></code></a> provides
+<a class="reference internal" href="#_CPPv4NK8erbsland2re9MatchView11contentViewEv" title="erbsland::re::MatchView::contentView"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">contentView</span></code></a> methods.</p></li>
+</ul>
+<p>This design prevents a common and subtle pitfall: switching matching code from
+an owning API to a view-based API without noticing the lifetime implications.</p>
+<p>For example, if code is changed from
+<a class="reference internal" href="regex.html#_CPPv4NK8erbsland2re5RegEx5matchERK6String" title="erbsland::re::RegEx::match"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">match</span></code></a> to
+<a class="reference internal" href="regex.html#_CPPv4NK8erbsland2re5RegEx9matchViewE10StringView" title="erbsland::re::RegEx::matchView"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">matchView</span></code></a> and both returned the same
+interface, the code would still compile — but might suddenly introduce undefined
+behavior if the input string does not outlive the match result.</p>
+<p>By requiring two distinct interfaces, switching between owning and view-based
+matches becomes a conscious and visible decision.</p>
+<section id="obtaining-a-match">
+<h2>Obtaining a Match<a class="headerlink" href="#obtaining-a-match" title="Link to this heading"></a></h2>
+<p>You typically obtain match objects from <a class="reference internal" href="regex.html#_CPPv4N8erbsland2re5RegExE" title="erbsland::re::RegEx"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">RegEx</span></code></a>:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="regex.html#_CPPv4NK8erbsland2re5RegEx5matchERK6String" title="erbsland::re::RegEx::match"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">match</span></code></a>,
+<a class="reference internal" href="regex.html#_CPPv4NK8erbsland2re5RegEx9fullMatchERK6String" title="erbsland::re::RegEx::fullMatch"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">fullMatch</span></code></a>,
+<a class="reference internal" href="regex.html#_CPPv4NK8erbsland2re5RegEx9findFirstERK6String" title="erbsland::re::RegEx::findFirst"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">findFirst</span></code></a>,
+<a class="reference internal" href="regex.html#_CPPv4NK8erbsland2re5RegEx7findAllERK6String" title="erbsland::re::RegEx::findAll"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">findAll</span></code></a>,
+<a class="reference internal" href="regex.html#_CPPv4NK8erbsland2re5RegEx10collectAllERK6String" title="erbsland::re::RegEx::collectAll"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">collectAll</span></code></a>
+return <a class="reference internal" href="#_CPPv4N8erbsland2re5MatchE" title="erbsland::re::Match"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Match</span></code></a>.</p></li>
+<li><p><a class="reference internal" href="regex.html#_CPPv4NK8erbsland2re5RegEx9matchViewE10StringView" title="erbsland::re::RegEx::matchView"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">matchView</span></code></a>,
+<a class="reference internal" href="regex.html#_CPPv4NK8erbsland2re5RegEx13fullMatchViewERK10StringView" title="erbsland::re::RegEx::fullMatchView"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">fullMatchView</span></code></a>,
+<a class="reference internal" href="regex.html#_CPPv4NK8erbsland2re5RegEx13findFirstViewE10StringView" title="erbsland::re::RegEx::findFirstView"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">findFirstView</span></code></a>,
+<a class="reference internal" href="regex.html#_CPPv4NK8erbsland2re5RegEx11findAllViewE10StringView" title="erbsland::re::RegEx::findAllView"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">findAllView</span></code></a>,
+<a class="reference internal" href="regex.html#_CPPv4NK8erbsland2re5RegEx14collectAllViewE10StringView" title="erbsland::re::RegEx::collectAllView"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">collectAllView</span></code></a>
+return <a class="reference internal" href="#_CPPv4N8erbsland2re9MatchViewE" title="erbsland::re::MatchView"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">MatchView</span></code></a>.</p></li>
+<li><p><a class="reference internal" href="regex.html#_CPPv4NK8erbsland2re5RegEx10replaceAllE10StringView10StringView" title="erbsland::re::RegEx::replaceAll"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">replaceAll</span></code></a> uses
+<a class="reference internal" href="#_CPPv4N8erbsland2re9MatchViewE" title="erbsland::re::MatchView"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">MatchView</span></code></a> when invoking the replacement
+callback.</p></li>
+</ul>
+</section>
+<section id="match-lifetime-and-ownership">
+<h2>Match Lifetime and Ownership<a class="headerlink" href="#match-lifetime-and-ownership" title="Link to this heading"></a></h2>
+<p>All matching functions return shared pointers to match objects. This allows match
+results to be copied and passed around cheaply while clearly expressing shared
+ownership.</p>
+<p>The lifetime rules depend on how the match was created:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#_CPPv4N8erbsland2re5MatchE" title="erbsland::re::Match"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Match</span></code></a> objects own their matched text
+internally. They are fully self-contained and safe to use independently.</p></li>
+<li><p><a class="reference internal" href="#_CPPv4N8erbsland2re9MatchViewE" title="erbsland::re::MatchView"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">MatchView</span></code></a> objects only reference the
+original input text. You must ensure that this text remains alive for as long
+as the match object is used.</p></li>
+</ul>
+<p>Violating these lifetime rules results in undefined behavior. If you are unsure
+which variant to use, prefer the owning APIs.</p>
+</section>
+<section id="accessing-the-match-data">
+<h2>Accessing the Match Data<a class="headerlink" href="#accessing-the-match-data" title="Link to this heading"></a></h2>
+<p>The shared base interface <a class="reference internal" href="#_CPPv4N8erbsland2re9MatchBaseE" title="erbsland::re::MatchBase"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">MatchBase</span></code></a>
+provides access to positional and structural information:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#_CPPv4NK8erbsland2re9MatchBase5beginEv" title="erbsland::re::MatchBase::begin"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">begin</span></code></a>,
+<a class="reference internal" href="#_CPPv4NK8erbsland2re9MatchBase3endEv" title="erbsland::re::MatchBase::end"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">end</span></code></a>,
+<a class="reference internal" href="#_CPPv4NK8erbsland2re9MatchBase5rangeEv" title="erbsland::re::MatchBase::range"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">range</span></code></a></p></li>
+<li><p><a class="reference internal" href="#_CPPv4NK8erbsland2re9MatchBase5groupEv" title="erbsland::re::MatchBase::group"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">group</span></code></a>,
+<a class="reference internal" href="#_CPPv4NK8erbsland2re9MatchBase10groupCountEv" title="erbsland::re::MatchBase::groupCount"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">groupCount</span></code></a>,
+<a class="reference internal" href="#_CPPv4NK8erbsland2re9MatchBase13hasGroupIndexENSt6size_tE" title="erbsland::re::MatchBase::hasGroupIndex"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hasGroupIndex</span></code></a>,
+<a class="reference internal" href="#_CPPv4NK8erbsland2re9MatchBase12hasGroupNameE10StringView" title="erbsland::re::MatchBase::hasGroupName"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hasGroupName</span></code></a></p></li>
+</ul>
+<p>Access to the matched <em>content</em> depends on the concrete type:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#_CPPv4N8erbsland2re5MatchE" title="erbsland::re::Match"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Match</span></code></a> provides
+<a class="reference internal" href="#_CPPv4NK8erbsland2re5Match7contentEv" title="erbsland::re::Match::content"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">content</span></code></a>.</p></li>
+<li><p><a class="reference internal" href="#_CPPv4N8erbsland2re9MatchViewE" title="erbsland::re::MatchView"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">MatchView</span></code></a> provides
+<a class="reference internal" href="#_CPPv4NK8erbsland2re9MatchView11contentViewEv" title="erbsland::re::MatchView::contentView"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">contentView</span></code></a>.</p></li>
+</ul>
+<section id="parameters">
+<h3>Parameters<a class="headerlink" href="#parameters" title="Link to this heading"></a></h3>
+<p>Most access methods are available in three variants:</p>
+<ul class="simple">
+<li><p><strong>No parameter</strong>
+Addresses the <em>entire</em> match. This is equivalent to accessing capture group
+zero.</p></li>
+<li><p><strong>Group Index</strong>
+Accesses a capture group by its numeric index. Group zero refers to the whole
+match; group indices starting from one refer to individual capture groups.</p></li>
+<li><p><strong>Group Name</strong>
+If the pattern defines named capture groups, they can be accessed using
+their names.</p></li>
+</ul>
+</section>
+<section id="begin-end-and-range">
+<h3>Begin, End and Range<a class="headerlink" href="#begin-end-and-range" title="Link to this heading"></a></h3>
+<p>The <a class="reference internal" href="#_CPPv4NK8erbsland2re9MatchBase5beginEv" title="erbsland::re::MatchBase::begin"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">begin</span></code></a>,
+<a class="reference internal" href="#_CPPv4NK8erbsland2re9MatchBase3endEv" title="erbsland::re::MatchBase::end"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">end</span></code></a> and
+<a class="reference internal" href="#_CPPv4NK8erbsland2re9MatchBase5rangeEv" title="erbsland::re::MatchBase::range"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">range</span></code></a> methods return positions into
+the input text.</p>
+<p>The unit used for these positions depends on the type of the matched string.
+For UTF-8 encoded strings, positions are expressed in <strong>bytes</strong>. This allows
+you to use them directly with standard library facilities such as <code class="docutils literal notranslate"><span class="pre">substr</span></code> or
+file <code class="docutils literal notranslate"><span class="pre">seek</span></code> operations.</p>
+<p>The <a class="reference internal" href="#_CPPv4NK8erbsland2re9MatchBase3endEv" title="erbsland::re::MatchBase::end"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">end</span></code></a> position always points to the
+first byte <em>after</em> the captured range.</p>
+<p>If a capture group did not participate in the match,
+<a class="reference internal" href="#_CPPv4NK8erbsland2re9MatchBase5beginEv" title="erbsland::re::MatchBase::begin"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">begin</span></code></a> and
+<a class="reference internal" href="#_CPPv4NK8erbsland2re9MatchBase3endEv" title="erbsland::re::MatchBase::end"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">end</span></code></a> return zero.</p>
+<p>For UTF-16 and UTF-32 strings, see the section at the end of this page.</p>
+</section>
+<section id="accessing-the-content">
+<h3>Accessing the Content<a class="headerlink" href="#accessing-the-content" title="Link to this heading"></a></h3>
+<p>Use <a class="reference internal" href="#_CPPv4NK8erbsland2re5Match7contentEv" title="erbsland::re::Match::content"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">content</span></code></a> (owning) or
+<a class="reference internal" href="#_CPPv4NK8erbsland2re9MatchView11contentViewEv" title="erbsland::re::MatchView::contentView"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">contentView</span></code></a> (view-based) to
+access the captured text.</p>
+<p>If a capture group was not matched, an empty string or empty view is returned.</p>
+</section>
+</section>
+<section id="thread-safety">
+<h2>Thread Safety<a class="headerlink" href="#thread-safety" title="Link to this heading"></a></h2>
+<p>Match objects are immutable after creation. As a result, it is safe to read from
+a match concurrently from multiple threads, provided the documented lifetime
+rules are respected.</p>
+</section>
+<section id="utf-16-and-utf-32-strings">
+<h2>UTF-16 and UTF-32 Strings<a class="headerlink" href="#utf-16-and-utf-32-strings" title="Link to this heading"></a></h2>
+<p>When matching UTF-16 or UTF-32 strings, the corresponding overloads in
+<a class="reference internal" href="regex.html#_CPPv4N8erbsland2re5RegExE" title="erbsland::re::RegEx"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">RegEx</span></code></a> return
+<a class="reference internal" href="#_CPPv4N8erbsland2re7Match16E" title="erbsland::re::Match16"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Match16</span></code></a>,
+<a class="reference internal" href="#_CPPv4N8erbsland2re11Match16ViewE" title="erbsland::re::Match16View"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Match16View</span></code></a>,
+<a class="reference internal" href="#_CPPv4N8erbsland2re7Match32E" title="erbsland::re::Match32"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Match32</span></code></a> and
+<a class="reference internal" href="#_CPPv4N8erbsland2re11Match32ViewE" title="erbsland::re::Match32View"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Match32View</span></code></a> objects.</p>
+<p>These types behave exactly like their UTF-8 counterparts, with the key
+difference that all returned positions are expressed as indices into
+<code class="docutils literal notranslate"><span class="pre">char16_t</span></code> or <code class="docutils literal notranslate"><span class="pre">char32_t</span></code> sequences.</p>
+<p>For UTF-16 strings containing surrogate pairs, the index refers to the first
+<code class="docutils literal notranslate"><span class="pre">char16_t</span></code> code unit of the character. This mirrors the behaviour of the
+UTF-8 variants, where positions always point to the first byte of a
+multi-byte character.</p>
+<p class="sd-text-center"><span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-success sd-fs-5 sd-font-weight-bold sd-p-2 sd-my-4 reference internal" href="settings.html"><span class="doc">Settings →</span></a></span></p>
+</section>
+<section id="interfaces-and-types">
+<h2>Interfaces and Types<a class="headerlink" href="#interfaces-and-types" title="Link to this heading"></a></h2>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re9MatchBaseE">
+<span id="_CPPv3N8erbsland2re9MatchBaseE"></span><span id="_CPPv2N8erbsland2re9MatchBaseE"></span><span id="erbsland::re::MatchBase"></span><span class="target" id="classerbsland_1_1re_1_1_match_base"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MatchBase</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re9MatchBaseE" title="Link to this definition"></a><br /></dt>
+<dd><p>The abstract baseclass for regular expression matches. </p>
+<p>Subclassed by <a class="reference internal" href="#classerbsland_1_1re_1_1_match"><span class="std std-ref">erbsland::re::Match</span></a>, <a class="reference internal" href="#classerbsland_1_1re_1_1_match16"><span class="std std-ref">erbsland::re::Match16</span></a>, <a class="reference internal" href="#classerbsland_1_1re_1_1_match16_view"><span class="std std-ref">erbsland::re::Match16View</span></a>, <a class="reference internal" href="#classerbsland_1_1re_1_1_match32"><span class="std std-ref">erbsland::re::Match32</span></a>, <a class="reference internal" href="#classerbsland_1_1re_1_1_match32_view"><span class="std std-ref">erbsland::re::Match32View</span></a>, <a class="reference internal" href="#classerbsland_1_1re_1_1_match_view"><span class="std std-ref">erbsland::re::MatchView</span></a></p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re9MatchBase5beginEv">
+<span id="_CPPv3NK8erbsland2re9MatchBase5beginEv"></span><span id="_CPPv2NK8erbsland2re9MatchBase5beginEv"></span><span id="erbsland::re::MatchBase::beginC"></span><span class="target" id="classerbsland_1_1re_1_1_match_base_1afb4004d9e658dad2a72db63cc1d2adcb"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><a class="reference internal" href="input.html#_CPPv4N8erbsland2re13InputPositionE" title="erbsland::re::InputPosition"><span class="n"><span class="pre">InputPosition</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">begin</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re9MatchBase5beginEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the start position of the match. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re9MatchBase5beginENSt6size_tE">
+<span id="_CPPv3NK8erbsland2re9MatchBase5beginENSt6size_tE"></span><span id="_CPPv2NK8erbsland2re9MatchBase5beginENSt6size_tE"></span><span id="erbsland::re::MatchBase::begin__std::sC"></span><span class="target" id="classerbsland_1_1re_1_1_match_base_1a6a8250368c173e5f3a4d03291d308c91"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><a class="reference internal" href="input.html#_CPPv4N8erbsland2re13InputPositionE" title="erbsland::re::InputPosition"><span class="n"><span class="pre">InputPosition</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">begin</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">groupIndex</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re9MatchBase5beginENSt6size_tE" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the start position of the given group. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>groupIndex</strong> – The index of the group. </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">out_of_range</span></span></span> – if the group index is invalid. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re9MatchBase5beginE10StringView">
+<span id="_CPPv3NK8erbsland2re9MatchBase5beginE10StringView"></span><span id="_CPPv2NK8erbsland2re9MatchBase5beginE10StringView"></span><span id="erbsland::re::MatchBase::begin__StringViewC"></span><span class="target" id="classerbsland_1_1re_1_1_match_base_1ac9f44bf1d570514626158e1371514801"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><a class="reference internal" href="input.html#_CPPv4N8erbsland2re13InputPositionE" title="erbsland::re::InputPosition"><span class="n"><span class="pre">InputPosition</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">begin</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">groupName</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re9MatchBase5beginE10StringView" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the start position of the given group. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>groupName</strong> – The name of the group. </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">out_of_range</span></span></span> – if the group name is invalid. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re9MatchBase3endEv">
+<span id="_CPPv3NK8erbsland2re9MatchBase3endEv"></span><span id="_CPPv2NK8erbsland2re9MatchBase3endEv"></span><span id="erbsland::re::MatchBase::endC"></span><span class="target" id="classerbsland_1_1re_1_1_match_base_1afce9391939f5bc9d30bf5a4d61bbc42d"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><a class="reference internal" href="input.html#_CPPv4N8erbsland2re13InputPositionE" title="erbsland::re::InputPosition"><span class="n"><span class="pre">InputPosition</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">end</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re9MatchBase3endEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the end position of the match. The end position points <em>after</em> the last character of the match. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re9MatchBase3endENSt6size_tE">
+<span id="_CPPv3NK8erbsland2re9MatchBase3endENSt6size_tE"></span><span id="_CPPv2NK8erbsland2re9MatchBase3endENSt6size_tE"></span><span id="erbsland::re::MatchBase::end__std::sC"></span><span class="target" id="classerbsland_1_1re_1_1_match_base_1afba431f386f9fb755d05c88ac9ac4062"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><a class="reference internal" href="input.html#_CPPv4N8erbsland2re13InputPositionE" title="erbsland::re::InputPosition"><span class="n"><span class="pre">InputPosition</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">end</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">groupIndex</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re9MatchBase3endENSt6size_tE" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the end position of the given group. The end position points <em>after</em> the last character of the match. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>groupIndex</strong> – The index of the group. </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">out_of_range</span></span></span> – if the group index is invalid. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re9MatchBase3endE10StringView">
+<span id="_CPPv3NK8erbsland2re9MatchBase3endE10StringView"></span><span id="_CPPv2NK8erbsland2re9MatchBase3endE10StringView"></span><span id="erbsland::re::MatchBase::end__StringViewC"></span><span class="target" id="classerbsland_1_1re_1_1_match_base_1a7f31b86a34faf36a9897670794666bac"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><a class="reference internal" href="input.html#_CPPv4N8erbsland2re13InputPositionE" title="erbsland::re::InputPosition"><span class="n"><span class="pre">InputPosition</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">end</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">groupName</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re9MatchBase3endE10StringView" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the end position of the given group. The end position points <em>after</em> the last character of the match. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>groupName</strong> – The name of the group. </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">out_of_range</span></span></span> – if the group name is invalid. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re9MatchBase5rangeEv">
+<span id="_CPPv3NK8erbsland2re9MatchBase5rangeEv"></span><span id="_CPPv2NK8erbsland2re9MatchBase5rangeEv"></span><span id="erbsland::re::MatchBase::rangeC"></span><span class="target" id="classerbsland_1_1re_1_1_match_base_1a60e9ed4da3ad04eb8097a21a16d1a3f1"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N8erbsland2re12CaptureRangeE" title="erbsland::re::CaptureRange"><span class="n"><span class="pre">CaptureRange</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">range</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re9MatchBase5rangeEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the range of the match. The range is defined as [begin, end] where begin is inclusive and end is exclusive. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re9MatchBase5rangeENSt6size_tE">
+<span id="_CPPv3NK8erbsland2re9MatchBase5rangeENSt6size_tE"></span><span id="_CPPv2NK8erbsland2re9MatchBase5rangeENSt6size_tE"></span><span id="erbsland::re::MatchBase::range__std::sC"></span><span class="target" id="classerbsland_1_1re_1_1_match_base_1a8dfd501fe46b88bc85211ff372ae2093"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N8erbsland2re12CaptureRangeE" title="erbsland::re::CaptureRange"><span class="n"><span class="pre">CaptureRange</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">range</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">groupIndex</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re9MatchBase5rangeENSt6size_tE" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the range of the given group. The range is defined as [begin, end] where begin is inclusive and end is exclusive. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>groupIndex</strong> – The index of the group. </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">out_of_range</span></span></span> – if the group index is invalid. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re9MatchBase5rangeE10StringView">
+<span id="_CPPv3NK8erbsland2re9MatchBase5rangeE10StringView"></span><span id="_CPPv2NK8erbsland2re9MatchBase5rangeE10StringView"></span><span id="erbsland::re::MatchBase::range__StringViewC"></span><span class="target" id="classerbsland_1_1re_1_1_match_base_1ac8ce261a679c4f809cbe1cc5a42bb633"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N8erbsland2re12CaptureRangeE" title="erbsland::re::CaptureRange"><span class="n"><span class="pre">CaptureRange</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">range</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">groupName</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re9MatchBase5rangeE10StringView" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the range of the given group. The range is defined as [begin, end] where begin is inclusive and end is exclusive. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>groupName</strong> – The group name. </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">out_of_range</span></span></span> – if the group name is invalid. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re9MatchBase5groupEv">
+<span id="_CPPv3NK8erbsland2re9MatchBase5groupEv"></span><span id="_CPPv2NK8erbsland2re9MatchBase5groupEv"></span><span id="erbsland::re::MatchBase::groupC"></span><span class="target" id="classerbsland_1_1re_1_1_match_base_1a20ff4c37e577a644c26d6bee12c152eb"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N8erbsland2re12CaptureGroupE" title="erbsland::re::CaptureGroup"><span class="n"><span class="pre">CaptureGroup</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">group</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re9MatchBase5groupEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the capture group of the match. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A reference to the capture group instance. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re9MatchBase5groupENSt6size_tE">
+<span id="_CPPv3NK8erbsland2re9MatchBase5groupENSt6size_tE"></span><span id="_CPPv2NK8erbsland2re9MatchBase5groupENSt6size_tE"></span><span id="erbsland::re::MatchBase::group__std::sC"></span><span class="target" id="classerbsland_1_1re_1_1_match_base_1af97acbf03bf543257c511395807a7845"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N8erbsland2re12CaptureGroupE" title="erbsland::re::CaptureGroup"><span class="n"><span class="pre">CaptureGroup</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">group</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">groupIndex</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re9MatchBase5groupENSt6size_tE" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the capture group of the given group. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>groupIndex</strong> – The index of the group. </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">out_of_range</span></span></span> – if the group index is invalid. </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A reference to the capture group instance. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re9MatchBase5groupE10StringView">
+<span id="_CPPv3NK8erbsland2re9MatchBase5groupE10StringView"></span><span id="_CPPv2NK8erbsland2re9MatchBase5groupE10StringView"></span><span id="erbsland::re::MatchBase::group__StringViewC"></span><span class="target" id="classerbsland_1_1re_1_1_match_base_1a4f07728c6305a9b85d70f459e8e44a54"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N8erbsland2re12CaptureGroupE" title="erbsland::re::CaptureGroup"><span class="n"><span class="pre">CaptureGroup</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">group</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">groupName</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re9MatchBase5groupE10StringView" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the capture group of the given group. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>groupName</strong> – The name of the group. </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">out_of_range</span></span></span> – if the group name is invalid. </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A reference to the capture group instance. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re9MatchBase10groupCountEv">
+<span id="_CPPv3NK8erbsland2re9MatchBase10groupCountEv"></span><span id="_CPPv2NK8erbsland2re9MatchBase10groupCountEv"></span><span id="erbsland::re::MatchBase::groupCountC"></span><span class="target" id="classerbsland_1_1re_1_1_match_base_1a8083bb57d0a9a11110f5598d3077871d"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">groupCount</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re9MatchBase10groupCountEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the number of capture groups, including the full match. If there are two capture groups <code class="docutils literal notranslate"><span class="pre">(a)(b)</span></code>, this function will return 3, as the full match counts as capture group zero <code class="docutils literal notranslate"><span class="pre">((a)(b))</span></code>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re9MatchBase13hasGroupIndexENSt6size_tE">
+<span id="_CPPv3NK8erbsland2re9MatchBase13hasGroupIndexENSt6size_tE"></span><span id="_CPPv2NK8erbsland2re9MatchBase13hasGroupIndexENSt6size_tE"></span><span id="erbsland::re::MatchBase::hasGroupIndex__std::sC"></span><span class="target" id="classerbsland_1_1re_1_1_match_base_1a9b0f2e3bbdbca8af725d1608450fd88f"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hasGroupIndex</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">groupIndex</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re9MatchBase13hasGroupIndexENSt6size_tE" title="Link to this definition"></a><br /></dt>
+<dd><p>Test if the given group index exists. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re9MatchBase12hasGroupNameE10StringView">
+<span id="_CPPv3NK8erbsland2re9MatchBase12hasGroupNameE10StringView"></span><span id="_CPPv2NK8erbsland2re9MatchBase12hasGroupNameE10StringView"></span><span id="erbsland::re::MatchBase::hasGroupName__StringViewC"></span><span class="target" id="classerbsland_1_1re_1_1_match_base_1a988ffc4f28ce67d51beeeb111d0c65fd"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hasGroupName</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">groupName</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re9MatchBase12hasGroupNameE10StringView" title="Link to this definition"></a><br /></dt>
+<dd><p>Test if the given group name exists. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re5MatchE">
+<span id="_CPPv3N8erbsland2re5MatchE"></span><span id="_CPPv2N8erbsland2re5MatchE"></span><span id="erbsland::re::Match"></span><span class="target" id="classerbsland_1_1re_1_1_match"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Match</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">erbsland</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">re</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N8erbsland2re9MatchBaseE" title="erbsland::re::MatchBase"><span class="n"><span class="pre">MatchBase</span></span></a><a class="headerlink" href="#_CPPv4N8erbsland2re5MatchE" title="Link to this definition"></a><br /></dt>
+<dd><p>An owning match result.</p>
+<p>The returned views from <code class="docutils literal notranslate"><a class="reference internal" href="#classerbsland_1_1re_1_1_match_1aa78e02b0a78c62e322ca62e0ebda49ec"><span class="std std-ref"><span class="pre">content()</span></span></a></code> are valid for the lifetime of this object. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5Match7contentEv">
+<span id="_CPPv3NK8erbsland2re5Match7contentEv"></span><span id="_CPPv2NK8erbsland2re5Match7contentEv"></span><span id="erbsland::re::Match::contentC"></span><span class="target" id="classerbsland_1_1re_1_1_match_1aa78e02b0a78c62e322ca62e0ebda49ec"></span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">content</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5Match7contentEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the full content of the match. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5Match7contentENSt6size_tE">
+<span id="_CPPv3NK8erbsland2re5Match7contentENSt6size_tE"></span><span id="_CPPv2NK8erbsland2re5Match7contentENSt6size_tE"></span><span id="erbsland::re::Match::content__std::sC"></span><span class="target" id="classerbsland_1_1re_1_1_match_1a63677bc63bfe26bc45fe6250233f09b0"></span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">content</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">groupIndex</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5Match7contentENSt6size_tE" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the content of the specified group. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">out_of_range</span></span></span> – if the group index is invalid. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re5Match7contentE10StringView">
+<span id="_CPPv3NK8erbsland2re5Match7contentE10StringView"></span><span id="_CPPv2NK8erbsland2re5Match7contentE10StringView"></span><span id="erbsland::re::Match::content__StringViewC"></span><span class="target" id="classerbsland_1_1re_1_1_match_1a3abb8eb39fc1bcc92b8cdc18f7ec7ca3"></span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">content</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">groupName</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re5Match7contentE10StringView" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the content of the specified group. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">out_of_range</span></span></span> – if the group name is invalid. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re9MatchViewE">
+<span id="_CPPv3N8erbsland2re9MatchViewE"></span><span id="_CPPv2N8erbsland2re9MatchViewE"></span><span id="erbsland::re::MatchView"></span><span class="target" id="classerbsland_1_1re_1_1_match_view"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MatchView</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">erbsland</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">re</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N8erbsland2re9MatchBaseE" title="erbsland::re::MatchBase"><span class="n"><span class="pre">MatchBase</span></span></a><a class="headerlink" href="#_CPPv4N8erbsland2re9MatchViewE" title="Link to this definition"></a><br /></dt>
+<dd><p>A view-based match result.</p>
+<p>The returned views from <code class="docutils literal notranslate"><a class="reference internal" href="#classerbsland_1_1re_1_1_match_view_1a4fce3d4741f73a10f571a0c74d3a9d23"><span class="std std-ref"><span class="pre">contentView()</span></span></a></code> are only valid while the underlying input data is still alive. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re9MatchView11contentViewEv">
+<span id="_CPPv3NK8erbsland2re9MatchView11contentViewEv"></span><span id="_CPPv2NK8erbsland2re9MatchView11contentViewEv"></span><span id="erbsland::re::MatchView::contentViewC"></span><span class="target" id="classerbsland_1_1re_1_1_match_view_1a4fce3d4741f73a10f571a0c74d3a9d23"></span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">contentView</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re9MatchView11contentViewEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the full content of the match. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re9MatchView11contentViewENSt6size_tE">
+<span id="_CPPv3NK8erbsland2re9MatchView11contentViewENSt6size_tE"></span><span id="_CPPv2NK8erbsland2re9MatchView11contentViewENSt6size_tE"></span><span id="erbsland::re::MatchView::contentView__std::sC"></span><span class="target" id="classerbsland_1_1re_1_1_match_view_1abdb1a94049de7b01332ed54aa127a7c6"></span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">contentView</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">groupIndex</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re9MatchView11contentViewENSt6size_tE" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the content of the specified group. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">out_of_range</span></span></span> – if the group index is invalid. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re9MatchView11contentViewE10StringView">
+<span id="_CPPv3NK8erbsland2re9MatchView11contentViewE10StringView"></span><span id="_CPPv2NK8erbsland2re9MatchView11contentViewE10StringView"></span><span id="erbsland::re::MatchView::contentView__StringViewC"></span><span class="target" id="classerbsland_1_1re_1_1_match_view_1a956af8602564b16b35ab62785fed9a18"></span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">contentView</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">groupName</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re9MatchView11contentViewE10StringView" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the content of the specified group. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">out_of_range</span></span></span> – if the group name is invalid. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re7Match16E">
+<span id="_CPPv3N8erbsland2re7Match16E"></span><span id="_CPPv2N8erbsland2re7Match16E"></span><span id="erbsland::re::Match16"></span><span class="target" id="classerbsland_1_1re_1_1_match16"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Match16</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">erbsland</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">re</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N8erbsland2re9MatchBaseE" title="erbsland::re::MatchBase"><span class="n"><span class="pre">MatchBase</span></span></a><a class="headerlink" href="#_CPPv4N8erbsland2re7Match16E" title="Link to this definition"></a><br /></dt>
+<dd><p>An owning UTF-16 match result.</p>
+<p>The returned views from <code class="docutils literal notranslate"><a class="reference internal" href="#classerbsland_1_1re_1_1_match16_1a38be74f8df3720c6c3ccc11997ce487e"><span class="std std-ref"><span class="pre">content()</span></span></a></code> are valid for the lifetime of this object. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re7Match167contentEv">
+<span id="_CPPv3NK8erbsland2re7Match167contentEv"></span><span id="_CPPv2NK8erbsland2re7Match167contentEv"></span><span id="erbsland::re::Match16::contentC"></span><span class="target" id="classerbsland_1_1re_1_1_match16_1a38be74f8df3720c6c3ccc11997ce487e"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u16string_view</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">content</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re7Match167contentEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the full content of the match. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re7Match167contentENSt6size_tE">
+<span id="_CPPv3NK8erbsland2re7Match167contentENSt6size_tE"></span><span id="_CPPv2NK8erbsland2re7Match167contentENSt6size_tE"></span><span id="erbsland::re::Match16::content__std::sC"></span><span class="target" id="classerbsland_1_1re_1_1_match16_1a4be3c7aaf054e6804231052e5ded6b5c"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u16string_view</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">content</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">groupIndex</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re7Match167contentENSt6size_tE" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the content of the specified group. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">out_of_range</span></span></span> – if the group index is invalid. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re7Match167contentE10StringView">
+<span id="_CPPv3NK8erbsland2re7Match167contentE10StringView"></span><span id="_CPPv2NK8erbsland2re7Match167contentE10StringView"></span><span id="erbsland::re::Match16::content__StringViewC"></span><span class="target" id="classerbsland_1_1re_1_1_match16_1a0716b9173a87e10d1bf55562810590c3"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u16string_view</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">content</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">groupName</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re7Match167contentE10StringView" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the content of the specified group. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">out_of_range</span></span></span> – if the group name is invalid. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re11Match16ViewE">
+<span id="_CPPv3N8erbsland2re11Match16ViewE"></span><span id="_CPPv2N8erbsland2re11Match16ViewE"></span><span id="erbsland::re::Match16View"></span><span class="target" id="classerbsland_1_1re_1_1_match16_view"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Match16View</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">erbsland</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">re</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N8erbsland2re9MatchBaseE" title="erbsland::re::MatchBase"><span class="n"><span class="pre">MatchBase</span></span></a><a class="headerlink" href="#_CPPv4N8erbsland2re11Match16ViewE" title="Link to this definition"></a><br /></dt>
+<dd><p>A UTF-16 view-based match result.</p>
+<p>The returned views from <code class="docutils literal notranslate"><a class="reference internal" href="#classerbsland_1_1re_1_1_match16_view_1a93bb3a8a934c196e9bb2a0fe646bc761"><span class="std std-ref"><span class="pre">contentView()</span></span></a></code> are only valid while the underlying input data is still alive. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re11Match16View11contentViewEv">
+<span id="_CPPv3NK8erbsland2re11Match16View11contentViewEv"></span><span id="_CPPv2NK8erbsland2re11Match16View11contentViewEv"></span><span id="erbsland::re::Match16View::contentViewC"></span><span class="target" id="classerbsland_1_1re_1_1_match16_view_1a93bb3a8a934c196e9bb2a0fe646bc761"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u16string_view</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">contentView</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re11Match16View11contentViewEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the full content of the match. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re11Match16View11contentViewENSt6size_tE">
+<span id="_CPPv3NK8erbsland2re11Match16View11contentViewENSt6size_tE"></span><span id="_CPPv2NK8erbsland2re11Match16View11contentViewENSt6size_tE"></span><span id="erbsland::re::Match16View::contentView__std::sC"></span><span class="target" id="classerbsland_1_1re_1_1_match16_view_1a2b442efdb4255b5b9b8846907a193214"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u16string_view</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">contentView</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">groupIndex</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re11Match16View11contentViewENSt6size_tE" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the content of the specified group. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">out_of_range</span></span></span> – if the group index is invalid. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re11Match16View11contentViewE10StringView">
+<span id="_CPPv3NK8erbsland2re11Match16View11contentViewE10StringView"></span><span id="_CPPv2NK8erbsland2re11Match16View11contentViewE10StringView"></span><span id="erbsland::re::Match16View::contentView__StringViewC"></span><span class="target" id="classerbsland_1_1re_1_1_match16_view_1a064994a43f4dab23f870cc12924b4c09"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u16string_view</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">contentView</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">groupName</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re11Match16View11contentViewE10StringView" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the content of the specified group. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">out_of_range</span></span></span> – if the group name is invalid. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re7Match32E">
+<span id="_CPPv3N8erbsland2re7Match32E"></span><span id="_CPPv2N8erbsland2re7Match32E"></span><span id="erbsland::re::Match32"></span><span class="target" id="classerbsland_1_1re_1_1_match32"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Match32</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">erbsland</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">re</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N8erbsland2re9MatchBaseE" title="erbsland::re::MatchBase"><span class="n"><span class="pre">MatchBase</span></span></a><a class="headerlink" href="#_CPPv4N8erbsland2re7Match32E" title="Link to this definition"></a><br /></dt>
+<dd><p>An owning UTF-32 match result.</p>
+<p>The returned views from <code class="docutils literal notranslate"><a class="reference internal" href="#classerbsland_1_1re_1_1_match32_1a4c6f239acdf6cd428ba8dc78d6e8b9d3"><span class="std std-ref"><span class="pre">content()</span></span></a></code> are valid for the lifetime of this object. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re7Match327contentEv">
+<span id="_CPPv3NK8erbsland2re7Match327contentEv"></span><span id="_CPPv2NK8erbsland2re7Match327contentEv"></span><span id="erbsland::re::Match32::contentC"></span><span class="target" id="classerbsland_1_1re_1_1_match32_1a4c6f239acdf6cd428ba8dc78d6e8b9d3"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u32string_view</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">content</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re7Match327contentEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the full content of the match. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re7Match327contentENSt6size_tE">
+<span id="_CPPv3NK8erbsland2re7Match327contentENSt6size_tE"></span><span id="_CPPv2NK8erbsland2re7Match327contentENSt6size_tE"></span><span id="erbsland::re::Match32::content__std::sC"></span><span class="target" id="classerbsland_1_1re_1_1_match32_1a547dc4c9964f58f4ad16b94661af599d"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u32string_view</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">content</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">groupIndex</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re7Match327contentENSt6size_tE" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the content of the specified group. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">out_of_range</span></span></span> – if the group index is invalid. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re7Match327contentE10StringView">
+<span id="_CPPv3NK8erbsland2re7Match327contentE10StringView"></span><span id="_CPPv2NK8erbsland2re7Match327contentE10StringView"></span><span id="erbsland::re::Match32::content__StringViewC"></span><span class="target" id="classerbsland_1_1re_1_1_match32_1a00b26762268be35eba243c7480c87c6d"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u32string_view</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">content</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">groupName</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re7Match327contentE10StringView" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the content of the specified group. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">out_of_range</span></span></span> – if the group name is invalid. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re11Match32ViewE">
+<span id="_CPPv3N8erbsland2re11Match32ViewE"></span><span id="_CPPv2N8erbsland2re11Match32ViewE"></span><span id="erbsland::re::Match32View"></span><span class="target" id="classerbsland_1_1re_1_1_match32_view"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Match32View</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">erbsland</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">re</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N8erbsland2re9MatchBaseE" title="erbsland::re::MatchBase"><span class="n"><span class="pre">MatchBase</span></span></a><a class="headerlink" href="#_CPPv4N8erbsland2re11Match32ViewE" title="Link to this definition"></a><br /></dt>
+<dd><p>A UTF-32 view-based match result.</p>
+<p>The returned views from <code class="docutils literal notranslate"><a class="reference internal" href="#classerbsland_1_1re_1_1_match32_view_1a90abeed767e1ae482f3c393b869004f4"><span class="std std-ref"><span class="pre">contentView()</span></span></a></code> are only valid while the underlying input data is still alive. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re11Match32View11contentViewEv">
+<span id="_CPPv3NK8erbsland2re11Match32View11contentViewEv"></span><span id="_CPPv2NK8erbsland2re11Match32View11contentViewEv"></span><span id="erbsland::re::Match32View::contentViewC"></span><span class="target" id="classerbsland_1_1re_1_1_match32_view_1a90abeed767e1ae482f3c393b869004f4"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u32string_view</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">contentView</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re11Match32View11contentViewEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the full content of the match. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re11Match32View11contentViewENSt6size_tE">
+<span id="_CPPv3NK8erbsland2re11Match32View11contentViewENSt6size_tE"></span><span id="_CPPv2NK8erbsland2re11Match32View11contentViewENSt6size_tE"></span><span id="erbsland::re::Match32View::contentView__std::sC"></span><span class="target" id="classerbsland_1_1re_1_1_match32_view_1ab2f0dd39f9371c79fd3c93cdafbbd47f"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u32string_view</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">contentView</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">groupIndex</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re11Match32View11contentViewENSt6size_tE" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the content of the specified group. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">out_of_range</span></span></span> – if the group index is invalid. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re11Match32View11contentViewE10StringView">
+<span id="_CPPv3NK8erbsland2re11Match32View11contentViewE10StringView"></span><span id="_CPPv2NK8erbsland2re11Match32View11contentViewE10StringView"></span><span id="erbsland::re::Match32View::contentView__StringViewC"></span><span class="target" id="classerbsland_1_1re_1_1_match32_view_1a0bbb5e23647ef44eae43cf5c74bf3dbe"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u32string_view</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">contentView</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">groupName</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re11Match32View11contentViewE10StringView" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the content of the specified group. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">out_of_range</span></span></span> – if the group name is invalid. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re12CaptureRangeE">
+<span id="_CPPv3N8erbsland2re12CaptureRangeE"></span><span id="_CPPv2N8erbsland2re12CaptureRangeE"></span><span id="erbsland::re::CaptureRange"></span><span class="target" id="classerbsland_1_1re_1_1_capture_range"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CaptureRange</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re12CaptureRangeE" title="Link to this definition"></a><br /></dt>
+<dd><p>Represents a range in the input, defined by begin and end positions.</p>
+<p>This class is used to represent captured content ranges in regular expression matches. The range is defined as [begin, end], where begin is inclusive and end is exclusive. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re12CaptureRange12CaptureRangeEK13InputPositionK13InputPosition">
+<span id="_CPPv3N8erbsland2re12CaptureRange12CaptureRangeEK13InputPositionK13InputPosition"></span><span id="_CPPv2N8erbsland2re12CaptureRange12CaptureRangeEK13InputPositionK13InputPosition"></span><span id="erbsland::re::CaptureRange::CaptureRange__InputPositionC.InputPositionCCE"></span><span class="target" id="classerbsland_1_1re_1_1_capture_range_1a90f0aafdc87dd21148e9dcb45f5b90de"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CaptureRange</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="input.html#_CPPv4N8erbsland2re13InputPositionE" title="erbsland::re::InputPosition"><span class="n"><span class="pre">InputPosition</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">begin</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="input.html#_CPPv4N8erbsland2re13InputPositionE" title="erbsland::re::InputPosition"><span class="n"><span class="pre">InputPosition</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">end</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re12CaptureRange12CaptureRangeEK13InputPositionK13InputPosition" title="Link to this definition"></a><br /></dt>
+<dd><p>Create a new capture range with the given begin and end positions. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>begin</strong> – The start position of the range (inclusive). </p></li>
+<li><p><strong>end</strong> – The end position of the range (exclusive). </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re12CaptureRange7isEmptyEv">
+<span id="_CPPv3NK8erbsland2re12CaptureRange7isEmptyEv"></span><span id="_CPPv2NK8erbsland2re12CaptureRange7isEmptyEv"></span><span id="erbsland::re::CaptureRange::isEmptyCCE"></span><span class="target" id="classerbsland_1_1re_1_1_capture_range_1a6185e491031ae837db92fd3f1b52bfdd"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">isEmpty</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re12CaptureRange7isEmptyEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Test if the range is empty. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True if begin equals end, false otherwise. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re12CaptureRange4sizeEv">
+<span id="_CPPv3NK8erbsland2re12CaptureRange4sizeEv"></span><span id="_CPPv2NK8erbsland2re12CaptureRange4sizeEv"></span><span id="erbsland::re::CaptureRange::sizeCCE"></span><span class="target" id="classerbsland_1_1re_1_1_capture_range_1ad75cfa750b22a3453dc8a0a33fb2a3a2"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">size</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re12CaptureRange4sizeEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the size of the range. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The number of positions between begin and end. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re12CaptureRange5beginEv">
+<span id="_CPPv3NK8erbsland2re12CaptureRange5beginEv"></span><span id="_CPPv2NK8erbsland2re12CaptureRange5beginEv"></span><span id="erbsland::re::CaptureRange::beginCCE"></span><span class="target" id="classerbsland_1_1re_1_1_capture_range_1a29dbcc8c7f7f05f0a6a33d7674d929ab"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="input.html#_CPPv4N8erbsland2re13InputPositionE" title="erbsland::re::InputPosition"><span class="n"><span class="pre">InputPosition</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">begin</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re12CaptureRange5beginEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the start position of the range. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The begin position (inclusive). </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re12CaptureRange3endEv">
+<span id="_CPPv3NK8erbsland2re12CaptureRange3endEv"></span><span id="_CPPv2NK8erbsland2re12CaptureRange3endEv"></span><span id="erbsland::re::CaptureRange::endCCE"></span><span class="target" id="classerbsland_1_1re_1_1_capture_range_1a918cb704c988ac4691c58d967b813889"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="input.html#_CPPv4N8erbsland2re13InputPositionE" title="erbsland::re::InputPosition"><span class="n"><span class="pre">InputPosition</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">end</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re12CaptureRange3endEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the end position of the range. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The end position (exclusive). </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re12CaptureRange8setBeginEK13InputPosition">
+<span id="_CPPv3N8erbsland2re12CaptureRange8setBeginEK13InputPosition"></span><span id="_CPPv2N8erbsland2re12CaptureRange8setBeginEK13InputPosition"></span><span id="erbsland::re::CaptureRange::setBegin__InputPositionC"></span><span class="target" id="classerbsland_1_1re_1_1_capture_range_1ad51fdd3f166e17b8b975d08242f07b2c"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setBegin</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="input.html#_CPPv4N8erbsland2re13InputPositionE" title="erbsland::re::InputPosition"><span class="n"><span class="pre">InputPosition</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">begin</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re12CaptureRange8setBeginEK13InputPosition" title="Link to this definition"></a><br /></dt>
+<dd><p>Set the start position of the range. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>begin</strong> – The new begin position (inclusive). </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re12CaptureRange6setEndEK13InputPosition">
+<span id="_CPPv3N8erbsland2re12CaptureRange6setEndEK13InputPosition"></span><span id="_CPPv2N8erbsland2re12CaptureRange6setEndEK13InputPosition"></span><span id="erbsland::re::CaptureRange::setEnd__InputPositionC"></span><span class="target" id="classerbsland_1_1re_1_1_capture_range_1a69e4a4a385c6c50e77dbab6bc5d2012b"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setEnd</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="input.html#_CPPv4N8erbsland2re13InputPositionE" title="erbsland::re::InputPosition"><span class="n"><span class="pre">InputPosition</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">end</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re12CaptureRange6setEndEK13InputPosition" title="Link to this definition"></a><br /></dt>
+<dd><p>Set the end position of the range. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>end</strong> – The new end position (exclusive). </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re12CaptureRange8toStringEv">
+<span id="_CPPv3NK8erbsland2re12CaptureRange8toStringEv"></span><span id="_CPPv2NK8erbsland2re12CaptureRange8toStringEv"></span><span id="erbsland::re::CaptureRange::toStringC"></span><span class="target" id="classerbsland_1_1re_1_1_capture_range_1abde60c1c01a323ef86a0dd7ea01d7a16"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">toString</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re12CaptureRange8toStringEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Convert the range into a short, human-readable string. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The formatted range as <code class="docutils literal notranslate"><span class="pre">&quot;begin-end&quot;</span></code>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re12CaptureGroupE">
+<span id="_CPPv3N8erbsland2re12CaptureGroupE"></span><span id="_CPPv2N8erbsland2re12CaptureGroupE"></span><span id="erbsland::re::CaptureGroup"></span><span class="target" id="classerbsland_1_1re_1_1_capture_group"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CaptureGroup</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re12CaptureGroupE" title="Link to this definition"></a><br /></dt>
+<dd><p>The definition of a match group. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re12CaptureGroup12CaptureGroupEv">
+<span id="_CPPv3N8erbsland2re12CaptureGroup12CaptureGroupEv"></span><span id="_CPPv2N8erbsland2re12CaptureGroup12CaptureGroupEv"></span><span id="erbsland::re::CaptureGroup::CaptureGroupCE"></span><span class="target" id="classerbsland_1_1re_1_1_capture_group_1a6823cc492a67873c5538a58a286f6bb9"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CaptureGroup</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re12CaptureGroup12CaptureGroupEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Create an empty capture group. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re12CaptureGroup12CaptureGroupEK17CaptureGroupIndexK12CaptureRangeK10StringView">
+<span id="_CPPv3N8erbsland2re12CaptureGroup12CaptureGroupEK17CaptureGroupIndexK12CaptureRangeK10StringView"></span><span id="_CPPv2N8erbsland2re12CaptureGroup12CaptureGroupEK17CaptureGroupIndexK12CaptureRangeK10StringView"></span><span id="erbsland::re::CaptureGroup::CaptureGroup__CaptureGroupIndexC.CaptureRangeC.StringViewCCE"></span><span class="target" id="classerbsland_1_1re_1_1_capture_group_1a2c7aa4713c5c71b4828a11cb890b01fa"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CaptureGroup</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">CaptureGroupIndex</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N8erbsland2re12CaptureRangeE" title="erbsland::re::CaptureRange"><span class="n"><span class="pre">CaptureRange</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">range</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re12CaptureGroup12CaptureGroupEK17CaptureGroupIndexK12CaptureRangeK10StringView" title="Link to this definition"></a><br /></dt>
+<dd><p>Create a new match group with the given capture range, and name. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>index</strong> – The index of the group. 0 = complete match, 1 = first capture group. </p></li>
+<li><p><strong>range</strong> – The character range for the group. </p></li>
+<li><p><strong>name</strong> – The name of the group. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re12CaptureGroup5indexEv">
+<span id="_CPPv3NK8erbsland2re12CaptureGroup5indexEv"></span><span id="_CPPv2NK8erbsland2re12CaptureGroup5indexEv"></span><span id="erbsland::re::CaptureGroup::indexCCE"></span><span class="target" id="classerbsland_1_1re_1_1_capture_group_1a85cdb0f515fbf7a86f790fde3f3e55dd"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">CaptureGroupIndex</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">index</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re12CaptureGroup5indexEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the index of this capture group. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re12CaptureGroup7isEmptyEv">
+<span id="_CPPv3NK8erbsland2re12CaptureGroup7isEmptyEv"></span><span id="_CPPv2NK8erbsland2re12CaptureGroup7isEmptyEv"></span><span id="erbsland::re::CaptureGroup::isEmptyCCE"></span><span class="target" id="classerbsland_1_1re_1_1_capture_group_1a51b7a6d5f631f8273c986a5bd58fad15"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">isEmpty</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re12CaptureGroup7isEmptyEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Test if the group is empty. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True if begin equals end, false otherwise. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re12CaptureGroup4sizeEv">
+<span id="_CPPv3NK8erbsland2re12CaptureGroup4sizeEv"></span><span id="_CPPv2NK8erbsland2re12CaptureGroup4sizeEv"></span><span id="erbsland::re::CaptureGroup::sizeCCE"></span><span class="target" id="classerbsland_1_1re_1_1_capture_group_1a815de753b4dd11e342bc869caefb9865"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">size</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re12CaptureGroup4sizeEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the size of the group. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The number of positions between begin and end. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re12CaptureGroup5beginEv">
+<span id="_CPPv3NK8erbsland2re12CaptureGroup5beginEv"></span><span id="_CPPv2NK8erbsland2re12CaptureGroup5beginEv"></span><span id="erbsland::re::CaptureGroup::beginCCE"></span><span class="target" id="classerbsland_1_1re_1_1_capture_group_1aa1adbbaf3195adf12476b148bbdfd4ee"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="input.html#_CPPv4N8erbsland2re13InputPositionE" title="erbsland::re::InputPosition"><span class="n"><span class="pre">InputPosition</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">begin</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re12CaptureGroup5beginEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the start position for the match. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The begin position (inclusive). </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re12CaptureGroup3endEv">
+<span id="_CPPv3NK8erbsland2re12CaptureGroup3endEv"></span><span id="_CPPv2NK8erbsland2re12CaptureGroup3endEv"></span><span id="erbsland::re::CaptureGroup::endCCE"></span><span class="target" id="classerbsland_1_1re_1_1_capture_group_1aacaa084a64766a10efcbf959d9f2f6db"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="input.html#_CPPv4N8erbsland2re13InputPositionE" title="erbsland::re::InputPosition"><span class="n"><span class="pre">InputPosition</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">end</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re12CaptureGroup3endEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the end position for the match. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The end position (exclusive). </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re12CaptureGroup5rangeEv">
+<span id="_CPPv3NK8erbsland2re12CaptureGroup5rangeEv"></span><span id="_CPPv2NK8erbsland2re12CaptureGroup5rangeEv"></span><span id="erbsland::re::CaptureGroup::rangeCCE"></span><span class="target" id="classerbsland_1_1re_1_1_capture_group_1a95472b4135875ca80ceccec87a540065"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N8erbsland2re12CaptureRangeE" title="erbsland::re::CaptureRange"><span class="n"><span class="pre">CaptureRange</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">range</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re12CaptureGroup5rangeEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the range of for the match. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The range. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re12CaptureGroup4nameEv">
+<span id="_CPPv3NK8erbsland2re12CaptureGroup4nameEv"></span><span id="_CPPv2NK8erbsland2re12CaptureGroup4nameEv"></span><span id="erbsland::re::CaptureGroup::nameCCE"></span><span class="target" id="classerbsland_1_1re_1_1_capture_group_1a33c7dabaeb71cd07412721bc0fe26ac8"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re12CaptureGroup4nameEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Get the name of the match group. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re12CaptureGroup8setIndexEK17CaptureGroupIndex">
+<span id="_CPPv3N8erbsland2re12CaptureGroup8setIndexEK17CaptureGroupIndex"></span><span id="_CPPv2N8erbsland2re12CaptureGroup8setIndexEK17CaptureGroupIndex"></span><span id="erbsland::re::CaptureGroup::setIndex__CaptureGroupIndexC"></span><span class="target" id="classerbsland_1_1re_1_1_capture_group_1a649c8cfe3a7cb203e49beaea539fe007"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setIndex</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">CaptureGroupIndex</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re12CaptureGroup8setIndexEK17CaptureGroupIndex" title="Link to this definition"></a><br /></dt>
+<dd><p>Set the index for the group. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> – The group index. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re12CaptureGroup8setBeginEK13InputPosition">
+<span id="_CPPv3N8erbsland2re12CaptureGroup8setBeginEK13InputPosition"></span><span id="_CPPv2N8erbsland2re12CaptureGroup8setBeginEK13InputPosition"></span><span id="erbsland::re::CaptureGroup::setBegin__InputPositionC"></span><span class="target" id="classerbsland_1_1re_1_1_capture_group_1a725104e94e9521058f742446b297aab4"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setBegin</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="input.html#_CPPv4N8erbsland2re13InputPositionE" title="erbsland::re::InputPosition"><span class="n"><span class="pre">InputPosition</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">begin</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re12CaptureGroup8setBeginEK13InputPosition" title="Link to this definition"></a><br /></dt>
+<dd><p>Set the start position for the match. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>begin</strong> – The begin position (inclusive). </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re12CaptureGroup6setEndEK13InputPosition">
+<span id="_CPPv3N8erbsland2re12CaptureGroup6setEndEK13InputPosition"></span><span id="_CPPv2N8erbsland2re12CaptureGroup6setEndEK13InputPosition"></span><span id="erbsland::re::CaptureGroup::setEnd__InputPositionC"></span><span class="target" id="classerbsland_1_1re_1_1_capture_group_1a754216ffa70be5837a3aa180edf0be81"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setEnd</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="input.html#_CPPv4N8erbsland2re13InputPositionE" title="erbsland::re::InputPosition"><span class="n"><span class="pre">InputPosition</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">end</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re12CaptureGroup6setEndEK13InputPosition" title="Link to this definition"></a><br /></dt>
+<dd><p>Set the end position for the match. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>end</strong> – The end position (exclusive). </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re12CaptureGroup7setNameEK10StringView">
+<span id="_CPPv3N8erbsland2re12CaptureGroup7setNameEK10StringView"></span><span id="_CPPv2N8erbsland2re12CaptureGroup7setNameEK10StringView"></span><span id="erbsland::re::CaptureGroup::setName__StringViewC"></span><span class="target" id="classerbsland_1_1re_1_1_capture_group_1ada72a54946f88b1634e2b9e9c835b381"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setName</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re12CaptureGroup7setNameEK10StringView" title="Link to this definition"></a><br /></dt>
+<dd><p>Set the name of the match group. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> – The name of the group. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re8MatchPtrE">
+<span id="_CPPv3N8erbsland2re8MatchPtrE"></span><span id="_CPPv2N8erbsland2re8MatchPtrE"></span><span class="target" id="_match_8hpp_1a30d399cfd6197bfea004fb51fafee268"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">erbsland</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">re</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">MatchPtr</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">shared_ptr</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N8erbsland2re5MatchE" title="erbsland::re::Match"><span class="n"><span class="pre">Match</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re8MatchPtrE" title="Link to this definition"></a><br /></dt>
+<dd><p>A shared pointer to a match result. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re12MatchViewPtrE">
+<span id="_CPPv3N8erbsland2re12MatchViewPtrE"></span><span id="_CPPv2N8erbsland2re12MatchViewPtrE"></span><span class="target" id="_match_view_8hpp_1a5019163e974385f65950f73fdf389fe0"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">erbsland</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">re</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">MatchViewPtr</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">shared_ptr</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N8erbsland2re9MatchViewE" title="erbsland::re::MatchView"><span class="n"><span class="pre">MatchView</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re12MatchViewPtrE" title="Link to this definition"></a><br /></dt>
+<dd><p>A shared pointer to a view-based match result. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re10Match16PtrE">
+<span id="_CPPv3N8erbsland2re10Match16PtrE"></span><span id="_CPPv2N8erbsland2re10Match16PtrE"></span><span class="target" id="_match16_8hpp_1a58cc67f0c1c3a0ecd27068fd82c89c0f"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">erbsland</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">re</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">Match16Ptr</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">shared_ptr</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N8erbsland2re7Match16E" title="erbsland::re::Match16"><span class="n"><span class="pre">Match16</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re10Match16PtrE" title="Link to this definition"></a><br /></dt>
+<dd><p>A shared pointer to a UTF-16 match result. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re14Match16ViewPtrE">
+<span id="_CPPv3N8erbsland2re14Match16ViewPtrE"></span><span id="_CPPv2N8erbsland2re14Match16ViewPtrE"></span><span class="target" id="_match16_view_8hpp_1a6a06923fa7094365227ad49a15c461b1"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">erbsland</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">re</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">Match16ViewPtr</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">shared_ptr</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N8erbsland2re11Match16ViewE" title="erbsland::re::Match16View"><span class="n"><span class="pre">Match16View</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re14Match16ViewPtrE" title="Link to this definition"></a><br /></dt>
+<dd><p>A shared pointer to a UTF-16 view-based match result. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re10Match32PtrE">
+<span id="_CPPv3N8erbsland2re10Match32PtrE"></span><span id="_CPPv2N8erbsland2re10Match32PtrE"></span><span class="target" id="_match32_8hpp_1a719d98b763000f7d5295a538af07ef71"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">erbsland</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">re</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">Match32Ptr</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">shared_ptr</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N8erbsland2re7Match32E" title="erbsland::re::Match32"><span class="n"><span class="pre">Match32</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re10Match32PtrE" title="Link to this definition"></a><br /></dt>
+<dd><p>A shared pointer to a UTF-32 match result. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re14Match32ViewPtrE">
+<span id="_CPPv3N8erbsland2re14Match32ViewPtrE"></span><span id="_CPPv2N8erbsland2re14Match32ViewPtrE"></span><span class="target" id="_match32_view_8hpp_1add259038bae7a193e0bfc4b2a5053538"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">erbsland</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">re</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">Match32ViewPtr</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">shared_ptr</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N8erbsland2re11Match32ViewE" title="erbsland::re::Match32View"><span class="n"><span class="pre">Match32View</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N8erbsland2re14Match32ViewPtrE" title="Link to this definition"></a><br /></dt>
+<dd><p>A shared pointer to a UTF-32 view-based match result. </p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="regex.html" class="btn btn-neutral float-left" title="The Regular Expression Interface" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="settings.html" class="btn btn-neutral float-right" title="Settings" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Tobias Erbsland - Erbsland DEV.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

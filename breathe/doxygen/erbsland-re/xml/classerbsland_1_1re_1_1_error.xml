@@ -1,0 +1,272 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classerbsland_1_1re_1_1_error" kind="class" language="C++" prot="public" final="yes">
+    <compoundname>erbsland::re::Error</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">std::runtime_error</basecompoundref>
+    <includes refid="_error_8hpp" local="no">erbsland/re/Error.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classerbsland_1_1re_1_1_error_1a2cfa187b004b11d825c7b8a5eea76d3f" prot="private" static="no" mutable="no">
+        <type>ErrorCategory</type>
+        <definition>ErrorCategory erbsland::re::Error::_category</definition>
+        <argsstring></argsstring>
+        <name>_category</name>
+        <qualifiedname>erbsland::re::Error::_category</qualifiedname>
+        <initializer>{ErrorCategory::Internal}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Error.hpp" line="76" column="19" bodyfile="erbsland/re/Error.hpp" bodystart="76" bodyend="76"/>
+      </memberdef>
+      <memberdef kind="variable" id="classerbsland_1_1re_1_1_error_1afcdeb627d7dc6b8893b9161ded551978" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string erbsland::re::Error::_message</definition>
+        <argsstring></argsstring>
+        <name>_message</name>
+        <qualifiedname>erbsland::re::Error::_message</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Error.hpp" line="77" column="17" bodyfile="erbsland/re/Error.hpp" bodystart="77" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classerbsland_1_1re_1_1_error_1a17167f0a3d98e47467e14c65197c0936" prot="private" static="no" mutable="no">
+        <type><ref refid="structerbsland_1_1re_1_1_error_supplements" kindref="compound">ErrorSupplements</ref></type>
+        <definition>ErrorSupplements erbsland::re::Error::_supplements</definition>
+        <argsstring></argsstring>
+        <name>_supplements</name>
+        <qualifiedname>erbsland::re::Error::_supplements</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Error.hpp" line="78" column="22" bodyfile="erbsland/re/Error.hpp" bodystart="78" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_error_1a74c72bbfe4912e37d716ea0c061daaa6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename MsgFwd</type>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>erbsland::re::Error::Error</definition>
+        <argsstring>(const ErrorCategory errorCategory, MsgFwd &amp;&amp;msg, ErrorSupplements supplements={})</argsstring>
+        <name>Error</name>
+        <qualifiedname>erbsland::re::Error::Error</qualifiedname>
+        <param>
+          <type>const ErrorCategory</type>
+          <declname>errorCategory</declname>
+        </param>
+        <param>
+          <type>MsgFwd &amp;&amp;</type>
+          <declname>msg</declname>
+        </param>
+        <param>
+          <type><ref refid="structerbsland_1_1re_1_1_error_supplements" kindref="compound">ErrorSupplements</ref></type>
+          <declname>supplements</declname>
+          <defval>{}</defval>
+        </param>
+    <requiresclause>std::is_constructible_v&lt;std::string, MsgFwd&gt;    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Create a new error. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>errorCategory</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The error category. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>msg</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The error message. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>supplements</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional position information. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Error.hpp" line="36" column="5" bodyfile="erbsland/re/Error.hpp" bodystart="36" bodyend="40"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_error_1aa0eadeccfbe7904d62529c6857f2ad1b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>erbsland::re::Error::~Error</definition>
+        <argsstring>() override=default</argsstring>
+        <name>~Error</name>
+        <qualifiedname>erbsland::re::Error::~Error</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Error.hpp" line="41" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_error_1a0c9dce31480a5b9abcfcaf503d4153eb" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>ErrorCategory</type>
+        <definition>ErrorCategory erbsland::re::Error::category</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>category</name>
+        <qualifiedname>erbsland::re::Error::category</qualifiedname>
+        <briefdescription>
+<para>Get the error category. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Error.hpp" line="45" column="20" bodyfile="erbsland/re/Error.hpp" bodystart="45" bodyend="45"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_error_1ab0d8fb1ea7507d84a11530d294910444" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const std::string &amp;</type>
+        <definition>const std::string &amp; erbsland::re::Error::message</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>message</name>
+        <qualifiedname>erbsland::re::Error::message</qualifiedname>
+        <briefdescription>
+<para>Get the original error message without the automatically formatted category/position prefix. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Error.hpp" line="47" column="25" bodyfile="erbsland/re/Error.hpp" bodystart="47" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_error_1a247b9e4e2af4b169aa6b8c1472dbc5fe" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t erbsland::re::Error::index</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>index</name>
+        <qualifiedname>erbsland::re::Error::index</qualifiedname>
+        <briefdescription>
+<para>Get the character index associated with the error, or <computeroutput><ref refid="structerbsland_1_1re_1_1_error_supplements_1a8ab690cafe01a045a8299662e089c92c" kindref="member">ErrorSupplements::cNoValue</ref></computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Error.hpp" line="49" column="18" bodyfile="erbsland/re/Error.hpp" bodystart="49" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_error_1acfbe8286e9ca1996758e52efa30a01b6" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t erbsland::re::Error::line</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>line</name>
+        <qualifiedname>erbsland::re::Error::line</qualifiedname>
+        <briefdescription>
+<para>Get the line associated with the error, or <computeroutput><ref refid="structerbsland_1_1re_1_1_error_supplements_1a8ab690cafe01a045a8299662e089c92c" kindref="member">ErrorSupplements::cNoValue</ref></computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Error.hpp" line="51" column="18" bodyfile="erbsland/re/Error.hpp" bodystart="51" bodyend="51"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_error_1af72b67d2cc3cda5ff250aa29c63cd575" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t erbsland::re::Error::column</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>column</name>
+        <qualifiedname>erbsland::re::Error::column</qualifiedname>
+        <briefdescription>
+<para>Get the column associated with the error, or <computeroutput><ref refid="structerbsland_1_1re_1_1_error_supplements_1a8ab690cafe01a045a8299662e089c92c" kindref="member">ErrorSupplements::cNoValue</ref></computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Error.hpp" line="53" column="18" bodyfile="erbsland/re/Error.hpp" bodystart="53" bodyend="53"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_error_1a63cffc80319a569ff0925e6520c98232" prot="private" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>static auto erbsland::re::Error::stringFromMessage</definition>
+        <argsstring>(const ErrorCategory errorCategory, const std::string_view message, const ErrorSupplements &amp;supplements) noexcept -&gt; std::string</argsstring>
+        <name>stringFromMessage</name>
+        <qualifiedname>erbsland::re::Error::stringFromMessage</qualifiedname>
+        <param>
+          <type>const ErrorCategory</type>
+          <declname>errorCategory</declname>
+        </param>
+        <param>
+          <type>const std::string_view</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structerbsland_1_1re_1_1_error_supplements" kindref="compound">ErrorSupplements</ref> &amp;</type>
+          <declname>supplements</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Error.hpp" line="56" column="18" bodyfile="erbsland/re/Error.hpp" bodystart="56" bodyend="73"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The error class for all regular expression operations. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>erbsland::re::Error</label>
+        <link refid="classerbsland_1_1re_1_1_error"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>std::runtime_error</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>erbsland::re::Error</label>
+        <link refid="classerbsland_1_1re_1_1_error"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>std::runtime_error</label>
+      </node>
+    </collaborationgraph>
+    <location file="erbsland/re/Error.hpp" line="28" column="1" bodyfile="erbsland/re/Error.hpp" bodystart="28" bodyend="79"/>
+    <listofallmembers>
+      <member refid="classerbsland_1_1re_1_1_error_1a2cfa187b004b11d825c7b8a5eea76d3f" prot="private" virt="non-virtual"><scope>erbsland::re::Error</scope><name>_category</name></member>
+      <member refid="classerbsland_1_1re_1_1_error_1afcdeb627d7dc6b8893b9161ded551978" prot="private" virt="non-virtual"><scope>erbsland::re::Error</scope><name>_message</name></member>
+      <member refid="classerbsland_1_1re_1_1_error_1a17167f0a3d98e47467e14c65197c0936" prot="private" virt="non-virtual"><scope>erbsland::re::Error</scope><name>_supplements</name></member>
+      <member refid="classerbsland_1_1re_1_1_error_1a0c9dce31480a5b9abcfcaf503d4153eb" prot="public" virt="non-virtual"><scope>erbsland::re::Error</scope><name>category</name></member>
+      <member refid="classerbsland_1_1re_1_1_error_1af72b67d2cc3cda5ff250aa29c63cd575" prot="public" virt="non-virtual"><scope>erbsland::re::Error</scope><name>column</name></member>
+      <member refid="classerbsland_1_1re_1_1_error_1a74c72bbfe4912e37d716ea0c061daaa6" prot="public" virt="non-virtual"><scope>erbsland::re::Error</scope><name>Error</name></member>
+      <member refid="classerbsland_1_1re_1_1_error_1a247b9e4e2af4b169aa6b8c1472dbc5fe" prot="public" virt="non-virtual"><scope>erbsland::re::Error</scope><name>index</name></member>
+      <member refid="classerbsland_1_1re_1_1_error_1acfbe8286e9ca1996758e52efa30a01b6" prot="public" virt="non-virtual"><scope>erbsland::re::Error</scope><name>line</name></member>
+      <member refid="classerbsland_1_1re_1_1_error_1ab0d8fb1ea7507d84a11530d294910444" prot="public" virt="non-virtual"><scope>erbsland::re::Error</scope><name>message</name></member>
+      <member refid="classerbsland_1_1re_1_1_error_1a63cffc80319a569ff0925e6520c98232" prot="private" virt="non-virtual"><scope>erbsland::re::Error</scope><name>stringFromMessage</name></member>
+      <member refid="classerbsland_1_1re_1_1_error_1aa0eadeccfbe7904d62529c6857f2ad1b" prot="public" virt="non-virtual"><scope>erbsland::re::Error</scope><name>~Error</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,381 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unsupported Expressions &mdash; Erbsland Regular Expression Library 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=b36a4cad" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="https://erbsland.dev/ext/fa7/js/all.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="API Reference" href="../reference/api/index.html" />
+    <link rel="prev" title="Modes and Flags" href="modes-and-flags.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+ 
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Erbsland Regular Expression Library
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../usage/index.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get-started/index.html">Getting Started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Pattern Syntax</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="overview.html">Syntax Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quoting.html">Quoting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="special-characters.html">Special Characters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-types.html">Character Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="character-classes.html">Character Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantifiers.html">Quantifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="anchors.html">Anchors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alternatives.html">Alternatives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="groups.html">Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modes-and-flags.html">Modes and Flags</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Unsupported Expressions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#numeric-and-ambiguous-escapes">Numeric and Ambiguous Escapes</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#dd"><span class="esc-expression">\0</span><em class="esc-parameter">dd</em></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ddd"><span class="esc-expression">\</span><em class="esc-parameter">ddd</em></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#byte-oriented-and-line-oriented-escapes">Byte-Oriented and Line-Oriented Escapes</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#c"><span class="esc-expression">\C</span></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#r"><span class="esc-expression">\R</span></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#unicode-and-text-segmentation">Unicode and Text Segmentation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#x"><span class="esc-expression">\X</span></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#backtracking-dependent-constructs">Backtracking-Dependent Constructs</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#backreferences">Backreferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id1"><span class="esc-expression">(?|…)</span></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#lookahead-and-lookbehind">Lookahead and Lookbehind</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#recursion-and-subroutines">Recursion and Subroutines</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#control-flow-and-state-based-syntax">Control-Flow and State-Based Syntax</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#g"><span class="esc-expression">\G</span></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#k"><span class="esc-expression">\K</span></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c-cn"><span class="esc-expression">(?C)</span> / <span class="esc-expression">(?C</span><em class="esc-parameter">n</em><span class="esc-expression">)</span></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#j"><span class="esc-expression">(?J)</span></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#u"><span class="esc-expression">(?U)</span></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#parser-and-engine-directives">Parser and Engine Directives</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id2"><span class="esc-expression">(*…)</span></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#conditional-patterns">Conditional Patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#empty-groups-and-alternatives">Empty Groups and Alternatives</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#summary">Summary</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api/index.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/assembler/index.html">Assembler, Usage and Syntax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contribute/index.html">Contributing Guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../goals.html">Goals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Erbsland Regular Expression Library</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Pattern Syntax</a></li>
+      <li class="breadcrumb-item active">Unsupported Expressions</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/syntax/unsupported-expressions.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="unsupported-expressions">
+<span id="index-0"></span><h1>Unsupported Expressions<a class="headerlink" href="#unsupported-expressions" title="Link to this heading"></a></h1>
+<p>This page documents syntax constructs that are <strong>intentionally not supported</strong> by this
+library.</p>
+<p>These omissions are deliberate. They avoid ambiguity, improve Unicode correctness, and
+guarantee predictable performance characteristics. Where possible, alternatives or
+recommended approaches are provided.</p>
+<section id="numeric-and-ambiguous-escapes">
+<h2>Numeric and Ambiguous Escapes<a class="headerlink" href="#numeric-and-ambiguous-escapes" title="Link to this heading"></a></h2>
+<section id="dd">
+<h3><span class="esc-expression">\0</span><em class="esc-parameter">dd</em><a class="headerlink" href="#dd" title="Link to this heading"></a></h3>
+<p>Zero-prefixed numeric escapes are interpreted inconsistently across regex engines:</p>
+<ul class="simple">
+<li><p>Some treat them as octal escapes.</p></li>
+<li><p>Others interpret them as numeric backreferences.</p></li>
+</ul>
+<p>To avoid this ambiguity entirely, this engine rejects <span class="esc-expression">\0</span><em class="esc-parameter">dd</em> syntax.</p>
+<p class="rubric">Use instead:</p>
+<ul class="simple">
+<li><p>Explicit octal escapes: <span class="esc-expression">\o{</span><em class="esc-parameter">ddd…</em><span class="esc-expression">}</span></p></li>
+<li><p>Unicode escapes: <span class="esc-expression">\u{</span><em class="esc-parameter">hh…</em><span class="esc-expression">}</span></p></li>
+</ul>
+</section>
+<section id="ddd">
+<h3><span class="esc-expression">\</span><em class="esc-parameter">ddd</em><a class="headerlink" href="#ddd" title="Link to this heading"></a></h3>
+<p>A plain numeric escape is ambiguous in many regex dialects and often overlaps with
+replacement syntax.</p>
+<p>This engine therefore rejects <span class="esc-expression">\</span><em class="esc-parameter">ddd</em> escapes outright and requires explicit
+notation to make intent clear.</p>
+<p class="rubric">Use instead:</p>
+<ul class="simple">
+<li><p><span class="esc-expression">\o{</span><em class="esc-parameter">ddd…</em><span class="esc-expression">}</span></p></li>
+<li><p><span class="esc-expression">\u{</span><em class="esc-parameter">hh…</em><span class="esc-expression">}</span></p></li>
+</ul>
+</section>
+</section>
+<section id="byte-oriented-and-line-oriented-escapes">
+<h2>Byte-Oriented and Line-Oriented Escapes<a class="headerlink" href="#byte-oriented-and-line-oriented-escapes" title="Link to this heading"></a></h2>
+<section id="c">
+<h3><span class="esc-expression">\C</span><a class="headerlink" href="#c" title="Link to this heading"></a></h3>
+<p>In some engines, <span class="esc-expression">\C</span> matches a single raw byte.</p>
+<p>This engine operates on <strong>valid UTF-8 code points only</strong>. Matching raw bytes could split
+multi-byte sequences and produce invalid Unicode, potentially corrupting downstream
+processing.</p>
+<p>For safety and correctness, <span class="esc-expression">\C</span> is not supported.</p>
+</section>
+<section id="r">
+<h3><span class="esc-expression">\R</span><a class="headerlink" href="#r" title="Link to this heading"></a></h3>
+<p>The <span class="esc-expression">\R</span> escape usually means “any line break sequence”.</p>
+<p>This library normalizes line endings internally. As a result, <span class="esc-expression">\R</span> would collapse
+to <span class="esc-expression">\n</span> and behave differently depending on normalization settings.</p>
+<p>To avoid surprising behavior, this escape is rejected.</p>
+<p class="rubric">Use instead:</p>
+<ul class="simple">
+<li><p><span class="esc-expression">\n</span> for normalized newlines</p></li>
+<li><p>Use the <a class="reference internal" href="../reference/api/regex.html#_CPPv4N8erbsland2re4Flag4CRLFE" title="erbsland::re::Flag::CRLF"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Flag::CRLF</span></code></a> flag, to fold CRLF line-breaks into LF ones.</p></li>
+<li><p>An explicit alternation such as <span class="esc-expression">(\r\n|\n|\r)</span> when working with raw input</p></li>
+</ul>
+</section>
+</section>
+<section id="unicode-and-text-segmentation">
+<h2>Unicode and Text Segmentation<a class="headerlink" href="#unicode-and-text-segmentation" title="Link to this heading"></a></h2>
+<section id="x">
+<h3><span class="esc-expression">\X</span><a class="headerlink" href="#x" title="Link to this heading"></a></h3>
+<p>In some engines, <span class="esc-expression">\X</span> matches an extended grapheme cluster.</p>
+<p>Correct grapheme segmentation requires full Unicode boundary rules and stateful matching
+across code points. This is outside the scope of this engine.</p>
+<p class="rubric">Use instead:</p>
+<ul class="simple">
+<li><p>Explicit Unicode property classes (for example <span class="esc-expression">[\p{L}\p{N}]</span>)</p></li>
+<li><p>Quantifiers to control cluster size</p></li>
+</ul>
+</section>
+</section>
+<section id="backtracking-dependent-constructs">
+<h2>Backtracking-Dependent Constructs<a class="headerlink" href="#backtracking-dependent-constructs" title="Link to this heading"></a></h2>
+<section id="backreferences">
+<h3>Backreferences<a class="headerlink" href="#backreferences" title="Link to this heading"></a></h3>
+<p>Backreferences (numeric or named) turn regular expressions into <strong>non-regular patterns</strong>.
+They require backtracking and can lead to exponential runtime behavior.</p>
+<p>This engine prioritizes predictable performance and therefore does not support
+backreferences.</p>
+<p class="rubric">Use instead:</p>
+<ul class="simple">
+<li><p>Capture substrings</p></li>
+<li><p>Compare them explicitly in application code</p></li>
+</ul>
+</section>
+<section id="id1">
+<h3><span class="esc-expression">(?|…)</span><a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>Branch-reset groups change capture numbering depending on which alternative matched.</p>
+<p>This makes group indices unstable and complicates result handling.</p>
+<p class="rubric">Use instead:</p>
+<ul class="simple">
+<li><p>Non-capturing groups</p></li>
+<li><p>Explicit named groups for clarity</p></li>
+</ul>
+</section>
+<section id="lookahead-and-lookbehind">
+<h3>Lookahead and Lookbehind<a class="headerlink" href="#lookahead-and-lookbehind" title="Link to this heading"></a></h3>
+<p>Lookaround assertions require evaluating alternative match paths without consuming input.
+This often forces backtracking and complicates streaming evaluation.</p>
+<p>To keep matching efficient and predictable, lookahead and lookbehind constructs are not
+supported.</p>
+<p class="rubric">Use instead:</p>
+<ul class="simple">
+<li><p>Pattern restructuring</p></li>
+<li><p>Additional validation in application code</p></li>
+</ul>
+</section>
+<section id="recursion-and-subroutines">
+<h3>Recursion and Subroutines<a class="headerlink" href="#recursion-and-subroutines" title="Link to this heading"></a></h3>
+<p>Recursive patterns and subroutine calls can express context-free grammars but introduce
+unbounded recursion and complex backtracking behavior.</p>
+<p>These constructs are rejected to maintain safety and performance guarantees.</p>
+</section>
+</section>
+<section id="control-flow-and-state-based-syntax">
+<h2>Control-Flow and State-Based Syntax<a class="headerlink" href="#control-flow-and-state-based-syntax" title="Link to this heading"></a></h2>
+<section id="g">
+<h3><span class="esc-expression">\G</span><a class="headerlink" href="#g" title="Link to this heading"></a></h3>
+<p>The <span class="esc-expression">\G</span> anchor matches at the end of the previous match in some engines.</p>
+<p>This engine treats matches as independent operations and does not retain implicit state
+between searches.</p>
+<p class="rubric">Use instead:</p>
+<ul class="simple">
+<li><p>Resume matching at a specific offset using the API</p></li>
+</ul>
+</section>
+<section id="k">
+<h3><span class="esc-expression">\K</span><a class="headerlink" href="#k" title="Link to this heading"></a></h3>
+<p>The <span class="esc-expression">\K</span> escape resets the start of the reported match mid-pattern.</p>
+<p>This primarily exists to support replacement shortcuts in engines without rich capture
+APIs. In this library, captures are first-class and provide the same functionality without
+altering match semantics.</p>
+</section>
+<section id="c-cn">
+<h3><span class="esc-expression">(?C)</span> / <span class="esc-expression">(?C</span><em class="esc-parameter">n</em><span class="esc-expression">)</span><a class="headerlink" href="#c-cn" title="Link to this heading"></a></h3>
+<p>Callout expressions embed user callbacks into the matching process.</p>
+<p>This engine exposes structured debugging and inspection facilities through its API instead,
+so embedding callbacks into the pattern is unnecessary and unsupported.</p>
+</section>
+<section id="j">
+<h3><span class="esc-expression">(?J)</span><a class="headerlink" href="#j" title="Link to this heading"></a></h3>
+<p>Allowing duplicate group names makes it unclear which capture is returned and complicates
+maintenance.</p>
+<p>This engine enforces unique group names to keep captures deterministic and readable.</p>
+</section>
+<section id="u">
+<h3><span class="esc-expression">(?U)</span><a class="headerlink" href="#u" title="Link to this heading"></a></h3>
+<p>This mode flips quantifiers to be ungreedy by default.</p>
+<p>Global behavior changes of this kind obscure intent and are easy to confuse with the
+Unicode-related <span class="esc-expression">(?u)</span> flag.</p>
+<p class="rubric">Use instead:</p>
+<ul class="simple">
+<li><p>Explicit lazy quantifiers where required</p></li>
+</ul>
+</section>
+</section>
+<section id="parser-and-engine-directives">
+<h2>Parser and Engine Directives<a class="headerlink" href="#parser-and-engine-directives" title="Link to this heading"></a></h2>
+<section id="id2">
+<h3><span class="esc-expression">(*…)</span><a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>The <span class="esc-expression">(*…)</span> verbs act as parser or engine tuning directives in some regex
+flavors.</p>
+<p>This engine exposes configuration through its API rather than inline syntax, keeping
+patterns focused on matching logic and portable across environments.</p>
+</section>
+</section>
+<section id="conditional-patterns">
+<h2>Conditional Patterns<a class="headerlink" href="#conditional-patterns" title="Link to this heading"></a></h2>
+<p>Conditional groups depend on runtime match state (for example whether a group was matched)
+and introduce hidden control flow into the pattern.</p>
+<p>This execution model is not supported.</p>
+<p class="rubric">Use instead:</p>
+<ul class="simple">
+<li><p>Separate expressions</p></li>
+<li><p>Conditional logic in application code</p></li>
+</ul>
+</section>
+<section id="empty-groups-and-alternatives">
+<h2>Empty Groups and Alternatives<a class="headerlink" href="#empty-groups-and-alternatives" title="Link to this heading"></a></h2>
+<p>Empty groups such as <span class="esc-expression">()</span> or <span class="esc-expression">(?:)</span> are <strong>not allowed by default</strong>.</p>
+<p>They match an empty string without performing a meaningful operation and are often the
+result of a mistake.</p>
+<p>If you explicitly need empty groups, enable them using
+<a class="reference internal" href="../reference/api/settings.html#_CPPv4N8erbsland2re7Feature11EmptyGroupsE" title="erbsland::re::Feature::EmptyGroups"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Feature::EmptyGroups</span></code></a>.</p>
+<p>Empty alternatives are also rejected by default. If required, enable
+<a class="reference internal" href="../reference/api/settings.html#_CPPv4N8erbsland2re7Feature17EmptyAlternativesE" title="erbsland::re::Feature::EmptyAlternatives"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">Feature::EmptyAlternatives</span></code></a> and ensure
+that the group still contains at least one non-empty alternative or surrounding structure.</p>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading"></a></h2>
+<p>Unsupported constructs in this engine are not accidental omissions. Each rejected feature
+would either:</p>
+<ul class="simple">
+<li><p>introduce ambiguity</p></li>
+<li><p>weaken Unicode guarantees</p></li>
+<li><p>complicate performance characteristics</p></li>
+<li><p>or obscure pattern intent</p></li>
+</ul>
+<p>When a construct is rejected, the parser error typically points toward a clearer and more
+explicit alternative.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="modes-and-flags.html" class="btn btn-neutral float-left" title="Modes and Flags" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../reference/api/index.html" class="btn btn-neutral float-right" title="API Reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Tobias Erbsland - Erbsland DEV.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

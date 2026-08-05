@@ -1,0 +1,284 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="_capture_group_8hpp" kind="file" language="C++">
+    <compoundname>CaptureGroup.hpp</compoundname>
+    <includes refid="_capture_group_index_8hpp" local="yes">CaptureGroupIndex.hpp</includes>
+    <includes refid="_capture_range_8hpp" local="yes">CaptureRange.hpp</includes>
+    <includes refid="_input_position_8hpp" local="yes">InputPosition.hpp</includes>
+    <includes local="no">cstdint</includes>
+    <includes local="no">vector</includes>
+    <includedby refid="_match_base_8hpp" local="yes">erbsland/re/MatchBase.hpp</includedby>
+    <includedby refid="all_8hpp" local="yes">erbsland/re/all.hpp</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>erbsland/re/CaptureGroup.hpp</label>
+        <link refid="_capture_group_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>CaptureGroupIndex.hpp</label>
+        <link refid="_capture_group_index_8hpp_source"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>CaptureRange.hpp</label>
+        <link refid="_capture_range_8hpp_source"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>InputPosition.hpp</label>
+        <link refid="_input_position_8hpp_source"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>cstddef</label>
+      </node>
+      <node id="3">
+        <label>cstdint</label>
+      </node>
+      <node id="8">
+        <label>format</label>
+      </node>
+      <node id="6">
+        <label>impl/Definitions.hpp</label>
+      </node>
+      <node id="9">
+        <label>vector</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="1">
+        <label>erbsland/re/CaptureGroup.hpp</label>
+        <link refid="_capture_group_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>erbsland/re/Input.hpp</label>
+        <link refid="_input_8hpp_source"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>erbsland/re/Input16.hpp</label>
+        <link refid="_input16_8hpp_source"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>erbsland/re/Input16ForView.hpp</label>
+        <link refid="_input16_for_view_8hpp_source"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>erbsland/re/Input32.hpp</label>
+        <link refid="_input32_8hpp_source"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>erbsland/re/Input32ForView.hpp</label>
+        <link refid="_input32_for_view_8hpp_source"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>erbsland/re/InputForView.hpp</label>
+        <link refid="_input_for_view_8hpp_source"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>erbsland/re/Match.hpp</label>
+        <link refid="_match_8hpp_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>erbsland/re/Match16.hpp</label>
+        <link refid="_match16_8hpp_source"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>erbsland/re/Match16View.hpp</label>
+        <link refid="_match16_view_8hpp_source"/>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>erbsland/re/Match32.hpp</label>
+        <link refid="_match32_8hpp_source"/>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>erbsland/re/Match32View.hpp</label>
+        <link refid="_match32_view_8hpp_source"/>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>erbsland/re/MatchBase.hpp</label>
+        <link refid="_match_base_8hpp_source"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="18">
+        <label>erbsland/re/MatchView.hpp</label>
+        <link refid="_match_view_8hpp_source"/>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>erbsland/re/RegEx.hpp</label>
+        <link refid="_reg_ex_8hpp_source"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>erbsland/re/all.hpp</label>
+        <link refid="all_8hpp_source"/>
+      </node>
+      <node id="7">
+        <label>erbsland/re/diagnostics/Assembler.hpp</label>
+        <link refid="_assembler_8hpp_source"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>erbsland/re/diagnostics/Disassembler.hpp</label>
+        <link refid="_disassembler_8hpp_source"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>erbsland/re/diagnostics/all.hpp</label>
+        <link refid="diagnostics_2all_8hpp_source"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="classerbsland_1_1re_1_1_capture_group" prot="public">erbsland::re::CaptureGroup</innerclass>
+    <innernamespace refid="namespaceerbsland">erbsland</innernamespace>
+    <innernamespace refid="namespaceerbsland_1_1re">erbsland::re</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//<sp/>Copyright<sp/>(c)<sp/>2025-2026<sp/>Tobias<sp/>Erbsland<sp/>-<sp/>https://erbsland.dev</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="comment">//<sp/>SPDX-License-Identifier:<sp/>Apache-2.0</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;CaptureGroupIndex.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;CaptureRange.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;InputPosition.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cstdint&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;vector&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">erbsland::re<sp/>{</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15" refid="classerbsland_1_1re_1_1_capture_group" refkind="compound"><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classerbsland_1_1re_1_1_capture_group" kindref="compound">CaptureGroup</ref><sp/>{</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="18" refid="classerbsland_1_1re_1_1_capture_group_1a6823cc492a67873c5538a58a286f6bb9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classerbsland_1_1re_1_1_capture_group_1a6823cc492a67873c5538a58a286f6bb9" kindref="member">CaptureGroup</ref>()<sp/>noexcept<sp/>=<sp/>default;</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24" refid="classerbsland_1_1re_1_1_capture_group_1a2c7aa4713c5c71b4828a11cb890b01fa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>constexpr<sp/><ref refid="classerbsland_1_1re_1_1_capture_group" kindref="compound">CaptureGroup</ref>(const<sp/>CaptureGroupIndex<sp/><ref refid="classerbsland_1_1re_1_1_capture_group_1a85cdb0f515fbf7a86f790fde3f3e55dd" kindref="member">index</ref>,<sp/>const<sp/><ref refid="classerbsland_1_1re_1_1_capture_range" kindref="compound">CaptureRange</ref><sp/><ref refid="classerbsland_1_1re_1_1_capture_group_1a95472b4135875ca80ceccec87a540065" kindref="member">range</ref>,<sp/>const<sp/>StringView<sp/><ref refid="classerbsland_1_1re_1_1_capture_group_1a33c7dabaeb71cd07412721bc0fe26ac8" kindref="member">name</ref>)<sp/>noexcept<sp/>:</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>_index{<ref refid="classerbsland_1_1re_1_1_capture_group_1a85cdb0f515fbf7a86f790fde3f3e55dd" kindref="member">index</ref>},<sp/>_range{<ref refid="classerbsland_1_1re_1_1_capture_group_1a95472b4135875ca80ceccec87a540065" kindref="member">range</ref>},<sp/>_name{<ref refid="classerbsland_1_1re_1_1_capture_group_1a33c7dabaeb71cd07412721bc0fe26ac8" kindref="member">name</ref>}<sp/>{}</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:<sp/></highlight><highlight class="comment">//<sp/>accessors</highlight></codeline>
+<codeline lineno="29" refid="classerbsland_1_1re_1_1_capture_group_1a85cdb0f515fbf7a86f790fde3f3e55dd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>CaptureGroupIndex<sp/><ref refid="classerbsland_1_1re_1_1_capture_group_1a85cdb0f515fbf7a86f790fde3f3e55dd" kindref="member">index</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>_index;<sp/>}</highlight></codeline>
+<codeline lineno="32" refid="classerbsland_1_1re_1_1_capture_group_1a51b7a6d5f631f8273c986a5bd58fad15" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classerbsland_1_1re_1_1_capture_group_1a51b7a6d5f631f8273c986a5bd58fad15" kindref="member">isEmpty</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>_range.<ref refid="classerbsland_1_1re_1_1_capture_range_1a6185e491031ae837db92fd3f1b52bfdd" kindref="member">isEmpty</ref>();<sp/>}</highlight></codeline>
+<codeline lineno="35" refid="classerbsland_1_1re_1_1_capture_group_1a815de753b4dd11e342bc869caefb9865" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>std::size_t<sp/><ref refid="classerbsland_1_1re_1_1_capture_group_1a815de753b4dd11e342bc869caefb9865" kindref="member">size</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>_range.<ref refid="classerbsland_1_1re_1_1_capture_range_1ad75cfa750b22a3453dc8a0a33fb2a3a2" kindref="member">size</ref>();<sp/>}</highlight></codeline>
+<codeline lineno="38" refid="classerbsland_1_1re_1_1_capture_group_1aa1adbbaf3195adf12476b148bbdfd4ee" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>InputPosition<sp/><ref refid="classerbsland_1_1re_1_1_capture_group_1aa1adbbaf3195adf12476b148bbdfd4ee" kindref="member">begin</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>_range.<ref refid="classerbsland_1_1re_1_1_capture_range_1a29dbcc8c7f7f05f0a6a33d7674d929ab" kindref="member">begin</ref>();<sp/>}</highlight></codeline>
+<codeline lineno="41" refid="classerbsland_1_1re_1_1_capture_group_1aacaa084a64766a10efcbf959d9f2f6db" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>InputPosition<sp/><ref refid="classerbsland_1_1re_1_1_capture_group_1aacaa084a64766a10efcbf959d9f2f6db" kindref="member">end</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>_range.<ref refid="classerbsland_1_1re_1_1_capture_range_1a918cb704c988ac4691c58d967b813889" kindref="member">end</ref>();<sp/>}</highlight></codeline>
+<codeline lineno="44" refid="classerbsland_1_1re_1_1_capture_group_1a95472b4135875ca80ceccec87a540065" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classerbsland_1_1re_1_1_capture_range" kindref="compound">CaptureRange</ref><sp/><ref refid="classerbsland_1_1re_1_1_capture_group_1a95472b4135875ca80ceccec87a540065" kindref="member">range</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>_range;<sp/>}</highlight></codeline>
+<codeline lineno="46" refid="classerbsland_1_1re_1_1_capture_group_1a33c7dabaeb71cd07412721bc0fe26ac8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>StringView<sp/><ref refid="classerbsland_1_1re_1_1_capture_group_1a33c7dabaeb71cd07412721bc0fe26ac8" kindref="member">name</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>_name;<sp/>}</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:<sp/></highlight><highlight class="comment">//<sp/>modifiers</highlight></codeline>
+<codeline lineno="51" refid="classerbsland_1_1re_1_1_capture_group_1a649c8cfe3a7cb203e49beaea539fe007" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classerbsland_1_1re_1_1_capture_group_1a649c8cfe3a7cb203e49beaea539fe007" kindref="member">setIndex</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>CaptureGroupIndex<sp/><ref refid="classerbsland_1_1re_1_1_capture_group_1a85cdb0f515fbf7a86f790fde3f3e55dd" kindref="member">index</ref>)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>_index<sp/>=<sp/><ref refid="classerbsland_1_1re_1_1_capture_group_1a85cdb0f515fbf7a86f790fde3f3e55dd" kindref="member">index</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="54" refid="classerbsland_1_1re_1_1_capture_group_1a725104e94e9521058f742446b297aab4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classerbsland_1_1re_1_1_capture_group_1a725104e94e9521058f742446b297aab4" kindref="member">setBegin</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>InputPosition<sp/><ref refid="classerbsland_1_1re_1_1_capture_group_1aa1adbbaf3195adf12476b148bbdfd4ee" kindref="member">begin</ref>)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>_range.<ref refid="classerbsland_1_1re_1_1_capture_range_1ad51fdd3f166e17b8b975d08242f07b2c" kindref="member">setBegin</ref>(<ref refid="classerbsland_1_1re_1_1_capture_group_1aa1adbbaf3195adf12476b148bbdfd4ee" kindref="member">begin</ref>);<sp/>}</highlight></codeline>
+<codeline lineno="57" refid="classerbsland_1_1re_1_1_capture_group_1a754216ffa70be5837a3aa180edf0be81" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classerbsland_1_1re_1_1_capture_group_1a754216ffa70be5837a3aa180edf0be81" kindref="member">setEnd</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>InputPosition<sp/><ref refid="classerbsland_1_1re_1_1_capture_group_1aacaa084a64766a10efcbf959d9f2f6db" kindref="member">end</ref>)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>_range.<ref refid="classerbsland_1_1re_1_1_capture_range_1a69e4a4a385c6c50e77dbab6bc5d2012b" kindref="member">setEnd</ref>(<ref refid="classerbsland_1_1re_1_1_capture_group_1aacaa084a64766a10efcbf959d9f2f6db" kindref="member">end</ref>);<sp/>}</highlight></codeline>
+<codeline lineno="60" refid="classerbsland_1_1re_1_1_capture_group_1ada72a54946f88b1634e2b9e9c835b381" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classerbsland_1_1re_1_1_capture_group_1ada72a54946f88b1634e2b9e9c835b381" kindref="member">setName</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>StringView<sp/><ref refid="classerbsland_1_1re_1_1_capture_group_1a33c7dabaeb71cd07412721bc0fe26ac8" kindref="member">name</ref>)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>_name<sp/>=<sp/><ref refid="classerbsland_1_1re_1_1_capture_group_1a33c7dabaeb71cd07412721bc0fe26ac8" kindref="member">name</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/>CaptureGroupIndex<sp/>_index{};</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/>CaptureRange<sp/>_range{};</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/>StringView<sp/>_name;</highlight></codeline>
+<codeline lineno="66"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="keyword">using<sp/></highlight><highlight class="normal">CaptureGroupList<sp/>=<sp/>std::vector&lt;CaptureGroup&gt;;</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="erbsland/re/CaptureGroup.hpp"/>
+  </compounddef>
+</doxygen>

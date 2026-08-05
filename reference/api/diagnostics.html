@@ -1,0 +1,270 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnostics &mdash; Erbsland Regular Expression Library 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=b36a4cad" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="https://erbsland.dev/ext/fa7/js/all.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Assembler, Usage and Syntax" href="../assembler/index.html" />
+    <link rel="prev" title="Errors" href="error.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+ 
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Erbsland Regular Expression Library
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../usage/index.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../get-started/index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/index.html">Pattern Syntax</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="regex.html">The Regular Expression Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="match.html">The Match Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="settings.html">Settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input.html">The Input Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="error.html">Errors</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Diagnostics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#disassemble-compiled-patterns">Disassemble Compiled Patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#write-custom-programs">Write Custom Programs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#interfaces-and-types">Interfaces and Types</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N8erbsland2re11diagnostics9AssemblerE"><code class="docutils literal notranslate"><span class="pre">erbsland::re::diagnostics::Assembler</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N8erbsland2re11diagnostics12DisassemblerE"><code class="docutils literal notranslate"><span class="pre">erbsland::re::diagnostics::Disassembler</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../assembler/index.html">Assembler, Usage and Syntax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/index.html">Contributing Guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../goals.html">Goals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../license.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Erbsland Regular Expression Library</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">API Reference</a></li>
+      <li class="breadcrumb-item active">Diagnostics</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/reference/api/diagnostics.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="diagnostics">
+<span id="index-0"></span><h1>Diagnostics<a class="headerlink" href="#diagnostics" title="Link to this heading"></a></h1>
+<p>The Erbsland Regular Expression library includes a low-level assembler and
+disassembler that allow you to inspect, analyze, and even manually construct
+the internal program executed by the matching engine.</p>
+<p>These tools are primarily intended for diagnostics, debugging, testing, and
+advanced experimentation. They are not required for normal use of the library,
+but they provide valuable insight into how patterns are translated into
+executable instructions.</p>
+<section id="disassemble-compiled-patterns">
+<h2>Disassemble Compiled Patterns<a class="headerlink" href="#disassemble-compiled-patterns" title="Link to this heading"></a></h2>
+<p>The disassembler can be used to inspect the program generated by the compiler
+for a given regular expression pattern.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">reTag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RegEx</span><span class="o">::</span><span class="n">compile</span><span class="p">(</span><span class="sa">R</span><span class="s">&quot;</span><span class="dl">(</span><span class="s">(?is)&lt;([a-z]+)([^&gt;]*)&gt;</span><span class="dl">)</span><span class="s">&quot;</span><span class="p">);</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="n">line</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">diagnostics</span><span class="o">::</span><span class="n">Disassembler</span><span class="p">{</span><span class="n">reTag</span><span class="p">}.</span><span class="n">disassemble</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">&#39;\n&#39;</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>This produces a textual representation of the compiled program, including
+character classes, control flow, and capture group handling:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>; Character classes
+; ============================================================================
+.section &amp;class
+$0000:                                  .class              ; [a-z]
+$0000:                                  .data $000061-$00007A
+; Program
+; ============================================================================
+.section &amp;program
+$0000:            0900003c              CI CHAR &#39;&lt;&#39;
+$0001:            86000000              START CAPTURE 0
+$0002:            0c000000              CI CLASS $0000
+$0003:            81000002 00000005     SPLIT $0002, $0005
+$0005:            a6000000              STOP CAPTURE 0
+$0006:            86000001              START CAPTURE 1
+$0007:            81000009 0000000b     SPLIT $0009, $000B
+$0009:            2900003e              NOT CI CHAR &#39;&gt;&#39;
+$000A:            c2000007              JUMP $0007
+$000B:            a6000001              STOP CAPTURE 1
+$000C:            0900003e              CI CHAR &#39;&gt;&#39;
+$000D:            83000000              MATCH
+</pre></div>
+</div>
+<p>Reading this output is helpful when:</p>
+<ul class="simple">
+<li><p>debugging unexpected matching behaviour,</p></li>
+<li><p>analyzing performance characteristics,</p></li>
+<li><p>learning how specific pattern constructs are compiled.</p></li>
+</ul>
+</section>
+<section id="write-custom-programs">
+<h2>Write Custom Programs<a class="headerlink" href="#write-custom-programs" title="Link to this heading"></a></h2>
+<p>For advanced use cases, you can also write custom matching programs directly
+using the assembler.</p>
+<p>This allows you to bypass the regular expression syntax entirely and construct
+a program manually using the engine’s instruction set.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">program</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="o">&gt;</span><span class="p">{</span>
+<span class="w">    </span><span class="s">&quot;; my custom program&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s">&quot;loop: CHAR &#39;a&#39;&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s">&quot;      SPLIT %loop, %end&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s">&quot;end:  MATCH&quot;</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="k">auto</span><span class="w"> </span><span class="n">reCustom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">diagnostics</span><span class="o">::</span><span class="n">Assembler</span><span class="p">().</span><span class="n">compile</span><span class="p">(</span><span class="n">program</span><span class="p">);</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">match</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">reCustom</span><span class="o">-&gt;</span><span class="n">match</span><span class="p">(</span><span class="s">&quot;aaaaaa&quot;</span><span class="p">);</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Result: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">match</span><span class="o">-&gt;</span><span class="n">content</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">&#39;\n&#39;</span><span class="p">;</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Result: aaaaaa
+</pre></div>
+</div>
+<p>Custom programs are useful for testing the engine, experimenting with new
+instruction sequences, or creating minimal reproducible examples when
+investigating bugs.</p>
+</section>
+<section id="interfaces-and-types">
+<h2>Interfaces and Types<a class="headerlink" href="#interfaces-and-types" title="Link to this heading"></a></h2>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re11diagnostics9AssemblerE">
+<span id="_CPPv3N8erbsland2re11diagnostics9AssemblerE"></span><span id="_CPPv2N8erbsland2re11diagnostics9AssemblerE"></span><span id="erbsland::re::diagnostics::Assembler"></span><span class="target" id="classerbsland_1_1re_1_1diagnostics_1_1_assembler"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Assembler</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re11diagnostics9AssemblerE" title="Link to this definition"></a><br /></dt>
+<dd><p>An assembler for diagnostics, unit test, and experiments. Please read the documentation for the full syntax of the assembler language. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re11diagnostics9Assembler7compileERKNSt6vectorINSt11string_viewEEE">
+<span id="_CPPv3NK8erbsland2re11diagnostics9Assembler7compileERKNSt6vectorINSt11string_viewEEE"></span><span id="_CPPv2NK8erbsland2re11diagnostics9Assembler7compileERKNSt6vectorINSt11string_viewEEE"></span><span id="erbsland::re::diagnostics::Assembler::compile__std::vector:std::string_view:CRC"></span><span class="target" id="classerbsland_1_1re_1_1diagnostics_1_1_assembler_1a1e14093f7381a86959b87490064eabfb"></span><span class="n"><span class="pre">RegExPtr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">compile</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">lines</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re11diagnostics9Assembler7compileERKNSt6vectorINSt11string_viewEEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Compile the given assembler program into a regular expression object. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>lines</strong> – The lines of the assembler code to compile. </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><a class="reference internal" href="error.html#_CPPv4N8erbsland2re5ErrorE" title="erbsland::re::Error"><span class="n">Error</span></a></span></span> – on any compilation error. </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The compiled regular expression object. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re11diagnostics12DisassemblerE">
+<span id="_CPPv3N8erbsland2re11diagnostics12DisassemblerE"></span><span id="_CPPv2N8erbsland2re11diagnostics12DisassemblerE"></span><span id="erbsland::re::diagnostics::Disassembler"></span><span class="target" id="classerbsland_1_1re_1_1diagnostics_1_1_disassembler"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Disassembler</span></span></span><a class="headerlink" href="#_CPPv4N8erbsland2re11diagnostics12DisassemblerE" title="Link to this definition"></a><br /></dt>
+<dd><p>A disassembler for the regular expression engine data. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8erbsland2re11diagnostics12Disassembler12DisassemblerERK13ConstRegExPtr">
+<span id="_CPPv3N8erbsland2re11diagnostics12Disassembler12DisassemblerERK13ConstRegExPtr"></span><span id="_CPPv2N8erbsland2re11diagnostics12Disassembler12DisassemblerERK13ConstRegExPtr"></span><span id="erbsland::re::diagnostics::Disassembler::Disassembler__ConstRegExPtrCR"></span><span class="target" id="classerbsland_1_1re_1_1diagnostics_1_1_disassembler_1afa571957ec2542b00de70b11440684b0"></span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Disassembler</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">ConstRegExPtr</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">regEx</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8erbsland2re11diagnostics12Disassembler12DisassemblerERK13ConstRegExPtr" title="Link to this definition"></a><br /></dt>
+<dd><p>Create a new instance for the given regular expression. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8erbsland2re11diagnostics12Disassembler11disassembleEv">
+<span id="_CPPv3NK8erbsland2re11diagnostics12Disassembler11disassembleEv"></span><span id="_CPPv2NK8erbsland2re11diagnostics12Disassembler11disassembleEv"></span><span id="erbsland::re::diagnostics::Disassembler::disassembleC"></span><span class="target" id="classerbsland_1_1re_1_1diagnostics_1_1_disassembler_1a794a8d1be6cfd209e89cd79c4c13ea90"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">disassemble</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8erbsland2re11diagnostics12Disassembler11disassembleEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Disassemble the engine data into human-readable instructions. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="error.html" class="btn btn-neutral float-left" title="Errors" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../assembler/index.html" class="btn btn-neutral float-right" title="Assembler, Usage and Syntax" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Tobias Erbsland - Erbsland DEV.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

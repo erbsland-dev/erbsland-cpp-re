@@ -1,0 +1,341 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classerbsland_1_1re_1_1_capture_range" kind="class" language="C++" prot="public">
+    <compoundname>erbsland::re::CaptureRange</compoundname>
+    <includes refid="_capture_range_8hpp" local="no">erbsland/re/CaptureRange.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classerbsland_1_1re_1_1_capture_range_1ab54b6b2edd24399a8c1ebfa252b94590" prot="private" static="no" mutable="no">
+        <type>InputPosition</type>
+        <definition>InputPosition erbsland::re::CaptureRange::_begin</definition>
+        <argsstring></argsstring>
+        <name>_begin</name>
+        <qualifiedname>erbsland::re::CaptureRange::_begin</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureRange.hpp" line="59" column="19" bodyfile="erbsland/re/CaptureRange.hpp" bodystart="59" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classerbsland_1_1re_1_1_capture_range_1adfb4f200f02d46b719a4b28701b4a531" prot="private" static="no" mutable="no">
+        <type>InputPosition</type>
+        <definition>InputPosition erbsland::re::CaptureRange::_end</definition>
+        <argsstring></argsstring>
+        <name>_end</name>
+        <qualifiedname>erbsland::re::CaptureRange::_end</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureRange.hpp" line="60" column="19" bodyfile="erbsland/re/CaptureRange.hpp" bodystart="60" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_capture_range_1a90f0aafdc87dd21148e9dcb45f5b90de" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>constexpr erbsland::re::CaptureRange::CaptureRange</definition>
+        <argsstring>(const InputPosition begin, const InputPosition end) noexcept</argsstring>
+        <name>CaptureRange</name>
+        <qualifiedname>erbsland::re::CaptureRange::CaptureRange</qualifiedname>
+        <param>
+          <type>const InputPosition</type>
+          <declname>begin</declname>
+        </param>
+        <param>
+          <type>const InputPosition</type>
+          <declname>end</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Create a new capture range with the given begin and end positions. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>begin</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The start position of the range (inclusive). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>end</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The end position of the range (exclusive). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureRange.hpp" line="21" column="15" bodyfile="erbsland/re/CaptureRange.hpp" bodystart="21" bodyend="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_capture_range_1aeb0a2e714f11942241e2b406738f1148" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>erbsland::re::CaptureRange::CaptureRange</definition>
+        <argsstring>()=default</argsstring>
+        <name>CaptureRange</name>
+        <qualifiedname>erbsland::re::CaptureRange::CaptureRange</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureRange.hpp" line="24" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_capture_range_1a92aacfc24bc705e784b25b7a30e85055" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>erbsland::re::CaptureRange::~CaptureRange</definition>
+        <argsstring>()=default</argsstring>
+        <name>~CaptureRange</name>
+        <qualifiedname>erbsland::re::CaptureRange::~CaptureRange</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureRange.hpp" line="25" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_capture_range_1a0265b097715df1f215854978881e2ae8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>erbsland::re::CaptureRange::CaptureRange</definition>
+        <argsstring>(const CaptureRange &amp;)=default</argsstring>
+        <name>CaptureRange</name>
+        <qualifiedname>erbsland::re::CaptureRange::CaptureRange</qualifiedname>
+        <param>
+          <type>const <ref refid="classerbsland_1_1re_1_1_capture_range" kindref="compound">CaptureRange</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureRange.hpp" line="26" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_capture_range_1a9b48d050c31620e0c90008046c958402" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classerbsland_1_1re_1_1_capture_range" kindref="compound">CaptureRange</ref> &amp;</type>
+        <definition>CaptureRange &amp; erbsland::re::CaptureRange::operator=</definition>
+        <argsstring>(const CaptureRange &amp;) noexcept=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>erbsland::re::CaptureRange::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classerbsland_1_1re_1_1_capture_range" kindref="compound">CaptureRange</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureRange.hpp" line="27" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_capture_range_1af8fd1426c98030e6c38a65e5d85242b8" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool erbsland::re::CaptureRange::operator==</definition>
+        <argsstring>(const CaptureRange &amp;) const noexcept=default</argsstring>
+        <name>operator==</name>
+        <qualifiedname>erbsland::re::CaptureRange::operator==</qualifiedname>
+        <param>
+          <type>const <ref refid="classerbsland_1_1re_1_1_capture_range" kindref="compound">CaptureRange</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureRange.hpp" line="28" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_capture_range_1a4b8c372beae9adb8c34b3f4ab79dabb0" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool erbsland::re::CaptureRange::operator!=</definition>
+        <argsstring>(const CaptureRange &amp;) const noexcept=default</argsstring>
+        <name>operator!=</name>
+        <qualifiedname>erbsland::re::CaptureRange::operator!=</qualifiedname>
+        <param>
+          <type>const <ref refid="classerbsland_1_1re_1_1_capture_range" kindref="compound">CaptureRange</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureRange.hpp" line="29" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_capture_range_1a6185e491031ae837db92fd3f1b52bfdd" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr bool</type>
+        <definition>constexpr bool erbsland::re::CaptureRange::isEmpty</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>isEmpty</name>
+        <qualifiedname>erbsland::re::CaptureRange::isEmpty</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Test if the range is empty. <simplesect kind="return"><para>True if begin equals end, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureRange.hpp" line="34" column="21" bodyfile="erbsland/re/CaptureRange.hpp" bodystart="34" bodyend="34"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_capture_range_1ad75cfa750b22a3453dc8a0a33fb2a3a2" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr std::size_t</type>
+        <definition>constexpr std::size_t erbsland::re::CaptureRange::size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>size</name>
+        <qualifiedname>erbsland::re::CaptureRange::size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Get the size of the range. <simplesect kind="return"><para>The number of positions between begin and end. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureRange.hpp" line="37" column="28" bodyfile="erbsland/re/CaptureRange.hpp" bodystart="37" bodyend="37"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_capture_range_1a29dbcc8c7f7f05f0a6a33d7674d929ab" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr InputPosition</type>
+        <definition>constexpr InputPosition erbsland::re::CaptureRange::begin</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>begin</name>
+        <qualifiedname>erbsland::re::CaptureRange::begin</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Get the start position of the range. <simplesect kind="return"><para>The begin position (inclusive). </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureRange.hpp" line="40" column="30" bodyfile="erbsland/re/CaptureRange.hpp" bodystart="40" bodyend="40"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_capture_range_1a918cb704c988ac4691c58d967b813889" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr InputPosition</type>
+        <definition>constexpr InputPosition erbsland::re::CaptureRange::end</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>end</name>
+        <qualifiedname>erbsland::re::CaptureRange::end</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Get the end position of the range. <simplesect kind="return"><para>The end position (exclusive). </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureRange.hpp" line="43" column="30" bodyfile="erbsland/re/CaptureRange.hpp" bodystart="43" bodyend="43"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_capture_range_1ad51fdd3f166e17b8b975d08242f07b2c" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void erbsland::re::CaptureRange::setBegin</definition>
+        <argsstring>(const InputPosition begin) noexcept</argsstring>
+        <name>setBegin</name>
+        <qualifiedname>erbsland::re::CaptureRange::setBegin</qualifiedname>
+        <param>
+          <type>const InputPosition</type>
+          <declname>begin</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Set the start position of the range. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>begin</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The new begin position (inclusive). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureRange.hpp" line="48" column="10" bodyfile="erbsland/re/CaptureRange.hpp" bodystart="48" bodyend="48"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_capture_range_1a69e4a4a385c6c50e77dbab6bc5d2012b" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void erbsland::re::CaptureRange::setEnd</definition>
+        <argsstring>(const InputPosition end) noexcept</argsstring>
+        <name>setEnd</name>
+        <qualifiedname>erbsland::re::CaptureRange::setEnd</qualifiedname>
+        <param>
+          <type>const InputPosition</type>
+          <declname>end</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Set the end position of the range. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>end</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The new end position (exclusive). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureRange.hpp" line="51" column="10" bodyfile="erbsland/re/CaptureRange.hpp" bodystart="51" bodyend="51"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_capture_range_1abde60c1c01a323ef86a0dd7ea01d7a16" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string erbsland::re::CaptureRange::toString</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>toString</name>
+        <qualifiedname>erbsland::re::CaptureRange::toString</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Convert the range into a short, human-readable string. <simplesect kind="return"><para>The formatted range as <computeroutput>&quot;begin-end&quot;</computeroutput>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/CaptureRange.hpp" line="56" column="18" bodyfile="erbsland/re/CaptureRange.hpp" bodystart="56" bodyend="56"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Represents a range in the input, defined by begin and end positions.</para>
+<para>This class is used to represent captured content ranges in regular expression matches. The range is defined as [begin, end], where begin is inclusive and end is exclusive. </para>
+    </detaileddescription>
+    <location file="erbsland/re/CaptureRange.hpp" line="16" column="1" bodyfile="erbsland/re/CaptureRange.hpp" bodystart="16" bodyend="61"/>
+    <listofallmembers>
+      <member refid="classerbsland_1_1re_1_1_capture_range_1ab54b6b2edd24399a8c1ebfa252b94590" prot="private" virt="non-virtual"><scope>erbsland::re::CaptureRange</scope><name>_begin</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_range_1adfb4f200f02d46b719a4b28701b4a531" prot="private" virt="non-virtual"><scope>erbsland::re::CaptureRange</scope><name>_end</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_range_1a29dbcc8c7f7f05f0a6a33d7674d929ab" prot="public" virt="non-virtual"><scope>erbsland::re::CaptureRange</scope><name>begin</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_range_1a90f0aafdc87dd21148e9dcb45f5b90de" prot="public" virt="non-virtual"><scope>erbsland::re::CaptureRange</scope><name>CaptureRange</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_range_1aeb0a2e714f11942241e2b406738f1148" prot="public" virt="non-virtual"><scope>erbsland::re::CaptureRange</scope><name>CaptureRange</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_range_1a0265b097715df1f215854978881e2ae8" prot="public" virt="non-virtual"><scope>erbsland::re::CaptureRange</scope><name>CaptureRange</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_range_1a918cb704c988ac4691c58d967b813889" prot="public" virt="non-virtual"><scope>erbsland::re::CaptureRange</scope><name>end</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_range_1a6185e491031ae837db92fd3f1b52bfdd" prot="public" virt="non-virtual"><scope>erbsland::re::CaptureRange</scope><name>isEmpty</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_range_1a4b8c372beae9adb8c34b3f4ab79dabb0" prot="public" virt="non-virtual"><scope>erbsland::re::CaptureRange</scope><name>operator!=</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_range_1a9b48d050c31620e0c90008046c958402" prot="public" virt="non-virtual"><scope>erbsland::re::CaptureRange</scope><name>operator=</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_range_1af8fd1426c98030e6c38a65e5d85242b8" prot="public" virt="non-virtual"><scope>erbsland::re::CaptureRange</scope><name>operator==</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_range_1ad51fdd3f166e17b8b975d08242f07b2c" prot="public" virt="non-virtual"><scope>erbsland::re::CaptureRange</scope><name>setBegin</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_range_1a69e4a4a385c6c50e77dbab6bc5d2012b" prot="public" virt="non-virtual"><scope>erbsland::re::CaptureRange</scope><name>setEnd</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_range_1ad75cfa750b22a3453dc8a0a33fb2a3a2" prot="public" virt="non-virtual"><scope>erbsland::re::CaptureRange</scope><name>size</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_range_1abde60c1c01a323ef86a0dd7ea01d7a16" prot="public" virt="non-virtual"><scope>erbsland::re::CaptureRange</scope><name>toString</name></member>
+      <member refid="classerbsland_1_1re_1_1_capture_range_1a92aacfc24bc705e784b25b7a30e85055" prot="public" virt="non-virtual"><scope>erbsland::re::CaptureRange</scope><name>~CaptureRange</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

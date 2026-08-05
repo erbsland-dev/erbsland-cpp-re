@@ -1,0 +1,260 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classerbsland_1_1re_1_1_match16_view" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>erbsland::re::Match16View</compoundname>
+    <basecompoundref refid="classerbsland_1_1re_1_1_match_base" prot="public" virt="non-virtual">erbsland::re::MatchBase</basecompoundref>
+    <includes refid="_match16_view_8hpp" local="no">erbsland/re/Match16View.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_match16_view_1acbdd30ebe13d14c2fbf7a471311d6efd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>erbsland::re::Match16View::~Match16View</definition>
+        <argsstring>() override=default</argsstring>
+        <name>~Match16View</name>
+        <qualifiedname>erbsland::re::Match16View::~Match16View</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Match16View.hpp" line="28" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_match16_view_1a93bb3a8a934c196e9bb2a0fe646bc761" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::u16string_view</type>
+        <definition>std::u16string_view erbsland::re::Match16View::contentView</definition>
+        <argsstring>() const</argsstring>
+        <name>contentView</name>
+        <qualifiedname>erbsland::re::Match16View::contentView</qualifiedname>
+        <briefdescription>
+<para>Get the full content of the match. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Match16View.hpp" line="32" column="26"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_match16_view_1a2b442efdb4255b5b9b8846907a193214" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::u16string_view</type>
+        <definition>std::u16string_view erbsland::re::Match16View::contentView</definition>
+        <argsstring>(std::size_t groupIndex) const</argsstring>
+        <name>contentView</name>
+        <qualifiedname>erbsland::re::Match16View::contentView</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>groupIndex</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Get the content of the specified group. <parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::out_of_range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the group index is invalid. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Match16View.hpp" line="35" column="26"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_match16_view_1a064994a43f4dab23f870cc12924b4c09" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::u16string_view</type>
+        <definition>std::u16string_view erbsland::re::Match16View::contentView</definition>
+        <argsstring>(StringView groupName) const</argsstring>
+        <name>contentView</name>
+        <qualifiedname>erbsland::re::Match16View::contentView</qualifiedname>
+        <param>
+          <type>StringView</type>
+          <declname>groupName</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Get the content of the specified group. <parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::out_of_range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the group name is invalid. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Match16View.hpp" line="38" column="26"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_match16_view_1ad480232a5016f334a04d8fcc789aacc5" prot="protected" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="pure-virtual">
+        <type>std::u16string_view</type>
+        <definition>virtual std::u16string_view erbsland::re::Match16View::getContentForGroup</definition>
+        <argsstring>(const CaptureGroup &amp;group) const noexcept=0</argsstring>
+        <name>getContentForGroup</name>
+        <qualifiedname>erbsland::re::Match16View::getContentForGroup</qualifiedname>
+        <param>
+          <type>const <ref refid="classerbsland_1_1re_1_1_capture_group" kindref="compound">CaptureGroup</ref> &amp;</type>
+          <declname>group</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Get a view to the contents of a given group. If the contents can&apos;t be resolved, throw an exception or return an empty view. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>group</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The capture group to retrieve the content for. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Match16View.hpp" line="44" column="34"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_match16_view_1aa26d72e4577023f16b594a6ccd23e8b8" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>erbsland::re::MatchBase::MatchBase</definition>
+        <argsstring>(const MatchBase &amp;)=delete</argsstring>
+        <name>MatchBase</name>
+        <qualifiedname>erbsland::re::Match16View::MatchBase</qualifiedname>
+        <param>
+          <type>const <ref refid="classerbsland_1_1re_1_1_match_base" kindref="compound">MatchBase</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Match16View.hpp" line="25" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_match16_view_1afd50e1b3507a1fe3aca8ff17a2349fba" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classerbsland_1_1re_1_1_match_base" kindref="compound">MatchBase</ref> &amp;</type>
+        <definition>MatchBase &amp; erbsland::re::MatchBase::MatchBase</definition>
+        <argsstring>(MatchBase &amp;&amp;)=delete</argsstring>
+        <name>MatchBase</name>
+        <qualifiedname>erbsland::re::Match16View::MatchBase</qualifiedname>
+        <param>
+          <type><ref refid="classerbsland_1_1re_1_1_match_base" kindref="compound">MatchBase</ref> &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Match16View.hpp" line="25" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classerbsland_1_1re_1_1_match16_view_1a71899dff95068f3a5b5eecc20dea47d2" prot="protected" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>erbsland::re::MatchBase::MatchBase</definition>
+        <argsstring>(ConstRegExPtr regEx, std::vector&lt; CaptureGroup &gt; groups) noexcept</argsstring>
+        <name>MatchBase</name>
+        <qualifiedname>erbsland::re::Match16View::MatchBase</qualifiedname>
+        <param>
+          <type>ConstRegExPtr</type>
+          <declname>regEx</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; <ref refid="classerbsland_1_1re_1_1_capture_group" kindref="compound">CaptureGroup</ref> &gt;</type>
+          <declname>groups</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Create a new match object. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>regEx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The regular expression object that created the match. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>groups</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The capture groups of the match (zero = full match, 1 = first capture group). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Match16View.hpp" line="25" column="5"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>A UTF-16 view-based match result.</para>
+<para>The returned views from <computeroutput><ref refid="classerbsland_1_1re_1_1_match16_view_1a93bb3a8a934c196e9bb2a0fe646bc761" kindref="member">contentView()</ref></computeroutput> are only valid while the underlying input data is still alive. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>erbsland::re::Match16View</label>
+        <link refid="classerbsland_1_1re_1_1_match16_view"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>erbsland::re::MatchBase</label>
+        <link refid="classerbsland_1_1re_1_1_match_base"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>erbsland::re::Match16View</label>
+        <link refid="classerbsland_1_1re_1_1_match16_view"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>erbsland::re::MatchBase</label>
+        <link refid="classerbsland_1_1re_1_1_match_base"/>
+      </node>
+    </collaborationgraph>
+    <location file="erbsland/re/Match16View.hpp" line="23" column="1" bodyfile="erbsland/re/Match16View.hpp" bodystart="23" bodyend="45"/>
+    <listofallmembers>
+      <member refid="classerbsland_1_1re_1_1_match_base_1a442f920f346a5e223287e7aba4270589" prot="protected" virt="non-virtual"><scope>erbsland::re::Match16View</scope><name>_groups</name></member>
+      <member refid="classerbsland_1_1re_1_1_match_base_1a37dbb1e9efa07527ac34f3727c840ac2" prot="protected" virt="non-virtual"><scope>erbsland::re::Match16View</scope><name>_regEx</name></member>
+      <member refid="classerbsland_1_1re_1_1_match_base_1afb4004d9e658dad2a72db63cc1d2adcb" prot="public" virt="virtual"><scope>erbsland::re::Match16View</scope><name>begin</name></member>
+      <member refid="classerbsland_1_1re_1_1_match_base_1a6a8250368c173e5f3a4d03291d308c91" prot="public" virt="virtual"><scope>erbsland::re::Match16View</scope><name>begin</name></member>
+      <member refid="classerbsland_1_1re_1_1_match_base_1ac9f44bf1d570514626158e1371514801" prot="public" virt="virtual"><scope>erbsland::re::Match16View</scope><name>begin</name></member>
+      <member refid="classerbsland_1_1re_1_1_match_base_1ad5b1310fcecdd3dce6f86d3010e1f3a5" prot="protected" virt="non-virtual"><scope>erbsland::re::Match16View</scope><name>buildGroupNameToGroupIndexMap</name></member>
+      <member refid="classerbsland_1_1re_1_1_match16_view_1a93bb3a8a934c196e9bb2a0fe646bc761" prot="public" virt="non-virtual"><scope>erbsland::re::Match16View</scope><name>contentView</name></member>
+      <member refid="classerbsland_1_1re_1_1_match16_view_1a2b442efdb4255b5b9b8846907a193214" prot="public" virt="non-virtual"><scope>erbsland::re::Match16View</scope><name>contentView</name></member>
+      <member refid="classerbsland_1_1re_1_1_match16_view_1a064994a43f4dab23f870cc12924b4c09" prot="public" virt="non-virtual"><scope>erbsland::re::Match16View</scope><name>contentView</name></member>
+      <member refid="classerbsland_1_1re_1_1_match_base_1afce9391939f5bc9d30bf5a4d61bbc42d" prot="public" virt="virtual"><scope>erbsland::re::Match16View</scope><name>end</name></member>
+      <member refid="classerbsland_1_1re_1_1_match_base_1afba431f386f9fb755d05c88ac9ac4062" prot="public" virt="virtual"><scope>erbsland::re::Match16View</scope><name>end</name></member>
+      <member refid="classerbsland_1_1re_1_1_match_base_1a7f31b86a34faf36a9897670794666bac" prot="public" virt="virtual"><scope>erbsland::re::Match16View</scope><name>end</name></member>
+      <member refid="classerbsland_1_1re_1_1_match16_view_1ad480232a5016f334a04d8fcc789aacc5" prot="protected" virt="pure-virtual"><scope>erbsland::re::Match16View</scope><name>getContentForGroup</name></member>
+      <member refid="classerbsland_1_1re_1_1_match_base_1a837f3e16850e31ac5653f7d132f58230" prot="protected" virt="non-virtual"><scope>erbsland::re::Match16View</scope><name>getGroupIndex</name></member>
+      <member refid="classerbsland_1_1re_1_1_match_base_1a20ff4c37e577a644c26d6bee12c152eb" prot="public" virt="virtual"><scope>erbsland::re::Match16View</scope><name>group</name></member>
+      <member refid="classerbsland_1_1re_1_1_match_base_1af97acbf03bf543257c511395807a7845" prot="public" virt="virtual"><scope>erbsland::re::Match16View</scope><name>group</name></member>
+      <member refid="classerbsland_1_1re_1_1_match_base_1a4f07728c6305a9b85d70f459e8e44a54" prot="public" virt="virtual"><scope>erbsland::re::Match16View</scope><name>group</name></member>
+      <member refid="classerbsland_1_1re_1_1_match_base_1a8083bb57d0a9a11110f5598d3077871d" prot="public" virt="virtual"><scope>erbsland::re::Match16View</scope><name>groupCount</name></member>
+      <member refid="classerbsland_1_1re_1_1_match_base_1a9b0f2e3bbdbca8af725d1608450fd88f" prot="public" virt="virtual"><scope>erbsland::re::Match16View</scope><name>hasGroupIndex</name></member>
+      <member refid="classerbsland_1_1re_1_1_match_base_1a988ffc4f28ce67d51beeeb111d0c65fd" prot="public" virt="virtual"><scope>erbsland::re::Match16View</scope><name>hasGroupName</name></member>
+      <member refid="classerbsland_1_1re_1_1_match16_view_1aa26d72e4577023f16b594a6ccd23e8b8" prot="protected" virt="non-virtual"><scope>erbsland::re::Match16View</scope><name>MatchBase</name></member>
+      <member refid="classerbsland_1_1re_1_1_match16_view_1afd50e1b3507a1fe3aca8ff17a2349fba" prot="protected" virt="non-virtual"><scope>erbsland::re::Match16View</scope><name>MatchBase</name></member>
+      <member refid="classerbsland_1_1re_1_1_match16_view_1a71899dff95068f3a5b5eecc20dea47d2" prot="protected" virt="non-virtual"><scope>erbsland::re::Match16View</scope><name>MatchBase</name></member>
+      <member refid="classerbsland_1_1re_1_1_match_base_1a60e9ed4da3ad04eb8097a21a16d1a3f1" prot="public" virt="virtual"><scope>erbsland::re::Match16View</scope><name>range</name></member>
+      <member refid="classerbsland_1_1re_1_1_match_base_1a8dfd501fe46b88bc85211ff372ae2093" prot="public" virt="virtual"><scope>erbsland::re::Match16View</scope><name>range</name></member>
+      <member refid="classerbsland_1_1re_1_1_match_base_1ac8ce261a679c4f809cbe1cc5a42bb633" prot="public" virt="virtual"><scope>erbsland::re::Match16View</scope><name>range</name></member>
+      <member refid="classerbsland_1_1re_1_1_match16_view_1acbdd30ebe13d14c2fbf7a471311d6efd" prot="public" virt="non-virtual"><scope>erbsland::re::Match16View</scope><name>~Match16View</name></member>
+      <member refid="classerbsland_1_1re_1_1_match_base_1a555e17dff01cbc54d707e4064f1d85bc" prot="public" virt="virtual"><scope>erbsland::re::Match16View</scope><name>~MatchBase</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

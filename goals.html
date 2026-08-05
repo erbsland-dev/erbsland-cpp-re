@@ -1,0 +1,198 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Goals &mdash; Erbsland Regular Expression Library 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=b36a4cad" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script src="_static/design-tabs.js?v=f930bc37"></script>
+      <script src="https://erbsland.dev/ext/fa7/js/all.min.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Changelog" href="changelog.html" />
+    <link rel="prev" title="Requirements" href="requirements.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+ 
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Erbsland Regular Expression Library
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="usage/index.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="get-started/index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="syntax/index.html">Pattern Syntax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference/api/index.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference/assembler/index.html">Assembler, Usage and Syntax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contribute/index.html">Contributing Guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements.html">Requirements</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Goals</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#secure-by-design">Secure by Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dependency-free">Dependency-Free</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#modern-readable-c">Modern, Readable C++</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#security-over-performance">Security Over Performance</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Erbsland Regular Expression Library</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Goals</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/goals.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="goals">
+<span id="index-0"></span><h1>Goals<a class="headerlink" href="#goals" title="Link to this heading"></a></h1>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-md docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<span class="fas fa-link-slash sd-text-success"></span> Minimal Dependencies</div>
+<p class="sd-card-text">Only requires C++20 and the standard library—nothing else.</p>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-md docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<span class="fas fa-code sd-text-success"></span> Secure</div>
+<p class="sd-card-text">Timeouts, limits and a strict pattern and input checking makes this library suitable to safely work with patterns and text from unknown origins.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>THe primary goals of this modern C++ regular expression engine are security, robustness, and a clean, understandable codebase.</p>
+</section>
+<section id="secure-by-design">
+<h2>Secure by Design<a class="headerlink" href="#secure-by-design" title="Link to this heading"></a></h2>
+<p>Security was a core focus from the start:</p>
+<ul class="simple">
+<li><p>The engine is implemented in <strong>plain, explicit C++</strong>, avoiding code generation or macro-based lexers.</p></li>
+<li><p>The code is written defensively, with <strong>comprehensive error and limit checks</strong>.</p></li>
+<li><p>It is designed to safely handle data from untrusted sources, making it suitable for embedded, backend, or toolchain usage.</p></li>
+</ul>
+<p>This approach ensures predictable behavior and minimizes the risk of memory or parsing vulnerabilities. This, of course, comes at the cost of performance. We did our best to build a fast and moden engine, but not at the cost of security. Therefore, if security minimal dependencies are your main focus, this is the right engine for you. If regular expression matching is the main bottleneck in your application, this is definitely not your first choice.</p>
+</section>
+<section id="dependency-free">
+<h2>Dependency-Free<a class="headerlink" href="#dependency-free" title="Link to this heading"></a></h2>
+<p>The regular expression engine is intentionally designed with <strong>zero external dependencies</strong>:</p>
+<ul class="simple">
+<li><p>No third-party libraries are required.</p></li>
+<li><p>Safe UTF-8 string handling with support for Unicode character properties and simple case folding with no dependency to any Unicode library.</p></li>
+<li><p>Easy to integrate into any C++ project.</p></li>
+</ul>
+</section>
+<section id="modern-readable-c">
+<h2>Modern, Readable C++<a class="headerlink" href="#modern-readable-c" title="Link to this heading"></a></h2>
+<p>Written in modern C++ (up to C++20), the codebase is:</p>
+<ul class="simple">
+<li><p>Compatible with a wide range of C++ compilers</p></li>
+<li><p>Cleanly structured for readability and extensibility</p></li>
+<li><p>Explicit rather than clever, emphasizing clarity over abstraction</p></li>
+</ul>
+<p>We want that you be able to fully understand every part of the code of this library. Also, the code is kept well structured, so you can include it in code reviews for security certifications.</p>
+</section>
+<section id="security-over-performance">
+<h2>Security Over Performance<a class="headerlink" href="#security-over-performance" title="Link to this heading"></a></h2>
+<p>Traditionally, regular expression engines are optimized for maximum performance. For that reason, many engines assume that all input comes from trusted sources. In contrast, our engine does not trust any input at all.</p>
+<ul class="simple">
+<li><p>The UTF-8 encoding of patterns and matched input is checked for encoding errors.</p></li>
+<li><p>Unusual or ambiguous pattern constructs cause errors (e.g. unknown escape sequences).</p></li>
+<li><p>The engine has customizable and compiled in memory limits and timeouts to prevent DOS attacks.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="requirements.html" class="btn btn-neutral float-left" title="Requirements" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="changelog.html" class="btn btn-neutral float-right" title="Changelog" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Tobias Erbsland - Erbsland DEV.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

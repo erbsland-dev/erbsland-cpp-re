@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structerbsland_1_1re_1_1_error_supplements" kind="struct" language="C++" prot="public">
+    <compoundname>erbsland::re::ErrorSupplements</compoundname>
+    <includes refid="_error_8hpp" local="no">erbsland/re/Error.hpp</includes>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="structerbsland_1_1re_1_1_error_supplements_1a8ab690cafe01a045a8299662e089c92c" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>constexpr auto</type>
+        <definition>constexpr auto erbsland::re::ErrorSupplements::cNoValue</definition>
+        <argsstring></argsstring>
+        <name>cNoValue</name>
+        <qualifiedname>erbsland::re::ErrorSupplements::cNoValue</qualifiedname>
+        <initializer>= std::numeric_limits&lt;std::size_t&gt;::max()</initializer>
+        <briefdescription>
+<para>Marker for fields that have no value. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Error.hpp" line="17" column="27" bodyfile="erbsland/re/Error.hpp" bodystart="17" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structerbsland_1_1re_1_1_error_supplements_1a94235bdbd3fc4d640c7937d7c299749b" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t erbsland::re::ErrorSupplements::index</definition>
+        <argsstring></argsstring>
+        <name>index</name>
+        <qualifiedname>erbsland::re::ErrorSupplements::index</qualifiedname>
+        <initializer>{<ref refid="structerbsland_1_1re_1_1_error_supplements_1a8ab690cafe01a045a8299662e089c92c" kindref="member">cNoValue</ref>}</initializer>
+        <briefdescription>
+<para>Index in the original text (character-based), if available. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Error.hpp" line="20" column="17" bodyfile="erbsland/re/Error.hpp" bodystart="20" bodyend="20"/>
+      </memberdef>
+      <memberdef kind="variable" id="structerbsland_1_1re_1_1_error_supplements_1af32b2ddbfbf47d5f7aa8de9409c3cb49" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t erbsland::re::ErrorSupplements::line</definition>
+        <argsstring></argsstring>
+        <name>line</name>
+        <qualifiedname>erbsland::re::ErrorSupplements::line</qualifiedname>
+        <initializer>{<ref refid="structerbsland_1_1re_1_1_error_supplements_1a8ab690cafe01a045a8299662e089c92c" kindref="member">cNoValue</ref>}</initializer>
+        <briefdescription>
+<para>Line number (1-based), if available. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Error.hpp" line="22" column="17" bodyfile="erbsland/re/Error.hpp" bodystart="22" bodyend="22"/>
+      </memberdef>
+      <memberdef kind="variable" id="structerbsland_1_1re_1_1_error_supplements_1a80576348e395cb978cb6d653cafca082" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t erbsland::re::ErrorSupplements::column</definition>
+        <argsstring></argsstring>
+        <name>column</name>
+        <qualifiedname>erbsland::re::ErrorSupplements::column</qualifiedname>
+        <initializer>{<ref refid="structerbsland_1_1re_1_1_error_supplements_1a8ab690cafe01a045a8299662e089c92c" kindref="member">cNoValue</ref>}</initializer>
+        <briefdescription>
+<para>Column number (1-based), if available. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="erbsland/re/Error.hpp" line="24" column="17" bodyfile="erbsland/re/Error.hpp" bodystart="24" bodyend="24"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Additional supplements for error messages. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="erbsland/re/Error.hpp" line="15" column="1" bodyfile="erbsland/re/Error.hpp" bodystart="15" bodyend="25"/>
+    <listofallmembers>
+      <member refid="structerbsland_1_1re_1_1_error_supplements_1a8ab690cafe01a045a8299662e089c92c" prot="public" virt="non-virtual"><scope>erbsland::re::ErrorSupplements</scope><name>cNoValue</name></member>
+      <member refid="structerbsland_1_1re_1_1_error_supplements_1a80576348e395cb978cb6d653cafca082" prot="public" virt="non-virtual"><scope>erbsland::re::ErrorSupplements</scope><name>column</name></member>
+      <member refid="structerbsland_1_1re_1_1_error_supplements_1a94235bdbd3fc4d640c7937d7c299749b" prot="public" virt="non-virtual"><scope>erbsland::re::ErrorSupplements</scope><name>index</name></member>
+      <member refid="structerbsland_1_1re_1_1_error_supplements_1af32b2ddbfbf47d5f7aa8de9409c3cb49" prot="public" virt="non-virtual"><scope>erbsland::re::ErrorSupplements</scope><name>line</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>
